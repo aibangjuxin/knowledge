@@ -310,6 +310,9 @@ gcloud builds log <BUILD_ID> --region=asia-northeast1
 4. 同意权限（Contents: Read-only 等）→ 装好；
 5. 回到 Cloud Build，选中刚连上的 repo → Connect → Done。
 
+> 💡 **这一步 GitHub 后台发生了什么？** 你在 GitHub 的 **Settings → Webhooks** 里**看不到**任何手工创建的 webhook —— 因为 Google 托管的 App 在安装时就已经**自动创建并托管**了那条 webhook。**你不需要去后台填 Payload URL**。
+> 想知道「Payload URL 到底填什么」这个问题，见 **[§6.2.1 GitHub 后台的 Payload URL 到底填什么？](#621-先回答核心疑问github-后台的-payload-url-到底填什么)**。
+
 验证：
 
 ```bash
@@ -430,6 +433,8 @@ gcloud builds connections list --region=asia-northeast1
 ```
 
 > **connection 状态不是 ACTIVE** → 多半是 GitHub 侧 App 没装完 / 权限没给够 / App 被卸载。回 GitHub 的 **Settings → Developer settings → GitHub Apps** 检查那个 App 的状态和授权的 repo。
+
+> 💡 2nd gen 同样**不需要**去 GitHub 后台手工创建 webhook —— App 安装时那条 webhook 由 Google 自动创建并托管。关于「Payload URL 到底填什么」，见 **[§6.2.1](#621-先回答核心疑问github-后台的-payload-url-到底填什么)**。
 
 **Step 3 — 建 Repository（绑定到 connection）**
 
@@ -553,21 +558,93 @@ jobs:
 
 最原始的做法：不用 App，用 GitHub 仓库设置里的 **Webhooks** 直接 POST 到 Cloud Build 的 webhook trigger 端点。
 
-```bash
-# 1) 先在 Secret Manager 里放 webhook secret
-echo -n 'your-strong-random-secret' | \
-  gcloud secrets create cloudbuild-webhook-secret --data-file=-
+#### 6.2.1 先回答核心疑问：GitHub 后台的 **Payload URL** 到底填什么？
 
-# 2) 建 webhook trigger
+GitHub 后台那个 **Payload URL** 填什么，**取决于你在 Cloud Build 里创建 Trigger 的方式**。两种主流方式的配置逻辑**完全不同**：
+
+| | **方式一：Cloud Build GitHub App（官方推荐）** | **方式二：Webhook 类型的 Trigger（自定义 Webhook）** |
+| :--- | :--- | :--- |
+| Trigger 类型 | `github` / `github-pull-request` | `webhook` |
+| GitHub 后台要**手工**配 webhook 吗 | **不用** | **要** |
+| Payload URL 从哪来 | Google 托管的 App **自动创建并管理**，你看不到也不需要填 | Cloud Build 生成的 `webhookUri`，你自己复制过去 |
+| 鉴权方式 | GitHub App installation token + 事件签名 | webhook secret（URL 上的 `?secret=` + GitHub 的 `X-Hub-Signature`） |
+| 能否携带自定义 JSON Body | 受限于 GitHub App 的事件格式 | **可以**（这就是方式二唯一的价值） |
+| 适用 | **绝大多数情况** | 需要非标准事件 / 动态解析 payload 决定构建参数 |
+
+> 一句话记忆：
+>
+> - **方式一** → GitHub 后台的 webhook 是 **Google 帮你装好并托管的**，你只在控制台点「Connect Repository」。
+> - **方式二** → GitHub 后台的 webhook 是 **你自己手工建的**，Payload URL 必须从 Cloud Build 那边复制。
+
+#### 6.2.2 方式一：用 Cloud Build GitHub App（**什么都不用填**）
+
+如果你用的是 Google 官方提供的 GitHub App 集成，**你根本不需要在 GitHub 后台手动配置 Webhook**。
+
+* **工作原理**：当你通过 GCP 控制台或 `gcloud` 命令授权并连接 GitHub 仓库时，Google 会自动在你的 GitHub 仓库后台安装 App 并**自动创建和管理 Webhook**。
+* **如何操作**：
+  1. 在 Cloud Build 中点击 **"Connect Repository"** 并选择 **GitHub**；
+  2. 完成 OAuth 授权；
+  3. 创建 Trigger 并选择对应的仓库和分支；
+  4. 一切就绪，代码提交后会自动触发。
+
+细节见 **[§4 路线 A（1st gen）](#4-路线-a1st-gencloud-build-github-app)** 与 **[§5 路线 B（2nd gen / Developer Connect）](#5-路线-b2nd-gendeveloper-connect-企业推荐)**。
+
+#### 6.2.3 方式二：用 Webhook 类型的 Trigger（Payload URL 要自己填）
+
+如果因为特殊需求（例如需要接收复杂的 JSON Body 参数），手动创建了一个类型为 `Webhook` 的 Trigger，那么你需要获取一个特定的 URL。
+
+这个 URL 的格式通常如下：
+
+```
+https://cloudbuild.googleapis.com/v1/projects/PROJECT_ID/triggers/TRIGGER_NAME:webhook?key=API_KEY&secret=SECRET_VALUE
+```
+
+**怎么拿到这个地址？** 三步：
+
+**① 创建 Secret**（用于验证 GitHub 请求的合法性）：
+
+```bash
+# 生成随机密钥并存入 Secret Manager
+SECRET_VALUE=$(openssl rand -base64 15)
+printf '%s' "$SECRET_VALUE" | gcloud secrets create my-webhook-secret --data-file=-
+```
+
+**② 创建 Webhook Trigger**：
+
+```bash
 gcloud builds triggers create webhook \
-  --name=my-app-webhook \
+  --name=my-webhook-trigger \
   --region=asia-northeast1 \
-  --webhook-auth-secret=projects/<PROJECT_ID>/secrets/cloudbuild-webhook-secret/versions/latest \
-  --build-config=cloudbuild.yaml \
+  --webhook-auth-secret=projects/<PROJECT_ID>/secrets/my-webhook-secret/versions/latest \
+  --inline-config=cloudbuild.yaml \
   --service-account=projects/<PROJECT_ID>/serviceAccounts/gcb-builder@<PROJECT_ID>.iam.gserviceaccount.com
 ```
 
-GitHub 侧 Webhook 的 **Payload URL** 填 Cloud Build 给出的 URL，**Secret** 填同一个值，**Content type** 选 `application/json`，事件选 **Push events**，Payload URL 里带上 `?secret=<secret>`。
+> 旧版 alpha 命令写法（等价）：`gcloud alpha builds triggers create webhook --name=... --secret=projects/PROJECT_ID/secrets/my-webhook-secret/versions/1 --inline-config=cloudbuild.yaml`
+
+**③ 获取 URL**（命令执行成功后终端会返回 `webhookUri`，也可以事后随时查）：
+
+```bash
+gcloud builds triggers describe my-webhook-trigger --region=asia-northeast1 \
+  --format="value(webhookUri)"
+```
+
+> ⚠️ *(注意：如果 URL 中没有包含 `key`，你可能还需要在 GCP 控制台创建一个 API Key 并拼接到 URL 后面)*。
+
+**GitHub 后台配置步骤：**
+
+1. 进入 GitHub 仓库 → **Settings** → **Webhooks** → **Add webhook**；
+2. **Payload URL**：填入上面获取到的 `https://cloudbuild.googleapis.com/...` **完整地址**（含 query 参数）；
+3. **Content type**：选择 `application/json`；
+4. **Secret**：填入你在第 ① 步生成的 `SECRET_VALUE`（Cloud Build 会校验这个值）；
+5. **Trigger events**：选择 `Just the push event` 或你需要的事件。
+
+#### 6.2.4 总结建议
+
+* **绝大多数情况**：请使用 **方式一**。它不需要你处理复杂的 API Key、Secret 轮换或 Webhook URL 拼接，且由 Google 官方维护，稳定性最高。
+* **特殊场景**：只有当你需要从 GitHub 接收**非标准事件**，或者需要解析**复杂的 Webhook Payload 动态决定构建参数**时，才使用 **方式二**。
+
+#### 6.2.5 方式二的坑：Payload 必须符合 Cloud Build 的固定格式
 
 **Payload 必须符合 Cloud Build 的固定格式**（这一点最容易踩）：
 
@@ -1435,6 +1512,10 @@ gcloud builds list --filter='status=FAILURE' --region=asia-northeast1 --limit=20
 | **部署步骤没执行** | `condition` 不匹配 | `$BRANCH_NAME` 在 tag trigger 里为空；PR 场景字段不同 |
 | **私有 Maven 仓库拉不到** | 客户端没配 `settings.xml` | `gcloud auth configure-maven` |
 | **App 报 "This app is not authorized"** | App 被 owner 撤销 | 重新授权 |
+| **Webhook trigger 收不到请求（方式二）** | GitHub 后台 Payload URL 填错 / 少了 `?secret=` / 少了 `?key=` | 用 `gcloud builds triggers describe <NAME> --format="value(webhookUri)"` 取到的完整 URL 覆盖粘贴 |
+| **Webhook trigger 返回 401/403** | GitHub 后台的 Secret 与 Secret Manager 里的 secret 不一致；或 secret 没带在 URL 上 | 两边填同一个值；URL 上要有 `?secret=<secret>` |
+| **Webhook trigger 收到请求但 build 不建** | Payload 不符合 Cloud Build 要求的 `ref/sha/repository` 格式 | 用 `curl` 手工打一次 Cloud Build 期望的 payload 验证（见 §6.2.5） |
+| **Webhook 投递返回 404 / Method Not Allowed** | URL 里 region 或 trigger 名不对，或 trigger 已删 | trigger 名与 `triggers/TRIGGER_NAME` 必须完全一致；trigger 删了 URL 就失效 |
 
 ### 12.3 三板斧
 
@@ -1458,6 +1539,10 @@ gcloud builds repositories list --region=<REGION>
 - **PR / commit 页面上的状态检查**：能看到 Cloud Build 的 check status → 说明 webhook **已经送到**，问题在 Cloud Build 侧。
 - **完全没有状态检查** → webhook 根本没送出去 → 问题在 App 安装 / 授权 / region。
 - **Settings → Developer settings → GitHub Apps** → 能看到 Cloud Build / Developer Connect 装在哪个 org、授权了哪些 repo、权限是什么。
+- **Settings → Webhooks**（仅方式二 / 手工 webhook 场景）→ 重点看每条 webhook 的 **Recent Deliveries**：
+  - 根本没有 delivery 记录 → 事件压根没发出去（事件类型没勾、URL 填错、webhook 被禁用）
+  - 有 delivery 但返回 404/405 → URL 里的 trigger 名 / region 不对，或 secret 不一致
+  - 返回 200 但没建 build → payload 格式不对（见 §6.2.5）
 
 ---
 
@@ -1535,6 +1620,7 @@ gcloud builds repositories list --region=<REGION>
 | **GitHub.com：连接仓库（2nd gen）** | https://cloud.google.com/build/docs/automating-builds/github/connect-repo-github |
 | **GitHub.com：从仓库构建（2nd gen）** | https://cloud.google.com/build/docs/automating-builds/github/build-repos-from-github |
 | **GitHub.com：GitHub App 触发器（1st gen）** | https://cloud.google.com/build/docs/automating-builds/create-github-app-triggers |
+| **Webhook 触发器（方式二，§6.2.3）** | https://cloud.google.com/build/docs/automating-builds/create-webhook-triggers |
 | **GHE：连接主机（2nd gen）** | https://cloud.google.com/build/docs/automating-builds/github/connect-host-github-enterprise |
 | **GHE：连接仓库（2nd gen）** | https://cloud.google.com/build/docs/automating-builds/github/connect-repo-github-enterprise |
 | **GHE：从仓库构建（触发器）** | https://cloud.google.com/build/docs/automating-builds/github/build-repos-from-github-enterprise |
