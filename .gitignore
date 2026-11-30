@@ -73,3 +73,6 @@ safe/certs/
 /.english_word_pool.json
 /.english_word_pool_v2.json
 /English/scripts/vocab_cron.py
+
+# Archify working folders (candidates and receipts)
+.archify/

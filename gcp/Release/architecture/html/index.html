@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Architecture · Diagram Pages</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 48px 24px 80px; line-height: 1.55; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  p.lede { margin: 0 0 32px; opacity: .75; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; margin: 32px 0 10px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 12px 14px; border: 1px solid rgba(128,128,128,.28); border-radius: 10px; margin-bottom: 10px; }
+  a { font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .kind { display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .65; margin-right: 8px; }
+  .desc { display: block; font-size: 14px; opacity: .8; margin-top: 3px; }
+  footer { margin-top: 40px; font-size: 13px; opacity: .6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Release Architecture · Diagram Pages</h1>
+  <p class="lede">Interactive diagrams generated from the architecture document set in <code>../</code>. Every page is standalone: open it directly in a browser, no server needed.</p>
+
+  <h2>Control plane</h2>
+  <ul>
+    <li>
+      <span class="kind">architecture</span><a href="gitops-control-plane-architecture.html">GitHub-first GitOps Control Plane</a>
+      <span class="desc">Components, identities and the state bus: GitHub keeps the ledger, Argo CD does the work, the GitHub Apps judge.</span>
+    </li>
+    <li>
+      <span class="kind">workflow</span><a href="change-delivery-workflow.html">Change Delivery: Pull Request to Cluster</a>
+      <span class="desc">The whole chain in one view: submit, evaluate, gate, approve, merge, deliver, write back, admit — plus the failure and fallback paths.</span>
+    </li>
+  </ul>
+
+  <h2>Gate evaluation</h2>
+  <ul>
+    <li>
+      <span class="kind">sequence</span><a href="pr-gate-sequence.html">Pull Request Gate Evaluation</a>
+      <span class="desc">Message-level trace of one pull request: webhook delivery, CR platform lookup, check runs, ruleset, approval.</span>
+    </li>
+    <li>
+      <span class="kind">workflow</span><a href="ci-validation-cloud-build-workflow.html">CI Validation on Cloud Build (Architecture B)</a>
+      <span class="desc">The thin trigger and write-back service that replaces GitHub Actions, and the platform capabilities we must rebuild.</span>
+    </li>
+    <li>
+      <span class="kind">workflow</span><a href="ci-rollout-gates-workflow.html">CI Rollout Gates G0 to G5</a>
+      <span class="desc">How to know CI is really ready: connection, trigger, execution, write-back, gating, and the fallback that prevents infinite waiting.</span>
+    </li>
+  </ul>
+
+  <h2>Delivery</h2>
+  <ul>
+    <li>
+      <span class="kind">sequence</span><a href="post-merge-delivery-sequence.html">Post-Merge Delivery and Result Writeback</a>
+      <span class="desc">After the merge: refresh, decide, sync with an explicit revision, admission, and the write-back that closes the loop on GitHub.</span>
+    </li>
+    <li>
+      <span class="kind">lifecycle</span><a href="deployment-sync-lifecycle.html">Argo CD Application Sync Lifecycle</a>
+      <span class="desc">Where an Application stands: merged, out of sync, PreSync hook, sync window, syncing, degraded, failed, retried.</span>
+    </li>
+    <li>
+      <span class="kind">workflow</span><a href="sync-strategy-modes-workflow.html">Sync Strategy: Three Orthogonal Switches</a>
+      <span class="desc">Time window, auto sync and driver mode as three independent dimensions, and the six resulting profiles.</span>
+    </li>
+  </ul>
+
+  <footer>
+    Generated with the Archify skill from the documents in <code>../</code>. Diagram content follows those documents; the pages are illustrations, not a source of truth.
+  </footer>
+</main>
+</body>
+</html>
