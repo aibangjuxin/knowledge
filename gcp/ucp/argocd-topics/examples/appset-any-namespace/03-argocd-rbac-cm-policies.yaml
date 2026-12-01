@@ -1,0 +1,39 @@
+# Argo CD · 三段式 RBAC 策略（project / namespace / application）
+#
+# 对应文档：../../app-appset-any-namespace.md §4 阶段 5
+# 应用：kubectl apply -f 03-argocd-rbac-cm-policies.yaml
+#
+# ★ RBAC 对象语法从 <project>/<app> 变成 <project>/<namespace>/<app>。
+# ★ 通配符**不区分命名空间**：prj-example-project/* 会匹配该 project 下所有命名空间。
+#   要精确限定到某个命名空间，必须写三段式。
+# ★ 这是"片段"，要合并进已有的 argocd-rbac-cm（别整份覆盖生产配置）。
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: argocd
+    app.kubernetes.io/name: argocd-rbac-cm
+data:
+  policy.csv: |
+    # ---- 最小权限默认角色 ------------------------------------------------------
+    p, role:authenticated, applications, get, *, allow
+    p, role:authenticated, projects, get, *, allow
+    p, role:authenticated, repositories, get, *, allow
+    p, role:authenticated, clusters, get, *, allow
+
+    # ---- 项目组：只看自己 GCP Project 命名空间下的东西 -------------------------
+    # ★ 三段式：<project>/<namespace>/<application>
+    p, my-org:team-example-project, applications, get, prj-example-project/ucp-example-project/*, allow
+    p, my-org:team-example-project, applications, sync, prj-example-project/ucp-example-project/*, allow
+    p, my-org:team-example-project, applicationsets, get, prj-example-project/ucp-example-project/*, allow
+    p, my-org:team-example-project, applicationsets, create, prj-example-project/ucp-example-project/*, allow
+    g, my-org:team-example-project, role:authenticated
+
+  policy.default: role:authenticated
+
+  scopes: '[groups, email]'
+
+  policy.matchMode: 'glob'

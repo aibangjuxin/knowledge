@@ -1,5 +1,7 @@
 # UCP · 统一控制平面（Argo CD × Crossplane）
 
+> 📌 **Mind Map**：[ucp-mindmap.md](ucp-mindmap.md) —— 本目录知识导览（mermaid 思维导图 + GitOps 专题详解）
+
 > ## ⚠️ 方案状态变更：Crossplane 已停用
 >
 > **Crossplane 被严格禁止使用**，本目录的 Argo CD 相关专题已全部改为
@@ -34,6 +36,7 @@
 | Redis 持久化、高可用部署 | [`argocd-topics/01-redis-persistence.md`](./argocd-topics/01-redis-persistence.md) · [`02-ha.md`](./argocd-topics/02-ha.md) |
 | Dex/LDAP、权限模型、AppProject | [`argocd-topics/03-dex-ldap-sso.md`](./argocd-topics/03-dex-ldap-sso.md) · [`04-appproject-rbac.md`](./argocd-topics/04-appproject-rbac.md) |
 | ApplicationSet 批量分发、Gatekeeper | [`argocd-topics/05-appset.md`](./argocd-topics/05-appset.md) · [`06-opa-gatekeeper-impact.md`](./argocd-topics/06-opa-gatekeeper-impact.md) |
+| **Application / ApplicationSet 要不要放在 `argocd` 命名空间？一个 GCP Project 一个命名空间怎么落地？** | [`argocd-topics/app-appset-any-namespace.md`](./argocd-topics/app-appset-any-namespace.md) |
 | 仓库凭据、实施顺序、排障 | [`argocd-topics/07-repository-githubapp.md`](./argocd-topics/07-repository-githubapp.md) · [`08`](./argocd-topics/08-implementation-playbook.md) · [`09`](./argocd-topics/09-troubleshooting.md) |
 
 ### 历史文档（含 Crossplane，仅作背景参考）

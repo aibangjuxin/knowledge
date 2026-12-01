@@ -35,6 +35,7 @@ git-apps/ 8 篇（自研 GitHub App / CR Check 专题）
 | OIDC / LDAP 怎么打通 SSO？组怎么进 Token？怎么禁用 admin？ | [03](./03-dex-ldap-sso.md) |
 | AppProject 边界、RBAC 角色、K8s ServiceAccount？ | [04](./04-appproject-rbac.md) |
 | ApplicationSet 批量分发怎么写？各 generator 边界？ | [05](./05-appset.md) |
+| **Application / ApplicationSet 能不能不放 `argocd` 命名空间？一个 GCP Project 一个命名空间怎么落地？** | **[app-appset-any-namespace](./app-appset-any-namespace.md)** |
 | **ApplicationSet 本身用 Helm 渲染（CP 仓库 → 租户仓库）怎么做？** | **[appset-helm-Rendering](./appset-helm-Rendering.md)** |
 | **跨 Git 仓库渲染到底是 Helm 的能力还是 Argo CD 的？怎么实现的？** | **[helm-cross-repository](./helm-cross-repository.md)** |
 | ApplicationSet 和 Application 到底什么关系？ | [对比速查：ApplicationSet vs Application](../argocd-applicationset-vs-application.md) |
@@ -300,6 +301,29 @@ OPA / Diff / 权限 / Redis / HA。
 特性清单、局限性（controller 不能水平扩展 / v4 引入 DB / CRD 需 server-side apply / 双控制环风险）、
 「受治理发布执行器」12 项能力映射表、A/B/C 三个方案、
 复评触发条件清单、部署前验证项。
+
+---
+
+### [app-appset-any-namespace · Application / ApplicationSet 任意命名空间](./app-appset-any-namespace.md)
+
+**直接回答**：「Argo CD 的 Application / ApplicationSet 能不能**不放在** `argocd` 命名空间？
+一个 GCP Project 一个命名空间、AppSet 带集群名前缀、Application 跟 AppSet 同命名空间 —— 能吗？」
+
+| 能力 | 起始版本 | 开关 |
+|---|---|---|
+| Applications in any namespace | **v2.5** | `application.namespaces` |
+| ApplicationSet in any namespace | **v2.8** | `applicationsetcontroller.namespaces` |
+
+★ **上游硬约束**：ApplicationSet 生成的 Application **只能与它同命名空间**
+（跨命名空间生成不支持，issue #11104）—— 正好就是"Application 跟 AppSet 同命名空间"这条需求。
+
+含：**三道闸门**（全局白名单 × AppProject `sourceNamespaces` × RBAC 三段式）、
+**一份 GCP Project → 一个 Namespace 的隔离模型**（`ucp-<project-id>` / `<cluster>-` 前缀）、
+0→7 阶段实施步骤、**12 条安全红线**（SCM Provider 密钥外泄 / `tokenRef` 越界 /
+clusters 生成器泄露集群清单 / `sourceNamespaces` 不得含 `argocd`）、
+12 条坑位速查、可复制验收命令。
+
+配套示例：[`examples/appset-any-namespace/`](./examples/appset-any-namespace/)。
 
 ---
 

@@ -1,0 +1,45 @@
+# Argo CD · 打开"任意命名空间"能力 + 安全加固
+#
+# 对应文档：../../app-appset-any-namespace.md §4 阶段 1
+# 应用：kubectl apply -f 00-argocd-cmd-params-cm.yaml
+#        kubectl rollout restart -n argocd deployment argocd-server
+#        kubectl rollout restart -n argocd statefulset argocd-application-controller
+#        kubectl rollout restart -n argocd deployment argocd-applicationset-controller
+#
+# ★ 这些是**启动参数**，改完 ConfigMap 必须重启三个组件才生效（不热加载）。
+#
+# ★ 两份白名单必须覆盖同一批命名空间：
+#     application.namespaces          → Application 可以在哪些命名空间被管理
+#     applicationsetcontroller.namespaces → ApplicationSet 可以在哪些命名空间被管理
+#   少开后者 → AppSet 放不进去；少开前者 → AppSet 能建，但生成的 Application 不 reconcile（静默失败）。
+#
+# ★ 通配符语义来自上游 glob：支持 shell 风格通配（ucp-*）与正则（/^((?!x).)*$/）。
+#   这里用带前缀的 ucp-*，而不是 * —— 后者等于把所有命名空间都开放。
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cmd-params-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: argocd
+    app.kubernetes.io/name: argocd-cmd-params-cm
+data:
+  # --- 闸门 1a：Application 可以放在哪些命名空间 ---------------------------------
+  # 生效于 argocd-server + argocd-application-controller
+  application.namespaces: "ucp-*"
+
+  # --- 闸门 1b：ApplicationSet 可以放在哪些命名空间 -------------------------------
+  # 生效于 argocd-applicationset-controller
+  # ★ 启动时 controller 会把自身所在的 argocd 命名空间自动追加进来，
+  #   所以这里只写一条也够（最终是 2 个条目 → 集群级 informer + 事件过滤）。
+  applicationsetcontroller.namespaces: "ucp-*"
+
+  # --- 安全加固 -------------------------------------------------------------------
+  # 不用 SCM Provider / Pull Request 生成器就关掉：
+  # 否则租户命名空间里能写 AppSet 的人，可能借 scmProvider.api 外泄 argocd 命名空间的 Secret。
+  # 要用的话改成 allowed.scm.providers，限定允许的 Git 服务 URL 前缀。
+  applicationsetcontroller.enable.scm.providers: "false"
+
+  # tokenRef 严格模式：被引用的 Secret 必须带标签 argocd.argoproj.io/secret-type: scm-creds
+  applicationsetcontroller.enable.tokenref.strict.mode: "true"

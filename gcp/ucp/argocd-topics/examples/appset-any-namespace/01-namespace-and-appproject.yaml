@@ -1,0 +1,48 @@
+# Argo CD · 一个 GCP Project 一个命名空间 + 对应的 AppProject
+#
+# 对应文档：../../app-appset-any-namespace.md §4 阶段 3 / 阶段 4
+# 应用：kubectl apply -f 01-namespace-and-appproject.yaml
+#
+# 命名规范：
+#   Namespace  = ucp-<gcp-project-id>      例：ucp-example-project
+#   AppProject = prj-<gcp-project-id>      例：prj-example-project
+#
+# ★ AppProject 本身仍然住在 argocd 命名空间（控制面资源）；
+#   sourceNamespaces 声明"哪些命名空间里的 Application 可以使用本项目"。
+# ★ 绝不要把 argocd 写进 sourceNamespaces（那等于给提权开门）。
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ucp-example-project
+  labels:
+    app.kubernetes.io/part-of: ucp
+    # 方便按 GCP Project 反查资源
+    ucp.example.com/gcp-project: example-project
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: prj-example-project
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: ucp
+    ucp.example.com/gcp-project: example-project
+spec:
+  # ★ 闸门 2：只有列在这里的命名空间，才能用本项目创建 Application
+  sourceNamespaces:
+    - ucp-example-project
+
+  sourceRepos:
+    - https://github.com/example/example-gitops.git
+
+  destinations:
+    # 目标集群由 Application 的 destination.server 指定，namespace 放开
+    - namespace: '*'
+
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'

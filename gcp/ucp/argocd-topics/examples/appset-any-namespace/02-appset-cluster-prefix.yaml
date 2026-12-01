@@ -1,0 +1,84 @@
+# Argo CD · 放在 GCP Project 命名空间里的 ApplicationSet
+#
+# 对应文档：../../app-appset-any-namespace.md §3.2 / §4 阶段 6
+# 应用：kubectl apply -f 02-appset-cluster-prefix.yaml
+#
+# ★ 生成的 Application 与本 ApplicationSet **同命名空间**（上游强制，见 issue #11104）。
+# ★ 模板里不要写 metadata.namespace —— 写了也没用，生成的 Application 永远落在
+#   ApplicationSet 所在命名空间。
+# ★ 名字带集群名前缀：同一个 GCP Project 下多个集群时避免同名 Application 互相覆盖。
+
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: gke-cluster-a-apps
+  namespace: ucp-example-project
+  labels:
+    app.kubernetes.io/part-of: ucp
+    ucp.example.com/gcp-project: example-project
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/example/example-gitops.git
+        revision: main
+        files:
+          - path: clusters/gke-cluster-a/apps/*/config.yaml
+  template:
+    metadata:
+      # ★ 集群名前缀
+      name: 'gke-cluster-a-{{.path.basename}}'
+    spec:
+      # ★ 必须显式写；不写会落到 default 项目（最宽松，是重大安全风险）
+      project: prj-example-project
+      destination:
+        server: https://example-cluster-a-endpoint
+        namespace: default
+      sources:
+        - repoURL: https://github.com/example/example-gitops.git
+          targetRevision: main
+          path: 'clusters/gke-cluster-a/apps/{{.path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+---
+# 第二个集群的 ApplicationSet：同一个 Project 命名空间里，靠名字前缀消歧
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: gke-cluster-b-apps
+  namespace: ucp-example-project
+  labels:
+    app.kubernetes.io/part-of: ucp
+    ucp.example.com/gcp-project: example-project
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/example/example-gitops.git
+        revision: main
+        files:
+          - path: clusters/gke-cluster-b/apps/*/config.yaml
+  template:
+    metadata:
+      name: 'gke-cluster-b-{{.path.basename}}'
+    spec:
+      project: prj-example-project
+      destination:
+        server: https://example-cluster-b-endpoint
+        namespace: default
+      sources:
+        - repoURL: https://github.com/example/example-gitops.git
+          targetRevision: main
+          path: 'clusters/gke-cluster-b/apps/{{.path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
