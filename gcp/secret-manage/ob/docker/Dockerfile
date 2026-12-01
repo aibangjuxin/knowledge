@@ -58,9 +58,10 @@ RUN pip install -r /app/requirements.txt
 
 # ---- 代码层（不可变）----
 COPY app/main.py           /app/main.py
-COPY app/common.py         /app/common.py
-COPY app/steps/            /app/steps/
+COPY app/obflow/           /app/obflow/
 COPY app/config/           /app/config/
+# 旧版「子进程调脚本」实现，仅作参考，不参与运行
+COPY app/legacy/           /app/legacy/
 
 # ---- bundle 模式（可选）：源码 zip，容器启动时解压覆盖 ----
 # build.sh --bundle 会把 docker/source.zip 放到构建上下文里
@@ -69,11 +70,13 @@ COPY docker/entrypoint.sh  /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # ---- 运行时目录 ----
-RUN mkdir -p /app/config /run/sms-secret \
+RUN mkdir -p /app/config /run/sms-secret /app/logs \
     && chmod 700 /run/sms-secret
 
 # 声明挂载点，方便 docker run 时知道该挂什么
 VOLUME ["/app/config"]
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-CMD ["--help"]
+# 默认就是「跑完整条流程」：docker run <image> 即可，
+# job 文件通过 -v 挂到 /app/config/job.json（或用 -e JOB_FILE=...）
+CMD ["run"]

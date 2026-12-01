@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------------------
-# POC 依赖说明
+# obflow 依赖说明
 #
-# 重要：这两个脚本「零第三方依赖也能跑」！
-#   没装 google-cloud-secretmanager 时，SecretManagerClient 会自动降级为
-#   「模拟模式」，把所有将要执行的 API 调用打印出来，方便本地/CI 演练。
+# 重要：框架「零第三方依赖也能跑」！
+#   没装 google-cloud-* 时，相关适配器自动降级（Secret Manager 走模拟模式，
+#   Cloud Logging 跳过），保证裸机 / CI 上能完整跑通流程骨架。
 #
 # 想接真实 GCP API 时再装下面这些：
 # ---------------------------------------------------------------------------
@@ -11,8 +11,8 @@
 # 真实调用 Secret Manager 需要（可选）
 google-cloud-secretmanager>=2.16.0
 
-# 如果你打算用 REST 风格调用（可选，POC 里没用到）
-requests>=2.31.0
+# 写 Cloud Logging（Stackdriver）需要（可选）
+google-cloud-logging>=3.9.0
 
 # 读取 changeFileName 指向的 yaml 元数据需要（可选，没装会自动跳过 yaml 解析）
 PyYAML>=6.0
@@ -22,3 +22,6 @@ PyYAML>=6.0
 #      export GOOGLE_APPLICATION_CREDENTIALS=/path/to/adc.json
 #   2) gcloud auth application-default login
 #   3) gcloud-jumpbox 方式挂载（见 ../../gke/gcloud-auth-login-docker.md）
+#
+# 注意：gcloud auth login 只写 credentials.db，Python SDK 读不到，
+#       必须做 application-default login（见 obflow/adapters/gcloud.py）。

@@ -1,9 +1,13 @@
-# ob/ —— SMS Secret Manager Onboarding POC
+# ob/ —— SMS Secret Manager Onboarding
 
 用 **配置文件驱动** 的方式，演示 Secret Manager 的 API Onboarding 与 Secret 创建两个流程。
 
-> 这是一个 **POC**：重点是「**怎么跑**」和「**入参怎么从 config 传进来**」，
-> 而不是代码的工程化程度。所有 API 调用都是模拟打印。
+> 当前实现已重构为 **`obflow` 可插拔框架**：
+> `main.py` 是入口，步骤是插件（加一个 `.py` 即新增一个步骤），
+> 外部系统调用全部收在 `adapters/`，日志同时写本地文件与 Cloud Logging。
+>
+> **架构说明、目录职责、怎么加新步骤/新模块**见
+> [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ---
 
@@ -12,14 +16,18 @@
 ```
 ob/
 ├── app/                       # ← 镜像里的一切（代码）
-│   ├── main.py                # ★ 统一入口（orchestrator），容器 ENTRYPOINT
-│   ├── common.py              # 公共库：配置加载 / 参数解析 / 日志 / SM 客户端 / ADC 探测
-│   ├── steps/
-│   │   ├── secret_api_onboarding.py   # 步骤 1：API 级 onboarding
-│   │   └── secret_api_create.py       # 步骤 2：创建/写入 secret
-│   ├── config/
-│   │   ├── ob.example.json            # 步骤 1 的配置示例
-│   │   └── secret.create.json         # 步骤 2 的配置示例
+│   ├── main.py                # ★ 统一入口（薄壳），容器 ENTRYPOINT
+│   ├── obflow/                # ★ 框架
+│   │   ├── cli.py             #   编排：参数 → Context → 跑步骤 → 汇总
+│   │   ├── config.py          #   配置加载 + 环境变量覆盖 + 必填校验
+│   │   ├── context.py         #   RunContext：步骤间共享状态
+│   │   ├── logging_setup.py   #   日志：控制台 / 本地文件 / Cloud Logging（流式批量）
+│   │   ├── errors.py          #   异常体系（按类型决定退出码）
+│   │   ├── adapters/          #   外部系统适配器（gcloud / SM / CR API / 日志 API）
+│   │   ├── steps/             #   可插拔步骤，一文件一功能，@step 自注册
+│   │   ├── config/            #   配置样例
+│   │   ├── tests/             #   零依赖单测
+│   │   └── legacy/            #   旧版「子进程调脚本」实现，仅参考
 │   └── requirements.txt       # 依赖说明（零依赖也能跑）
 │
 ├── docker/                    # ← 构建 + 运行工具（不进镜像）
@@ -30,6 +38,7 @@ ob/
 │   ├── run.sh                 # 运行封装
 │   └── README.md              # ★ Docker 化方案 + 流程评估
 │
+├── ARCHITECTURE.md            # ★ 架构说明（目录职责 / 设计决策 / 怎么扩展）
 └── README.md
 ```
 
@@ -42,57 +51,108 @@ ob/
 
 ### 2.1 最小可跑命令
 
+**一条命令跑完整条流程**（推荐）：
+
 ```bash
 cd /Users/lex/git/knowledge/gcp/secret-manage/ob
 
-# ===== 方式 1：统一入口（main.py，容器里用的就是这个）=====
-python3 app/main.py run --config-dir app/config          # 跑全部步骤
-python3 app/main.py run --config-dir app/config --dry-run
-python3 app/main.py list                                  # 有哪些步骤
-python3 app/main.py env                                   # 解析后的最终配置
+# 本机
+python3 app/main.py --job app/config/job.example.json
 
-# ===== 方式 2：单独跑某一步（调试用）=====
-python3 app/steps/secret_api_onboarding.py --config app/config/ob.example.json
-python3 app/steps/secret_api_create.py     --config app/config/secret.create.json
+# 容器（零参数，容器跑完即销毁）
+cp app/config/job.example.json app/config/job.json   # 改好内容
+./docker/run.sh
+# 等价于：
+#   docker run --rm -v "$PWD/app/config:/app/config:ro" \
+#     -v "$HOME/.config/gcloud-jumpbox:/root/.config/gcloud:ro" \
+#     -e GOOGLE_APPLICATION_CREDENTIALS=/root/.config/gcloud/application_default_credentials.json \
+#     sms-secret-onboarding:1.2.3
 ```
 
-> 两条路径**行为一致** —— 步骤脚本只认 `--config <file>`，环境变量覆盖由 main 负责物化。
+**调试用（单步执行）**：
+
+```bash
+python3 app/main.py steps                                   # 有哪些步骤
+python3 app/main.py run --config-dir app/config --dry-run   # 演练
+python3 app/main.py env                                    # 解析后的最终配置
+python3 app/main.py run --only auth                         # 交互式 gcloud 登录
+python3 app/main.py run --only validate-cr --cr-file app/config/change_request.example.json
+
+# 单元测试
+cd app && python3 -m unittest discover -s tests -v
+```
 
 **不需要 pip install 任何东西**——没装 GCP SDK 时会自动降级成「模拟模式」，
 把所有将要执行的 API 调用打印出来。
 
-### 2.2 常用参数
+### 2.2 job 文件：一个 JSON 描述整条流程
 
-两个脚本**共用**一套参数（定义在 `common.base_parser()`）：
+```json
+{
+  "jobName": "onboard-testapi-dev",
+  "steps": ["preflight", "validate-cr", "onboarding", "create", "log-upload"],
+  "config": {
+    "targetEnv": "dev", "region": "uk", "teamName": "team123",
+    "apiName": "testapi", "ticketNum": "CR-2026-0001",
+    "keyNameList": ["agent-username"],
+    "secretProjectId": "example-project",
+    "logProjectId": "example-log-project"
+  },
+  "changeRequest": {
+    "id": "CR-2026-0001", "targetEnv": "dev",
+    "secrets": [{"name": "agent-username", "value": "xxx"}]
+  },
+  "auth": {"mode": "adc", "interactive": false},
+  "log": {"projectId": "example-log-project", "logName": "obflow"}
+}
+```
+
+- `steps` 显式列出要跑哪些步骤、按什么顺序；省略则用默认列表。
+- `changeRequest` **内联**——容器不再需要调外部 CR API，完全自包含。
+- job 发现顺序：`--job` > `JOB_FILE` 环境变量 > `./job.json` > `/app/config/job.json`。
+- 未知字段直接报错（字段名打错必须立刻暴露）。
+
+### 2.3 常用参数
 
 | 参数 | 作用 |
 |---|---|
-| `--config <file>` | **必填**，配置文件路径（JSON） |
+| `--job <file>` | job 文件（一次调用的完整描述） |
+| `--config <file>` | 配置文件路径（JSON）；不给则从 `--config-dir` 找 |
+| `--config-dir <dir>` | 配置目录（默认 `app/config`） |
 | `--project <id>` | 覆盖配置里的 project id |
+| `--only <a,b>` | 只跑指定步骤 |
+| `--skip <a,b>` | 跳过指定步骤 |
 | `--dry-run` | 只打印动作，不调 API |
 | `-v / --verbose` | 打印 DEBUG 日志 |
-| `--env <env>` | 覆盖配置里的 `targetEnv` |
-| `--payload-from-file <file>` | （仅 create 脚本）从 `key=value` 文件读真实 payload |
+| `--keep-going` | 某步失败后继续执行后续步骤 |
+| `--no-cloud-log` | 不写 Cloud Logging（只写本地文件） |
+| `--log-dir <dir>` / `--log-file <f>` | 本地日志位置 |
+| `--cr-id` / `--cr-file` / `--cr-path` | change request 来源 |
+| `--auth-mode adc\|cli\|both` | 登录方式（默认 adc） |
+| `--payload-from-file <file>` | 从 `key=value` 文件读真实 payload |
 
-### 2.3 典型用法
+### 2.4 典型用法
 
 ```bash
 # 1) 先 dry-run 看流程
-python3 secret_api_onboarding.py --config ob.example.json --dry-run -v
+python3 app/main.py --job app/config/job.example.json --dry-run -v
 
-# 2) onboarding，指定 project
-python3 secret_api_onboarding.py --config ob.example.json --project my-proj
+# 2) 交互式登录（会打印授权 URL，浏览器授权后粘 verification code）
+python3 app/main.py run --only auth
 
-# 3) 用真实 payload 创建 secret
+# 3) 校验 change request
+python3 app/main.py run --only validate-cr --cr-file app/config/change_request.example.json
+
+# 4) 用真实 payload 创建 secret
 cat > /tmp/payload.txt <<'EOF'
 agent-almjiratoken=REAL_TOKEN_ABC
 agent-dspusername=real_user
 EOF
-python3 secret_api_create.py --config secret.create.json \
+python3 app/main.py run --only create \
   --payload-from-file /tmp/payload.txt
 
-# 4) 换环境
-python3 secret_api_create.py --config secret.create.json --env prod
+# 5) 换环境
+TARGET_ENV=prod python3 app/main.py run --only create
 ```
 
 ---
@@ -154,7 +214,7 @@ eimAppId              onboarding 读                       → EIM 应用
 sourceVersion         onboarding 读                       → 元数据版本
 ```
 
-**secret id 推导规则**（在 `common.build_secret_id()`）：
+**secret id 推导规则**（在 `obflow/adapters/secret_manager.py` 的 `build_secret_id()`）：
 
 ```python
 SECRET_ID_TEMPLATE = "{team}-{api}-{env}"
@@ -167,7 +227,7 @@ SECRET_ID_TEMPLATE = "{team}-{api}-{env}"
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ secret_api_onboarding.py --config ob.example.json           │
+│ step: onboarding                                              │
 ├──────────────────────────────────────────────────────────────┤
 │ STEP 1  创建专用 RT GSA        rt-sa-{api}-{env}            │
 │ STEP 2  初始化空 payload secret  {team}-{api}-{env}         │
@@ -177,7 +237,7 @@ SECRET_ID_TEMPLATE = "{team}-{api}-{env}"
 └──────────────────────────────────────────────────────────────┘
                             ↓
 ┌──────────────────────────────────────────────────────────────┐
-│ secret_api_create.py --config secret.create.json             │
+│ step: create                                                  │
 ├──────────────────────────────────────────────────────────────┤
 │ STEP 1  检查 secret 是否存在     不存在则 create_secret      │
 │ STEP 2  按 keyNameList 写 version  每个 key 一个 version      │
@@ -197,22 +257,22 @@ SECRET_ID_TEMPLATE = "{team}-{api}-{env}"
 
 ```
 命令行
-  │  python3 secret_api_create.py --config secret.create.json
+  │  python3 main.py run --only create --config secret.create.json
   ▼
-argparse（common.base_parser）
+argparse（obflow/cli.py build_parser）
   │  args.config = "secret.create.json"
   ▼
-common.load_config(path)
+obflow.config.load_config(path)
   │  json.load() → dict
   │  顺手塞一个 _configPath 方便报错定位
   ▼
-common.require(cfg, *REQUIRED)        ← 前置校验，缺字段直接退出码 2
+obflow.config.require(cfg, *REQUIRED)    ← 前置校验，缺字段直接退出码 2
   │
   ▼
 run_create(cfg, args, log)
   │  cfg["targetEnv"] / cfg["keyNameList"] / ...
   ▼
-SecretManagerClient(project, dry_run=args.dry_run)
+SecretManagerAdapter(project, dry_run=ctx.dry_run)   # obflow/adapters/
   │
   ▼
 sm.create_secret(...) / sm.add_secret_version(...) / sm.set_iam_policy(...)
@@ -224,13 +284,13 @@ sm.create_secret(...) / sm.add_secret_version(...) / sm.set_iam_policy(...)
 2. **前置校验**。缺字段在跑第一步之前就报错退出，不会跑到一半才炸。
    退出码约定：`0` 成功、`1` 执行异常、`2` 配置错误、`130` 被中断。
 3. **命令行可以覆盖配置**：`--project` > 配置里的 `secretProjectId` > `GOOGLE_CLOUD_PROJECT` 环境变量。
-4. **真实/模拟同一套代码路径**。`SecretManagerClient` 内部判断能不能建真实客户端，
+4. **真实/模拟同一套代码路径**。`SecretManagerAdapter` 内部判断能不能建真实客户端，
    不能就降级成打印。dry-run 强制走打印分支。
 
-### SecretManagerClient 的降级逻辑
+### SecretManagerAdapter 的降级逻辑
 
 ```python
-SecretManagerClient(project, dry_run=False)
+SecretManagerAdapter(project, dry_run=False)
   ├─ dry_run=True          → "dry-run" 模式，全部打印
   ├─ 能 import SDK 且有凭据 → "real" 模式，真调 API
   └─ 否则                  → "simulate" 模式，打印 API 调用
@@ -271,7 +331,7 @@ gcloud auth application-default login
 ### 6.3 验证切到 real 模式
 
 ```bash
-python3 secret_api_create.py --config secret.create.json --project my-proj
+python3 main.py run --only create --project my-proj
 # 期望看到：
 #   [INFO] SecretManager 模式: REAL (project=my-proj)
 # 而不是：
@@ -303,14 +363,19 @@ python3 secret_api_create.py --config secret.create.json --project my-proj
 
 见 [docker/README.md](docker/README.md)。要点：
 
-- 入口是 `app/main.py`（容器 ENTRYPOINT），步骤是 `app/steps/` 下独立脚本
+- 入口是 `app/main.py`（容器 ENTRYPOINT），步骤是 `app/obflow/steps/` 下的可插拔插件
+- **镜像默认动作就是「跑完整条流程」**（`CMD ["run"]`），
+  job 文件通过 `-v` 挂到 `/app/config/job.json`，entrypoint 自动发现
 - 镜像 immutable：代码进镜像，配置靠 `-v` 挂载 / `-e` 覆盖
 - ⚠️ **Python SDK 只读 ADC json，不读 gcloud CLI 的 `credentials.db`** →
-  授权要用 `gcloud auth application-default login`（`./docker/auth.sh` 已封装）
+  授权要用 `gcloud auth application-default login`（`./docker/auth.sh` 已封装）。
+  容器里不做登录（没有浏览器），只挂载凭据。
 
 ```bash
 ./docker/build.sh --version 0.1.0    # 构建
-./docker/auth.sh                     # 授权（一次性）
+./docker/auth.sh                     # 授权（一次性，在宿主机做）
+cp app/config/job.example.json app/config/job.json
+./docker/run.sh                      # ★ 一条命令跑完，容器自动销毁
 ./docker/run.sh --dry-run            # 干跑
 ```
 

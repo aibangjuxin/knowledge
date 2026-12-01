@@ -44,7 +44,7 @@ if [ "$MODE" = "bundle" ]; then
   echo ">>> 打包源码 zip..."
   rm -rf /tmp/sms-bundle && mkdir -p /tmp/sms-bundle/app
 
-  cp -R app/main.py app/common.py app/steps app/config app/requirements.txt /tmp/sms-bundle/app/
+  cp -R app/main.py app/obflow app/config app/requirements.txt /tmp/sms-bundle/app/
 
   # 写一份版本清单，容器里可以读
   cat > /tmp/sms-bundle/MANIFEST.json <<EOF

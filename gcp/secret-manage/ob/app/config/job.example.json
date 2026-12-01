@@ -1,0 +1,57 @@
+{
+  "jobName": "onboard-testapi-dev",
+  "steps": [
+    "preflight",
+    "validate-cr",
+    "onboarding",
+    "create",
+    "log-upload"
+  ],
+  "config": {
+    "targetEnv": "dev",
+    "region": "uk",
+    "teamName": "team123",
+    "apiName": "testapi",
+    "ticketNum": "CR-2026-0001",
+    "keyNameList": [
+      "agent-jiratoken",
+      "agent-username"
+    ],
+    "secretProjectId": "example-project",
+    "logProjectId": "example-log-project",
+    "iamEnable": false,
+    "updateSecretAccess": false,
+    "grantGroupAccessor": false,
+    "changeFileName": "env-uk/apis/testapi/secrets.yaml",
+    "triggerJobTimeout": 1800,
+    "jenkinsProjectName": "JenkinsP"
+  },
+  "changeRequest": {
+    "id": "CR-2026-0001",
+    "title": "为 testapi 在 dev 环境新增 secret",
+    "applicant": "example-user",
+    "teamName": "team123",
+    "apiName": "testapi",
+    "targetEnv": "dev",
+    "secrets": [
+      {
+        "name": "agent-jiratoken",
+        "value": "placeholder-token"
+      },
+      {
+        "name": "agent-username",
+        "value": "placeholder-user"
+      }
+    ]
+  },
+  "auth": {
+    "mode": "adc",
+    "interactive": false
+  },
+  "log": {
+    "projectId": "example-log-project",
+    "logName": "obflow"
+  },
+  "dryRun": false,
+  "keepGoing": false
+}

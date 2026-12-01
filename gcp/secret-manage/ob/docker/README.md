@@ -20,8 +20,8 @@
 ### 1.2 ✅ 你的思路里做对的部分
 
 1. **入口单一**：调用方（CI / Jenkins / 人）永远只调 `main.py`，不用关心有几个步骤。
-2. **步骤自治**：`secret_api_onboarding.py` / `secret_api_create.py` 各自独立，
-   既能被 main 调，也能单独 `python3 xxx.py --config xxx.json` 调试。
+2. **步骤自治**：`obflow/steps/` 下每个步骤一个文件，用 `@step(...)` 自注册，
+   既能被 main 调，也能用 `--only <name>` 单独跑。
 3. **配置外置**：JSON 骨架在镜像里，运行时用 `-v` 挂载或 `-e` 覆盖 → 同一镜像跑不同环境。
 4. **镜像不可变**：镜像一旦 build 完就不改，所有变化通过运行时输入表达。这是很好的实践。
 
@@ -170,14 +170,18 @@ BUILD_TIME        构建时间
 ```
 ob/
 ├── app/                          # ← 镜像里的一切（代码）
-│   ├── main.py                   # ★ 统一入口（orchestrator）
-│   ├── common.py                 # 公共库（配置/日志/SM 客户端/ADC 探测）
-│   ├── steps/
-│   │   ├── secret_api_onboarding.py   # 步骤 1（可单独运行）
-│   │   └── secret_api_create.py       # 步骤 2（可单独运行）
+│   ├── main.py                   # ★ 统一入口（薄壳）
+│   ├── obflow/                   # ★ 框架
+│   │   ├── cli.py                #   编排（参数 → Context → 跑步骤 → 汇总）
+│   │   ├── config.py             #   配置加载 + 环境变量覆盖
+│   │   ├── logging_setup.py      #   日志：控制台 / 本地文件 / Cloud Logging
+│   │   ├── context.py            #   RunContext（步骤间共享状态）
+│   │   ├── adapters/             #   外部系统适配器
+│   │   └── steps/                #   可插拔步骤，一文件一功能
 │   ├── config/
 │   │   ├── ob.example.json
-│   │   └── secret.create.json
+│   │   ├── secret.create.json
+│   │   └── change_request.example.json
 │   └── requirements.txt
 │
 ├── docker/                       # ← 镜像构建 + 运行脚本
@@ -210,11 +214,14 @@ ob/
 该图由 Archify 从 candidate.json 生成，源文件在 ../.archify/workflow-release-ob-flow-*/。
 
 ```
-宿主机构建/授权 ──▶ docker run ──▶ entrypoint.sh ──▶ main.py ──▶ 两个步骤 ──▶ Secret Manager
+宿主机构建/授权 ──▶ docker run ──▶ entrypoint.sh ──▶ main.py ──▶ job 里的步骤链 ──▶ Secret Manager
       │                   │                                       │
-      │                   └── 挂载 config + ADC 凭据卷 ──┘          └── 失败分支：配置错误 / 凭据类型不匹配
+      │                   └── 挂载 config（含 job.json）+ ADC 凭据卷 ┘
+      │                                                           └── 失败分支：配置错误 / 凭据类型不匹配
       └── gcloud auth application-default login（产出 ADC json）
 ```
+
+**job.json 是整条流程的唯一输入** —— 容器不猜任何业务参数。
 
 ---
 
@@ -229,16 +236,17 @@ cd /Users/lex/git/knowledge/gcp/secret-manage/ob
 # ② 授权（生成 Python SDK 可用的 ADC，只需一次）
 ./docker/auth.sh
 
-# ③ 干跑（不调 API）
+# ③ 准备 job（一份 JSON 描述整条流程）
+cp app/config/job.example.json app/config/job.json
+$EDITOR app/config/job.json
+
+# ④ 干跑（不调 API）
 ./docker/run.sh --dry-run
 
-# ④ 真跑
+# ⑤ 真跑 —— 一条命令，容器跑完即销毁
 ./docker/run.sh
 
-# ⑤ 环境变量覆盖
-TARGET_ENV=prod API_NAME=myapi ./docker/run.sh
-
-# ⑥ 只跑一步
+# ⑥ 调试：只跑一步
 ./docker/run.sh run --only onboarding
 ```
 
@@ -261,22 +269,35 @@ docker run --rm -it \
 #                              ↑↑↑ 注意是 application-default
 ```
 
-### 5.2 运行
+### 5.2 运行（一条命令跑完整条流程）
+
+镜像的默认动作就是 `run`，job 文件挂到 `/app/config/job.json`，
+entrypoint 会自动发现它 —— **调用方不需要拼任何子命令**：
 
 ```bash
+# 0. 准备 job（一份 JSON 描述整条流程）
+cp app/config/job.example.json app/config/job.json
+$EDITOR app/config/job.json
+
+# 1. 一条命令跑完，容器自动销毁
 docker run --rm \
   --platform linux/amd64 \
   -e CLOUDSDK_CONFIG=/root/.config/gcloud \
   -e GOOGLE_APPLICATION_CREDENTIALS=/root/.config/gcloud/application_default_credentials.json \
-  -e TARGET_ENV=prod \
-  -e API_NAME=myapi \
   -e RELEASE_VERSION=0.1.0 \
   -e RELEASE_BY="$(git config user.name)" \
   -v "$HOME/.config/gcloud-jumpbox:/root/.config/gcloud:ro" \
   -v "$PWD/app/config:/app/config:ro" \
-  sms-secret-onboarding:0.1.0 \
-  run --config-dir /app/config
+  sms-secret-onboarding:0.1.0
 ```
+
+或用封装脚本（自动处理平台、挂载、环境变量透传）：
+
+```bash
+./docker/run.sh
+```
+
+job 文件的字段说明见 [../ARCHITECTURE.md](../ARCHITECTURE.md) 第 3.0 节。
 
 ---
 

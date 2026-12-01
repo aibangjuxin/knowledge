@@ -60,6 +60,24 @@ echo " python         : $(python3 --version 2>&1)"
 echo "=========================================================="
 echo
 
+# ---- 2.5 定位 job 文件 ----
+# 容器里零参数运行的唯一前提是「有一个 job JSON」。
+# 优先级：-e JOB_FILE=... > /app/config/job.json > /app/job.json
+if [ -z "${JOB_FILE:-}" ]; then
+  for candidate in /app/config/job.json /app/job.json; do
+    if [ -f "$candidate" ]; then
+      JOB_FILE="$candidate"
+      break
+    fi
+  done
+fi
+if [ -n "${JOB_FILE:-}" ]; then
+  echo " jobFile        : $JOB_FILE"
+  export JOB_FILE
+  echo
+fi
+
 # ---- 3. 交给 main.py ----
 cd "$APP_HOME"
 exec python3 "$APP_HOME/main.py" "$@"
+

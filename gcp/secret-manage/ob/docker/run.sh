@@ -10,6 +10,8 @@
 #
 # 环境变量：
 #   IMAGE                 镜像名（默认 sms-secret-onboarding:latest）
+#   JOB_FILE              job JSON 路径（默认 $CONFIG_DIR/job.json，挂进 /app/config）
+#   CONFIG_DIR            配置文件目录（默认 <repo>/app/config）
 #   TARGET_ENV            → targetEnv
 #   API_NAME              → apiName
 #   TEAM_NAME             → teamName
@@ -20,7 +22,11 @@
 #   RELEASE_VERSION       发布版本号（仅日志）
 #   RELEASE_BY            发布人（仅日志）
 #   JUMPBOX_CONFIG_DIR    凭据目录（默认 $HOME/.config/gcloud-jumpbox）
-#   CONFIG_DIR            配置文件目录（默认 <repo>/app/config）
+#   PLATFORM              跨架构镜像（Apple Silicon 上跑 amd64 镜像时用）
+#
+# 最简用法（一条命令跑完，容器自动销毁）：
+#   cp app/config/job.example.json app/config/job.json   # 改好内容
+#   ./docker/run.sh
 # ===========================================================================
 set -euo pipefail
 
@@ -74,9 +80,12 @@ for k in "${PASS_ENV[@]}"; do
 done
 
 # ---- 传给 main.py 的参数 ----
+# 默认就是「一条命令跑完整条流程」。
+# job 文件通过 -v 挂到 /app/config/job.json（或 JOB_FILE 环境变量指定），
+# 容器里 entrypoint 会自动发现它，所以默认参数保持最简。
 MAIN_ARGS=("$@")
 if [ ${#MAIN_ARGS[@]} -eq 0 ]; then
-  MAIN_ARGS=(run --config-dir /app/config)
+  MAIN_ARGS=(run)
 fi
 
 echo ">>> $IMAGE ${MAIN_ARGS[*]}"
