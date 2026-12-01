@@ -8,6 +8,10 @@
 >
 > **架构说明、目录职责、怎么加新步骤/新模块**见
 > [ARCHITECTURE.md](ARCHITECTURE.md)。
+>
+> **Python 模块加载机制 + 日志流转全过程（import ≠ 干活）**见
+> [PYTHON-LOGGING-FLOW.md](PYTHON-LOGGING-FLOW.md)，
+> 配套可运行演示 `app/tools/trace_lifecycle.py`。
 
 ---
 
@@ -19,14 +23,17 @@ ob/
 │   ├── main.py                # ★ 统一入口（薄壳），容器 ENTRYPOINT
 │   ├── obflow/                # ★ 框架
 │   │   ├── cli.py             #   编排：参数 → Context → 跑步骤 → 汇总
+│   │   ├── job.py             #   ★ Job Spec：一个 JSON 描述整条流程
 │   │   ├── config.py          #   配置加载 + 环境变量覆盖 + 必填校验
 │   │   ├── context.py         #   RunContext：步骤间共享状态
 │   │   ├── logging_setup.py   #   日志：控制台 / 本地文件 / Cloud Logging（流式批量）
 │   │   ├── errors.py          #   异常体系（按类型决定退出码）
 │   │   ├── adapters/          #   外部系统适配器（gcloud / SM / CR API / 日志 API）
 │   │   ├── steps/             #   可插拔步骤，一文件一功能，@step 自注册
-│   │   ├── config/            #   配置样例
+│   │   ├── config/            #   配置样例（job.example.json = 单次调用描述）
 │   │   ├── tests/             #   零依赖单测
+│   │   ├── tools/
+│   │   │   └── trace_lifecycle.py # ★ 生命周期演示（import ≠ 干活）
 │   │   └── legacy/            #   旧版「子进程调脚本」实现，仅参考
 │   └── requirements.txt       # 依赖说明（零依赖也能跑）
 │
@@ -39,11 +46,20 @@ ob/
 │   └── README.md              # ★ Docker 化方案 + 流程评估
 │
 ├── ARCHITECTURE.md            # ★ 架构说明（目录职责 / 设计决策 / 怎么扩展）
+├── PYTHON-LOGGING-FLOW.md     # ★ 模块加载机制 + 日志流转全过程
 └── README.md
 ```
 
 > **Docker 化方案、流程评估、完整 docker run 命令**见
 > [docker/README.md](docker/README.md)。
+
+### 文档索引
+
+| 文档 | 内容 |
+|:---|:---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | 框架架构、目录职责、设计决策、怎么扩展 |
+| [PYTHON-LOGGING-FLOW.md](PYTHON-LOGGING-FLOW.md) | **模块加载机制 + 日志流转全过程**，从日志反推调用链 |
+| [docker/README.md](docker/README.md) | Docker 化方案、凭据处理、完整命令 |
 
 ---
 

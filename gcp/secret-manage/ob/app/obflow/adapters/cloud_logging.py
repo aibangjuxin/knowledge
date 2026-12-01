@@ -33,7 +33,7 @@ class CloudLoggingAdapter:
                 )
         except Exception as e:
             if log:
-                log.warn(
+                log.warning(
                     "Cloud Logging 不可用({}: {})，日志只写本地文件".format(
                         type(e).__name__, e
                     )
