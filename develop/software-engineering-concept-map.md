@@ -1759,6 +1759,7 @@ flowchart LR
 | 主题 | 文档 |
 |---|---|
 | **本文的上位/下位关系**：系统性质清单（幂等、原子、并发、失败、交付的完整推演） | [software-properties.md](./software-properties.md) |
+| **抽象机制本身**：Handler/Adapter/Repository 同构，「决策外置」的判据与代价（本文 §5 抽象、§4 边界设计的实现手段） | [software-abstraction-mechanisms.md](./software-abstraction-mechanisms.md) |
 | 原子性与幂等性的完整推演（本文 §6.1~§6.3 的场景实例） | [how-to-atomic-idempotency.md](../gcp/ucp/argocd-topics/how-to-atomic-idempotency.md) |
 | push 模型下的六个投递契约（本文 §6.9 投递语义） | [git-apps/12-webhook-push-vs-pull.md](../gcp/ucp/argocd-topics/git-apps/12-webhook-push-vs-pull.md) |
 | 门禁服务的 Go 工程实践：数据模型、规则引擎、可观测性、安全、测试 | [git-apps/13-cr-check-go-design.md](../gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md) |
@@ -1768,7 +1769,7 @@ flowchart LR
 | 系统设计速查（CAP、一致性、分区、扩展——本文 §6.4 的展开） | [system-design-cheatsheet.md](../system-design/system-design-cheatsheet.md) |
 | 测试方法论（分层、契约、故障注入——本文 §6.11 矩阵） | [develop-process/test/README.md](./develop-process/test/README.md) |
 | 生产 Like 环境 PLE（本文 §8.4 混沌演练的环境） | [develop-process/test/docs/ple.md](./develop-process/test/docs/ple.md) |
-| DR 实例演练（本文 §8.5 恢复演练） | [develop-process/test/dr-instance/README.md](../develop-process/test/dr-instance/README.md) |
+| DR 实例演练（本文 §8.5 恢复演练） | [develop-process/test/dr-instance/README.md](./develop-process/test/dr-instance/README.md) |
 | 管道脚本的幂等与安全实践 | [safe/docs/pipeline-script.md](../safe/docs/pipeline-script.md) |
 | 本目录总览（本文属于"方法论"一节） | [develop-mindmap.md](./develop-mindmap.md) |
 

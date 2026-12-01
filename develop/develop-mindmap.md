@@ -24,6 +24,8 @@ Java / Go / Node / Python / React 各语言栈如何在多租户平台上跑起�
 6. **Egress 与工程效率** — `develop-process/ob/`（Public Egress + Squid 动态路由）、`dev-tools/orca.md`、`waza/`
 7. **方法论** — `software-properties.md`（**开发者应主动考虑的那几十个"性质"**）
    + `software-engineering-concept-map.md`（**软件工程概念地图**：SSOT → 审计基线 → 可验证交付物）
+   + `software-abstraction-mechanisms.md`（**可替换组件的抽象机制**：Handler/Adapter/Repository 同构，
+     决策外置的判据与代价）
 
 ---
 
@@ -177,7 +179,10 @@ mindmap
   单一事实源 / 权威技术系统 / 数据所有权 / 规范表示 / 派生数据 / 数据漂移 / 固定版本 / 寻址 / 边界规则，
   以及正确性与分布式行为（幂等 / 原子 / 隔离 / 一致性模型 / 收敛 / 对账 / 去重 / 补偿）的专项深挖；
 - `software-properties.md`：**软件系统的关键性质——开发者应该主动考虑的那几十个"性质"**，
-  这是本目录里最"元"的一篇。
+  这是本目录里最"元"的一篇；
+- `software-abstraction-mechanisms.md`：**可替换组件的抽象机制**——Handler / Adapter / Repository /
+  Executor / Observer / DI 容器其实是同一个骨架（把"用哪个实现"的决策从代码搬到装配期），
+  文档给出 10 族组件谱系、3 种基本形状、该抽与不该抽的判据、抽象的 6 类成本，以及 12 条反模式。
 
 ---
 
