@@ -51,6 +51,7 @@
 | C | **Kyverno mutate 策略注入** | 集群准入时自动给匹配的 Deployment 注入 sidecar | 否 | ⭐⭐⭐⭐ |
 | D | **运行时 sidecar 渲染 + HTTP 暴露** | sidecar 跑 `helm template` 并把结果当 API 暴露 | 是（只读渲染） | ⭐⭐ |
 | E | **运行时 sidecar 跑 `helm install`** | 在 Pod 里把 chart 装进集群 | 是（写 API Server） | ⭐ |
+| F | **渲染 API 服务** | 运行期按需渲染成 YAML，用 HTTP 提供给业务 | 是（只读渲染） | ⭐⭐⭐ |
 
 > A 与 B 常常**组合使用**：SLIM Controller（控制面）独立部署（B），
 > SLIM 数据面作为每个 API Pod 的 sidecar（A）。
@@ -92,6 +93,7 @@
 | [07-gke-security-ops.md](docs/07-gke-security-ops.md) | GKE 专项：Workload Identity、Autopilot 限制、NetworkPolicy、PSS、探针与启动顺序、优雅退出 | 上生产前过一遍 |
 | [08-pitfalls.md](docs/08-pitfalls.md) | 反模式与踩坑清单（每条都带"你会看到什么现象"） | 排障 |
 | [09-references.md](docs/09-references.md) | 官方文档与源码链接 | 查原文 |
+| [10-render-as-api-service.md](docs/10-render-as-api-service.md) | **进阶**：把 Helm 渲染做成 HTTP API（sidecar / 独立服务 / +GitOps），含 API 设计、安全模型、镜像构建 | 想做`渲染即服务` |
 
 ---
 
@@ -107,6 +109,8 @@
 | Native sidecar 最低版本 | K8s 1.29+ 默认开启（1.28 alpha / 1.33 GA），GKE 建议 1.29+ |
 | 注入策略 | 业务 chart 加 `sidecars:` values 最省事；批量注入用 Kyverno |
 | 不要做 | 给 sidecar 授 `create/deploy` 权限；多副本 Pod 里各自 `helm install` |
+| 渲染 API 实现 | Go SDK：`action.Install{DryRun, ClientOnly, DryRunOption}`（Helm v3）/ `DryRunStrategy`（Helm v4） |
+| 渲染服务安全底线 | chart 白名单 + 绝不暴露 post-renderer + 只读 SA + 超时/并发/体积上限 |
 
 ---
 

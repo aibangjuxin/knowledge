@@ -199,6 +199,9 @@ Argo CD 没有 Flux 那种 `postRenderers`，但可以用 **Kustomize 集成**�
 
 **结论**：除非确有"运行期按租户/按请求渲染"的诉求，否则一律在 CI 期渲染。
 
+> 想把`运行期渲染`做成一个 HTTP 服务（sidecar / 独立 Deployment / 与 GitOps 组合）的完整设计，
+> 见 [10-render-as-api-service.md](10-render-as-api-service.md)。
+
 ---
 
 ## 4.5 渲染产物落库的组织方式
