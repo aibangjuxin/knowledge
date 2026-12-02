@@ -20,7 +20,7 @@ cd app && python3 tools/trace_lifecycle.py
 ## 目录
 
 1. [核心心智模型：三个阶段](#1-核心心智模型三个阶段)
-2. [阶段一：import 到底做了什么](#2-阶段一import-到底做了什么)
+2. [阶段一：import 到底做了什么](#2-阶段一import-到底做了什么)（含 **§2.7 两种入口形态**：`python main.py` vs `python -m pkg.mod`）
 3. [阶段二：日志装配 —— 给 logger 挂管道](#3-阶段二日志装配--给-logger-挂管道)
 4. [阶段三：运行期 —— 一条日志的完整旅程](#4-阶段三运行期--一条日志的完整旅程)
 5. [日志的三路输出](#5-日志的三路输出)
@@ -223,6 +223,87 @@ from ..errors import AdapterError                          # 相对（.. = 上�
 
 **为什么用相对导入**：包被改名或换安装位置时，相对导入依然成立。
 绝对导入（`from obflow.errors import ...`）在包被改名后会断。
+
+### 2.7 两种入口形态：`python main.py` vs `python -m pkg.mod`
+
+除了本项目用的「脚本入口」，Python 还有一种同样常见的「模块入口」：
+
+```bash
+python3 main.py --job job.json                    # 脚本入口
+python3 -m common.utils.cloud_logging --upload-file x.jsonl   # 模块入口
+```
+
+`-m` 的语义**不是**「找到文件然后当脚本跑」，它有一组自己的规则。
+下面是实测结果（Python 3.15）：
+
+| | `python -m pkg.mod` | `python path/to/mod.py` |
+|:---|:---|:---|
+| `__name__` | `__main__` | `__main__` |
+| **`__package__`** | **`pkg`**（父包名） | **`None`** |
+| **`sys.path[0]`** | **当前工作目录（CWD）** | **脚本所在目录** |
+| 相对导入 `from . import x` | ✅ 正常 | ❌ `attempted relative import with no known parent package` |
+| `sys.argv[0]` | 模块文件路径 | 脚本路径 |
+
+三个后果：
+
+**① `if __name__ == "__main__":` 守卫在两种方式下都成立**
+`-m` 是**以 `__main__` 的身份执行该模块**，所以模块里的 `main()` 会被触发。
+（注意：此时模块在 `sys.modules` 里的键是 `__main__`，不是 `pkg.mod`——
+所以模块内不要依赖 `sys.modules["pkg.mod"]` 找自己。）
+
+**② 相对导入只在 `-m` 下可用**
+这是最实际的一条差异。若 `common/utils/cloud_logging.py` 里有
+`from ..helpers import x`，用 `-m` 跑没问题；直接 `python common/utils/cloud_logging.py`
+会直接报错，因为此时 `__package__` 是 `None`，Python 不知道"上一级包"是谁。
+
+**③ `sys.path[0]` 不同 → 能不能找到包，取决于你在哪个目录敲命令**
+
+```
+$ cd /tmp && python3 -m common.utils.cloud_logging
+Error while finding module specification for 'common.utils.cloud_logging'
+(ModuleNotFoundError: No module named 'common')
+
+$ cd /tmp && PYTHONPATH=/tmp/mtest python3 -m common.utils.cloud_logging   # OK
+```
+
+因为 `-m` 把 **CWD** 放进 `sys.path[0]`，所以 `-m` 方式**必须在项目根目录执行**。
+这既是约束，也是它的好处：`common` 包能被找到，说明你确实在正确的项目上下文里。
+
+> **对比三种入口形态**：
+>
+> | 形态 | 谁是入口 | `sys.path[0]` | 典型用途 |
+> |:---|:---|:---|:---|
+> | `python main.py` | `main.py` 里的 `main()` | 脚本所在目录 | 应用入口（本项目） |
+> | `python -m pkg.mod` | 模块里的 `if __name__ == "__main__"` | CWD | 工具/CLI 入口 |
+> | `console_scripts`（pip 安装） | 包装脚本调 `pkg.mod:main()` | 安装环境 | 发布到 PyPI 的库 |
+>
+> 三者的**装配期位置不同**：`main.py` 适合当应用总开关；
+> `-m` 适合做成可复用工具（因为它不假设"我是唯一入口"）；
+> `console_scripts` 适合对外发布。
+
+### 2.8 `-m` 方式下的模块化协作
+
+`-m` 入口常常配合「共享工具包」的组织方式：
+
+```
+项目根/
+├── common/                     ← 共享层：无业务语义，可被多个项目引用
+│   ├── __init__.py
+│   └── utils/
+│       ├── __init__.py
+│       └── cloud_logging.py    ← python -m common.utils.cloud_logging
+└── release-logs/
+    └── <RELEASE_UUID>.jsonl    ← 别的进程产出的产物
+```
+
+注意 `common/` 这个命名本身就在表达一个设计意图：
+**它被放在"所有项目都能引用"的位置，不属于任何单一业务。**
+`utils/` 下的模块提供的是**能力**（读文件、传日志、算 hash），
+不是**业务**（建 secret、发工单）。
+
+判断一个东西该不该进 `common/`：
+- 它是否**不含任何业务语义**？（含业务就不该进）
+- 它是否**被 ≥2 个地方用**？（只用一次就别进公共包）
 
 ---
 

@@ -27,15 +27,16 @@
 |:---|:---|
 | [§0](#0-tldr) | TL;DR：统一心智模型 + 10 条判据速查 |
 | [§1](#1-统一模型所有这些抽象都在做同一件事) | **统一模型**：把「用哪个实现」的决策外置 |
-| [§2](#2-组件谱系按它屏蔽了什分类) | **组件谱系**：按"它屏蔽了什么"分成 10 族 |
+| [§2](#2-组件谱系按它屏蔽了什么分类) | **组件谱系**：按"它屏蔽了什么"分成 11 族 |
 | [§3](#3-三种基本形状及其组合) | **三种基本形状**：包装 / 委派 / 拦截，以及它们的组合 |
 | [§4](#4-判据什么时候该抽什么时候不该抽) | **判据**：6 条该抽 + 6 条不该抽 + 决策树 |
 | [§5](#5-代价抽象不是免费的) | **代价**：6 类成本 + 一个反直觉的结论 |
 | [§6](#6-反模式清单) | **反模式**：12 条 + 对策 |
 | [§7](#7-命名不是设计但命名会暴露设计) | **命名**：同一结构的 20 个名字，以及名字透露的信息 |
 | [§8](#8-python-落地对照) | **Python 落地**：标准库里的 12 个真实例子 |
-| [§9](#9-自测清单) | **自测清单**：20 问 |
-| [§10](#10-与本库其他文档的映射) | 与本库其他文档的映射 |
+| [§9](#9-案例研究批处理产物的上传) | **案例研究**：`python -m ... --upload-file x.jsonl` 的完整拆解 |
+| [§10](#10-自测清单) | **自测清单**：20 问 |
+| [§11](#11-与本库其他文档的映射) | 与本库其他文档的映射 |
 
 ---
 
@@ -89,6 +90,8 @@
 8. 装配期是**唯一**允许出现具体实现名字的地方。
 9. 抽象会**增加调试难度**：栈变深、traceback 变长、心智模型要多背几个词。
 10. **先内联，等第二个实现出现再抽**——过早抽象的返工成本远高于晚抽。
+11. **进程内用接口，跨进程用数据契约**——后者的成本是序列化+落盘，换来可重放、可中途检查。
+12. **CLI 参数就是装配层的表达形式**：`--upload-file` `--project` `--dry-run` 全是装配期决策。
 
 ---
 
@@ -194,7 +197,7 @@ def build(cfg):                     def process(order):
 按名字分类会得到 GoF 模式目录（永远学不完）。按**它屏蔽了什么**分类，
 能得到一个封闭的、可穷举的清单。
 
-### 2.1 十族组件全表
+### 2.1 十一族组件全表
 
 | # | 族 | 它屏蔽了什么 | 契约形态 | 典型实现 | 例子 |
 |:--|:---|:---|:---|:---|:---|
@@ -208,10 +211,17 @@ def build(cfg):                     def process(order):
 | 8 | **资源出口** Pool/Session | 资源怎么借还 | `acquire/release` | `Queue`、`pool.Queue` | 连接池、DB session |
 | 9 | **构造出口** DI/Factory | 谁来造依赖 | `get(T) -> T` | Guice、FastAPI `Depends` | 依赖注入 |
 | 10 | **扩展出口** Plugin/Registry | 运行时能加什么 | `register(name, fn)` | `@step` 插件表 | 插件、步骤、驱动 |
+| 11 | **产物出口** Artifact | 数据被**跨进程**交付到哪 | `read/write(path)` | JSONL 文件、tar 包 | 流水线产物、日志归档 |
+
+> **第 11 族（产物出口）与前 10 族的本质区别**：前 10 族都是**进程内**的接口调用——
+> 调用方持有对象引用，直接调方法。第 11 族是**跨进程**的数据交付——
+> 调用方**不持有引用**，双方只共享「文件路径 + 文件格式」这个契约。
+> 抽象的代价从「一次函数调用」变成了「序列化 + 落盘 + 文件生命周期管理」，
+> 但换来的是**进程独立、可重放、可中途检查**。
 
 ### 2.2 每族的共同结构
 
-翻遍这十族，会发现它们共享同一个四段式：
+翻遍这十一族，会发现它们共享同一个四段式：
 
 ```
 ① 契约    —— 一组方法/协议，声明"能做什么"
@@ -335,6 +345,7 @@ def build(cfg):                     def process(order):
 | N4 | 跨进程边界的抽象 | 要付序列化/网络成本 | 进程内能解决就别跨进程 |
 | N5 | 抽象层比被抽象的代码还复杂 | 复杂度没减反增 | 简化契约，或不抽 |
 | N6 | 只是想把长函数拆短 | 拆函数 ≠ 抽象 | 用普通函数拆分即可 |
+| N7 | 进程内能解决却跨进程了 | 平白付序列化 + 落盘 + 一致性成本 | 确认真的需要进程隔离 |
 
 > **N6 特别提醒**：很多人把"函数太长"当成"该抽一层"的信号。
 > 但**拆成几个普通函数**和**引入可替换组件**是两件事。
@@ -660,7 +671,251 @@ def emit(logger, record):
 
 ---
 
-## 9. 自测清单
+## 9. 案例研究：批处理产物的上传
+
+> **案例命令**（来自一个真实的发布流水线工具）：
+>
+> ```bash
+> python -m common.utils.cloud_logging --upload-file ../release-logs/YOUR_RELEASE_UUID.jsonl
+> ```
+>
+> 一眼看过去只是"上传个文件"。拆开看，它把 §1 的统一模型、
+> §2 的十一族组件、§3 的三种形状、§4 的判据**全部用了一遍**。
+
+### 9.1 先把命令读成结构
+
+```
+python -m common.utils.cloud_logging --upload-file ../release-logs/<UUID>.jsonl
+  │      │       │                    │              │                    │
+  │      │       │                    │              │                    └── 产物寻址：UUID 命名
+  │      │       │                    │              └── 装配期决策：本次用哪个文件
+  │      │       │                    └── 契约：上传接口（--upload-file）
+  │      │       └── 模块入口：共享工具层
+  │      └── 共享层：common.utils（无业务语义）
+  └── 解释器
+```
+
+**四个可拆解的抽象点**，逐个对应本文的族：
+
+| 命令成分 | 抽象 | 属于哪一族 |
+|:---|:---|:---|
+| `-m common.utils.cloud_logging` | 模块化工具入口 + 共享层 | §2 族 9/10 的组织形态 |
+| `--upload-file <path>` | **契约端口**：参数即装配决策 | §1.3「装配期决策」 |
+| `.jsonl` 文件格式 | **规范化表示**：跨进程的数据契约 | §2 族 11 产物出口 |
+| `<RELEASE_UUID>` 命名 | **显式寻址**：产物的身份 | §2 族 11 |
+
+### 9.2 逐层拆解
+
+#### ① 共享层：`common/utils/`
+
+`common/` 这个目录名本身就在声明一个设计意图：
+
+> **它被放在"任何项目都能引用"的位置，因此不允许含任何业务语义。**
+
+判断准则（两条都满足才进 `common/`）：
+
+- **无业务语义** —— 只提供能力（读文件、传日志、算 hash），不含"建 secret / 发工单"这类业务
+- **被 ≥2 处使用** —— 只用一次的东西放公共包是负债
+
+`utils/cloud_logging.py` 提供的是**能力**："把一批日志条目送进 Cloud Logging"。
+它不知道什么是"release"，也不知道谁在调用它。
+
+#### ② 模块化工具入口：`-m`
+
+`-m` 不是"找到文件当脚本跑"，它有一组自己的语义（实测，Python 3.15）：
+
+| | `python -m pkg.mod` | `python pkg/mod.py` |
+|:---|:---|:---|
+| `__package__` | `pkg` | `None` |
+| `sys.path[0]` | **CWD** | 脚本所在目录 |
+| 相对导入 `from . import x` | ✅ | ❌ 报错 |
+
+**对工具作者的三条实际影响**：
+
+1. **必须在项目根目录执行**——`-m` 把 CWD 放进 `sys.path[0]`，换个目录就
+   `ModuleNotFoundError: No module named 'common'`。
+   （要跨目录用，得靠 `PYTHONPATH` 或把包装成 `console_scripts` 安装进环境。）
+2. **模块内可以用相对导入**——直接跑脚本则不行（`__package__` 是 `None`）。
+3. **`if __name__ == "__main__":` 守卫在两种方式下都成立**——
+   `-m` 是以 `__main__` 的身份执行模块。
+
+> 详细的 `-m` vs 脚本入口 vs `console_scripts` 对比，见
+> [PYTHON-LOGGING-FLOW.md §2.7](../gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md)。
+
+#### ③ 装配期决策：`--upload-file`
+
+**命令行参数就是"装配层"的表达形式。** 这一条很关键：
+
+```
+--upload-file A.jsonl    ← 决策在装配期做出（命令行）
+--project example-proj   ← 决策在装配期做出（命令行）
+--dry-run                ← 决策在装配期做出（命令行）
+```
+
+业务逻辑（读文件 → 分批 → 写日志）里**没有任何一个 `if` 在选择实现**。
+所有分支都在读参数时就已经确定。
+
+对照反模式（§6 的 A1）：
+
+```python
+# ✗ 决策还在运行时
+def upload():
+    if project == "prod":
+        client = CloudClient(prod_project)
+    else:
+        client = CloudClient(test_project)
+
+# ✓ 决策在装配期
+def main(argv):
+    args = parse(argv)
+    client = CloudClient(args.project)      # ← 装配层
+    upload(client, args.upload_file)        # ← 业务层，只认契约
+```
+
+#### ④ 跨进程契约：JSONL 文件
+
+这是本案例**最有价值的一块**。`release-logs/<UUID>.jsonl` 是**另一个进程产出的**，
+本进程只是消费它。双方**不共享内存，只共享"文件格式"这个契约**。
+
+**JSONL 为什么是好选择**（每条一行一个 JSON 对象）：
+
+| 性质 | 好处 |
+|:---|:---|
+| **可追加** | 生产者可以边跑边写，不需要最后再拼装 |
+| **可流式读** | 消费端可以边读边传，不必全部载入内存 |
+| **可容错** | 某一行坏了，跳过即可，不影响其余 |
+| **可 grep** | `grep '"step":"deploy"' x.jsonl` 直接查 |
+| **天然批处理单元** | 一行 = 一条日志 = 一个 Cloud Logging entry |
+
+**这正是"规范化表示"（规范表示）的典型形态**：
+一个格式同时满足生产者、消费者、人类排查三方。
+
+对照 §1 的统一模型：**进程内的抽象是"接口调用"，跨进程的抽象是"数据契约"**。
+前者的成本是一次函数调用，后者的成本是序列化 + 落盘 + 生命周期管理——
+但换来的是**进程独立、可重放、可中途检查**。
+
+> **代价也是真的**：文件会 stale（生产者和消费者看到的可能是不同时间的快照）、
+> 需要清理策略、传错了参数就传了错的文件。
+> 这些代价在 §5「抽象不是免费的」里有对应条目。
+
+#### ⑤ 显式寻址：`<RELEASE_UUID>`
+
+文件名不是 `latest.jsonl` 或 `today.log`，而是**发布 UUID**。这带来：
+
+- **产物有身份** —— 可以按 release 精确检索、精确重传、精确删除
+- **幂等的基础** —— 同一个 UUID 重复上传，是"同一件事做两次"，
+  可以按 UUID 去重；换成时间戳就做不到
+- **可并行** —— 多个 release 同时产出，文件名不冲突
+
+> 这条对应 [software-engineering-concept-map.md](./software-engineering-concept-map.md) 里的
+> 「显式寻址 → 幂等 → 去重」这条链：**没有显式寻址，后两者都无从谈起。**
+
+### 9.3 装配后的完整骨架
+
+把上面五点拼起来，就是一个标准的分层实现：
+
+```python
+# ── 族 11：产物出口（跨进程契约）──
+def read_jsonl(path):
+    """逐行读，每行一个 JSON 对象。坏行跳过，不影响其余。"""
+    records = []
+    with open(path, "r", encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                records.append(json.loads(line))
+            except ValueError as e:
+                print("跳过第 %d 行: %s" % (lineno, e), file=sys.stderr)
+    return records
+
+
+# ── 族 3：协议端口（只用契约，不依赖具体 SDK）──
+class LogSink:
+    """契约：能批量写日志条目就行。"""
+    def write_entries(self, entries, log_name) -> None: ...
+
+
+class SdkSink(LogSink):                 # 实现 A：真实 SDK
+    def __init__(self, client): self._c = client
+    def write_entries(self, entries, log_name):
+        self._c.logging_api.write_entries(entries=entries, log_name=log_name)
+
+
+class DryRunSink(LogSink):             # 实现 B：假实现（dry-run 用）
+    def write_entries(self, entries, log_name):
+        print("  [dry-run] log=%s 批次 %d 条" % (log_name, len(entries)))
+
+
+# ── 族 1：事件出口（分批策略）──
+def upload(records, sink: LogSink, log_name, batch_size):
+    written = 0
+    for i in range(0, len(records), batch_size):
+        batch = records[i:i + batch_size]
+        sink.write_entries(entries=batch, log_name=log_name)
+        written += len(batch)
+    return written
+
+
+# ── 装配层：所有决策在这里做出 ──
+def main(argv=None):
+    args = parse_args(argv)                  # 契约：命令行参数
+
+    if args.dry_run:
+        sink = DryRunSink()                  # 决策 1：哪个实现
+    else:
+        sink = SdkSink(_make_client(args.project))   # 决策 2：哪个后端
+
+    records = read_jsonl(args.upload_file)   # 决策 3：哪个产物
+    n = upload(records, sink, args.log_name, args.batch_size)
+    print("已提交 %d 条" % n)
+    return 0
+```
+
+**逐条对照本文的主张**：
+
+| 本文章节 | 在这个案例里的体现 |
+|:---|:---|
+| §1 决策外置 | `--project` / `--upload-file` / `--dry-run` 全在装配期决定 |
+| §2 族 11 产物出口 | JSONL 文件 = 跨进程契约 |
+| §2 族 3 协议端口 | `LogSink` 契约 + `SdkSink` / `DryRunSink` 两个实现 |
+| §3 形状二（委派） | `LogSink` 的两个实现互斥，装配期二选一 |
+| §4 J5 可测试 | `DryRunSink` 就是假实现，**不需要任何凭据就能跑通全流程** |
+| §5 抽象有代价 | 序列化 + 落盘 + 文件 stale + 清理策略 |
+| §6 A1 决策没外置 | 反例：`if project == "prod"` 写在业务函数里 |
+
+### 9.4 这个案例教会的三件事
+
+**① 工具类模块更适合用 `-m` 而不是脚本**
+
+`main.py` 隐含"我是这个应用的唯一入口"；`-m` 隐含"我是众多工具之一"。
+后者可以放进任何项目的 `common/` 里被复用，前者不行。
+
+**② `--dry-run` 是抽象带来的免费红利**
+
+因为"用哪个实现"被外置了，加一个假实现几乎零成本。
+**抽象最主要的经济理由不是"灵活"，是"可测"。**（§4 J5）
+
+**③ 跨进程交付时，抽象的形态从"接口"变成"数据契约"**
+
+进程内用接口，跨进程用**格式 + 寻址**。
+选 JSONL 还是 Parquet 还是 tar，决定的是"谁能读、多大、能不能追加"——
+**这个决策比"用什么 SDK 上传"重要得多**，因为它决定了 producer 和 consumer 能否解耦演进。
+
+### 9.5 一个可直接套用的检查清单
+
+审视任何一个"上传/导入/归档"工具，问这五个问题：
+
+1. **产物的格式是什么？** 是不是规范化表示（可追加 / 可流式 / 可容错）？
+2. **产物有没有身份？** 文件名是 UUID 还是 `latest`？能不能按它去重和重传？
+3. **有没有假实现？** 能不能在无凭据、无网络的情况下跑通全流程？
+4. **所有决策是不是都在 `main()` 里？** 业务函数里有没有 `if impl ==`？
+5. **跨进程契约和进程内契约有没有搞混？** 该用接口的地方用了文件，会平白付出序列化成本。
+
+---
+
+## 10. 自测清单
 
 评审或自查时逐条问：
 
@@ -700,7 +955,7 @@ def emit(logger, record):
 
 ---
 
-## 10. 与本库其他文档的映射
+## 11. 与本库其他文档的映射
 
 | 主题 | 文档 |
 |:---|:---|
@@ -715,6 +970,8 @@ def emit(logger, record):
 | **可测性作为抽象收益的证据**：分层测试与故障注入 | [develop-process/test/README.md](./develop-process/test/README.md) |
 | **本文的活体例子**：obflow 框架（Handler/Adapter/Repository/插件注册表） | [gcp/secret-manage/ob/ARCHITECTURE.md](../gcp/secret-manage/ob/ARCHITECTURE.md) |
 | **日志三路分发的完整机制**（Handler 形态的详解） | [gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md](../gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md) |
+| **模块入口 `-m` 的完整语义**（本文 §9.3 的 `-m` 部分展开） | [gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md §2.7](../gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md) |
+| **跨进程产物契约的另一个实例**：CI/CD 流水线的产物与门禁 | [gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md](../gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md) |
 
 ---
 
@@ -724,7 +981,8 @@ def emit(logger, record):
 统一      所有这些抽象 = 把「用哪个实现」的决策从代码搬到装配期
 三段      契约 + 实现 + 装配（缺装配 = 白抽）
 三形状    包装（加行为）/ 委派（换做法）/ 拦截（横切链）
-十族      事件·字节·协议·存储·调度·通知·过滤·资源·构造·扩展
+跨进程    进程内=接口调用（一次函数调用）｜跨进程=数据契约（序列化+落盘，换来可重放）
+十一族    事件·字节·协议·存储·调度·通知·过滤·资源·构造·扩展·产物
 该抽      2 个真实实现 + 变化理由独立 + 契约一句话说得清 + 能塞假实现测
 不该抽    只有 1 个实现 / 契约还在变 / 跨进程（付序列化）/ 只是想拆长函数
 时机      抽两次：第 1 次直接写，第 2 次仍直接写，第 3 次才抽象
@@ -742,3 +1000,4 @@ def emit(logger, record):
 | `software-engineering-concept-map.md` 的「边界规则」 | 族 4/族 7（Repository/Middleware 就是边界规则的代码形态） |
 | `software-engineering-concept-map.md` 的「单一事实源」 | §2.1 族 4：Repository 保证"只有一处知道数据在哪" |
 | `PYTHON-LOGGING-FLOW.md` 的三阶段 | 本文 §1 的具体化：导入期=准备，装配期=接线，运行期=干活 |
+| `PYTHON-LOGGING-FLOW.md` §2.7 的三种入口形态 | 本文 §9.3：`main.py`（应用总开关）vs `-m`（可复用工具）vs `console_scripts`（对外发布） |
