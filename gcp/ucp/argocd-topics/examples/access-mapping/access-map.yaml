@@ -1,0 +1,156 @@
+# =============================================================================
+#  access-map.yaml —— GitHub Org 权限的**声明式**映射（唯一真相源）
+# -----------------------------------------------------------------------------
+#  它回答一个问题：「AD 组 → GitHub Team → 仓库/规则/环境」的对应关系是什么？
+#
+#  ★ 这个文件属于**受管同步服务的「声明源」**，不是某个业务项目的配置。
+#    放在独立的、受保护的配置仓；项目开发者**只读**。
+#    改这里的权限 = 改整个组织的授权边界 → 必须双人审批。
+#
+#  配套工具：
+#    python3 validate-access-map.py       # 静态校验（不连 GitHub）
+#    python3 render-access-map.py matrix   # 渲染 team × repo 矩阵（人看的视图）
+#    python3 render-access-map.py plan     # 与 GitHub 现状对账（drift）
+#
+#  schema 见 ../../gh-enterprise/28-declarative-access-mapping.md §3
+# =============================================================================
+
+version: 1
+org: google-cloud-project
+enterprise: clienta
+domain: clienta.com
+
+# ── 全局策略（护栏，改这里比改任何单个 team 都要显眼）────────────────────────
+policy:
+  # ★ 是否允许把权限直接授予个人。声明式体系里必须是 false。
+  allow_personal_grants: false
+  # 权限变更是否需要双人审批
+  require_two_person_approval: true
+  # 申请人不得审批自己的变更（防自我提权）
+  forbid_self_approval: true
+  # 例外（break-glass）的最长有效期（天）
+  max_exception_days: 7
+
+# ── Team 定义：AD 组 ⇄ GitHub Team ⇄ 仓库权限 ───────────────────────────────
+#  role 取值：read / triage / write / maintain / admin
+#  level 与 role 必须匹配（校验器 V4 会拦）
+#  repos: ["*"] 表示全部仓库；否则逐个列出
+teams:
+  - slug: gcp-projectid-viewer
+    name: "GCP · projectid · Viewer"
+    ad_group: gcp.projectid.viewer@clienta.com
+    level: T1
+    role: read
+    privacy: closed
+    max_members: 200
+    secret_access: false
+    approve_only: false
+    repos:
+      - "*"
+
+  - slug: gcp-projectid-dev
+    name: "GCP · projectid · Dev"
+    ad_group: gcp.projectid.dev@clienta.com
+    level: T2
+    role: write
+    privacy: closed
+    max_members: 30
+    secret_access: false
+    approve_only: false
+    repos:
+      - gcp-projectid-apps
+      - gcp-projectid-infra
+
+  - slug: gcp-projectid-infradevops
+    name: "GCP · projectid · InfraDevOps"
+    ad_group: gcp.projectid.infradevops@clienta.com
+    level: T3
+    role: maintain
+    privacy: closed
+    max_members: 8
+    secret_access: false
+    approve_only: false
+    repos:
+      - gcp-projectid-apps
+      - gcp-projectid-infra
+
+  - slug: gcp-projectid-release
+    name: "GCP · projectid · Release"
+    ad_group: gcp.projectid.release@clienta.com
+    level: T4
+    role: write
+    privacy: secret
+    max_members: 8
+    secret_access: true
+    approve_only: true
+    repos:
+      - gcp-projectid-apps
+      - gcp-projectid-infra
+
+  - slug: gcp-projectid-secret-access
+    name: "GCP · projectid · SecretAccess"
+    ad_group: gcp.projectid.secretaccess@clienta.com
+    level: T3
+    role: read
+    privacy: secret
+    max_members: 8
+    secret_access: true
+    approve_only: false
+    repos:
+      - "*"
+
+  - slug: gcp-projectid-breakglass
+    name: "GCP · projectid · BreakGlass"
+    ad_group: gcp.projectid.breakglass@clienta.com
+    level: T5
+    role: admin
+    privacy: secret
+    max_members: 2
+    secret_access: true
+    approve_only: false
+    repos:
+      - "*"
+
+# ── 审批链（谁批权限变更）────────────────────────────────────────────────────
+approvals:
+  requester_team: gcp-projectid-dev
+  approver_team: gcp-projectid-release
+  forbid_self_approval: true
+
+# ── Environment（部署审批）───────────────────────────────────────────────────
+environments:
+  - name: production
+    approver_team: gcp-projectid-release
+    wait_timer_minutes: 10
+    repos:
+      - gcp-projectid-apps
+  - name: staging
+    approver_team: gcp-projectid-infradevops
+    wait_timer_minutes: 0
+    repos:
+      - gcp-projectid-apps
+
+# ── 机器身份（GitHub App）───────────────────────────────────────────────────
+#  ★ 机器身份也进声明：谁装在哪、什么权限、谁能改这段声明
+apps:
+  - name: argo-cd
+    permissions:
+      - contents:read
+    repos:
+      - "*"
+  - name: cr-check
+    permissions:
+      - checks:write
+      - contents:read
+      - pull_requests:read
+    repos:
+      - "*"
+
+# ── 例外（break-glass）──────────────────────────────────────────────────────
+#  ★ 每条例外必须有到期日；到期后由执行器回收（或由校验器告警）
+exceptions:
+  - name: emergency-admin
+    team: gcp-projectid-breakglass
+    expires: "<YYYY-MM-DD>"   # ★ 落地时填真实日期（≤ policy.max_exception_days 天）
+    reason: "生产故障应急；用完立即移出 AD 组"
+    approver_team: gcp-projectid-release

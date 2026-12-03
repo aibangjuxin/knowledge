@@ -88,6 +88,8 @@ git-apps/ 8 篇（自研 GitHub App / CR Check 专题）
 | ★ | **[26 · Makefile × Argo CD](./gh-enterprise/26-makefile-in-gitops.md)** | 「Makefile 能不能用在 Argo CD 流程里？」四个集成点 + 15 个实用特性 + 6 条红线 + **已落地的 gitops-layout/Makefile** |
 | ★ | **[27 · 集群纳管的模板生成](./gh-enterprise/27-cluster-onboarding-and-fleet-templates.md)** | 「新集群要生成 YAML，Makefile 能简化吗？」fleet 视角 + **对账（drift）** + 纳管 vs 生灭的边界 |
 | | [25 · GitHub Environments 与部署保护](./gh-enterprise/25-github-environments-and-deployment-protection.md) | 「Approve 放哪？」四种保护 + required_deployments + merge queue + 审批链分层 |
+| ★ | **[28 · 声明式权限映射](./gh-enterprise/28-declarative-access-mapping.md)** | 「能不能把 AD 组 → GitHub Team → 仓库权限做成**声明式**的？放独立受保护的配置库，防开发者自我提权」<br>★ 八条提权路径威胁模型 + 声明模型 + 三平面架构 + 执行器选型 + 20 条护栏 + M0–M6 |
+| ★ | **[29 · 受管同步服务 / IaC / 执行器](./gh-enterprise/29-concepts-managed-sync-iac-executor.md)** | 「这三个词到底是什么？」制度层 / 语言层 / 动作层三分 + 执行器铁律 + 术语表 |
 
 ---
 

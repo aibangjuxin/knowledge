@@ -13,6 +13,7 @@
 #    ⑦ check-doc-links.py      文档里的链接还能不能跳
 #    ⑧ validate-rulesets.py    Ruleset 与 CR Check 的三条契约是否自洽
 #    ⑨ simulate-commit-gate.py commit message 的三层判定模拟
+#    ⑫ validate-access-map.py   声明式权限映射的 13 条护栏（防自我提权）
 #    ⑩ YAML 语法               所有 yaml 能不能解析（Helm 模板除外）
 #    ⑪ helm-render            Helm chart 能不能渲染 + 转义写没写对
 #
@@ -119,6 +120,9 @@ run_check "validate-rulesets" "Ruleset 与 CR Check 的契约" \
 run_check "simulate-commit-gate" "commit message 三层判定模拟" \
   python3 "$EXAMPLES_DIR/rulesets/simulate-commit-gate.py" --all
 
+run_check "validate-access-map" "声明式权限映射的 13 条护栏" \
+  python3 "$EXAMPLES_DIR/access-mapping/validate-access-map.py"
+
 run_check "check-doc-links" "文档链接与锚点" \
   python3 "$EXAMPLES_DIR/check-doc-links.py"
 
@@ -205,6 +209,7 @@ if [[ $FAILED -gt 0 ]]; then
     validate-examples   危险默认值 → 照着错误提示改配置
     check-doc-links     链接断了 → 改链接或补文件
     validate-rulesets   ruleset 与 CR Check 的契约断了 → 看 C1/C2/C3 哪条红了
+    validate-access-map 权限映射声明被改坏（能自我提权）→ 看 V 编号
     yaml-语法           缩进/引号问题 → 直接看报的行号
 EOF
   fi
