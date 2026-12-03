@@ -61,6 +61,7 @@
 | **[`argocd-topics/examples/gitops-layout/Makefile`](./argocd-topics/examples/gitops-layout/Makefile)** | ★ **仓库统一入口**（实测通过）：`make ci` / `make help` / `make lint` / `make render` / `make sync APP=… REV=… / `make new-cluster` / `make fleet-drift` |
 | **[`argocd-topics/examples/gitops-layout/fleet.py`](./argocd-topics/examples/gitops-layout/fleet.py)** | ★ **fleet 视角**：集群 × 组件矩阵（list）+ **Git 声明 vs Argo CD 实际注册对账（drift）** |
 | **[`argocd-topics/`](./argocd-topics/README.md)** | **✅ 当前有效方案**：Argo CD 生产化落地 11 篇专题 + 7 个可复制示例（无 Crossplane） |
+| **[`org-best-practices.md`](./org-best-practices.md)** | **⭐ GitHub Org 权限治理**：AD 组 ⇄ GitHub Team 映射、404/403 四层定位、T1–T5 组分层、映射表 `org-access-map.yaml`、安全基线 18 条、M0–M6 落地顺序、排障手册 |
 | [`requirement.md`](./requirement.md) | 平台方 / 开发方边界、ownership 表、跨云控制面原始需求 |
 | [`poc.md`](./poc.md) | Crossplane 最小 PoC：一个控制集群管理其他 Project 的 GKE |
 | [`poc-minimax.md`](./poc-minimax.md) | **主线**：UCP 总体方案（架构、版本矩阵、RACI、资源、9 步实施） |
