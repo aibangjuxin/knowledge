@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/lex/git/gcp/ucp/.archify/workflow-argocd-bootstrap-flow-20261204-084343/candidate.json",
+    "sha256": "91dc2b14928ddd2eb4a7853ddb7a98c31fb90291e7b83149e7a865a185560acd",
+    "bytes": 14176
+  },
+  "artifact": {
+    "path": "/Users/lex/git/gcp/ucp/diagrams/argocd-bootstrap-flow.html",
+    "sha256": "9ea73ab4b722f39bacd24b9ad5667d3e74793b495086cd73ee68b8d9e1f7f288",
+    "bytes": 968972
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/lex/git/gcp/ucp/diagrams/argocd-bootstrap-flow.finalize.json",
+    "summaryReceipt": "/Users/lex/git/gcp/ucp/diagrams/argocd-bootstrap-flow.finalize-summary.json",
+    "browserCheckReceipt": "/Users/lex/git/gcp/ucp/diagrams/argocd-bootstrap-flow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "663d2850598eeef57cda3b6cb54887ab6688211f",
+    "count": 31
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-04T02:21:41.282Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.2 → 3.3.4. A previous check at 2026-12-04T02:21:41.282Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2851,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

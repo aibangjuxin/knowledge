@@ -62,6 +62,7 @@ git-apps/ 8 篇（自研 GitHub App / CR Check 专题）
 | **★ CR Check 的 Go 代码在哪？怎么本地跑起来验证？** | [cr-check](./git-apps/cr-check/) |
 | **Probot 是什么？为什么我们不用它？** | [17](./git-apps/17-probot-apps.md) |
 | **Prow 的 PR 门禁怎么设计的？哪些能直接抄到 CR Check？** | [prow-pulls](./prow-pulls.md) |
+| **★ Prow 是不是无状态服务？它的状态到底存在哪（GitHub / k8s / GCS）？** | [prow-pulls §1.5](./prow-pulls.md) |
 | **Kubernetes SIGs 生态地图？哪些设计范式值得抄？** | [sigs](./sigs.md) |
 | **新方向：GitHub-first / 无 Actions / 自动-手动可切 / GCP 纳管？** | **[gh-enterprise/](./gh-enterprise/README.md)** |
 
@@ -90,6 +91,7 @@ git-apps/ 8 篇（自研 GitHub App / CR Check 专题）
 | | [25 · GitHub Environments 与部署保护](./gh-enterprise/25-github-environments-and-deployment-protection.md) | 「Approve 放哪？」四种保护 + required_deployments + merge queue + 审批链分层 |
 | ★ | **[28 · 声明式权限映射](./gh-enterprise/28-declarative-access-mapping.md)** | 「能不能把 AD 组 → GitHub Team → 仓库权限做成**声明式**的？放独立受保护的配置库，防开发者自我提权」<br>★ 八条提权路径威胁模型 + 声明模型 + 三平面架构 + 执行器选型 + 20 条护栏 + M0–M6 |
 | ★ | **[29 · 受管同步服务 / IaC / 执行器](./gh-enterprise/29-concepts-managed-sync-iac-executor.md)** | 「这三个词到底是什么？」制度层 / 语言层 / 动作层三分 + 执行器铁律 + 术语表 |
+| ★ | **[30 · Deploy Control 设计](./gh-enterprise/30-deploy-control-design.md)** | 「CD 阶段怎么把生产变更和 CR 关联？窗口内没做完怎么办？部署结果怎么回写 + 审计？」<br>13 状态机 + 4 个 deadline + 窗口到期 3 语义 + 三层验证/双信号 + 回写契约 + 28 条评估点 |
 
 ---
 
@@ -469,6 +471,11 @@ R0–R12 能力映射、三方接线图与 9 个真实坑（CR 号=Workflow 名�
 命令必须带理由且**在原生处理之前拦**（§2.8）、失败信息精确到可执行（§2.9）、
 **自己的错误输出不能被自己当命令解析**（§2.10）、bot 评论嵌机器可读元数据（§2.11）、
 配置即代码 + 热生效（§2.12）；值得警惕的地方（§3）→ 映射到 CR Check 的 P1/P2/P3 行动清单（§4）。
+
+★ 另有专题 **§1.5「Prow 是不是无状态服务？」**：把 Prow 的"状态"拆成 6 类
+（GitHub label/status/评论、`ProwJob` CRD、GCS 产物与审计、配置、缓存、查询游标），
+结论是 **判定层确实是纯函数 + 状态外置（官方原话 "hook is a stateless server"），
+但 Prow 整体并不是无状态系统** —— 需要生命周期的东西放 CRD，审计放对象存储。
 
 > ⚠️ 诚实说明：Prow 用的是 **commit status**，**不是** check run（§0.2）——
 > 这也是我们为什么自研 App + 走 check run 那条路时，不能照抄 Prow 的关键差异点。

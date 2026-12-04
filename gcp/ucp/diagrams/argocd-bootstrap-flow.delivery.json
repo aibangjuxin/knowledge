@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "18da6577-9d25-4274-a803-cc5ae7dff327",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/lex/git/gcp/ucp/.archify/workflow-argocd-bootstrap-flow-20261204-084343/candidate.json",
+  "output": "/Users/lex/git/gcp/ucp/diagrams/argocd-bootstrap-flow.html",
+  "specification": {
+    "sha256": "91dc2b14928ddd2eb4a7853ddb7a98c31fb90291e7b83149e7a865a185560acd",
+    "bytes": 14176
+  },
+  "artifact": {
+    "sha256": "9ea73ab4b722f39bacd24b9ad5667d3e74793b495086cd73ee68b8d9e1f7f288",
+    "bytes": 968972
+  }
+}

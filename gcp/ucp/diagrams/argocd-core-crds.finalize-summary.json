@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/lex/git/gcp/ucp/.archify/architecture-argocd-core-crds-20261204-084343/candidate.json",
+    "sha256": "178a94e8043491ffa907248f7b2bb745d45325d4e0ca2026c35455fc408055ee",
+    "bytes": 7800
+  },
+  "artifact": {
+    "path": "/Users/lex/git/gcp/ucp/diagrams/argocd-core-crds.html",
+    "sha256": "d7f037774a679eeee285b806b1f9b39eacef17406942c3e257ec568525d7333f",
+    "bytes": 951502
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/lex/git/gcp/ucp/diagrams/argocd-core-crds.finalize.json",
+    "summaryReceipt": "/Users/lex/git/gcp/ucp/diagrams/argocd-core-crds.finalize-summary.json",
+    "browserCheckReceipt": "/Users/lex/git/gcp/ucp/diagrams/argocd-core-crds.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "663d2850598eeef57cda3b6cb54887ab6688211f",
+    "count": 15
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/opt/homebrew/Cellar/node/26.13.1_4/bin/node",
+        "/Users/lex/.agents/skills/archify/bin/archify.mjs",
+        "start",
+        "/Users/lex/git/gcp",
+        "--ir",
+        "/Users/lex/git/gcp/ucp/.archify/architecture-argocd-core-crds-20261204-084343/candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-04T02:21:41.282Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.2 → 3.3.4. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6410,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

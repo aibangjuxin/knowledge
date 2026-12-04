@@ -53,6 +53,8 @@
      CSI 有 conformance 测试套件。**没有客观互操作标准，生态就会烂。**
    - **状态外置 + 单一聚合判定**——Prow 把"为什么不能合并"拆成 `do-not-merge/*` label
      + 一个 `tide` context。这正是我们的 CR Check 最该抄的一层（§4.8）。
+     **而且它的判定层是"无状态"的**：判定是纯函数，状态全在 GitHub 上，
+     重启靠"重扫"恢复（专题见 [`prow-pulls.md`](./prow-pulls.md) §1.5）。
 
 4. **我们的 CR Check 已经在 Prow 那条线上走过一次**（[`prow-pulls.md`](./prow-pulls.md) 拆了 13 个设计）。
    本文**不重复**那 13 条，只补 sigs 里**其它仓库**提供的、
@@ -608,13 +610,14 @@ Kustomize 相关文档 —— 因为 Argo CD 内嵌的 kustomize 版本和本机
 
 ### 4.8 ★ Prow 的定位（索引，不重复）
 
-**详见 [`prow-pulls.md`](./prow-pulls.md)**，那里逐条拆了 13 个设计。本文档只补三件事：
+**详见 [`prow-pulls.md`](./prow-pulls.md)**，那里逐条拆了 13 个设计。本文档只补四件事：
 
 | # | 补充点 |
 |---|---|
 | 1 | **Prow 在 sigs 里的位置**：`k8s-sig-testing` 下，333 star，但**它定的是范式**。它证明"K8s 社区可以用 2016 年的设计跑 10 年"—— 因为状态在 GitHub 上，不在内存里 |
 | 2 | **Prow 和其它 sigs 项目是配套的**：`testgrid`（看板）+ `prow`（CI）+ `boskos`（资源池）+ `kind`（测试集群）+ `e2e-framework`（测试框架）= 一整套。**Prow 只负责"发信号"，信号怎么展示、怎么消费是分开的** |
 | 3 | **Prow 的下一个形态**：仓库里有 `prow/cmd/` 下多个组件（hook / tide / deck / peribolos），**hook 负责"写状态"，tide 负责"读状态做决策"** —— 这个读写分离是 prow-pulls.md §1.1 已点出的，sigs 层面的组织方式是：**hook 是插件，tide 是消费者，两者只通过 GitHub 上可见的 label/status 通信** |
+| 4 | **★ Prow 的"无状态"边界**（专题见 [`prow-pulls.md`](./prow-pulls.md) §1.5）：官方原话 "hook is a stateless server" —— **门禁判定层确实是纯函数 + 状态外置**；但作业状态在 `ProwJob` CRD（etcd）、审计历史在 GCS。**"状态外置"≠"没有存储"，而是"存储不在判定这一层"**。sigs 层面同构的例子：`kueue` 的 AdmissionCheck 状态在 CRD，`gateway-api` 的状态也在 CRD —— **sigs 生态的共识是"状态要有权威落点"，不是"都不要状态"** |
 
 > ★ **一个值得注意的规模信号**：`prow` 只有 333 star，`testgrid` 只有 8 star，
 > 但两者组合支撑了整个 Kubernetes 社区的 CI。**star 数和生态影响力在这里完全不成正比。**
@@ -635,6 +638,7 @@ Kustomize 相关文档 —— 因为 Argo CD 内嵌的 kustomize 版本和本机
 | 8 | **conformance 制度需要庞大社区才能运转** | 我们没有那个社区规模 | 只在**我们要开放给别人用**时才做 conformance 那一层；内部自用时用 golden test 就够 |
 | 9 | **Kueue 的 fail-open（controller 不活跃 → Inactive）** | 我们的门禁选了 fail-closed | ★ **选 fail-closed，但把"我挂了"显式暴露**（见 §4.3） |
 | 10 | **sigs 项目的共性是"云原生基础设施"** | 我们的核心场景是**发布治理**（CR 变更单），不是调度/存储 | 抄**设计范式**（provider 分离、conformance、状态外置），不抄**项目选型** |
+| 11 | **"状态外置"被误读成"不需要存储"** | Prow 自己就有三处存储：GitHub（label/status/comment）、Kubernetes（`ProwJob` CRD）、GCS（产物 + 审计流水） | ★ 抄"状态外置"，同时抄"**判定层无状态 + 存储放在别处**"。需要生命周期（排队中/运行中）就上 CRD，**不要用内存 map**（Prow 官方文档也是这么分的） |
 
 ---
 
@@ -652,6 +656,7 @@ Kustomize 相关文档 —— 因为 Argo CD 内嵌的 kustomize 版本和本机
 | 4 | **规则引擎与规则来源分离**（引擎只认 `Context` 接口，平台实现各自独立） | §4.1 provider 分离 | `internal/rules/`、`internal/crplatform/` |
 | 5 | **状态外置到 PR 上的显式清单**（META 注释 + inventory 式清单），不再依赖进程内存 | §4.4 cli-utils inventory | `internal/recheck/recheck.go`、`internal/check/writer.go` |
 | 6 | **把 `kubectl-validate` 纳入 CI**，对我们要提交的 CRD / manifest 做服务端同源校验 | §4.6 kubectl-validate | CI workflow |
+| 7 | **判定层保持纯函数 + 能全量重算**（不靠 webhook 增量记账） | [`prow-pulls.md`](./prow-pulls.md) §1.5 | `internal/rules/`、新增 `internal/reconcile/` |
 
 ### P2 —— 需要设计
 
@@ -677,6 +682,7 @@ Kustomize 相关文档 —— 因为 Argo CD 内嵌的 kustomize 版本和本机
 
 ```
 prow-pulls.md（§2.1–§2.14）   ← 13 个门禁设计（label / tide / tree hash / override）
+          │  §1.5 ★ 无状态边界专题（判定层是纯函数；存储分别在 GitHub / ProwJob CRD / GCS）
           │
           │  本文补充：sigs 其它仓库提供的 7 个设计
           │  · §4.1 provider 分离（规则引擎 vs 规则来源）

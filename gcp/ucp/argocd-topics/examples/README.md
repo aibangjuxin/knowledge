@@ -42,6 +42,7 @@
 | `validate-rulesets.py`（企业版） | [`rulesets-enterprise/`](./rulesets-enterprise/validate-rulesets.py) | ❌ | 企业版的 **15 条契约**（E1–E15：能力 / 一致性 / 治理） |
 | `validate-access-map.py` | [`access-mapping/`](./access-mapping/validate-access-map.py) | ❌ | 声明式权限映射的 **13 条护栏**（V1–V13：防自我提权） |
 | `render-access-map.py` | [`access-mapping/`](./access-mapping/render-access-map.py) | ❌（plan 需 gh） | team × repo 矩阵 + 声明 vs 现实的**漂移对账** |
+| `validate-deploy-policy.py` | [`deploy-control/`](./deploy-control/validate-deploy-policy.py) | ❌ | Deploy Control 策略的 **10 条护栏**（D1–D10：窗口/超时/验证/回写） |
 
 > **离线 vs 运行时**：左边 10 个工具**不需要**集群和 Argo CD，
 > 纯靠 Git 里的文件就能跑 → 可以直接进 CI 的 PR 检查。

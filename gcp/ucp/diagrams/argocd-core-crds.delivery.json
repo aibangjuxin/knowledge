@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c438924f-8b4c-4b3c-953b-1ac3c476256d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/lex/git/gcp/ucp/.archify/architecture-argocd-core-crds-20261204-084343/candidate.json",
+  "output": "/Users/lex/git/gcp/ucp/diagrams/argocd-core-crds.html",
+  "specification": {
+    "sha256": "178a94e8043491ffa907248f7b2bb745d45325d4e0ca2026c35455fc408055ee",
+    "bytes": 7800
+  },
+  "artifact": {
+    "sha256": "d7f037774a679eeee285b806b1f9b39eacef17406942c3e257ec568525d7333f",
+    "bytes": 951502
+  }
+}

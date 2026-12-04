@@ -1,0 +1,169 @@
+# =============================================================================
+#  deploy-policy.yaml —— Deploy Control 的策略（唯一真相）
+# -----------------------------------------------------------------------------
+#  它回答四个问题：
+#    ① 什么样的 CR 可以部署（cr 段）
+#    ② 什么时候可以部署（windows 段 + cr 有效期）
+#    ③ 部署什么、怎么算成功（targets 段 + verifications）
+#    ④ 做完写到哪里（writeback 段）
+#
+#  ★ 与 CR Check 的 policy.yaml 是**同一套思路**：规则数据（阈值/名单/窗口）写文件，
+#    判定逻辑写代码。改这里走 PR + Argo CD sync，分钟级生效。
+#  ★ 这个文件**不包含任何凭据**；凭据走环境变量 / Secret。
+#
+#  配套：
+#    python3 validate-deploy-policy.py     # 静态校验（D1–D10）
+#    样例部署记录见 deploy-record.example.json
+#
+#  设计见 ../../gh-enterprise/30-deploy-control-design.md
+# =============================================================================
+
+version: 1
+
+# IANA 时区名。★ 不要用 UTC 偏移硬编码（会写死 DST 规则）
+timezone: Asia/Shanghai
+
+# ── CR 门禁规则（与 CR Check 保持一致）────────────────────────────────────
+cr:
+  # ★ 可执行状态白名单。白名单之外一律 fail-closed（未知状态 = 不通过）
+  allowedExecutableStatuses:
+    - approved
+    - implement
+  minApprovals: 2
+  forbidSelfApproval: true
+  # ★ 必须判 CR 的有效期（validFrom / validTo）—— 与固定维护窗口是两个独立条件
+  requireValidPeriod: true
+  # ★ CR 平台对 Deploy Control **只读**：它只提供状态 / 审批人 / 窗口，没有写接口
+  readOnly: true
+
+# ── 固定维护窗口（周重复，左闭右开）───────────────────────────────────────
+windows:
+  - env: prod
+    days: [Mon, Tue, Wed, Thu, Fri]
+    start: "02:00"
+    end: "04:00"
+    tz: Asia/Shanghai
+    # ★ 窗口到期语义（见 30 文档 §4.3）：
+    #   hard-stop  = 到点终止进行中的 operation，状态 TimedOut（生产默认）
+    #   grace       = 到点允许完成，但标记 window_overrun
+    #   ignore      = 只管开始时间（不推荐）
+    overrunPolicy: hard-stop
+  - env: prd
+    days: [Mon, Tue, Wed, Thu, Fri]
+    start: "02:00"
+    end: "04:00"
+    tz: Asia/Shanghai
+    overrunPolicy: hard-stop
+
+# ── 四个 deadline（见 30 文档 §4.2）────────────────────────────────────────
+timeouts:
+  gate: 10s        # D1 闸门判定上限
+  waiting: 4h      # D2 等待窗口上限
+  sync: 30m        # D3 部署执行上限
+  verify: 10m      # D4 验证上限
+
+# ── 目标与验证（见 30 文档 §5）────────────────────────────────────────────
+targets:
+  - app: gcp-projectid-apps
+    env: prod
+    argocdProject: proj:platform-prod
+    cluster: gke-prod-clienta
+    namespace: gcp-projectid-apps
+    # ★ 生产目标必须要求 L2 冒烟验证（人工 curl 的声明式版本）
+    verifications:
+      - level: L2
+        type: http
+        url: https://api-prod.clienta.com/healthz
+        expectStatus: 200
+        timeout: 30s
+        retries: 3
+        required: true
+      - level: L3
+        type: business
+        description: "关键下单链路断言"
+        required: false        # 不阻断，只告警
+
+  - app: gcp-projectid-infra
+    env: prod
+    argocdProject: proj:platform-prod
+    cluster: gke-prod-clienta
+    namespace: gcp-projectid-infra
+    verifications:
+      - level: L2
+        type: http
+        url: https://infra-prod.clienta.com/healthz
+        expectStatus: 200
+        timeout: 30s
+        retries: 3
+        required: true
+
+# ── Argo CD 交互（见 30 文档 §9.4）────────────────────────────────────────
+argocd:
+  # ★ 永远显式指定 revision —— 不指定 = 同步到"当前版本"，可能不是审批的那版
+  explicitRevision: true
+  poll:
+    fast: 1s        # 前 30s 快速轮询
+    fastFor: 30s
+    slow: 5s        # 之后退避
+    slowMax: 30s
+  # ★ 生产关闭 Argo CD 自动同步（否则 Deploy Control 挂了 = 无人管生产）
+  requireAutoSyncDisabled: true
+
+# ── 并发（见 30 文档 §10.2）───────────────────────────────────────────────
+concurrency:
+  perApp: 1
+  perCluster: 2
+  workers: 4
+
+# ── 回写（见 30 文档 §6）───────────────────────────────────────────────────
+writeback:
+  # ① CR 平台：**只读**，没有写接口 → 不回写（结果出口 = GitHub + 账本）
+  crPlatform:
+    readOnly: true
+  # ② GitHub = 对外证据（append-only），★ deployment 必开
+  github:
+    deployment: true         # ★ 唯一的外部 append-only 证据；可被 required_deployments 引用
+    # ★ deployment 对象的**唯一创建者**：只能是我们。
+    #   Notifications 侧只写 commit status —— 两边都写会出现同一 revision 两个 deployment、
+    #   状态互相矛盾的证据。
+    deploymentOwner: deploy-control
+    commitStatus: true       # deployed 信号
+    checkRun: true           # verified 信号
+    prComment: true          # 人读的摘要
+    contextPrefix: deploy-control/
+  # ③ 内部账本 = 唯一权威（幂等与对账依据），永远开
+  ledger:
+    enabled: true
+  # 回写失败的处理
+  retry:
+    maxAttempts: 5
+    backoff: exponential
+  # ★ 对账任务（账本 vs GitHub deployment）—— 必需品，不是可选优化
+  reconcile:
+    enabled: true
+    interval: 24h
+    compareWith: github-deployment
+
+# ── 完成通知（Argo CD → Deploy Control）★ 核心 ──────────────────────────
+notifications:
+  # Argo CD Notifications 的 service 名（定义在 argocd-notifications-cm）
+  service: webhook:deploy-control
+  # 我们暴露的接收端点（Argo CD 必须能访问到）
+  endpoint: https://deploy-control.clienta.com/internal/argocd/events
+  # 订阅哪些官方 trigger（成功/失败/运行中/已部署）
+  # ★ 这里只负责"通知我们"；**不要**再给 Notifications 配 service.github 写 deployment
+  #   （deployment 对象的唯一创建者是 Deploy Control，见 writeback.github.deploymentOwner）
+  triggers:
+    - on-sync-succeeded
+    - on-sync-failed
+    - on-sync-running
+    - on-deployed
+  # 订阅粒度：AppProject 级（生产统一）/ Application 级 / AppSet 级
+  subscriptionScope: AppProject
+  # ★ 关联键：通知里没有 deploy_id，只能靠这两个反查账本
+  correlationKeys:
+    - app
+    - revision
+  # ★ 轮询兜底必须开（通知没有重试保证）
+  pollFallback:
+    enabled: true

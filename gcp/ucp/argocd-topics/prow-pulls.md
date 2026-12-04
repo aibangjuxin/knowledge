@@ -19,7 +19,8 @@
 | 章节 | 内容 |
 |---|---|
 | [§0](#0-这次到底看了什么) | 这次到底看了什么（数据来源与限制） |
-| [§1](#1-prow-的-pr-管理全景) | Prow 的 PR 管理全景 |
+| [§1](#1-prow-的-pr-管理全景) | Prow 的 PR 管理全景（★ §1.5 专题：**Prow 是不是无状态服务？** 状态盘点） |
+
 | [§2](#2--值得学习的-13-个设计) | ★ **值得学习的 13 个设计**（逐条：现象 → 证据 → 为什么 → 怎么抄） |
 | [§3](#3-值得警惕--不要盲目抄的地方) | 值得警惕 / 不要盲目抄的地方 |
 | [§4](#4-映射到我们的-cr-check行动清单) | 映射到我们的 cr-check（行动清单） |
@@ -41,6 +42,8 @@
 | **PR #1065 / #1058** | 已合并 PR 的 `tide` status，对比"未合并"时的样子 |
 | **commit status** | 上述 PR head SHA 上的**全部** status（`tide` / `pull-prow-*` / `EasyCLA` / `deploy/netlify`）|
 | **Prow 源码** | `pkg/labels/labels.go`、`pkg/plugins/lgtm/lgtm.go`、`pkg/plugins/approve/approve.go`、`pkg/plugins/hold/hold.go`、`pkg/tide/status.go`、`pkg/config/tide.go` |
+| **Prow 源码（第二次扩读，§1.5 用）** | 本地 shallow clone（`git clone --depth 1 --filter=blob:none --sparse`）后通读：`cmd/{hook,tide,deck,crier,status-reconciler,peribolos}/`、`pkg/{hook,tide,github,cache,config,ghcache,git,plugins,apis/prowjobs}/`、`site/content/en/docs/{overview,components}/` |
+| **Prow 官方文档** | `site/content/en/docs/components/_index.md`（**"hook is a stateless server"** —— 官方原话）、`overview/architecture.md`、`components/core/tide/_index.md` |
 
 ### 0.2 一个必须先说清楚的事实：Prow 用的是 **commit status**，不是 **check run**
 
@@ -189,6 +192,143 @@ triage/*              triage/accepted
 **"能否合并"不是一个布尔量，而是多个独立约束的合取。**
 Prow 把每个约束拆成一个独立的 label，
 于是"为什么不能合"天然就是**可列举、可展示、可组合**的。
+
+### 1.5 ★ 专题：Prow 是不是"无状态服务"？—— 一份状态盘点
+
+> **先给结论**：
+> **"PR 门禁判定"这一层，你的直觉是对的 —— 判定逻辑本身是无状态的纯函数，状态外置在 GitHub 上。**
+> **但"Prow 整体"不是无状态系统** —— 它同时存在几种性质完全不同的"状态"，
+> 其中一种（CI 作业）是货真价实的数据库（Kubernetes CRD）。
+
+#### (a) 先把"状态"这个词拆开
+
+Prow 里同时存在 6 类东西，都被口语性地叫"状态"，但性质完全不同：
+
+| # | 名称 | 具体是什么 | 存在哪 | 进程重启后 | 丢了会怎样 | 算"数据存储"吗 |
+|---|---|---|---|---|---|---|
+| S1 | **门禁状态** | `approved` / `lgtm` / `do-not-merge/*` / `tide` context / bot 评论里的 META | **GitHub**（label + commit status + comment） | **还在** | 需要重算 | ★ 是 —— 但**数据库是 GitHub** |
+| S2 | **作业状态** | CI 作业：`pending → triggered → running → success/failure` | **Kubernetes CRD `ProwJob`**（etcd） | 还在 | 作业丢失 / 重复 | ★★ 是 —— **这才是 Prow 真正的数据库** |
+| S3 | **产物** | 日志、metadata、测试报告 | **GCS / S3**（`gs://`） | 还在 | 产物丢失 | 是（对象存储） |
+| S4 | **配置** | `config.yaml` / `plugins.yaml` / `OWNERS` | 文件（ConfigMap 挂载，或由 `updateconfig` 插件从 Git 仓库同步）+ Git 仓库 | 读盘或重新拉 | 策略不一致 | 配置即代码，不是"运行时状态" |
+| S5 | **缓存** | in-repo config LRU、GitHub API 响应缓存（`ghcache`）、git clone 缓存、App token 缓存、`mergeChecker.cache`、`changedFiles` | 进程内存 / 本地磁盘 | **没了** | **自动重建** | ❌ **不是存储** |
+| S6 | **运行痕迹** | tide 动作历史（TRIGGER/MERGE 流水）、增量查询游标 `storedState`、tot 计数器 | GCS / S3 / 本地文件（`--history-uri` / `--status-path`） | 还在 | 审计丢失 / 重复扫描 | 是，但**不是 PR 状态** |
+
+**★ 关键分界线：S5 丢了能自动重建 → 是缓存；S1/S2/S3/S6 丢了要么得重算、要么丢审计 → 是存储。**
+
+#### (b) 证据：为什么说"判定层无状态"
+
+**1）官方文档直接这么写**（`site/content/en/docs/components/_index.md`）：
+
+> `hook` ... **is a stateless server** that listens for GitHub webhooks and dispatches them to the appropriate plugins.
+
+**2）hook 的进程里没有任何"上次判到哪了"这种字段**（`pkg/hook/server.go`）：
+
+```go
+type Server struct {
+    ClientAgent    *plugins.ClientAgent
+    ConfigAgent    *config.Agent
+    Plugins        *plugins.Agent
+    GitHubClient   *github.Client
+    TokenGenerator func() []byte
+    wg             sync.WaitGroup     // ← 只有 WaitGroup，没有任何 map
+}
+```
+
+收到 webhook → 查 GitHub 现状 → 算 → 写回 GitHub。**没有增量账本。**
+
+**3）tide 每轮 sync 全部重算**（`pkg/tide/tide.go`）：
+
+```go
+type syncController struct {
+    ...
+    m     sync.Mutex
+    pools []Pool                    // ← 内存里的合并池，每轮 sync 重建
+    changedFiles *changedFilesAgent // ← 缓存，每轮过期
+    History *history.History        // ← 唯一的持久化：审计流水
+}
+```
+
+`GitHubProvider.Query()` 用 GraphQL 重新搜 PR → `dividePool()` 重新分池 →
+`requirementDiff()` / `poolStatus()` 重新算"缺什么"。
+
+**4）判定函数是纯函数**（`pkg/tide/status.go`）：
+
+```go
+func requirementDiff(pr *PullRequest, q *config.TideQuery, cc contextChecker, ...) (string, int)
+func poolStatus(pr *PullRequest, ...) string
+```
+
+输入 = PR 当前状态（label / status context / review）+ 配置；输出 = 一句话说明。
+**同一个输入永远得到同一个输出** —— 这就是无状态。
+阻塞项也一样是"每次现查"：`pkg/tide/blockers/blockers.go` 的 `FindAll()`
+用 GraphQL search 现场查带 `do-not-merge/tide` 的 issue。
+
+**5）唯一被持久化的"状态"是一个游标，不是 PR 状态**（`pkg/tide/status.go`）：
+
+```go
+type storedState struct {
+    LatestPR     metav1.Time // GitHub search 的时间水位
+    PreviousQuery string     // 上次的查询串
+}
+```
+
+落到 `--status-path`（GCS/S3/本地文件），用途是**省 GitHub API 配额**：
+增量查询时只搜"上次之后更新的 PR"。
+**注意它存的不是"PR 现在什么状态"，而是"我上次搜到哪了"。**
+
+**6）真正有生命周期的东西放 k8s，不放 GitHub**：
+
+`ProwJob` 是 CRD（`config/prow/cluster/prowjob-crd/prowjob_customresourcedefinition.yaml`），
+有 `pending / triggered / running / success / failure` 状态机。
+**为什么不能放 GitHub？** 因为 label / status 表达不了"排队中"和"正在跑"——
+而门禁恰恰需要区分"没跑"（成本门）和"跑失败"（安全门），见 §2.6。
+→ **Prow 之所以自称 "Kubernetes based CI/CD system"，就是因为它必须有这一层存储。**
+
+#### (c) 那你的模型对不对？
+
+| 你的说法 | 判定 | 说明 |
+|---|---|---|
+| "它应该是用 Go 写的" | ✅ | module `sigs.k8s.io/prow`，`go.mod` 里 `go 1.26.9`；每个组件一个 `cmd/<name>/main.go` |
+| "它有没有数据存储的概念" | ⚠️ **有，而且分好几种** | GitHub（label/status/comment 当数据库）、Kubernetes（ProwJob CR）、GCS/S3（产物 + 审计） |
+| "我只是根据状态判断来获取对应的值" | ✅ **这就是 Prow 判定层的全部逻辑** | `requirementDiff` / `poolStatus` / `blockers.FindAll` 都是纯函数或纯查询 |
+| "所以它应该是无状态服务" | ✅ 对 hook / tide **判定层**；❌ 对 Prow **整体** | CI 作业编排、审计历史都是有状态的 |
+
+**★ 精确表述应该是**：
+
+> **Prow 的门禁判定是"无状态服务"：状态外置到 GitHub，判定是纯函数，重启后靠重扫恢复。**
+> **Prow 的作业编排是"有状态服务"：状态在 Kubernetes CRD 里。**
+> **Prow 的整体是"混合体"，而且它把每一层的存储都换成了"现算 + 外置"的姿势。**
+
+#### (d) 无状态不是免费的 —— 三个必须付的代价
+
+1. **必须能重算**：状态不存内存，就必须随时能从权威源重新推出来。
+   Prow 的做法是 **sync loop（对账式循环）**，不是"事件日志 + 增量记账"：
+   tide 每 `--sync-period` 全量扫一遍 PR 池，重算、重写 status。
+   → **对账模型 > 事件模型**：丢了事件，下次对账自动补上。
+
+2. **写入必须幂等**：同一状态重算 N 次，结果必须一样。
+   → 这正是 Prow 用 label（天然幂等、可覆盖）而不是"追加事件流"的原因。
+   （用数据库事件流就要额外处理重复消费 / 去重键。）
+
+3. **输入必须带版本**：重算时要知道"我基于哪个版本算的"。
+   Prow 的答案：label + status context 天然绑 SHA；tree hash 绑内容（§2.3）；
+   配置变更通过 `config agent` 热加载（§2.12）。
+
+#### (e) 怎么抄到我们的 CR Check
+
+| # | 做法 | 对应 Prow |
+|---|---|---|
+| 1 | **判定层写成纯函数**：`Evaluate(ctx, prSnapshot, crSnapshot, policy) Verdict`，不碰任何进程内状态 | `requirementDiff` / `poolStatus` |
+| 2 | **结论落盘到 GitHub**（check run + label），不落内存 | label / tide context |
+| 3 | **需要"排队 / 生命周期"就上 CRD**，别用内存 map | `ProwJob` CRD |
+| 4 | **缓存与状态分离**：缓存丢了能重建，状态丢了要重算 | `pkg/cache` LRU vs label |
+| 5 | **重启后能"全量对账"**：定时扫全量 open PR 重算，而不是只靠 webhook 增量 | tide sync loop / `status-reconciler` |
+| 6 | **缓存里写进"我基于哪个版本算的"**（policy_version / tree_sha） | §2.3 + §2.11 |
+
+> ⚠️ **最容易抄错的一条**：
+> 把"重算"做成"增量更新"—— webhook 来了就改一下内存里的 map。
+> 那样重启就丢状态，而且**没人知道丢了什么**。
+> **正确姿势：内存里什么都别信，随时能重算；重算成本靠缓存扛。**
 
 ---
 
@@ -974,6 +1114,8 @@ CR Check 的失败评论（§2.9 的模板）必须包含一条：
 | 4 | **check output 写成"分类 → 证据 → 下一步 → 依据版本"** | §2.9 | `internal/rules/` 的输出构造 |
 | 5 | **多个判定维度聚合成一个 check**，别做成多个 required check | §2.1 | `internal/check/writer.go` |
 | 6 | **输出里嵌 `<!-- META={...} -->`**（policy_version / tree_sha / 各维度结果 / 判定时间） | §2.11 | `internal/check/writer.go` |
+| 7 | **判定层保持纯函数**（`Evaluate(prSnapshot, crSnapshot, policy) Verdict`），进程内不存判定状态；结论只落 GitHub | §1.5 | `internal/rules/`、`internal/check/writer.go` |
+| 8 | **能被全量重算**：定时扫全量 open PR 对账重算，而不是只靠 webhook 增量 | §1.5(d) | 新增 `internal/reconcile/` |
 
 ### P2 —— 需要设计
 
@@ -1027,6 +1169,17 @@ prow-pulls.md（本文）            ← 可解释性 / 状态外置 / 人机双
 | `pkg/config/tide.go` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/config/tide.go | required / missing labels 互斥校验 |
 | PR #799 body | https://github.com/kubernetes-sigs/prow/pull/799 | 排他标签前缀 |
 | `OWNERS` | https://github.com/kubernetes-sigs/prow/blob/main/OWNERS | approvers / emeritus_approvers |
+| `site/content/en/docs/components/_index.md` | https://github.com/kubernetes-sigs/prow/blob/main/site/content/en/docs/components/_index.md | ★ **官方原话：`hook` ... `is a stateless server`** |
+| `pkg/hook/server.go` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/hook/server.go | hook 的 `Server` 结构体里**没有任何状态 map**（只有 `sync.WaitGroup`） |
+| `pkg/tide/tide.go` `syncController` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/tide/tide.go | 合并池 `pools []Pool` 是内存态，**每轮 sync 重建** |
+| `pkg/tide/status.go` `requirementDiff` / `poolStatus` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/tide/status.go | 判定是**纯函数**：输入 PR 现状 + 配置 → 输出"缺什么" |
+| `pkg/tide/status.go` `storedState` | 同上 | ★ 唯一被持久化的"状态"是**查询游标**（`LatestPR` / `PreviousQuery`），不是 PR 状态 |
+| `pkg/tide/blockers/blockers.go` `FindAll` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/tide/blockers/blockers.go | 阻塞项每次现查（GraphQL search），不缓存判定结果 |
+| `pkg/tide/history/history.go` + `--history-uri` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/tide/history/history.go | tide 动作历史是 append-only **审计流水**，落 GCS/S3/本地文件 |
+| `pkg/cache/cache.go` + `pkg/config/cache.go` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/cache/cache.go | LRU + 请求合并（防 cache stampede）—— **是缓存不是存储** |
+| `pkg/ghcache/` + `pkg/git/v2/client_factory.go` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/ghcache/ghcache.go | GitHub API 响应缓存 / git clone 缓存（`--cache-dir-base`），**丢了自动重建** |
+| `config/prow/cluster/prowjob-crd/prowjob_customresourcedefinition.yaml` | https://github.com/kubernetes-sigs/prow/blob/main/config/prow/cluster/prowjob-crd/prowjob_customresourcedefinition.yaml | ★★ `ProwJob` 是 **CRD** —— Prow 真正的"数据库" |
+| `pkg/apis/prowjobs/v1/types.go` | https://github.com/kubernetes-sigs/prow/blob/main/pkg/apis/prowjobs/v1/types.go | ProwJob 状态机 pending/triggered/running/success/failure |
 
 ---
 
@@ -1071,6 +1224,34 @@ gh api repos/kubernetes-sigs/prow/contents/pkg/tide/status.go --jq .content | ba
 
 # ⑨ ⚠️ 会 404：需要对该仓库的 admin 权限
 gh api repos/kubernetes-sigs/prow/branches/main/protection
+
+# ⑩ ★ 官方文档原话："hook is a stateless server"
+gh api repos/kubernetes-sigs/prow/contents/site/content/en/docs/components/_index.md --jq .content | base64 -d \
+  | grep -n 'stateless'
+
+# ⑪ hook 的 Server 结构体里没有任何状态 map
+gh api repos/kubernetes-sigs/prow/contents/pkg/hook/server.go --jq .content | base64 -d \
+  | sed -n '41,56p'
+
+# ⑫ tide 每轮 sync 重建合并池；唯一的持久化是审计流水
+gh api repos/kubernetes-sigs/prow/contents/pkg/tide/tide.go --jq .content | base64 -d \
+  | sed -n '80,100p'
+
+# ⑬ tide 判定是纯函数（输入 PR 现状 + 配置 → 输出缺什么）
+gh api repos/kubernetes-sigs/prow/contents/pkg/tide/status.go --jq .content | base64 -d \
+  | sed -n '130,140p;373,386p'
+
+# ⑭ ★ 唯一被持久化的"状态"是查询游标，不是 PR 状态
+gh api repos/kubernetes-sigs/prow/contents/pkg/tide/status.go --jq .content | base64 -d \
+  | sed -n '59,70p'
+
+# ⑮ tide 的两个持久化开关：--history-uri / --status-path（支持 gs:// s3:// 本地路径）
+gh api repos/kubernetes-sigs/prow/contents/cmd/tide/main.go --jq .content | base64 -d \
+  | sed -n '68,82p;120,124p'
+
+# ⑯ ★ ProwJob 是 CRD —— Prow 真正的"数据库"
+gh api repos/kubernetes-sigs/prow/contents/config/prow/cluster/prowjob-crd/prowjob_customresourcedefinition.yaml --jq .content | base64 -d \
+  | head -30
 ```
 
 ---
@@ -1091,6 +1272,12 @@ gh api repos/kubernetes-sigs/prow/branches/main/protection
 3. **★ 结论必须绑定代码内容（tree hash），否则会拿着旧结论放行新代码。**
    Prow 用 bot 评论里的 tree hash 做到了纯 rebase 不误伤、内容真变才作废。
    —— 这是我们从"能跑"到"可信"必须补的一环。
+
+4. **★ 无状态是有前提的：状态外置 ≠ 不存在存储，而且必须"随时能重算"。**
+   Prow 的门禁判定是纯函数 + GitHub 外置（官方原话："hook is a stateless server"）；
+   但作业状态在 `ProwJob` CRD、审计历史在 GCS —— **它是有存储的，只是存储不在门禁判定这一层**。
+   —— 我们的 `recheck.Registry`（进程内内存）恰好是"以为无状态、其实有状态"的最坏情况：
+   内存里的东西既不能重算，又会随 Pod 重启静默消失（见 §1.5）。
 
 ---
 

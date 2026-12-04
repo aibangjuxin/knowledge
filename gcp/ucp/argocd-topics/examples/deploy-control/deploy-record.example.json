@@ -1,0 +1,135 @@
+{
+  "_comment": "一次部署记录的样例（Deploy Store 里的文档）。字段对应 30 文档 §3 状态机与 §6 回写契约。",
+  "deploy_id": "sha256:cr123456|gcp-projectid-apps|9f2a1c4|0",
+  "seq": 7,
+  "version": 7,
+  "state": "Succeeded",
+  "failed_phase": null,
+  "reason": "CR123456 在 2026-03-01 02:13 (Asia/Shanghai) 位于维护窗口 02:00-04:00 内；CR 有效期 01:30-03:30 内；revision 与 CR 关联版本一致",
+
+  "cr_number": "CR123456",
+  "repo": "google-cloud-project/gcp-projectid-infra",
+  "base_ref": "release/prod",
+  "head_sha": "9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+  "revision": "9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+  "attempt": 0,
+
+  "target": {
+    "app": "gcp-projectid-apps",
+    "env": "prod",
+    "argocd_project": "proj:platform-prod",
+    "cluster": "gke-prod-clienta",
+    "namespace": "gcp-projectid-apps"
+  },
+
+  "gate": {
+    "decided_at": "2026-03-01T02:13:07+08:00",
+    "cr_status": "implement",
+    "cr_valid_from": "2026-03-01T01:30:00+08:00",
+    "cr_valid_to": "2026-03-01T03:30:00+08:00",
+    "window": { "env": "prod", "start": "02:00", "end": "04:00", "tz": "Asia/Shanghai" },
+    "checked_at": "2026-03-01T02:13:07+08:00",
+    "checks": {
+      "cr_exists": true,
+      "cr_executable": true,
+      "approvals_ok": true,
+      "in_fixed_window": true,
+      "in_cr_validity": true,
+      "revision_matches_cr": true,
+      "target_allowed": true
+    },
+    "policy_version": "sha256:8c1f0a2b"
+  },
+
+  "argocd": {
+    "operation_id": "3f9c2b1a-77aa-4d3e-9a10-2b8c4d5e6f70",
+    "phase": "Succeeded",
+    "sync_result_revision": "9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+    "started_at": "2026-03-01T02:13:20+08:00",
+    "finished_at": "2026-03-01T02:17:44+08:00",
+    "elapsed_seconds": 264,
+    "health_status": "Healthy",
+    "sync_status": "Synced"
+  },
+
+  "deployed": true,
+  "verified": true,
+  "verifications": [
+    {
+      "level": "L2",
+      "type": "http",
+      "url": "https://api-prod.clienta.com/healthz",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "attempts": 1,
+      "elapsed_seconds": 2
+    }
+  ],
+
+  "window_overrun": false,
+  "started_at": "2026-03-01T02:13:07+08:00",
+  "finished_at": "2026-03-01T02:17:46+08:00",
+  "elapsed_seconds": 279,
+
+  "_writeback": {
+    "_comment": "回写契约（30 文档 §6.6）：CR 平台无写接口 → 出口 = GitHub + 自有账本；全量快照 + seq，幂等键 = (deploy_id, seq)",
+    "cr_platform": {
+      "_comment": "★ 没有写接口 —— 只读。不回写",
+      "readOnly": true
+    },
+    "ledger": {
+      "_comment": "唯一权威：Deploy Store 里的这份记录",
+      "doc": "deployments/sha256:cr123456|gcp-projectid-apps|9f2a1c4|0",
+      "seq": 7,
+      "version": 7
+    },
+    "github": {
+      "deployment": {
+        "_comment": "★ 外部 append-only 证据；同一个 deployment 只由 Deploy Control 创建",
+        "environment": "production",
+        "ref": "9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+        "state": "success",
+        "description": "CR123456 → Succeeded（deployed=true, verified=true）",
+        "logURL": "https://deploy-control.clienta.com/deployments/sha256:cr123456|gcp-projectid-apps|9f2a1c4|0"
+      },
+      "commit_status": { "context": "deploy-control/result", "state": "success", "description": "deployed=true verified=true (Succeeded)" },
+      "check_run": { "name": "deploy-control/verify", "conclusion": "success", "summary": "L2 http https://api-prod.clienta.com/healthz → 200" },
+      "pr_comment": { "marker": "<!-- deploy-control -->", "body": "CR123456 → Succeeded（deployed=true, verified=true, 279s）" }
+    }
+  },
+
+  "_notification": {
+    "_comment": "收到的 Argo CD 完成通知（Notifications service.webhook）+ 关联键解析",
+    "received_at": "2026-03-01T02:17:45+08:00",
+    "source": "argocd-notifications",
+    "idempotency_key": "gcp-projectid-apps|9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a|Succeeded",
+    "payload": {
+      "app": "gcp-projectid-apps",
+      "revision": "9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+      "phase": "Succeeded",
+      "sync": "Synced",
+      "health": "Healthy",
+      "startedAt": "2026-03-01T02:13:20+08:00",
+      "finishedAt": "2026-03-01T02:17:44+08:00"
+    },
+    "correlation": {
+      "_comment": "★ 通知里没有 deploy_id → 用 (app, revision) 反查账本",
+      "key": "gcp-projectid-apps|9f2a1c4e5b6d7f8a9b0c1d2e3f4a5b6c7d8e9f0a",
+      "resolved_deploy_id": "sha256:cr123456|gcp-projectid-apps|9f2a1c4|0",
+      "result": "matched"
+    }
+  },
+
+  "_audit": {
+    "_comment": "审计事件（append-only）；每次状态转移一条",
+    "events": [
+      { "seq": 1, "ts": "2026-03-01T02:13:05+08:00", "from": null, "to": "Pending", "source": "webhook", "kind": "deploy_detected" },
+      { "seq": 2, "ts": "2026-03-01T02:13:06+08:00", "from": "Pending", "to": "Gated", "source": "webhook", "kind": "gate_start" },
+      { "seq": 3, "ts": "2026-03-01T02:13:07+08:00", "from": "Gated", "to": "Dispatched", "source": "webhook", "kind": "gate_passed", "reason": "窗口内 + CR 可执行 + revision 一致" },
+      { "seq": 4, "ts": "2026-03-01T02:13:20+08:00", "from": "Dispatched", "to": "Syncing", "source": "webhook", "kind": "sync_started" },
+      { "seq": 5, "ts": "2026-03-01T02:17:44+08:00", "from": "Syncing", "to": "Verifying", "source": "poll", "kind": "sync_succeeded" },
+      { "seq": 6, "ts": "2026-03-01T02:17:46+08:00", "from": "Verifying", "to": "Succeeded", "source": "poll", "kind": "verify_passed" }
+    ]
+  }
+}
