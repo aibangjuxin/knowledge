@@ -727,3 +727,4 @@ manifest 里 **不需要** `kms_key` 字段（前提 P1）。它只需要表达�
 - 部署与排障：[docs/04-operations.md](04-operations.md)
 - 方案对比与 IAM：[docs/05-alternatives.md](05-alternatives.md)
 - default server 与兜底行为：[docs/07-default-server-and-fallback.md](07-default-server-and-fallback.md)
+- 独立 Bucket `cert/` 增量解密脚本：[docs/08-bucket-cert-decrypt-script.md](08-bucket-cert-decrypt-script.md)

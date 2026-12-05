@@ -94,6 +94,7 @@ flowchart LR
 | [docs/05-alternatives.md](docs/05-alternatives.md) | 6 种候选方案对比与选型依据 + IAM/KMS 权限清单 |
 | [docs/06-decryption-and-hotload.md](docs/06-decryption-and-hotload.md) | **核心探索**：解密与热加载的 Q1~Q4 拆解、两层解密、修复回路 |
 | [docs/07-default-server-and-fallback.md](docs/07-default-server-and-fallback.md) | **核心探索**：default server 与兜底行为 —— 请求最终落到谁身上 |
+| [docs/08-bucket-cert-decrypt-script.md](docs/08-bucket-cert-decrypt-script.md) | 独立脚本：增量解密 `gs://<bucket>/cert/` 下的证书，不负责 nginx 校验与 reload |
 
 ---
 
@@ -129,9 +130,11 @@ flowchart LR
 | `scripts/install.sh` | 把 agent / 配置 / systemd unit 安装到 GCE image |
 | `scripts/nginx-dynamic-agent.service` | systemd unit（长驻 reconciler） |
 | `scripts/crontab.example` | 无 systemd 时的 cron 变体 |
+| `scripts/decrypt-bucket-certs.sh` | 独立增量解密 `gs://<bucket>/cert/`，不执行 nginx 校验或 reload |
 | `bucket/upload-release.sh` | 发布侧：打包 → 加密 → 上传 → 生成 manifest |
 | `bucket/release-manifest.example.json` | manifest 样例 |
 | `tests/local_e2e.sh` | 本地端到端演练（假 Bucket + 假 KMS + stub nginx） |
+| `tests/decrypt-bucket-certs_test.sh` | 独立解密脚本回归：幂等、轮换、dry-run、坏配对 |
 
 ---
 
