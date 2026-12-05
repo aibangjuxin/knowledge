@@ -1,0 +1,16 @@
+# Optional python dependencies.
+#
+# The agent works WITHOUT any of these when it uses the command line
+# back-ends (the default):
+#
+#   --bucket-backend gcs-cli   -> gcloud storage / gsutil
+#   --kms-backend     gcloud   -> gcloud kms decrypt
+#
+# Install them only when you want the library back-ends, which avoid
+# spawning a process per object (faster for large fleets).
+#
+#   pip3 install -r requirements.txt
+#   nginx-dynamic-agent --bucket-backend gcs-lib --kms-backend kmsapi ...
+
+google-cloud-storage>=2.14.0
+google-cloud-kms>=2.21.0

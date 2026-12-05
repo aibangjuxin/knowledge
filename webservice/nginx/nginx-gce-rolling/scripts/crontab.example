@@ -1,0 +1,20 @@
+# ============================================================
+# Cron based variant -- use this when the image has no systemd.
+#
+# Install with:
+#   crontab -u root /opt/nginx-dynamic/crontab.example
+#
+# The agent is idempotent: a cycle that finds no change does nothing
+# (no KMS call, no reload).
+# ============================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+NGX_BUCKET=gs://clienta-env-region-nginx
+
+# every 5 minutes
+*/5 * * * * root /usr/bin/python3 /opt/nginx-dynamic/agent/nginx_dynamic_agent.py --bucket=${NGX_BUCKET} --interval=300 --state-dir=/var/lib/nginx-dynamic --log-file=/var/log/nginx-dynamic-agent.log >> /var/log/nginx-dynamic-agent.cron.log 2>&1
+
+# NOTE: do NOT use "*/5 * * * * ... nginx -s reload" -- that reloads every
+# 5 minutes even when nothing changed, which causes needless connection
+# churn.  The agent only reloads when the release actually changed.

@@ -1,0 +1,36 @@
+[Unit]
+Description=nginx dynamic configuration and certificate agent
+Documentation=file:///opt/nginx-dynamic/README
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+
+# The agent needs to write the release store and flip the symlinks that
+# /etc/nginx/conf.d/teams, /etc/pki/tls/certs and /etc/pki/tls/private
+# point at, hence root.
+ExecStart=/usr/bin/python3 /opt/nginx-dynamic/agent/nginx_dynamic_agent.py \
+    --bucket=gs://clienta-env-region-nginx \
+    --interval=300 \
+    --state-dir=/var/lib/nginx-dynamic \
+    --log-file=/var/log/nginx-dynamic-agent.log
+
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# --- hardening -------------------------------------------------------------
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/nginx-dynamic /var/log
+# The agent shells out to gcloud; keep PATH but drop the rest.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

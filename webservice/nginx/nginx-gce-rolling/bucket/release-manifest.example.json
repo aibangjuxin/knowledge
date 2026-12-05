@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "release_id": "R20260612T100000Z-a1b2c3",
+  "created_at": "2026-06-12T10:00:00Z",
+  "notes": "One release = one atomic switch of configuration + certificates. See docs/02-decoupling-design.md",
+  "teams": {
+    "team1": {
+      "config_object": "conf/team1.fqdn.com.conf",
+      "config_file": "team1.fqdn.com.conf",
+      "config_sha256": "sha256 of the plain configuration file (hex)",
+      "server_names": [
+        "*.team1.fqdn.com"
+      ],
+      "certificate": {
+        "name": "team1-wildcard",
+        "cert_object": "certs/team1-wildcard.cer.en",
+        "key_object": "certs/team1-wildcard.key.en",
+        "cert_file": "team1-wildcard.cer",
+        "key_file": "team1-wildcard.key",
+        "cert_sha256": "sha256 of the PLAINTEXT certificate (hex)",
+        "key_sha256": "sha256 of the PLAINTEXT private key (hex)",
+        "kms_key": "projects/my-project/locations/global/keyRings/nginx-team1/cryptoKeys/team1-cert"
+      }
+    },
+    "team2": {
+      "config_object": "conf/team2.fqdn.com.conf",
+      "config_file": "team2.fqdn.com.conf",
+      "server_names": [
+        "*.team2.fqdn.com"
+      ],
+      "certificate": {
+        "name": "team2-wildcard",
+        "cert_object": "certs/team2-wildcard.cer.en",
+        "key_object": "certs/team2-wildcard.key.en",
+        "cert_file": "team2-wildcard.cer",
+        "key_file": "team2-wildcard.key",
+        "kms_key": "projects/my-project/locations/global/keyRings/nginx-team2/cryptoKeys/team2-cert"
+      }
+    }
+  }
+}
