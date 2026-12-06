@@ -34,6 +34,9 @@ nginx/
 - `nginx-l4-user-case.md`: 出口代理 User Case 落地方案: 集群内Pod经Nginx统一出网、三种模式选型、GKE部署与验证回滚
 - `nginx-mtls.md`: mTLS双向认证
 - `nginx-safe.md`: 安全配置
+- `nginx-cors-deep-dive.md`: CORS 深度解析 —— UI/API 跨域触发矩阵、12 个场景、Nginx 授信模板、Debug 手册、服务间调用授信
+- `cors-unified-guide.md`: **CORS 统一实战手册（推荐入口）** —— 场景总表（S1~S10）、定位流程、Nginx 白名单配置、落地清单、验证脚本、上线检查清单
+- `cors-chain-locate.md`: 链式调用（A 调 B 调 C）的 CORS 问题**定位**手册 —— 形态判定、Hop Ladder 逐跳探针、关联 ID 跨跳追踪、归因决策树
 - `ssl_client_certificate_chain.md`: SSL客户端证书链
 - `nginx-499-502.md`, `nginx-502.md`: HTTP错误码处理
 - `nginx-error.md`: Nginx错误处理
@@ -57,6 +60,7 @@ nginx/
 - 集群统一出网: 查看 `docs/` 目录中的 `nginx-l4-user-case.md` 与 `gke-egress-proxy/` 目录
 - 错误处理: 查看 `docs/` 目录中的 `nginx-502.md`, `nginx-499-502.md`, `nginx-error.md`
 - 安全配置: 查看 `docs/` 目录中的 `nginx-mtls.md`, `nginx-safe.md`
+- 跨域/CORS: **先看 `docs/cors-unified-guide.md`**（统一手册）；深入看 `docs/nginx-cors-deep-dive.md`（原理与模板）、`docs/cors-chain-locate.md`（链式定位）；配套 `docs/nginx-cors-snippet.conf`（配置模板）、`docs/cors-preflight-check.sh`（预检自检）、`docs/cors-chain-probe.sh`（逐跳探针）
 - 日志管理: 查看 `docs/` 目录中的 `nginx-log.md` 及 `nginx-logs/` 目录
 - 配置文件: 查看 `config/` 目录
 - 工具资源: 查看 `tools/` 目录
