@@ -1,6 +1,8 @@
 # 跨域 CORS 链路定位与配置指南（A UI → B / C）
 
 > **📌 本文已合并进统一手册**: [cors-unified-guide.md](cors-unified-guide.md)（CORS 场景 → 定位 → Nginx 白名单配置 的单一入口）。本文保留作为该专题的细节参考。
+>
+> **📊 交互图解**（Archify 生成，浏览器直接打开）: [CORS 链路与各层职责](../diagrams/a-b-c-cors-chain.html) · [跨域故障排查流程](../diagrams/a-b-c-cors-triage.html)
 
 
 ## 1. 问题分析：先纠正一个关键点

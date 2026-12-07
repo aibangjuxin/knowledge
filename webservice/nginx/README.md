@@ -8,6 +8,7 @@
 nginx/
 ├── buffer/                           # 缓冲区配置相关
 ├── config/                           # 配置文件
+├── diagrams/                         # 交互式 HTML 图解（Archify 生成，浏览器直接打开）
 ├── docs/                             # Markdown文档
 ├── gce-nginx-l4-enhance/             # GCE Nginx L4增强相关
 ├── gke-egress-proxy/                 # GKE 出口代理可部署清单（ClusterIP + NetworkPolicy）
@@ -44,6 +45,10 @@ nginx/
 
 ### config/ - 配置文件
 - YAML配置文件
+
+### diagrams/ - 交互图解（HTML）
+- `a-b-c-cors-chain.html`: 跨域 CORS 链路与各层职责（A UI → B / C）
+- `a-b-c-cors-triage.html`: CORS 跨域故障排查流程（现象 → 判定 → 归因 → 修复）
 
 ### gke-egress-proxy/ - GKE 出口代理清单
 - `00-namespace.yaml` ~ `50-pdb-hpa.yaml`: 按序 apply 的命名空间/配置/工作负载/中间服务/Service/网络策略/弹性
