@@ -166,6 +166,8 @@ Docker 版本、GitHub Pages 可视化页，以及一次 **IPv6 修复的 before
   再讲怎么把 MIG 的出口 IP 固定成静态 IP；
 - `nhf-egress-ip.md`：给 on-prem 邮件服务器授权白名单该填什么；
 - `smtp-egress-nhf-squid-analysis.md`：**NHF 三层路由 + Squid 的可行性**（关卡 A/B/C）；
+- `gce-dual-nic-nat-gateway-requirements.md`：6 台双网卡 GCE VM 组成 NAT Gateway
+  节点池的**需求基线**（NIC0 静态内网 IP = 固定 SNAT 出口，NIC1 动态 IP 收流量）；
 - `docs/`：tcpdump + BPF 过滤、IPv6 测试、OAuth2 原生应用（RFC 8252）+ 代理配置、
   `socat`、Domain Explorer、`curl-503.md`。
 

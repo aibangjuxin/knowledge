@@ -36,6 +36,7 @@ network/
 - `nhf-egress-ip.md`: NHF 出网源 IP 定位 —— 给 on-prem 邮件服务器(`128.171.x.x`)授权白名单该填什么;结论:出局 IP = NHF 实例 Shared VPC 主网卡地址(`10.72.x.x`,子网 `10.72.0.0/18`),须按网段授权并确认回程路由
 - `nhf-static-egress-ip.md`: NHF 出口 IP 固定化 —— 能否把 MIG 的随机 IP 与 ILB VIP 固定下来;结论:ILB VIP 本就固定且与白名单无关(需另做静态预留加固),真正要固定的是 SNAT 后的 `10.72.x.x`;推荐「预留 N 个静态 IP + per-instance config 绑定」,**不需要改路由/防火墙/脚本**,白名单可精确到单个 IP 清单
 - `smtp-egress-nhf-squid-analysis.md`: GKE 公网出网发邮件的可行性分析（NHF 三层路由 + Squid 代理边界）；结论：邮件服务器 IP 不在 `128.0.0.0/2` 内，Squid 是 HTTP 代理无法承载 SMTP
+- `gce-dual-nic-nat-gateway-requirements.md`: GCE 双网卡 NAT Gateway 节点池**需求基线**（6 台 VM，NIC0 = Shared VPC 静态内网 IP 作为固定 SNAT 出口，NIC1 = Internal VPC 动态 IP 收流量）；只写需求与约束，不含实施方案
 
 ### wrk/ - 压力测试
 - WRK压力测试工具相关内容
