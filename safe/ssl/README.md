@@ -14,7 +14,7 @@ ssl/
 
 ## 根目录残留文件
 
-OpenSSL-curl.md, README.md, certificate-truststore.md, compare-san-sni.md, cross-project-fqdn-best-practices.md, current-fqdn-status.md, debug-ssl-chatgpt.md, debug-ssl.md, gcp-glb-ssl-certificate-update.md, gskit.md, merged-scripts.md, openssl.md, verify-baidu.md, verify-domain-ssl-enhance.sh, verify-domain-ssl.sh, verify-fqdn.sh, verify-url-cert.sh, why-san.md
+OpenSSL-curl.md, README.md, certificate-truststore.md, compare-san-sni.md, cross-project-fqdn-best-practices.md, current-fqdn-status.md, debug-ssl-chatgpt.md, debug-ssl.md, gcp-glb-ssl-certificate-update.md, gskit.md, merged-scripts.md, openssl.md, tls10-scan-finding-verification.md, verify-baidu.md, verify-domain-ssl-enhance.sh, verify-domain-ssl.sh, verify-fqdn.sh, verify-url-cert.sh, why-san.md
 
 ## 主要脚本
 
