@@ -1,0 +1,284 @@
+根据你刚刚确认的三个条件，现在可以把整个 Exchange Application Integration 申请设计得比较明确了。
+
+我先给出最终的架构判断：
+
+以 GKE API 作为逻辑应用身份，以 Squid / NAT 的实际出口地址作为 Exchange 网络授权身份。
+
+你的场景不是 GKE Pod 直接访问 Exchange，而是：
+
+- GKE：运行实际的 API Workload。
+- Squid：负责代理 API 的出站请求。
+- NAT：负责将代理出口流量转换为 10.100.0.0/18 地址池中的源 IP。
+- On-premises Exchange：接收来自 NAT 出口的 SMTP 连接，并根据来源 IP 和 Exchange 配置进行授权。
+
+这里需要特别强调：10.100.0.0/18 是你确认的 NAT Source IP Pool，但仍需要确保它确实是 Exchange 最终看到的源地址，而不是仅仅是 NAT 设备内部配置的地址池。
+
+1. 最终网络架构
+
+flowchart TD
+A["External User"] --> B["api.prod.example.com"]
+B --> C["GKE Gateway / Ingress"]
+C --> D["Kubernetes Service"]
+D --> E["API Pods"]
+E --> F["Squid Proxy"]
+F --> G["NAT Gateway"]
+G --> H["SNAT: 10.100.0.0/18"]
+H --> I["Corporate Network"]
+I --> J["On-premises Exchange"]
+J --> K["SMTP Receive Connector"]
+K --> L["Sender Authorization"]
+
+这里有两个完全不同的通信方向：
+
+通信方向 协议 主要身份
+用户 → GKE API HTTPS api.prod.example.com
+GKE API → Exchange SMTP / STARTTLS NAT 出口 IP + SMTP 客户端身份
+
+所以，api.prod.example.com 是 API 的访问入口，不代表它就是 Exchange 实际识别的 SMTP 服务器身份。
+
+2. 最终申请字段填写建议
+
+我建议采用下面这套填写方案。
+
+表单字段 推荐填写内容 说明
+Server Name mail-api.prod.example.com 建议使用稳定的应用逻辑 FQDN
+IP Address 按 Exchange 团队要求填写 如果要求具体 IP，提供 NAT 出口 IP
+IP Range 留空 避免和 Subnet 重复
+IP Subnet 10.100.0.0/18 需确认该地址池是 Exchange 实际看到的源地址范围
+Shared Mailbox Name/s <api-notification@example.com> 应用使用的共享邮箱
+Service Account Name/s api-prod-mail-svc 实际的 Exchange / AD 服务账号
+Client ID / App ID 实际 OAuth Client ID 如果使用 OAuth 应用认证
+Reply Capabilities No 只发送通知邮件时
+From Address <api-notification@example.com> 固定发件地址
+TLS Yes 使用 SMTP TLS / STARTTLS
+Message Routing SMTP Relay / 内部邮件路由 以表单实际选项为准
+
+下面解释几个需要特别注意的地方。
+
+2.1 Server Name
+
+建议使用：
+
+mail-api.prod.example.com
+
+而不是：
+
+api.prod.example.com
+
+原因是我建议将 API 的业务入口和 SMTP 发送身份分开。
+
+名称 用途
+api.prod.example.com 用户访问 API
+mail-api.prod.example.com Exchange 申请中的逻辑应用名称
+10.100.0.0/18 SMTP 网络出口地址池
+
+这个 mail-api.prod.example.com 是建议使用的命名，并不是要求你一定要为它创建独立服务器。
+
+如果 Exchange 要求它作为 SMTP EHLO 名称，那么应用也应该配置对应的 SMTP 客户端身份：
+
+EHLO mail-api.prod.example.com
+
+但是要注意，Server Name 字段是否必须与 EHLO 一致，需要 Exchange 团队确认。Microsoft Exchange 的 Receive Connector 也有自己的 FQDN 配置，那是服务器向客户端展示的身份，不要与客户端发送的 EHLO 混淆。Microsoft Learn +1
+
+2.2 IP Address / IP Range / IP Subnet
+
+这是我建议重点向 Exchange 团队申请的内容：
+
+IP Subnet:
+10.100.0.0/18
+
+从 Exchange 的实现角度，Receive Connector 支持配置：
+
+- 单个 IP
+- IP Range
+- CIDR Subnet
+
+Microsoft 官方文档中的 RemoteIPRanges 就支持这些格式。Microsoft Learn +1
+
+因此，从 Exchange 技术能力上讲，CIDR 授权是可行的。
+
+不过，10.100.0.0/18 有 16,384 个地址，授权范围比较大。
+
+我建议你们网络团队考虑以下两种方案：
+
+方案 Exchange 授权范围 推荐程度
+A 整个 10.100.0.0/18 NAT 池专用时可以考虑
+B 独立的邮件出口 NAT IP / 小网段
+
+例如：
+
+10.100.10.10
+10.100.10.11
+
+如果有多个固定出口 IP，可以直接登记多个 IP，而不是开放整个 /18。
+
+注意： 不能仅因为地址属于这个 NAT Pool，就假定 Exchange 一定会看到它。需要从 Exchange 连接日志或网络抓包确认 NAT 后的源地址。
+
+3. 网络授权设计
+
+我建议把网络授权拆成三层。
+
+Layer 1：GKE → Squid
+
+来源： GKE API Workload
+
+目标： Squid Proxy
+
+控制：
+
+- 只允许指定 Namespace / Workload 使用代理。
+- 限制目标 Exchange FQDN。
+- 限制允许的目标端口。
+  Layer 2：Squid → NAT
+  来源： Squid Proxy Server
+
+目标： NAT Gateway
+
+控制：
+
+- 只允许访问 Exchange SMTP Endpoint。
+- 固定出口 NAT Pool。
+- 记录 SNAT 后的源 IP。
+  Layer 3：NAT → Exchange
+  来源： 10.100.0.0/18 中实际使用的 NAT IP
+
+目标： On-premises Exchange
+
+控制：
+
+- Firewall Allowlist。
+- Exchange Receive Connector RemoteIPRanges。
+- SMTP TLS。
+- From Address / Sender Permission。
+
+这里还需要检查两个网络条件：
+
+- 企业内部网络必须有到 Exchange 的正确路由。
+- Exchange 的返回流量必须能够通过正确路径返回 NAT 出口，不能出现非对称路由导致连接失败。
+
+另外，Exchange 的 Receive Connector 不只是 IP 白名单，还包括 Authentication Mechanism 和 Permission Groups，需要 Exchange 团队按照实际 SMTP Relay 模式配置。Microsoft Learn +1
+
+4. 一个必须确认的技术问题：Squid 能否代理 SMTP？
+
+这里我想特别提醒你，因为它可能影响整个方案能否真正工作。
+
+Squid 默认是 HTTP/HTTPS Proxy，不是 SMTP Proxy。
+
+例如，你的 Java API 使用 JavaMail：
+
+mail.smtp.host = "exchange.prod.example.com";
+mail.smtp.port = 25;
+mail.smtp.starttls.enable = true;
+
+这种配置默认是应用直接建立 SMTP TCP 连接，并不会因为配置了普通 HTTP Proxy 就自动通过 Squid。
+
+如果一定要经过 Squid，需要确认是否配置了 HTTP CONNECT 隧道，以及应用客户端是否支持通过 HTTP CONNECT 代理 SMTP TCP 连接。
+
+Squid 默认安全策略会限制 SMTP 相关端口，避免被滥用为邮件中继。Squid Web Cache wiki +2
+
+我建议考虑以下两种方式：
+
+方式 架构 建议
+方案 A API → 专用 SMTP Relay → NAT → Exchange
+方案 B API → 支持 CONNECT 的 Squid → NAT → Exchange 需要验证客户端和 Squid 配置
+
+如果你们目前 Squid 只是统一的 HTTP/HTTPS 出口代理，我不建议直接假定 SMTP 流量已经能够通过它。
+
+5. 最终验证流程
+
+建议正式提交工单之前完成以下验证。
+
+flowchart TD
+A["GKE API"] --> B["Test SMTP Connection"]
+B --> C["Squid Proxy"]
+C --> D["NAT Gateway"]
+D --> E["Verify SNAT Source IP"]
+E --> F["On-premises Firewall"]
+F --> G["Exchange Receive Connector"]
+G --> H{"SMTP Connection Accepted"}
+H -->|Yes| I["TLS Handshake"]
+H -->|No| J["Check IP Allowlist and Routing"]
+I --> K["SMTP Authentication"]
+K --> L["MAIL FROM / RCPT TO"]
+L --> M["Send Test Email"]
+
+建议验证：
+
+检查项 验证内容
+DNS Exchange FQDN 能否解析
+Squid 是否允许目标 Exchange 和 SMTP 端口
+NAT 实际 SNAT IP 是否属于 10.100.0.0/18
+Firewall 是否允许 NAT 到 Exchange 的 SMTP 流量
+Exchange Receive Connector 是否接受来源 IP
+TLS STARTTLS 握手是否成功
+SMTP MAIL FROM、RCPT TO、DATA 是否成功
+
+6. 最终向 Exchange 团队确认的内容
+
+我建议你的申请备注里增加下面这段说明：
+
+Application Architecture
+
+The application is a REST API running on a private GKE cluster.
+
+The API is exposed through the following application endpoint:
+
+api.prod.example.com
+
+The application needs to send notification emails through the corporate on-premises Exchange server.
+
+Network Architecture
+
+Outbound traffic from GKE is routed through the corporate Squid Proxy and NAT Gateway before reaching the on-premises Exchange environment.
+
+The NAT Gateway uses the following source IP pool:
+
+10.100.0.0/18
+
+The Exchange server should see the translated NAT source IP address when receiving SMTP connections.
+
+Exchange Integration Requirements
+
+- Application FQDN: mail-api.prod.example.com
+- SMTP Source IP Pool: 10.100.0.0/18
+- Mailbox: <api-notification@example.com>
+- Sender Address: <api-notification@example.com>
+- TLS: Enabled
+- Reply Capability: Not required
+
+Clarifications Required
+
+1. Can Exchange authorize the application based on the NAT source IP subnet?
+2. Is the application FQDN required to have forward and reverse DNS records?
+3. Does the Server Name need to match the SMTP EHLO identity?
+4. Which SMTP endpoint, port and authentication mechanism should the application use?
+5. Does the Exchange team require a dedicated Receive Connector for this application?
+
+6. 我的最终结论
+
+我会把这次申请归纳为下面这张表：
+
+项目 最终设计
+Application Identity mail-api.prod.example.com
+API Endpoint api.prod.example.com
+Workload GKE Private API
+Egress Proxy Squid
+NAT Source Pool 10.100.0.0/18
+Exchange On-premises
+Network Authorization NAT Source IP Allowlist
+SMTP Security TLS / STARTTLS
+Sender 专用 Application Mailbox
+
+有两个决定性事项不能忽略：
+
+- 不要把 API Ingress IP、Pod IP 或 GKE Node IP 填成 Exchange 的授权 IP。 应以 Exchange 实际看到的 NAT Source IP 为准。
+- 确认 Squid 是否真的支持你们的 SMTP 转发方式。 普通 HTTP Proxy 并不等同于 SMTP Relay。
+
+官方参考资料：
+
+- Microsoft Exchange – Receive connectors⁠￼
+- Microsoft Exchange – Set-ReceiveConnector⁠￼
+- Microsoft Exchange – New-ReceiveConnector⁠￼
+- Squid – Access Controls⁠￼
+
+我的建议是：这次 Exchange 工单以应用 FQDN + NAT Source IP Pool + 专用发件邮箱为核心申请内容。 这样能够把 GKE 内部的动态 Pod 生命周期与 Exchange 的网络授权解耦，后续应用扩容、滚动更新都不需要频繁修改 Exchange 配置。
