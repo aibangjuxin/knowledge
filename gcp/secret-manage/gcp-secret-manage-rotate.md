@@ -1,878 +1,440 @@
-# ChatGPT 
-问题分析
-你问的是：当在 GCP Secret Manager 里轮换（更新）了比如数据库密码后，GKE 中的 Deployment Pod 是否需要重启才能生效？
+# GCP Secret Manager 密钥轮换与 GKE Pod 生效机制
 
-答案是：“取决于你如何把 Secret 从 Secret Manager 注入到 Pod 以及应用如何读取这些值”。下面我把常见的集成方式逐一拆解、给出是否需要重启的结论、实现细节与实操建议（含 YAML/命令示例 + 一个流程图与最佳实践清单）。
-
-结论速览（先看表）
-
-|                                                                      |                                                  |                                                                                                                                      |                                                                                      |
-| -------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| 集成方式                                                             | 注入位置/机制                                    | 运行时是否自动生效（Pod 重启必要性）                                                                                                 | 备注 / 推荐做法                                                                      |
-| GKE Secret Manager add-on / Secrets Store CSI Driver（mount volume） | CSI volume（tmpfs）直接把 secret 写到容器文件中  | 通常不需要重启 Pod — CSI 驱动会更新挂载文件，应用必须重新读取或热重载。                                                              | 开启 auto-rotation 可周期性下推最新值；应用需做热加载或由 sidecar/watcher 触发重读。 |
-| Secrets Store CSI + syncSecret（同步成 Kubernetes Secret）           | 也可同步为 k8s Secret（open-source driver 支持） | 如果以 volume mount 使用：无需重启（文件会 eventual-consistent 更新）；如果以 env var 使用：必须重启（env 只在容器启动时注入）。     |                                                                                      |
-| Kubernetes Secret（手动或外部 operator 同步） → env vars             | envFrom / valueFrom.secretKeyRef                 | 需要重启 Pod / 重建容器环境变量（K8s 不会替换运行中容器的环境变量）。                                                                |                                                                                      |
-| 应用直接通过 Secret Manager API 在运行时读取                         | 应用自己调用 Secret Manager（Workload Identity） | 是否需要重启由应用决定：若应用按需/周期性读取或实现了版本检测/刷新，则不需要重启；若只在启动时读取并缓存，则需要重启或实现刷新机制。 |                                                                                      |
-| Init Container 在启动时写入配置                                      | Init container 写入文件/ConfigMap/Secret         | 需要重启（只在启动时运行）                                                                                                           |                                                                                      |
-| 其它（sidecar watcher / reload controller）                          | sidecar 负责轮询/watch 并通知主进程              | 无需重启主 Pod（通过信号或 HTTP API 触发热重载） — 推荐用于无法修改主应用逻辑时。                                                    |                                                                                      |
-
-（表中结论基于 GKE / Kubernetes 官方文档与 Secrets-Store CSI driver 的行为。）
-
-详细解析（按集成方式）
-
-1. GKE Secret Manager add-on / Secrets-Store CSI Driver（推荐正向方案）
-
-- 行为：GKE 的 Secret Manager add-on（基于 open-source Secrets Store CSI Driver + GCP provider）允许将 Secret Manager 的 secret 直接挂载为 Pod 的文件（tmpfs）。也支持配置 auto-rotation，把 Secret Manager 中更新后的值周期性下发到 Pod 的挂载目录。驱动本身不会重启应用容器。
-- 是否需要重启？：不需要 Pod 重启来让挂载的文件内容更新。但应用必须能重新读取文件或支持热重载（例如监视文件变化、接收 SIGHUP、或提供热刷新接口）。驱动只负责把最新内容写入挂载点。
-- 注意点：
-
-- 部分 GKE 版本才支持 “自动轮换” 功能（例如文档提到 rotation feature 要求 GKE 版本 >= 1.32.2 才支持）。启用方式用 gcloud 指定 --enable-secret-manager-rotation 与 --secret-manager-rotation-interval。
-- CSI 挂载是 tmpfs，写入到节点内存；Kubelet 的同步是 eventual-consistent（有同步延迟）。避免使用 subPath（subPath 不会自动更新）。
-
--
-
-示例（开启集成 / rotation 的 gcloud 命令）：
-
-# 启用 Secret Manager add-on（示例）
-```bash
-gcloud container clusters update CLUSTER_NAME \
-
---location=LOCATION \
-
---enable-secret-manager \
-
---enable-secret-manager-rotation \
-
---secret-manager-rotation-interval="60s"
-
-```
-
-（更多配置见官方文档。）
-
-SecretProviderClass + Deployment（概念示例）：
-```yaml
-apiVersion: secrets-store.csi.x-k8s.io/v1
-
-kind: SecretProviderClass
-
-metadata:
-
-name: gcp-sm-example
-
-namespace: default
-
-spec:
-
-provider: gcp
-
-parameters:
-
-secrets: |
-
-- resourceName: "projects/PROJECT_ID/secrets/DB_PASSWORD/versions/latest"
-
-path: "db_password"
+> 核对时间：2026-12-08。本文结论逐条对照 Google Cloud 与 Kubernetes 官方文档验证，链接见文末「参考文档」。
+> 适用范围：GKE（Standard / Autopilot）+ Secret Manager（全局级 / 区域级）。
+> 本版重写了早期拼接的 ChatGPT / Claude 两份回答稿，修正了其中若干过时或错误的结论，见 §9「修订说明」。
 
 ---
 
+## 0. 一句话结论
+
+Secret Manager 里把密钥换成新版本后，GKE 的 Pod 要不要重启，**只取决于两件事**：
+
+1. 密钥**怎么进到容器**（文件挂载 / 环境变量 / 应用自己拉）；
+2. 应用**会不会重读**（读文件、监听变更，还是只在启动时读一次就缓存住）。
+
+| 注入方式 | 是否需要重启 Pod | 前提 |
+| --- | --- | --- |
+| CSI / Secret Sync → 容器内**文件** | 否 | 应用必须能重读文件或支持热加载 |
+| Kubernetes Secret → **环境变量** | **是** | env 在容器启动时注入，运行中不可变 |
+| 应用运行时**自己调 Secret Manager API** | 取决于应用实现 | 每次按需拉取 = 否；启动读一次并缓存 = 是 |
+| initContainer / 启动时一次性拉取 | 是 | 只在 Pod 启动时执行一次 |
+
+```mermaid
+graph TD
+    A["Secret Manager 新增密钥版本"] --> B{"密钥怎么进容器？"}
+    B -->|文件挂载| C["CSI 驱动 / Secret Sync 更新文件"]
+    C --> D{"应用会重读吗？"}
+    D -->|会| E["生效，无需重启"]
+    D -->|不会| F["仍是旧值，需重启或 sidecar 通知热重载"]
+    B -->|环境变量| G["env 不可变"]
+    G --> H["必须重启 Pod"]
+    B -->|应用自己拉| I{"应用按需拉取？"}
+    I -->|是| E
+    I -->|启动读一次| H
+```
+
+---
+
+## 1. 结论速览（各方式对照）
+
+| 集成方式 | 注入位置 / 机制 | 运行时是否自动生效 | 生效延迟 | 备注 |
+| --- | --- | --- | --- | --- |
+| GKE Secret Manager add-on（CSI 卷） | driver `secrets-store-gke.csi.k8s.io` | 通常**不需要**重启（应用需重读文件） | 默认 120s（可调至 60s） | 官方全托管，支持自动轮换 |
+| Kubernetes Secret Sync（GKE 内置） | `SecretSync` → K8s Secret | 取决于后续注入方式：volume 不需要，env 需要 | 默认 120s | 官方文档明确：**应用需自行检测并重载** |
+| 开源 Secrets Store CSI Driver（自建） | CSI 卷 + `secretObjects` 同步 | volume 不需要，env 需要 | 默认 2m（`--rotation-poll-interval`） | 轮换功能仍是 **alpha** |
+| Kubernetes Secret → `envFrom` / `secretKeyRef` | 环境变量 | **需要**重启（重建容器环境变量） | — | K8s 不替换运行中容器的 env |
+| 应用直接调 Secret Manager API | Workload Identity + `secretAccessor` | 由应用实现决定 | 取决于拉取频率 | 灵活性最高 |
+| initContainer / 一次性拉取 | 启动时写文件 | **需要**重启 | — | 只在启动时运行一次 |
+
+---
+
+## 2. GKE Secret Manager add-on（官方托管，推荐）
+
+Secret Manager add-on 派生自开源 Secrets Store CSI Driver + Google Secret Manager provider，由 Google 全托管运维，无需自建 DaemonSet。Standard 与 Autopilot 集群均支持。
+
+### 2.1 版本与前提
+
+| 项目 | 要求 |
+| --- | --- |
+| add-on 本身 | GKE **1.27.14-gke.1042001** 及以上（Linux 节点镜像：COS / Ubuntu） |
+| **自动轮换**（auto-rotation） | GKE **1.32.2-gke.1059000** 及以上 |
+| 自动轮换默认间隔 | **120 秒** |
+| 自动轮换最小间隔 | **60 秒**（`--secret-manager-rotation-interval=60s`） |
+| 身份认证 | Standard 需开启 Workload Identity Federation for GKE（Autopilot 默认开启） |
+| 不支持 | Windows Server 节点 |
+
+### 2.2 启用 / 调整 / 关闭
+
+```bash
+# 新建集群：启用 add-on + 自动轮换（默认 120s）
+gcloud container clusters create CLUSTER_NAME \
+    --location=LOCATION \
+    --cluster-version=VERSION \
+    --workload-pool=PROJECT_ID.svc.id.goog \
+    --enable-secret-manager \
+    --enable-secret-manager-rotation
+
+# 已有集群：自定义轮换间隔（最小 60s）
+gcloud container clusters update CLUSTER_NAME \
+    --location=LOCATION \
+    --enable-secret-manager \
+    --enable-secret-manager-rotation \
+    --secret-manager-rotation-interval=60s
+
+# 关闭自动轮换（add-on 保留，仍可通过重启 Pod 取最新版本）
+gcloud container clusters update CLUSTER_NAME \
+    --location=LOCATION \
+    --no-enable-secret-manager-rotation
+
+# 关闭 add-on
+gcloud container clusters update CLUSTER_NAME \
+    --location=LOCATION \
+    --no-enable-secret-manager
+```
+
+> 官方推荐开启 `--enable-secret-manager-rotation`：Secret Manager 中版本变化后自动下发到挂载点，**无需重启 Pod**。
+
+### 2.3 SecretProviderClass + 工作负载清单
+
+```yaml
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: SECRET_PROVIDER_CLASS_NAME
+  namespace: NAMESPACE
+spec:
+  provider: gke          # GKE 托管 add-on 用 gke；开源 driver 才用 gcp
+  parameters:
+    secrets: |
+      - resourceName: "projects/PROJECT_ID/secrets/SECRET_NAME/versions/SECRET_VERSION"
+        path: "FILENAME.txt"
+```
+
+```yaml
 apiVersion: apps/v1
-
 kind: Deployment
-
 metadata:
-
-name: app-with-sm
-
+  name: APP_NAME
 spec:
-
-template:
-
-spec:
-
-containers:
-
-- name: app
-
-image: my-app:latest
-
-volumeMounts:
-
-- name: secret-vol
-
-mountPath: /etc/secrets
-
-readOnly: true
-
-volumes:
-
-- name: secret-vol
-
-csi:
-
-driver: secrets-store.csi.k8s.io    # 在 GKE add-on 场景可能是 secrets-store-gke.csi.k8s.io
-
-readOnly: true
-
-volumeAttributes:
-
-secretProviderClass: "gcp-sm-example"
-
+  template:
+    spec:
+      serviceAccountName: KSA_NAME
+      containers:
+        - name: APP_NAME
+          image: IMAGE_NAME
+          volumeMounts:
+            - name: mysecret
+              mountPath: "/var/secrets"
+              readOnly: true
+      volumes:
+        - name: mysecret
+          csi:
+            driver: secrets-store-gke.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: SECRET_PROVIDER_CLASS_NAME
 ```
 
-（示例简化，provider 与 driver 名称按集群实际情况调整。）
+要点：
 
-2. Secrets Store CSI
+- **provider 名字**：GKE 托管 add-on 是 `provider: gke`，driver 是 `secrets-store-gke.csi.k8s.io`；只有自建开源方案才是 `provider: gcp` + `secrets-store.csi.k8s.io`。
+- **区域级 secret**：resourceName 需带 location，形如 `projects/PROJECT_ID/locations/LOCATION/secrets/SECRET_NAME/versions/VERSION`。
+- **版本与集群必须同 region**：官方文档明确要求 secret 版本与集群位于同一区域，否则取不到。
+- 不要用 `subPath` 挂载单个文件（见 §6）。
+- Standard 集群若走 Fleet Workload Identity，需按官方要求在 `template.spec` 上补充对应配置。
 
-syncSecret
+### 2.4 add-on 的限制（很关键）
 
-→ 同步为 Kubernetes Secret
+- **不支持** "Sync as Kubernetes Secret"（这是开源 driver 的 alpha 特性）。需要把 Secret Manager 同步成 Kubernetes Secret，请改用 GKE 内置的 **Kubernetes Secret Sync**（§3）。
+- 不支持 Windows Server 节点。
 
-- 行为：open-source 的 Secrets-Store CSI driver 提供 syncSecret 功能把外部 secret 同步为 Kubernetes Secret 对象。K8s Secret 被更新后：若是以 volume mount 使用，Kubelet 会将更新逐步投影到 Pod 的挂载目录（eventual-consistent）；若是以 env var 使用，则 env 在容器启动时注入，不会替换。
-- 是否需要重启？：
+---
 
-- Volume mount → 不需要重启（但应用需重读文件）。
-- Env var → 需要重启（或触发 rolling update / 重建 Pod）。
+## 3. Kubernetes Secret Sync（GKE 内置，把 Secret Manager 同步成 K8s Secret）
 
--
+这是 GKE 内置的同步控制器（SecretSync CRD），**替代**了开源 driver 的 syncSecret 与大部分 ESO 场景。
 
-3. Kubernetes Secret（直接）作为 env var 注入
-
-- 行为：Secret 变更只会在 API 层更新对象。容器内部的环境变量在进程启动时由容器运行时注入一次。Kubernetes 不会替换运行中容器的环境变量。
-- 是否需要重启？：是。要让容器拿到新的 env 值，必须让 Pod 重建（rolling restart / rollout restart / patch deployment）。常见做法是 kubectl rollout restart deployment/... 或用 patch 更新 pod template（加入时间戳 env）来触发滚动更新。
-
-示例：触发 Deployment 滚动重启
-
-kubectl rollout restart deployment/my-deployment -n my-namespace
-
-# 或者通过更新模板字段来触发
+### 3.1 启用
 
 ```bash
-kubectl patch deployment my-deployment -p '{"spec":{"template":{"metadata":{"annotations":{"restartedAt":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}}}}}'
+# 启用同步 + 自动轮换（默认 120s）
+gcloud container clusters update CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --enable-secret-sync \
+    --enable-secret-sync-rotation
+
+# 自定义轮换间隔（最小 60s）
+gcloud container clusters update CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --enable-secret-sync-rotation \
+    --secret-sync-rotation-interval=60s
+
+# 关闭（不会删除已同步的 Kubernetes Secret，需自行清理）
+gcloud container clusters update CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --no-enable-secret-sync
 ```
 
+要求：集群需开启 Workload Identity Federation for GKE；gcloud 需 378.0.0 或更高版本。
 
-4. 应用直接调用 Secret Manager API（在运行时拉取）
-
-- 行为：应用通过 Workload Identity（推荐）使用 Secret Manager API 在运行时读取 secret。你可以选择读取最新 latest 或指定版本。Google 官方在轮换建议中说明如何把版本绑定到应用以避免意外替换。
-- 是否需要重启？：取决于应用实现：
-
-- 若应用按每次使用/按需读取或有后台刷新逻辑 → 无需重启。
-- 若应用只在启动时读取并缓存 → 需要重启或实现刷新机制。
-
--
-- 优点/缺点：
-
-- 优点：最灵活，能保证立即生效（只要应用实现了刷新）；避免 K8s Secret 的 API 暴露/冗余。
-- 缺点：需要修改应用代码或以 sidecar/agent 方式实现刷新逻辑，增加对 Secret Manager 调用的配额/延迟考量。
-
--
-
-应用端示例（伪代码） — 定期检查版本并原子替换内存中的 credentials：
-
-# 伪代码示意
-
-while True:
-
-new_secret, version = secret_manager.get_secret('projects/.../secrets/DB_PASSWORD/versions/latest')
-
-if version != cached_version:
-
-# 原子更新
-
-lock.acquire()
-
-cached_secret = new_secret
-
-cached_version = version
-
-lock.release()
-
-notify_connection_pool_to_rotate()
-
-sleep(poll_interval)
-
-5. Init container / one-time 拉取
-
-- 只会在 Pod 启动时运行一次写文件或创建 ConfigMap 等，轮换后需要重启 Pod 才生效。
-
-实战建议（基于上面结论）
-
-1. 如果你可以改应用（最佳）：使用 Secret Manager add-on（CSI volume）或应用直接调用 Secret Manager API 并实现热刷新。在 CSI 场景下开启 add-on 的 auto-rotation 并在应用中实现文件变更 watch 或周期拉取。这样可以做到无停机的密钥轮换。
-2. 如果不能改应用：
-
-- 选择 sidecar watcher（小程序定期拉取 Secret 或 watch CSI 挂载目录），在检测到变化后通过 kill -HUP、HTTP 管理端点或其它方式通知主进程热重载；或
-- 使用 operator / controller 在 secret 变更时触发 Deployment rolling-restart（kubectl rollout restart 或 patch pod template），保证平滑滚动更新。
-
-4.
-
-5.  避免把敏感信息当 env var 注入（如果需要频繁轮换），因为 env var 在运行中不可变；若要使用 env var，则必须接受 rolling restart 的成本。
-6.  使用版本控制策略：在 Secret Manager 端使用版本（不要盲目用 latest）或在轮换时采用蓝绿策略：上传新版本、确保 new-version 对旧版兼容、然后在应用端切换到新版本或滚动更新。Google 的轮换建议里也有绑定版本的讨论。
-7.  监控 & 审计：启用 Secret Manager 的访问审计日志、为 Pod 的 Workload Identity 做精细 IAM 控制，以及监控 CSI driver 的 SecretProviderClassPodStatus（可用于诊断为什么挂载没有刷新）。
-
-例子：常见场景与操作命令（快速复制）
-
-A. 启用 GKE Secret Manager add-on（并开启轮换）
-
-# 创建/更新集群时启用 add-on 和 rotation
-```bash
- gcloud container clusters update CLUSTER_NAME \
-
---location=LOCATION \
-
---enable-secret-manager \
-
---enable-secret-manager-rotation \
-
---secret-manager-rotation-interval=60s
-```
-
-
-（需要 GKE 版本支持 rotation 的最低版本，见文档。）
-
-B. 强制 Deployment 滚动重启（当你只能用 env var）
-
-kubectl rollout restart deployment/my-deployment -n my-namespace
-
-# 或者用 patch 注入时间戳（触发模板变化）
-
-kubectl patch deployment my-deployment -p '{"spec":{"template":{"metadata":{"annotations":{"restartedAt":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}}}}}'
-
-（env var 注入场景常用方法）
-
-C. 用 sidecar 监视文件并发送 SIGHUP（示意）
-
-# watcher.sh (非常简化)
-
-while inotifywait -e close_write /etc/secrets/db_password; do
-
-kill -HUP $(cat /var/run/main.pid)  # 假设主进程 pid 写在此处
-
-done
-
-（适用于无法修改主应用但支持 SIGHUP 热重载的场景）
-
-流程图 — Secret 轮换与 Pod 生效路径（Mermaid）
-```mermaid
-graph TD
-
-A[Secret Manager 中更新密钥] --> B[Secret Manager add-on / CSI driver]
-
-A --> C[应用直接调用 Secret Manager API]
-
-B --> D[CSI 写入挂载点tmpfs]
-
-B --> E[（可选）syncSecret -> k8s Secret]
-
-D --> F[应用读取文件或 watcher 通知热重载]
-
-E --> G[若以 volume mount -> kubelet 更新文件eventual]
-
-E --> H[若以 env var -> 需要重启 Pod 才会看到变化]
-
-C --> I[应用按需拉取或周期刷新 -> 可直接生效]
-
-C --> J[应用仅启动时读并缓存 -> 需要重启]
-```
-
-
-常见陷阱与注意事项
-
-- subPath 不会自动更新：若你用 secret volume 并用 subPath 挂载单个文件，更新不会投影到 Pod 中（需避免）。
-- Kubelet 的同步延迟：Secret 更新到 Pod 的文件存在 kubelet cache + sync 周期延迟（eventual-consistent），不是瞬时。
-- CSI 驱动版本 & GKE 版本兼容性：确保集群的 GKE 版本支持你需要的功能（如 add-on 的 rotation 要求特定版本）。
-- 权限最小化：使用 Workload Identity 给 Pod 的 KSA 最小 roles/secretmanager.secretAccessor 权限，否则容易扩大攻击面。
-- 监控刷新失败：如果 CSI 驱动未能按期刷新，检查 SecretProviderClassPodStatus、driver 日志与 provider（provider-gcp）issue。历史 issue 表明 autorotation 有时需要排查。
-
-推荐的逐步落地策略（实操路线）
-
-1. 短期（无改应用能力）：使用 Secrets-Store CSI driver + 一个轻量 watcher sidecar（又或 operator）来监测并触发主进程重载或滚动重启。避免 env var 注入。
-2. 中期（可改应用）：把关键 secret 由 env var 改为 CSI volume 或直接在代码中按需调用 Secret Manager，并实现安全的刷新逻辑（版本检测 + 重试/backoff + 原子替换）。
-3. 长期：建立轮换演练（rotation playbook）、监控/报警与审计，做到密钥轮换对业务零停机或可控回滚。
-
-参考（关键文档 / 链接摘录）
-
-- GKE Secret Manager add-on（包含 auto-rotation、启用方法、限制）。
-- Secrets Store CSI Driver — Auto rotation / usage / SecretProviderClass 概念。
-- Kubernetes Secrets 文档（volume 更新的 eventual-consistency、env var 注入行为）。
-- Secrets Store CSI Driver 关于自动旋转与 syncSecret 的说明。
-- 轮换最佳实践与绑定版本建议（Secret Manager）。
-
-小结（一句话）
-
-是否需要重启 Pod 完全取决于 secret 的注入方式与应用的刷新能力： 使用 CSI volume / 应用端动态读取 / sidecar watcher，可以实现零重启；而把 secret 作为 env var 注入的场景则必须重启或做滚动更新才能生效。
-
-如果你愿意，我可以：
-
-- 根据你现在的 cluster 配置（GKE 版本、是否启用了 Secret Manager add-on、当前注入方式：env/volume/应用拉取）给出逐步迁移计划和具体 YAML/脚本（包括 watcher sidecar、rolling restart controller、或 Java/Go 的示例刷新逻辑）。
-- 或者直接帮你写一个 轻量 watcher sidecar（bash/python）示例并生成对应 Deployment YAML。
-
-你想先让我做哪一个？
-
-# Claude
-# GCP Secret Manager 与 GKE Pod 重启分析
-
-## 问题分析
-
-GCP Secret Manager 中的密钥轮换后，Pod 是否需要重启取决于**密钥的加载方式**和**访问模式**。不同的集成方案有不同的行为特性。
-
------
-
-## 核心结论
-
-|集成方式                     |密钥更新后是否需要重启 Pod|原因                      |
-|-------------------------|---------------|------------------------|
-|环境变量 (Env)               |**是**          |环境变量在 Pod 启动时注入，运行时不可变  |
-|Volume 挂载 (CSI Driver)   |**否**          |定期自动同步到 Volume，应用需支持热加载 |
-|应用代码直接调用 API             |**否**          |每次请求实时获取最新密钥            |
-|Kubernetes Secret (手动同步) |**是**          |K8s Secret 需要手动更新后重启 Pod|
-|External Secrets Operator|**取决于配置**      |可自动同步并触发滚动更新            |
-
------
-
-## 各种集成方式深度分析
-
-### 1. 环境变量方式 (Environment Variables)
-
-#### 配置示例
+### 3.2 资源清单
 
 ```yaml
-apiVersion: v1
-kind: Pod
-metadata:
-  name: app-pod
-spec:
-  containers:
-  - name: app
-    image: myapp:latest
-    env:
-    - name: DB_PASSWORD
-      valueFrom:
-        secretKeyRef:
-          name: db-secret
-          key: password
-```
-
-#### 加载时机
-
-- **Pod 创建时**：Kubelet 从 Kubernetes Secret 读取值并注入到容器的环境变量
-- **仅一次性注入**：环境变量在容器启动后不会更新
-
-#### 是否需要重启
-
-**✅ 必须重启**
-
-#### 原因分析
-
-1. 环境变量是进程启动参数的一部分
-2. Linux 进程的环境变量在 `execve()` 系统调用时确定
-3. 运行中的进程无法修改自己的环境变量
-4. 即使更新 K8s Secret，已运行的 Pod 中的环境变量不会改变
-
-#### 流程图
-
-```mermaid
-graph TD
-    A[GCP Secret Manager 更新密钥] --> B[管理员手动更新 K8s Secret]
-    B --> C[K8s Secret 对象更新]
-    C --> D{现有 Pod 的环境变量}
-    D --> E[保持旧值不变]
-    D --> F[需要执行滚动更新]
-    F --> G[新 Pod 启动时读取新密钥]
-    G --> H[新 Pod 获得新密码]
-```
-
-#### 最佳实践
-
-```bash
-# 更新 Secret 后触发滚动更新
-kubectl rollout restart deployment/myapp-deployment
-
-# 或使用注解强制更新
-kubectl patch deployment myapp-deployment \
-  -p '{"spec":{"template":{"metadata":{"annotations":{"restartedAt":"'$(date +%s)'"}}}}}'
-```
-
------
-
-### 2. Volume 挂载 + Secret Store CSI Driver
-
-#### 配置示例
-
-```yaml
-apiVersion: v1
-kind: Pod
-metadata:
-  name: app-pod
-spec:
-  containers:
-  - name: app
-    image: myapp:latest
-    volumeMounts:
-    - name: secrets-store
-      mountPath: "/mnt/secrets"
-      readOnly: true
-  volumes:
-  - name: secrets-store
-    csi:
-      driver: secrets-store.csi.k8s.io
-      readOnly: true
-      volumeAttributes:
-        secretProviderClass: "gcp-secret-provider"
-```
-
-**SecretProviderClass 示例**：
-
-```yaml
+# spc.yaml —— 与 add-on 共用同一份 SecretProviderClass
 apiVersion: secrets-store.csi.x-k8s.io/v1
 kind: SecretProviderClass
 metadata:
-  name: gcp-secret-provider
+  name: SECRET_PROVIDER_CLASS_NAME
+  namespace: NAMESPACE
 spec:
-  provider: gcp
+  provider: gke
   parameters:
     secrets: |
-      - resourceName: "projects/PROJECT_ID/secrets/db-password/versions/latest"
-        path: "db-password"
+      - resourceName: "projects/SECRET_PROJECT_ID/secrets/SECRET_NAME_1/versions/SECRET_VERSION_1"
+        path: "FILENAME.txt"
 ```
-
-#### 加载时机
-
-1. **Pod 启动时**：CSI Driver 挂载 Volume，从 GCP Secret Manager 拉取密钥
-2. **定期轮询**：CSI Driver 后台定期（默认 2 分钟）检查并更新挂载的文件
-
-#### 是否需要重启
-
-**❌ 不需要重启** (但有前提条件)
-
-#### 原因分析
-
-1. CSI Driver 会定期同步最新密钥到挂载的文件
-2. 文件内容更新后，应用可以重新读取文件获取新值
-3. **关键前提**：应用必须实现热加载机制（监听文件变化或定期重新读取）
-
-#### 同步延迟
-
-- 默认轮询间隔：**120 秒**
-- 可通过 `rotation-poll-interval` 参数调整
-- 实际生效时间 = 轮询间隔 + 应用检测时间
-
-#### 流程图
-
-```mermaid
-graph TD
-    A[GCP Secret Manager 更新密钥] --> B[CSI Driver 定期轮询检测到变更]
-    B --> C[CSI Driver 更新挂载的文件内容]
-    C --> D{应用是否支持热加载}
-    D -->|是| E[应用检测到文件变化]
-    D -->|否| F[应用继续使用内存中的旧值]
-    E --> G[应用重新读取文件]
-    G --> H[应用使用新密码]
-    F --> I[需要重启 Pod 才能生效]
-```
-
-#### 最佳实践
-
-**配置文件监听 (Go 示例)**：
-
-```go
-package main
-
-import (
-    "log"
-    "os"
-    "time"
-    
-    "github.com/fsnotify/fsnotify"
-)
-
-func watchSecretFile(filePath string) {
-    watcher, _ := fsnotify.NewWatcher()
-    defer watcher.Close()
-    
-    watcher.Add(filePath)
-    
-    for {
-        select {
-        case event := <-watcher.Events:
-            if event.Op&fsnotify.Write == fsnotify.Write {
-                log.Println("密钥文件已更新，重新加载配置")
-                reloadConfig(filePath)
-            }
-        }
-    }
-}
-
-func reloadConfig(filePath string) {
-    data, _ := os.ReadFile(filePath)
-    // 更新数据库连接池等
-    log.Printf("新密码: %s", string(data))
-}
-```
-
-**配置 CSI Driver 轮询间隔**：
 
 ```yaml
-apiVersion: secrets-store.csi.x-k8s.io/v1
-kind: SecretProviderClass
+# secret-sync.yaml
+apiVersion: secret-sync.gke.io/v1
+kind: SecretSync
 metadata:
-  name: gcp-secret-provider
+  name: KUBERNETES_SECRET_NAME
+  namespace: NAMESPACE
 spec:
-  provider: gcp
-  parameters:
-    rotation-poll-interval: "60s"  # 设置为 60 秒
-    secrets: |
-      - resourceName: "projects/PROJECT_ID/secrets/db-password/versions/latest"
-        path: "db-password"
+  serviceAccountName: KSA_NAME
+  secretProviderClassName: SECRET_PROVIDER_CLASS_NAME
+  secretObject:
+    type: Opaque
+    data:
+      - sourcePath: "FILENAME.txt"
+        targetKey: "TARGET_KEY1"
 ```
 
------
+### 3.3 生效行为（务必理解）
 
-### 3. 应用代码直接调用 GCP Secret Manager API
+- 控制器按 `--secret-sync-rotation-interval` 周期检查 Secret Manager，发现新版本后更新对应 Kubernetes Secret；**通过内容 hash 比对**，仅在内容变化时更新。
+- 官方原文：*"Applications using these secrets must detect and reload the updated secret values from the Kubernetes Secret. The application's design determines how this is handled."*
+  → **同步 ≠ 应用生效**。K8s Secret 更新后：
+  - 以 **volume** 挂载：kubelet 会 eventual-consistent 地投影到 Pod，**无需重启**，但应用仍要重读文件；
+  - 以 **env** 注入：**必须重启** Pod。
+- 关闭同步时已创建的 Kubernetes Secret **不会**被删除，需要手动 `kubectl delete secretsync ...`。
 
-#### 代码示例 (Python)
+### 3.4 IAM
 
-```python
-from google.cloud import secretmanager
-
-def get_database_password():
-    client = secretmanager.SecretManagerServiceClient()
-    name = "projects/PROJECT_ID/secrets/db-password/versions/latest"
-    response = client.access_secret_version(request={"name": name})
-    return response.payload.data.decode("UTF-8")
-
-# 每次需要时调用
-password = get_database_password()
+```bash
+gcloud secrets add-iam-policy-binding SECRET_NAME \
+    --role=roles/secretmanager.secretAccessor \
+    --member=principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME
 ```
 
-#### 加载时机
+---
 
-- **按需实时获取**：每次调用 API 时获取最新版本
-
-#### 是否需要重启
-
-**❌ 不需要重启**
-
-#### 原因分析
-
-1. 每次请求都是实时调用 GCP API
-2. 始终获取 `latest` 版本的密钥
-3. 无缓存问题（除非应用层自己缓存）
-
-#### 流程图
-
-```mermaid
-graph TD
-    A[GCP Secret Manager 更新密钥] --> B[新版本标记为 latest]
-    B --> C[应用调用 API 请求密钥]
-    C --> D[GCP 返回最新版本密钥]
-    D --> E[应用立即使用新密码]
-```
-
-#### 优缺点
-
-|优点        |缺点             |
-|----------|---------------|
-|密钥实时同步，零延迟|每次调用有网络开销      |
-|无需重启 Pod  |需要管理 GCP 凭证    |
-|实现简单      |高频调用可能触发 API 限额|
-
-#### 最佳实践
-
-**带缓存的实现**：
+## 4. 应用运行时直接调用 Secret Manager API
 
 ```python
 import time
 from google.cloud import secretmanager
 
+
 class SecretCache:
-    def __init__(self, ttl=300):  # 5 分钟缓存
+    """带 TTL 缓存 + 版本检测的取密实现"""
+
+    def __init__(self, ttl: int = 300):
         self.client = secretmanager.SecretManagerServiceClient()
         self.cache = {}
         self.ttl = ttl
-    
-    def get_secret(self, secret_name):
+
+    def get_secret(self, secret_name: str, version: str = "latest") -> str:
         now = time.time()
-        
-        if secret_name in self.cache:
-            value, timestamp = self.cache[secret_name]
-            if now - timestamp < self.ttl:
-                return value
-        
-        # 缓存过期或不存在，重新获取
-        name = f"projects/PROJECT_ID/secrets/{secret_name}/versions/latest"
-        response = self.client.access_secret_version(request={"name": name})
-        value = response.payload.data.decode("UTF-8")
-        
+        hit = self.cache.get(secret_name)
+        if hit and now - hit[1] < self.ttl:
+            return hit[0]
+
+        name = f"projects/PROJECT_ID/secrets/{secret_name}/versions/{version}"
+        resp = self.client.access_secret_version(request={"name": name})
+        value = resp.payload.data.decode("UTF-8")
         self.cache[secret_name] = (value, now)
         return value
-
-# 使用
-cache = SecretCache(ttl=300)
-password = cache.get_secret("db-password")
 ```
 
------
+要点：
 
-### 4. External Secrets Operator (ESO)
+- 认证走 **Workload Identity**（Kubernetes Pod 用 GKE Workload Identity Federation），不要在 Pod 里放服务账号密钥。
+- 权限最小化：只需 `roles/secretmanager.secretAccessor`（读单个 secret 时可绑到 secret 级别而非项目级别）。
+- 缓存 TTL 与调用频率要平衡 Secret Manager 配额；不建议每次业务请求都调一次 API。
+- 应用侧要保证：拿到新值后**原子替换**内存中的凭据，并重建/轮换数据库连接池（连接池不会因为密码变了自动重连）。
 
-#### 架构说明
+### 4.1 官方推荐的「版本绑定」三选一 —— 直接对应「要不要重启」
 
-External Secrets Operator 是第三方工具，自动同步外部密钥存储（如 GCP Secret Manager）到 Kubernetes Secret。
+| 官方方法 | 做法 | 对应 Pod 行为 | 风险 |
+| --- | --- | --- | --- |
+| 方法 1：在发布流程中解析 | 轮换时把 `latest` 解析成具体版本号（如 `versions/7`）并随应用一起发布 | 天然需要一次发布/滚动更新 | 可复用现有发布与回滚流程，影响面可控 |
+| 方法 2：应用启动时解析 | 启动时取 `latest`，之后一直用 | 坏版本会导致 Pod 起不来，可能级联扩缩容故障 | 不用改 CI/CD，但故障放大 |
+| 方法 3：持续解析 | 应用持续轮询，新版本立即生效 | 不用重启 | 无灰度，坏版本立刻全量生效，风险最高 |
 
-#### 配置示例
+> 生产环境首选方法 1：`latest` 别名方便开发，但坏值会立刻扩散导致全站故障。
 
-**安装 ESO**：
+---
+
+## 5. Secret Manager 侧的轮换编排
+
+### 5.1 轮换时间表（rotation schedule）
+
+Secret Manager 本身**不会自动改写密钥值**，它只负责在 `next_rotation_time` 向 secret 上配置的 Pub/Sub 主题发一条 `SECRET_ROTATE` 消息，由你的订阅者执行真正的轮换。
 
 ```bash
-helm repo add external-secrets https://charts.external-secrets.io
-helm install external-secrets \
-  external-secrets/external-secrets \
-  -n external-secrets-system \
-  --create-namespace
+# 全局级 secret
+gcloud secrets create SECRET_ID \
+    --next-rotation-time="2026-12-01T09:00:00Z" \
+    --rotation-period="2592000s"
+
+# 区域级 secret
+gcloud secrets create SECRET_ID --location=LOCATION \
+    --next-rotation-time="2026-12-01T09:00:00Z" \
+    --rotation-period="2592000s"
 ```
 
-**配置 SecretStore**：
+约束（官方）：
 
-```yaml
-apiVersion: external-secrets.io/v1beta1
-kind: SecretStore
-metadata:
-  name: gcpsm-secret-store
-spec:
-  provider:
-    gcpsm:
-      projectID: "PROJECT_ID"
-      auth:
-        workloadIdentity:
-          clusterLocation: us-central1
-          clusterName: my-cluster
-          serviceAccountRef:
-            name: external-secrets-sa
-```
+- 指定 `rotation_period` 时必须同时设置 `next_rotation_time`；
+- `next_rotation_time` 不能设在未来 5 分钟以内；
+- `rotation_period` 不得短于 **1 小时**；
+- Pub/Sub 主题必须先配置在 secret 上；
+- 消息投递失败会自动重试，**最多 7 天**，之后取消该次轮换；
+- **进行中的轮换必须先结束**才会开始下一次，进行中的轮换期间到达的定时轮换会被跳过；
+- 配错了主题 / 权限 / 配额，Secret Manager 无法保证投递成功。
 
-**配置 ExternalSecret**：
+### 5.2 轮换作业（Cloud Run + Pub/Sub）
 
-```yaml
-apiVersion: external-secrets.io/v1beta1
-kind: ExternalSecret
-metadata:
-  name: db-credentials
-spec:
-  refreshInterval: 1m  # 每分钟同步一次
-  secretStoreRef:
-    name: gcpsm-secret-store
-    kind: SecretStore
-  target:
-    name: db-secret
-    creationPolicy: Owner
-  data:
-  - secretKey: password
-    remoteRef:
-      key: db-password
-```
+推荐流程：Pub/Sub `SECRET_ROTATE` → Cloud Run 轮换服务 → 在外部系统（如数据库）生成新凭据 → 写入 Secret Manager 新版本 → 下发到工作负载 → 清理旧版本。
 
-#### 加载时机
+工程要求：
 
-1. **ExternalSecret 创建时**：立即同步一次
-2. **定期同步**：根据 `refreshInterval` 定期检查并更新 K8s Secret
-3. **K8s Secret 更新后**：取决于 Pod 的密钥使用方式
+- **可重入（reentrant）**：轮换进程随时可能被中断，重跑要能从断点继续；
+- **防并发**：设置 Cloud Run 的 max concurrency / max instances；
+- **状态记录**：用 secret 的 label 记录进度（如 `ROTATING_TO_NEW_VERSION_NUMBER=3`），轮换完成后移除；
+- **乐观并发**：用 ETag 防止其他流程同时改 secret（注意 secret 与 secret version 的 ETag 互相独立，加新版本不会改变父 secret 的 ETag）；
+- **IAM**：轮换服务用独立服务账号，按需授予 `roles/secretmanager.secretVersionAdder` / `secretVersionManager` / `secretAdmin` / `secretAccessor`。默认 Cloud Run 服务账号带 Editor，能加版本但**不能读**版本，不符合最小权限。
 
-#### 是否需要重启
+### 5.3 自动轮换（Cloud SQL DB credentials，区域级 secret）
 
-**取决于配置**
+Secret Manager 现在能直接管理 Cloud SQL 的数据库凭据轮换：
 
-|场景             |是否需要重启           |
-|---------------|-----------------|
-|密钥用作环境变量       |**是**            |
-|密钥用作 Volume 挂载 |**否** (如果应用支持热加载)|
-|配置 Reloader 等工具|**自动触发滚动更新**     |
+- 仅**区域级 secret** 支持，全局级 secret 不支持；
+- 创建时必须选 secret type `Cloud SQL DB credentials`（**只能在创建时选**，事后不能改）；
+- 该类型 secret **不能手工添加版本**，由 Secret Manager 管理；
+- 区域级 secret 必须与 Cloud SQL 实例同区域；
+- 轮换生命周期：Initiate → Generate（生成合规密码）→ Synchronize（同步到 Cloud SQL 实例）→ Update alias（`latest` 指向新版本）→ Send notification；
+- `POST .../secrets/SECRET_ID:rotateSecret` 可手动触发一次轮换；
+- **rotation status**：`Enabled`（上次轮换成功）/ `Disabled`（已暂停，或轮换失败会自动置为 Disabled，需修好问题再重新启用）；
+- 需要给 secret 的**内置身份**授予 Cloud SQL 的 `cloudsql.users.list` / `cloudsql.users.update` 权限。
 
-#### 流程图
-
-```mermaid
-graph TD
-    A[GCP Secret Manager 更新密钥] --> B[ESO 定期同步检测到变更]
-    B --> C[ESO 更新 K8s Secret]
-    C --> D{密钥使用方式}
-    D -->|环境变量| E[需要滚动更新 Deployment]
-    D -->|Volume 挂载| F[Kubelet 自动同步到 Pod]
-    E --> G[使用 Reloader 自动触发]
-    F --> H{应用是否支持热加载}
-    H -->|是| I[应用自动使用新密钥]
-    H -->|否| J[需要手动重启]
-```
-
-#### 配合 Reloader 自动重启
-
-**安装 Reloader**：
+### 5.4 区域级 secret 的过期时间（TTL）
 
 ```bash
-helm repo add stakater https://stakater.github.io/stakater-charts
-helm install reloader stakater/reloader
+gcloud secrets create SECRET_ID --location=LOCATION --ttl="30d"
 ```
 
-**Deployment 添加注解**：
+- 过期时间可设范围：**不早于 60 秒、不晚于 100 年**；
+- **secret 过期会被不可逆删除**；
+- 推荐配合 **IAM Conditions** 提前撤销消费方权限（如权限比 secret 晚 15 天到期），以便发现仍在使用即将过期 secret 的流程；
+- 注意：项目级权限的账号可以访问项目下所有 secret，IAM Condition 无法约束它 —— 要精确控制过期行为，必须把权限授到 **secret 级别**。
 
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: myapp
-  annotations:
-    reloader.stakater.com/auto: "true"  # 自动监听所有 Secret/ConfigMap
-    # 或指定特定 Secret
-    # secret.reloader.stakater.com/reload: "db-secret"
-spec:
-  template:
-    spec:
-      containers:
-      - name: app
-        image: myapp:latest
-        env:
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: db-secret
-              key: password
-```
+### 5.5 版本与别名
 
-#### 工作原理
+- 每次 `gcloud secrets versions add` 产生一个不可变版本，并把 `latest` 别名指向它；
+- 版本状态：`ENABLED` → `DISABLED` → `DESTROYED`；
+- 清理旧版本的顺序：新版本全量下发 → 禁用旧版本（观察一段时间）→ 从外部系统注销旧值 → 销毁旧版本。
 
-1. ESO 更新 K8s Secret
-2. Reloader 检测到 Secret 变更
-3. Reloader 自动触发 Deployment 滚动更新
-4. 新 Pod 使用更新后的密钥
+---
 
------
+## 6. Kubernetes 侧的语义（官方文档）
 
-## 综合对比表
-
-|方案            |实时性       |需要重启|网络依赖|复杂度|推荐场景          |
-|--------------|----------|----|----|---|--------------|
-|环境变量          |❌ 低       |✅ 是 |低   |低  |简单应用、不频繁轮换    |
-|CSI Driver    |⚠️ 中 (2 分钟)|❌ 否*|中   |中  |需要自动同步、应用支持热加载|
-|API 直接调用      |✅ 高 (实时)  |❌ 否 |高   |低  |高频轮换、需要实时性    |
-|ESO + Reloader|⚠️ 中 (1 分钟)|🔄 自动|中   |高  |企业级、自动化运维     |
-
-*前提是应用支持热加载
-
------
-
-## 最佳实践建议
-
-### 1. 选择合适的集成方式
-
-```mermaid
-graph TD
-    A[密钥轮换频率?] --> B{频繁轮换<br/>每天/每小时}
-    A --> C{偶尔轮换<br/>每月/每季度}
-    
-    B --> D[API 直接调用]
-    B --> E[CSI Driver + 热加载]
-    
-    C --> F[环境变量 + 手动重启]
-    C --> G[ESO + Reloader]
-    
-    style D fill:#90EE90
-    style E fill:#90EE90
-    style G fill:#87CEEB
-```
-
-### 2. 密钥版本管理策略
+| 机制 | 官方语义 | 对轮换的影响 |
+| --- | --- | --- |
+| 环境变量（`secretKeyRef` / `envFrom`） | 容器启动时注入一次，运行中的容器环境变量不会被替换 | **必须**重启 Pod 或触发滚动更新 |
+| Volume 挂载 | Secret 更新会被 kubelet 自动投影，eventually-consistent；总延迟 = kubelet sync period + cache 传播延迟（watch 传播延迟 / cache TTL / 直接轮询） | **不需**重启，但应用要重读文件 |
+| `subPath` 挂载 | **不会**收到自动更新 | 必须避免；或改挂整个目录 |
+| CSI 卷 | CSI 通过 `RequiresRepublish` 机制让 kubelet 周期性重新调用 `NodePublishVolume` | 驱动在 republish 时重新拉取密钥 |
 
 ```bash
-# 始终使用 latest 别名
-projects/PROJECT_ID/secrets/db-password/versions/latest
+# env 注入场景：触发滚动重启
+kubectl rollout restart deployment/APP_NAME -n NAMESPACE
 
-# 或使用固定版本（不推荐用于自动轮换）
-projects/PROJECT_ID/secrets/db-password/versions/3
+# 或通过改 pod template 触发
+kubectl patch deployment APP_NAME -n NAMESPACE -p \
+  '{"spec":{"template":{"metadata":{"annotations":{"restartedAt":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}}}}}'
 ```
 
-### 3. 监控与告警
+---
 
-```yaml
-# Prometheus 监控 Secret 更新
-apiVersion: v1
-kind: ServiceMonitor
-metadata:
-  name: external-secrets
-spec:
-  selector:
-    matchLabels:
-      app: external-secrets
-  endpoints:
-  - port: metrics
-    interval: 30s
-```
+## 7. 自建开源 Secrets Store CSI Driver（注意 alpha）
 
-### 4. 测试密钥轮换
+如果你没启用 GKE 托管 add-on，而是自建开源 driver：
 
 ```bash
-# 1. 更新 GCP Secret
-gcloud secrets versions add db-password --data-file=new_password.txt
-
-# 2. 验证 K8s Secret 是否更新 (ESO 场景)
-kubectl get secret db-secret -o jsonpath='{.data.password}' | base64 -d
-
-# 3. 检查 Pod 是否滚动更新
-kubectl rollout status deployment/myapp
-
-# 4. 验证应用连接
-kubectl exec -it myapp-pod -- curl http://localhost:8080/health
+# driver 容器上开启轮换（默认关闭，且功能仍是 alpha）
+--enable-secret-rotation=true
+# 轮询间隔，默认 2m；表示两次轮换之间的最小缓存时长
+--rotation-poll-interval=2m
 ```
 
------
+Helm 安装时对应 `enableSecretRotation: true` 与 `rotationPollInterval`。
 
-## 注意事项
+> ⚠️ **常见写错**：轮询间隔**不是**写在 `SecretProviderClass` 的 `parameters.rotation-poll-interval` 里 —— 那是 driver 的启动参数（Helm value），写进 SPC 会被当作 provider 参数忽略。
+>
+> 另外：开源 driver 的 **secret syncing（syncSecret）功能同样是 alpha**；GKE 托管 add-on 明确不支持该特性，GKE 上应该用内置的 Kubernetes Secret Sync（§3）。
 
-1. **环境变量方式**：
+**迁移到 GKE add-on**：把 SecretProviderClass 的 `provider` 从 `gcp` 改成 `gke`，工作负载里的 driver 从 `secrets-store.csi.k8s.io` 改成 `secrets-store-gke.csi.k8s.io`，并删除旧的 DaemonSet / Helm release。
 
-- 必须手动触发滚动更新
-- 可使用 `kubectl rollout restart` 命令
+---
 
-1. **CSI Driver 方式**：
+## 8. 排障速查
 
-- 确保应用实现了文件监听或定期重载
-- 注意轮询间隔的性能影响
+| 现象 | 常见原因 | 排查命令 |
+| --- | --- | --- |
+| 挂载文件不更新 | 未开自动轮换；应用没重读；用了 `subPath` | `kubectl get secretproviderclasspodstatus -n NAMESPACE` |
+| 挂载文件不更新（取值报错） | secret 版本与集群**不在同一 region**；`resourceName` 少写 `locations/` | `kubectl describe secretproviderclass -n NAMESPACE` |
+| 同步的 K8s Secret 不更新 | 未开 `--enable-secret-sync-rotation`；SA 缺 `secretAccessor`；冲突被其他 controller 改写 | `kubectl describe secretsync -n NAMESPACE` |
+| Pod 还是旧值 | 密钥以 env 注入 | `kubectl rollout restart deployment/APP_NAME` |
+| 拿到的是错误/空值 | 用 `latest` 而轮换刚写入坏版本 | 回滚到上一个版本号（见 §4.1 方法 1） |
+| 401 / 403 | Workload Identity 未启用或 IAM 未绑到 KSA | `gcloud secrets get-iam-policy SECRET_NAME` |
 
-1. **API 调用方式**：
+排查 CSI 是否真的把新版本加载进 Pod：查看 `SecretProviderClassPodStatus`（状态里含当前加载的 secret 与版本），命名规则为 `<pod-name>-<namespace>-<secretproviderclass-name>`。
 
-- 注意 GCP API 配额限制（10000 次/分钟）
-- 实现合理的缓存策略避免频繁调用
+---
 
-1. **ESO 方式**：
+## 9. 修订说明（相对旧版拼接稿的修正）
 
-- 需要额外维护 ESO 和 Reloader 组件
-- 注意 `refreshInterval` 不要设置过短
+| 旧版说法 | 实际情况（截至 2026-12-08） |
+| --- | --- |
+| GKE add-on 的 SecretProviderClass 写 `provider: gcp` | GKE 托管 add-on 是 `provider: gke`，driver 是 `secrets-store-gke.csi.k8s.io` |
+| 轮换间隔直接写 `60s` 即可、无版本前提 | 自动轮换要求 **GKE ≥ 1.32.2-gke.1059000**；默认 120s，最小 60s |
+| add-on 支持 `syncSecret` 同步成 K8s Secret | **不支持**；改用 GKE 内置 **Kubernetes Secret Sync**（`SecretSync` CRD） |
+| 在 SPC 里配 `rotation-poll-interval` | 那是**开源 driver** 的启动参数（`--rotation-poll-interval` / Helm `rotationPollInterval`），且轮换功能仍是 alpha |
+| CSI 挂载是 tmpfs、subPath 不更新等结论混杂在两稿里 | 已按 Kubernetes 官方文档核对：subPath 确实不更新；volume 延迟 = kubelet sync period + cache 传播延迟 |
+| 只讲「轮换后要不要重启」 | 补齐 Secret Manager 侧：轮换时间表、Pub/Sub `SECRET_ROTATE`、Cloud Run 轮换作业、Cloud SQL 凭据自动轮换、区域级 secret TTL |
 
-1. **数据库连接池**：
+---
 
-- 密钥更新后需要重建连接池
-- 考虑使用连接池的重连机制
+## 10. 落地路线
 
-1. **日志安全**：
+1. **短期（不能改应用）**：启用 GKE Secret Manager add-on 并开启自动轮换，密钥改为**文件挂载**注入；配 sidecar watcher（inotifywait + SIGHUP）触发主进程热重载。彻底避开 env 注入。
+2. **中期（可改应用）**：应用改为按需调用 Secret Manager API（Workload Identity + 版本检测 + 原子替换 + 连接池重建），密钥版本绑定采用官方「方法 1：发布流程中解析」，轮换可随发布灰度、可回滚。
+3. **长期**：建立轮换演练与 playbook —— Secret Manager 轮换时间表 + Pub/Sub + Cloud Run 轮换作业标准化，配套监控（Secret Manager 审计日志、CSI 拉取失败率、SecretSync 状态）与告警。
 
-- 避免在日志中输出明文密码
-- 使用 `***` 或 `[REDACTED]` 代替
+---
 
------
+## 参考文档
 
-## 推荐方案
-
-根据不同场景推荐：
-
-### 场景 1：简单应用，密钥很少变更
-
-**推荐**：环境变量 + 手动滚动更新
-
-### 场景 2：中等规模，密钥定期轮换
-
-**推荐**：External Secrets Operator + Reloader
-
-### 场景 3：高安全要求，频繁轮换
-
-**推荐**：CSI Driver + 应用热加载
-
-### 场景 4：微服务架构，实时性要求高
-
-**推荐**：应用直接调用 API + 缓存机制​​​​​​​​​​​​​​​​
+- [Use Secret Manager add-on with Google Kubernetes Engine](https://cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component)（启用、轮换、限制、清单示例）
+- [Secret Manager GKE integration release notes](https://cloud.google.com/secret-manager/docs/gke-release-notes)（截至 2026-06-25，GKE 1.36.0-gke.4447000+）
+- [Synchronize secrets to Kubernetes Secrets](https://cloud.google.com/secret-manager/docs/sync-k8-secrets)（SecretSync CRD、轮换间隔、关闭与清理）
+- [Create rotation schedules in Secret Manager](https://cloud.google.com/secret-manager/docs/secret-rotation)（时间表约束、Pub/Sub 通知）
+- [Rotation recommendations](https://cloud.google.com/secret-manager/docs/rotation-recommendations)（版本绑定三方法、轮换作业、IAM、清理旧版本）
+- [Automatic rotation of Cloud SQL secrets](https://cloud.google.com/secret-manager/regional-secrets/autorotation-of-cloudsql-secrets-rs)（区域级 secret 专用）
+- [Set expiration date for a regional secret](https://cloud.google.com/secret-manager/regional-secrets/set-expiration-regional-secrets)（TTL、IAM Conditions）
+- [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)（env 注入、volume 更新、subPath 行为）
+- [Secrets Store CSI Driver — Auto rotation of mounted contents and synced Kubernetes Secrets](https://github.com/kubernetes-sigs/secrets-store-csi-driver/blob/main/docs/book/src/topics/secret-auto-rotation.md)（alpha 特性、RequiresRepublish、SecretProviderClassPodStatus）
