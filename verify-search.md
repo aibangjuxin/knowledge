@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-11-20
+**Last Updated:** 2026-12-09
 
 ## Shell Scripts (`.sh`)
 
@@ -38,6 +38,7 @@
 | File Path | Description |
 | :--- | :--- |
 | `cloud/docker/scripts/debug-java-pod.sh` | 自动创建带 Sidecar 的调试 Deployment 用于分析无法启动的 Java 应用镜像 |
+| `devops/docker/scripts/prepare-runtime.sh` | prepare-runtime.sh —— builder 阶段的「收尾清理站」 |
 
 ### K8s Pod/Health Check Scripts
 
@@ -278,6 +279,10 @@
 | `gcp/secret-manage/list-secret/list-secrets-groups-sa.sh` | GCP Secret Manager - Groups 和 ServiceAccounts 快速查询 |
 | `gcp/secret-manage/list-secret/test-increment-fix.sh` | 测试脚本：验证计数器修复 |
 | `gcp/secret-manage/list-secret/verify-gcp-secretmanage.sh` | 设置颜色输出 |
+| `gcp/secret-manage/ob/docker/auth.sh` | auth.sh —— 在 jumpbox 容器里完成授权，产出 Python SDK 可用的 ADC |
+| `gcp/secret-manage/ob/docker/build.sh` | build.sh —— 构建不可变（immutable）发布镜像 |
+| `gcp/secret-manage/ob/docker/entrypoint.sh` | entrypoint.sh —— 容器入口 |
+| `gcp/secret-manage/ob/docker/run.sh` | run.sh —— 统一的 docker run 封装 |
 | `gcp/secret-manage/secret-manager-admin.sh` | - #!/bin/bash |
 
 ### GCP Service Account / IAM Check Scripts
@@ -410,9 +415,17 @@
 
 | File Path | Description |
 | :--- | :--- |
+| `webservice/nginx/docs/cors-chain-probe.sh` | cors-chain-probe.sh |
+| `webservice/nginx/docs/cors-preflight-check.sh` | cors-preflight-check.sh |
 | `webservice/nginx/ingress-control/check-tls-secret-ns.sh` | TLS Secrets Namespace Validation Script |
 | `webservice/nginx/ingress-control/check-tls-secret.sh` | 用法: ./check-tls-secret.sh <secret-name> <namespace> |
 | `webservice/nginx/ingress-control/check-tls-secret2.sh` | TLS Secret Validation Script |
+| `webservice/nginx/nginx-gce-rolling/bucket/upload-release.sh` | Publish a release to the GCS bucket. |
+| `webservice/nginx/nginx-gce-rolling/scripts/bootstrap.sh` | Cold start bootstrap. |
+| `webservice/nginx/nginx-gce-rolling/scripts/decrypt-bucket-certs.sh` | Decrypt flat certificate objects from gs://<bucket>/cert/ into a local |
+| `webservice/nginx/nginx-gce-rolling/scripts/install.sh` | Install the dynamic agent into a GCE image. |
+| `webservice/nginx/nginx-gce-rolling/tests/decrypt-bucket-certs_test.sh` | Local smoke test for scripts/decrypt-bucket-certs.sh. |
+| `webservice/nginx/nginx-gce-rolling/tests/local_e2e.sh` | Local end-to-end test. |
 
 ### Linux/Optimization Scripts
 
@@ -554,6 +567,7 @@
 | `macos/scripts/monitor_background_shortcut_runner.sh` | Monitor Background Shortcut Runner |
 | `macos/scripts/resouce_usage.sh` | Enhanced macOS Resource Usage Monitor |
 | `macos/scripts/resource.sh` | 获取CPU使用率最高的进程 |
+| `macos/terminal/Rex/fix-pi-tools.sh` | fix-pi-tools.sh —— 把 Rex Markdown 运行时从 Pi 已废弃的 ~/.pi/tools/ 迁到 ~/.local/share/rex-markdown/ |
 
 ### Other Scripts
 
@@ -686,6 +700,8 @@
 | `cloud/docker/multistage-builds/multistage-build-concepts.md` | set env |
 | `devops/docker/README.md` | Docker 镜像离线打包与压缩 |
 | `devops/docker/docs/01-offline-image-packaging.md` | Docker 镜像离线打包与压缩（dexidp/dex 实测） |
+| `devops/docker/docs/02-crane-cli.md` | crane：无 Docker daemon 的镜像操作 CLI |
+| `devops/docker/docs/03-from-scratch-multi-stage-build.md` | `FROM scratch` 与多阶段构建：原理、Swift 编译链实战、与 CVE 修复的关系 |
 
 ### K8s Documentation
 
@@ -800,6 +816,7 @@
 | `cloud/k8s/docs/kube-crd.md` | crd chatgpt |
 | `cloud/k8s/docs/kube-neat.md` | **🚀 什么是 kube-neat？** |
 | `cloud/k8s/docs/kube-path-hpa.md` | 对于K8S来说 动态通过patch的方式更新HPA中replicas的值,会引起Deployment下的Pod重新启动么? 是不是这个replicas是非模版字段,并不会触发 Rollout ? |
+| `cloud/k8s/docs/kubectl-auth-whoami.md` | kubectl auth whoami 探索笔记 |
 | `cloud/k8s/docs/kubectl-event.md` | Kubernetes 事件 |
 | `cloud/k8s/docs/lex-poc-hpa-cpu-memory.md` | value: "192.168.192.51:443" |
 | `cloud/k8s/docs/liveless-simple.md` | 🎯 你的问题总结 |
@@ -861,6 +878,8 @@
 | `cloud/k8s/hpa/hpa-3-4-memory.md` | K8S HPA 扩容触发点计算 |
 | `cloud/k8s/hpa/hpa-core.md` | 公式 |
 | `cloud/k8s/hpa/hpa-cpu-and-memory-en.md` | Horizontal Pod Autoscaler (HPA) Explained - Corrected and Enhanced Version |
+| `cloud/k8s/hpa/hpa-java-memory-alert-guide.md` | Java 应用的内存策略：为什么 HPA 不用 memory，以及如何用告警替代 |
+| `cloud/k8s/hpa/hpa-multi-metric-cpu-memory-java.md` | HPA 多指标（CPU + 内存）配置探索：语义澄清与 Java 应用选型 |
 | `cloud/k8s/hpa/hpa-other.md` | other |
 | `cloud/k8s/hpa/hpa-reduce.md` | HPA 描述输出分析 |
 | `cloud/k8s/hpa/hpa-tye-change.md` | 回答问题 |
@@ -898,6 +917,7 @@
 | `cloud/k8s/k8s-gateway/public-fqdn-explorer.md` | public-fqdn-explorer — Tenant→Master 跨项目 + Nginx 路径分流全栈探索 |
 | `cloud/k8s/k8s-gateway/tenant-namespace-k8s-gateway.md` | ListenerSet 多租户配置指南 |
 | `cloud/k8s/k8s-gateway/tenant-namespace-newapi-team1-appdev-aibang.md` | tenant-namespace-newapi-team1-appdev-aibang |
+| `cloud/k8s/k8s-mindmap.md` | Kubernetes 平台侧知识点分析 |
 | `cloud/k8s/k8s-scale/README.md` | Kubernetes Resource Optimization Tool |
 | `cloud/k8s/k8s-scale/about-restore.md` | 查看所有被缩减的 deployment |
 | `cloud/k8s/k8s-scale/maxSurge.md` | GKE Deployment RollingUpdate 参数设计分析 |
@@ -985,7 +1005,40 @@
 | File Path | Title |
 | :--- | :--- |
 | `devops/buildpacks/README.md` | Buildpacks / CNB 生态 |
+| `devops/buildpacks/enterprise-image-build.md` | 企业内部构建镜像 —— 把 CNB / lifecycle 的逻辑搬进内部流水线 |
 | `devops/buildpacks/imgutil.md` | buildpacks/imgutil —— CNB 生态的镜像操作库 |
+| `devops/buildpacks/lifecycle.md` | buildpacks/lifecycle —— CNB 规范的参考实现 |
+| `devops/devops-mindmap.md` | DevOps 知识点分析 |
+| `devops/distroless/00-concepts-prerequisites.md` | 零基础概念地图 —— 开始读 distroless 之前必须先懂的 11 件事 |
+| `devops/distroless/01-what-is-distroless.md` | 什么是 distroless —— 三个问题一次答完 |
+| `devops/distroless/02-internal-image-catalogue.md` | 企业内部 `distroless-*` 镜像家族目录学 —— 它们从哪来、怎么维护 |
+| `devops/distroless/03-upstream-build-and-release.md` | 上游是怎么造与发布的 —— `GoogleContainerTools/distroless` 的构建与发布机制 |
+| `devops/distroless/04-distroless-with-buildpacks.md` | distroless × CNB / buildpacks —— 让「统一基础镜像」和「统一构建治理」合成一件事 |
+| `devops/distroless/05-enterprise-ci-automation.md` | 企业落地：GitHub 分支 → Cloud Build → 镜像家族自动化闭环 |
+| `devops/distroless/06-operations-without-shell.md` | 没有 shell 怎么运维 —— distroless 镜像的运行期操作手册 |
+| `devops/distroless/README.md` | Distroless —— 极简运行时镜像体系与企业落地 |
+| `devops/helm-render-options/README.md` | Helm 渲染的其他实现方式 —— 方案探索（GKE / API 形态） |
+| `devops/helm-render-options/docs/01-requirements-and-constraints.md` | 01 —— 需求拆解与硬约束 |
+| `devops/helm-render-options/docs/02-option-matrix.md` | 02 —— 全量方案对比矩阵 |
+| `devops/helm-render-options/docs/03-in-cluster-render-job.md` | 03 —— 路径 A：GKE Job / CronJob 渲染器 |
+| `devops/helm-render-options/docs/04-render-service-api.md` | 04 —— 路径 B：常驻渲染服务 API（"API 形态"的标准解） |
+| `devops/helm-render-options/docs/05-cloudbuild-webhook.md` | 05 —— 路径 C：Git repo → Webhook → Cloud Build → 渲染 |
+| `devops/helm-render-options/docs/06-gitops-render-controllers.md` | 06 —— 路径 D：集群内 GitOps 持续渲染 |
+| `devops/helm-render-options/docs/07-admission-time-render.md` | 07 —— 路径 E：准入期渲染（Admission Webhook） |
+| `devops/helm-render-options/docs/08-render-artifact-commit-back.md` | 08 —— 路径 F：渲染产物回写 Git（"提交者模式"） |
+| `devops/helm-render-options/docs/09-rollout-and-acceptance.md` | 09 —— 分阶段落地与验收清单 |
+| `devops/helm-render-options/docs/10-references.md` | 10 —— 参考资料 |
+| `devops/helm-sidecar/README.md` | Helm 渲染 + Sidecar 注入 —— 方案探索（GKE / SLIM 场景） |
+| `devops/helm-sidecar/docs/01-scenario-and-goals.md` | 01 · 场景与需求拆解 |
+| `devops/helm-sidecar/docs/02-options-comparison.md` | 02 · 方案对比与选型 |
+| `devops/helm-sidecar/docs/03-sidecar-injection.md` | 03 · Sidecar 注入的 5 种方式 |
+| `devops/helm-sidecar/docs/04-helm-render-pipeline.md` | 04 · Helm 渲染管线（"渲染 helm 对应的资源"怎么落地） |
+| `devops/helm-sidecar/docs/05-slim-chart-anatomy.md` | 05 · SLIM Chart 解剖（`helm/slim` 到底是什么） |
+| `devops/helm-sidecar/docs/06-blueprint.md` | 06 · 推荐实现蓝图（方案 A + B） |
+| `devops/helm-sidecar/docs/07-gke-security-ops.md` | 07 · GKE 专项：安全与运维 |
+| `devops/helm-sidecar/docs/08-pitfalls.md` | 08 · 反模式与踩坑清单 |
+| `devops/helm-sidecar/docs/09-references.md` | 09 · 参考链接 |
+| `devops/helm-sidecar/docs/10-render-as-api-service.md` | 10 · 把 Helm 渲染做成 API（Render-as-a-Service） |
 | `devops/hermes-bot-team/README.md` | GCP 平台工程 — Hermes 4-Bot 团队 |
 | `devops/hermes-bot-team/usage.md` | 4-Bot 团队使用指南 |
 | `devops/hermes-perf/hermes-slow-and-token-burn-solutions.md` | Hermes 性能与 Token 消耗：诊断结论与解决方案 |
@@ -1002,6 +1055,7 @@
 | :--- | :--- |
 | `gcp/ucp/Kustomize.md` | Kustomize × Argo CD |
 | `gcp/ucp/README.md` | UCP · 统一控制平面（Argo CD × Crossplane） |
+| `gcp/ucp/SUMMARY.md` | UCP 文档总览（SUMMARY） |
 | `gcp/ucp/Tekoncd.md` | Tekton（tektoncd）是什么 |
 | `gcp/ucp/argo-api-claude.md` | Argo CD v3.5.6 API 接口清单 |
 | `gcp/ucp/argocd-admin-guide.md` | Argo CD 进阶用法与管理员手册 |
@@ -1009,6 +1063,7 @@
 | `gcp/ucp/argocd-application-guide.md` | Argo CD `Application` 资源详解（v3.5.6） |
 | `gcp/ucp/argocd-applicationset-vs-application.md` | Argo CD：`ApplicationSet` vs `Application` 对比 |
 | `gcp/ucp/argocd-cli-guide.md` | Argo CD CLI 实战手册（v3.5.6） |
+| `gcp/ucp/argocd-mindmap.md` | Argo CD 知识点分析 |
 | `gcp/ucp/argocd-topics/00-architecture-no-crossplane.md` | 00 · 总体架构与决策记录 |
 | `gcp/ucp/argocd-topics/01-redis-persistence.md` | 01 · Redis 与持久化 |
 | `gcp/ucp/argocd-topics/02-ha.md` | 02 · 高可用架构 |
@@ -1023,11 +1078,17 @@
 | `gcp/ucp/argocd-topics/11-github-app-concepts.md` | 11 · GitHub App 概念梳理（Public Link / Home URL / Webhook URL / 源码在哪）＋ 生产变更加闸 |
 | `gcp/ucp/argocd-topics/Develop-git-apps.md` | Develop-git-apps · 自研 GitHub App：可行性评估、运行原理与实现路径 |
 | `gcp/ucp/argocd-topics/README.md` | Argo CD 专题文档 |
+| `gcp/ucp/argocd-topics/app-appset-any-namespace.md` | app-appset-any-namespace · Application / ApplicationSet 任意命名空间 |
+| `gcp/ucp/argocd-topics/app-of-apps.md` | App of Apps（应用套应用）· Argo CD 的「批量下发」模式 |
 | `gcp/ucp/argocd-topics/appset-helm-Rendering.md` | 06 · ApplicationSet 的 Helm 渲染（CP 仓库 → Tenant 仓库） |
 | `gcp/ucp/argocd-topics/argo-concept-sheet.md` | Argo CD 概念速查表（Concept Sheet） |
 | `gcp/ucp/argocd-topics/argo-event.md` | Argo Events 是什么 · 事件驱动自动化的最小认知 |
+| `gcp/ucp/argocd-topics/argocd-gke-cross-project-multicluster-wi.md` | Argo CD 3.5.5 跨项目多集群 GKE Workload Identity 授权实施方案 |
 | `gcp/ucp/argocd-topics/examples/README.md` | examples/ · 可复制示例 ＋ 静态检查工具箱 |
+| `gcp/ucp/argocd-topics/examples/access-mapping/README.md` | examples/access-mapping/ · 声明式权限映射的可落地工件 |
+| `gcp/ucp/argocd-topics/examples/appset-any-namespace/README.md` | appset-any-namespace · Application / ApplicationSet 放在 GCP Project 命名空间 |
 | `gcp/ucp/argocd-topics/examples/appset-helm/README.md` | 示例：ApplicationSet 由 Helm 渲染（CP 仓库 → Tenant 仓库） |
+| `gcp/ucp/argocd-topics/examples/deploy-control/README.md` | examples/deploy-control/ · Deploy Control 的策略样例 ＋ 静态校验 |
 | `gcp/ucp/argocd-topics/examples/gitops-layout/README.md` | Argo CD · GitOps 仓库骨架示例（bootstrap + 组件 + 集群清单） |
 | `gcp/ucp/argocd-topics/examples/gitops-layout/bootstrap-flow.md` | Argo CD · Bootstrap 完整流程图（从 PR 到集群） |
 | `gcp/ucp/argocd-topics/examples/gitops-layout/bootstrap/README.md` | bootstrap/ · 引导层（Bootstrap Layer） |
@@ -1037,8 +1098,23 @@
 | `gcp/ucp/argocd-topics/examples/rulesets-enterprise/enterprise-rollout.md` | 企业版落地 Runbook（从"什么都没有"到"全组织生效"） |
 | `gcp/ucp/argocd-topics/examples/rulesets-enterprise/personal-vs-enterprise.md` | 个人版 ↔ 企业版 · 差异对照（差距是什么 / 值不值 / 怎么部署） |
 | `gcp/ucp/argocd-topics/examples/rulesets/06-dev-branch-guard-x-cr-prefix-action.md` | 06 Ruleset × `cr-prefix` Action 联合工作详解 |
+| `gcp/ucp/argocd-topics/examples/rulesets/08-main-ruleset.md` | 08-main-ruleset.json · 逐字段解读 + 安装（UI 导入 JSON） |
 | `gcp/ucp/argocd-topics/examples/rulesets/README.md` | examples/rulesets/ · GitHub Rulesets 可落地配置 ＋ 契约静态检查 |
 | `gcp/ucp/argocd-topics/examples/rulesets/ruleset-action-sample.md` | Ruleset × Action 全套实验手册（`ruleset-action-sample`） |
+| `gcp/ucp/argocd-topics/gh-enterprise/18-framework-github-first-gitops.md` | 18 · 总体框架：GitHub-first 的 GitOps 控制面 |
+| `gcp/ucp/argocd-topics/gh-enterprise/19-no-actions-alternative-matrix.md` | 19 · 不用 GitHub Actions 的替代方案 |
+| `gcp/ucp/argocd-topics/gh-enterprise/20-argocd-webhook-and-notifications.md` | 20 · Argo CD 内置 Webhook 与 Notifications |
+| `gcp/ucp/argocd-topics/gh-enterprise/21-sync-windows-and-auto-sync.md` | 21 · 同步窗口与自动同步开关 |
+| `gcp/ucp/argocd-topics/gh-enterprise/22-resource-hooks-and-sync-phases.md` | 22 · Resource Hooks 与同步阶段 |
+| `gcp/ucp/argocd-topics/gh-enterprise/23-cd-driver-and-argocd-api-sync.md` | 23 · CD Driver：用 Argo CD API 驱动同步 |
+| `gcp/ucp/argocd-topics/gh-enterprise/24-gke-fleet-and-gcp-project-governance.md` | 24 · GKE 集群纳管与 GCP Project 治理 |
+| `gcp/ucp/argocd-topics/gh-enterprise/25-github-environments-and-deployment-protection.md` | 25 · GitHub Environments 与部署保护 |
+| `gcp/ucp/argocd-topics/gh-enterprise/26-makefile-in-gitops.md` | 26 · Makefile × Argo CD：在 GitOps 里能做什么、不能做什么 |
+| `gcp/ucp/argocd-topics/gh-enterprise/27-cluster-onboarding-and-fleet-templates.md` | 27 · 集群纳管的模板生成：Makefile 能简化什么 |
+| `gcp/ucp/argocd-topics/gh-enterprise/28-declarative-access-mapping.md` | 28 · 声明式权限映射：把「AD 组 → GitHub Team → 仓库权限」变成可评审的声明 |
+| `gcp/ucp/argocd-topics/gh-enterprise/29-concepts-managed-sync-iac-executor.md` | 29 · 三个概念澄清：受管同步服务 / IaC / 执行器 |
+| `gcp/ucp/argocd-topics/gh-enterprise/30-deploy-control-design.md` | 30 · Deploy Control 设计：CD 阶段的 CR 门禁 × 维护窗口 × Argo CD × 状态回写 |
+| `gcp/ucp/argocd-topics/gh-enterprise/README.md` | gh-enterprise/ · Argo CD × GitHub Enterprise 深度定制专题 |
 | `gcp/ucp/argocd-topics/git-apps/11-github-app-concepts.md` | 11 · GitHub App 概念梳理（Public Link / Home URL / Webhook URL / 源码在哪）＋ 生产变更加闸 |
 | `gcp/ucp/argocd-topics/git-apps/12-webhook-push-vs-pull.md` | 12 · 外部接口交互模型的变化：从「拉（pull）」到「推（push）」 |
 | `gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md` | 13 · CR Check（Go）的设计与实现评估 |
@@ -1054,6 +1130,7 @@
 | `gcp/ucp/argocd-topics/how-to-atomic-idempotency.md` | how-to-atomic-idempotency · 开发 GitHub App（如 CR Check）时的原子性与幂等性 |
 | `gcp/ucp/argocd-topics/how-to-using-git-apps.md` | how-to-using-git-apps · 装好 GitHub App 之后，我的仓库到底怎么用它 |
 | `gcp/ucp/argocd-topics/install-git-apps.md` | install-git-apps · 在 Org / 仓库上安装 GitHub App 的操作指引 |
+| `gcp/ucp/argocd-topics/pre-commit.md` | pre-commit — 多语言 Git Hook 管理框架(探索文档) |
 | `gcp/ucp/argocd-topics/prow-pulls.md` | 从 kubernetes-sigs/prow 的 PR 管理机制，看 GitHub 门禁该怎么设计 |
 | `gcp/ucp/argocd-topics/session-token-usage.md` | 会话 Token 用量报告 |
 | `gcp/ucp/argocd-topics/sigs.md` | sigs · Kubernetes SIGs 生态地图，以及我们能借鉴什么 |
@@ -1063,12 +1140,14 @@
 | `gcp/ucp/how-to-manual-build-argocd-windows.md` | 在 Windows 上安装 Argo CD CLI（`go install` 不可用时的完整方案） |
 | `gcp/ucp/kustomize-concept.md` | Kustomize 入门手册（面向 ArgoCD 使用者） |
 | `gcp/ucp/next-steps-roadmap.md` | UCP · 下一步知识探索路线图 |
+| `gcp/ucp/org-best-practices.md` | Org 最佳实践 · GitHub Enterprise 组织（google-cloud-project）与 AD Group 权限治理 & 多仓隔离 |
 | `gcp/ucp/poc-argocd-git-to-apply-trigger.md` | ArgoCD Git → Apply 触发链路详解 |
 | `gcp/ucp/poc-argocd-integration.md` | ArgoCD × Crossplane 集成链路详解 |
 | `gcp/ucp/poc-minimax.md` | UCP 统一云平台 (Unified Cloud Platform) — Crossplane PoC 方案 |
 | `gcp/ucp/poc.md` | 执行前请确认当前 gcloud 项目和账号，替换所有大写变量 |
 | `gcp/ucp/probot.md` | Probot 是什么 |
 | `gcp/ucp/requirement.md` | requirement |
+| `gcp/ucp/ucp-mindmap.md` | ucp · 统一控制平面（GitOps 交付）· Mind Map |
 
 ### GCP ASM/Istio Documentation
 
@@ -1085,6 +1164,7 @@
 | `gcp/asm/asm-flow.md` | 架构全景图 |
 | `gcp/asm/asm-last-config.md` | Current 架构 |
 | `gcp/asm/asm-last.md` | Istio mTLS + Gateway TLS Termination 深度解析 |
+| `gcp/asm/asm-mindmap.md` | ASM / Istio / Ambient Mesh 知识点分析 |
 | `gcp/asm/asm-mtls-explorer.md` | ASM mTLS 在 Pod 间通信的深度探索与实践 |
 | `gcp/asm/asm-no-mtls-sidecar.md` | ASM 仅作为内部网关、后端使用自管 HTTPS 的配置方案 |
 | `gcp/asm/asm.md` | Compare ASM in cluster control plane and google-managed control plane |
@@ -1359,6 +1439,7 @@
 | `gcp/cloud-armor/cloud-armor-change.md` | summary |
 | `gcp/cloud-armor/cloud-armor-header.md` | 这个文档的一些命令是错误的 |
 | `gcp/cloud-armor/cloud-armor-ip-limition.md` | 优化 GCP Cloud Armor 中基于路径的 IP 限制策略 |
+| `gcp/cloud-armor/cloud-armor-mindmap.md` | Cloud Armor 知识点分析 |
 | `gcp/cloud-armor/cloud-armor-path-priority.md` | summary |
 | `gcp/cloud-armor/cloud-armor-path.md` | Q |
 | `gcp/cloud-armor/cloud-armor-priority.md` | Q Cloude |
@@ -1415,6 +1496,8 @@
 | `gcp/cross-project/cross-project-gateway/cross-project-san.md` | Cross-Project PSC FQDN with SAN |
 | `gcp/cross-project/cross-project-gateway/rt-cross-project-fqdn.md` | 在 Consumer Project 的 VPC 绑定 Response Policy |
 | `gcp/cross-project/cross-project-gateway/rt-psc-gateway.md` | 先拿 Gateway 分配的 IP |
+| `gcp/cross-project/cross-project-mindmap.md` | Cross-Project 跨项目架构 知识点分析 |
+| `gcp/cross-project/cross-project-psc-sni-domain-model.md` | 跨 Project PSC：域名 / SNI 语义模型澄清 |
 | `gcp/cross-project/cross-project-requirement.md` | 用户硬性前提: |
 | `gcp/cross-project/cross-project-sre-enhance.md` | Cross-Project PSC NEG 最终方案 SRE 监控需求增强版 |
 | `gcp/cross-project/cross-project-sre-summary.md` | Cross-Project PSC NEG 架构 — SRE 对接与监控需求总结 |
@@ -1503,7 +1586,7 @@
 | `gcp/secret-manage/echo-n.md` | 获取 secret 内容（latest 版本） |
 | `gcp/secret-manage/flow-secret-java.md` | Java Spring 应用结合 GCP Secret Manager 的工作流 |
 | `gcp/secret-manage/gcp-secret-base64.md` | 是的，在创建 Secret 之前对数据进行加密（如使用 Base64 编码或其他加密方法）确实可以提供额外的安全保护。但需要注意以下几点： |
-| `gcp/secret-manage/gcp-secret-manage-rotate.md` | ChatGPT |
+| `gcp/secret-manage/gcp-secret-manage-rotate.md` | GCP Secret Manager 密钥轮换与 GKE Pod 生效机制 |
 | `gcp/secret-manage/gcp-secret-manage-version.md` | GCP Secret Manager 版本化与幂等性管理方案 |
 | `gcp/secret-manage/gcp-secret.md` | secret get-iam-policy ${secret} \ |
 | `gcp/secret-manage/housekeep-secret.md` | Usage: ./google_secrets_scanner.sh -e <environment> |
@@ -1524,6 +1607,10 @@
 | `gcp/secret-manage/list-secret/merge-secret-data.md` | jq script to merge secret info and IAM policy |
 | `gcp/secret-manage/list-secret/merged-scripts.md` | Shell Scripts Collection |
 | `gcp/secret-manage/list-secret/summary.md` | list-all-secrets-simple-optimized.sh |
+| `gcp/secret-manage/ob/ARCHITECTURE.md` | obflow —— 架构说明 |
+| `gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md` | Python 模块加载与日志流转 —— 完整机制说明 |
+| `gcp/secret-manage/ob/README.md` | ob/ —— SMS Secret Manager Onboarding |
+| `gcp/secret-manage/ob/docker/README.md` | Docker 化：SMS Secret Onboarding 镜像 |
 | `gcp/secret-manage/onboarding.md` | Create SM GCP group |
 | `gcp/secret-manage/pod-start.md` | 流程说明 |
 | `gcp/secret-manage/sa-secret-manage.md` | summmary |
@@ -1698,6 +1785,7 @@
 | `gcp/mtls/mtls-cn.md` | 在 Nginx 中进行的 CN 校验，指的是对客户端证书中的 Subject（主题）字段中的 Common Name（CN）字段 进行检查，用于确认客户端身份。 |
 | `gcp/mtls/mtls-dropin-session.md` | ⸻ |
 | `gcp/mtls/mtls-header.md` | mTLS 工作模式下「HTTP 头」的处理 — GCLB 视角 + 与 Header 的关系 |
+| `gcp/mtls/mtls-mindmap.md` | mTLS / Trust Config 知识点分析 |
 | `gcp/mtls/mtls-nginx.md` | 限制文件上传 |
 | `gcp/mtls/mtls-table.md` | | 文档内容 | 是否在架构中实现？ | 说明 | |
 | `gcp/mtls/mtls-test/generate-ca-and-verify-ca.md` | Function: Display usage instructions for the script |
@@ -1919,8 +2007,11 @@
 | `gcp/gke/docs/node-pool-describe.md` | strategy |
 | `gcp/gke/docs/universal-control-plane-argocd-crossplane.md` | 通用控制平面：Argo CD + Crossplane + GKE |
 | `gcp/gke/filter-deployment.md` | reference |
+| `gcp/gke/gcloud-auth-login-docker.md` | Docker 场景下的 gcloud 用户授权（Jumpbox 模式） |
+| `gcp/gke/gcloud-auth-login.md` | gcloud auth login 自动化探索（Docker / CI / 无浏览器环境） |
 | `gcp/gke/gcp-clock.md` | GCP/GKE 时钟同步机制评估 |
 | `gcp/gke/gke-endpoint.md` | GKE 连接端点探索：DNS Endpoint 与 Central API Proxy |
+| `gcp/gke/gke-mindmap.md` | GKE 知识点分析 |
 | `gcp/gke/gke-secret-manager.md` | GKE Secret Manager 集成深度分析 |
 | `gcp/gke/how-node-upgraded.md` | How-node-upgrade |
 | `gcp/gke/kong-blue-green.md` | 创建蓝色环境的服务 |
@@ -2009,6 +2100,13 @@
 | File Path | Title |
 | :--- | :--- |
 | `gcp/README.md` | GCP (Google Cloud Platform) |
+| `gcp/Release/architecture/00-architecture-overview.md` | 00 · 架构总纲：GitHub-first GitOps 控制面 |
+| `gcp/Release/architecture/01-core-concepts.md` | 01 · 核心概念词典 |
+| `gcp/Release/architecture/02-flow-detail.md` | 02 · 端到端链路细节 |
+| `gcp/Release/architecture/03-architecture-review.md` | 03 · 架构评审：还应该考虑哪些东西 |
+| `gcp/Release/architecture/04-explaining-to-novices.md` | 04 · 面向新人的讲解材料 |
+| `gcp/Release/architecture/05-source-index.md` | 05 · 已有资料索引 |
+| `gcp/Release/architecture/README.md` | Release · 架构文档集 · GitHub-first GitOps 控制面 |
 | `gcp/adr/008-static-pod-no-secret-configmap-k8s-137.md` | ADR-008: 应对 Kubernetes v1.37 Static Pod 禁止引用 Secret/ConfigMap 的架构变更 |
 | `gcp/adr/README.md` | GCP Architecture Decision Records (ADR) |
 | `gcp/artifact-registry/README.md` | Artifact Registry |
@@ -2019,6 +2117,8 @@
 | `gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md` | 用 Cloud Build 做 CVE 自动修复闭环 |
 | `gcp/gcp-cloud-build/how-to-explore-go-modules.md` | Go 依赖探索手册（`go mod why` / `go mod graph` / `go list -deps`） |
 | `gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md` | 从 GitHub 到 Cloud Build：打通「push → 构建镜像 → 推 Artifact Registry」的完整链路 |
+| `gcp/gcp-cloud-build/how-to-pr-checks-with-cloud-build.md` | 用 Cloud Build 做 PR 门禁：仓库里的 CI 配置 → PR 上的 Checks |
+| `gcp/gcp-cloud-build/mindmap.md` | Cloud Build 知识地图（MindMap） |
 | `gcp/gcp-infor/README.md` | GCP-Infor - GCP Platform Information Tools |
 | `gcp/gcp-infor/REVIEW-REPORT.md` | GCP-Infor Scripts Review Report |
 | `gcp/gcp-infor/assistant/README.md` | GCP Infor (Linux) - Notes + Verification Helpers |
@@ -2026,6 +2126,7 @@
 | `gcp/gcp-infor/gcpfetch-README.md` | GCPFetch - GCP Platform Information Tool |
 | `gcp/gcp-infor/linux-scripts/gcp-knowledge.md` | GCP Platform Knowledge - Linux Environment |
 | `gcp/gcp-infor/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/gcp-mindmap.md` | GCP 知识点分析 |
 | `gcp/gsutil.md` | 以下提供一种快速删除 GCP buckets 中文件的方式，建议使用 gsutil 命令，该工具支持并行处理，从而大大加快删除速度。下面是步骤和示例： |
 | `gcp/housekeep/instance-delete.md` | GCP 资源清理指南 |
 | `gcp/misc/Capacity-Planning-and-Backup-Strategy.md` | **问题总结** |
@@ -2062,6 +2163,11 @@
 | `gateway/docs/current-q.md` | 问题分析 |
 | `gateway/docs/gke-gateway-quota-deepseek.md` | GKE Gateway API 配额深度解析 — 与 CCCC 迁移案例的对照分析 |
 | `gateway/docs/gke-gateway-quota.md` | 1. 核心限制：子网（Subnet）与地址空间 |
+| `gateway/etna/01-etna-census.md` | Etna 考证报告 |
+| `gateway/etna/02-gateway-candidates.md` | 「Etna」在网关语境下的候选与定位决策树 |
+| `gateway/etna/03-research-playbook.md` | 考证方法论：10 分钟确认一个陌生网关项目 |
+| `gateway/etna/README.md` | Etna 考证笔记（Gateway 视角） |
+| `gateway/gateway-mindmap.md` | Gateway 知识点分析 |
 | `gateway/higress/Higress.md` | Higress |
 | `gateway/higress/README.md` | Higress 知识库 |
 | `gateway/kong/README.md` | Kong 知识库 |
@@ -2384,7 +2490,11 @@
 | `webservice/nginx/docs/How-to-transmit-nginx-header.md` | > 在流量路径中，**A(7层 Nginx)** → **B(4层 Nginx Stream 模式)** → **C(GKE Gateway)**，但由于 B 是 L4 层，导致 C（GKE Gateway）只能看到 B 的 IP（如 192.168.0.35），无法获得真... |
 | `webservice/nginx/docs/L7+L4.md` | 统一入口 location 分流（从原A组件迁移而来） |
 | `webservice/nginx/docs/Strict-Transport-Security.md` | Strict-Transport-Security (HSTS) Best Practices |
+| `webservice/nginx/docs/a-b-c-cors.md` | 跨域 CORS 链路定位与配置指南（A UI → B / C） |
 | `webservice/nginx/docs/a-c-a-o.md` | grok |
+| `webservice/nginx/docs/cors-chain-locate.md` | 链式调用（A 调 B 调 C）的 CORS 问题定位手册 |
+| `webservice/nginx/docs/cors-unified-guide.md` | CORS 统一实战手册：场景 → 定位 → Nginx 白名单配置 |
+| `webservice/nginx/docs/cros-whitelist.md` | Nginx CORS 白名单详解 |
 | `webservice/nginx/docs/drainingTimeout.md` | drainingTimeout 是 Google Cloud 环境中确保 Rolling 更新平滑和无 Downtime 的关键机制之一。它主要作用于 负载均衡器的后端服务 (Backend Services)，通过连接排空（Connection Draining）来确保请... |
 | `webservice/nginx/docs/endpoint-with-param.md` | 在HTTP请求中，要判断 URL 中的一部分是 endpoint 还是 参数，需要看 URL 的结构和语义。以下是对这两部分的详细解释： |
 | `webservice/nginx/docs/gcp-certificate-manager-tls.md` | GCP Certificate Manager & mTLS Integration Guide |
@@ -2401,6 +2511,7 @@
 | `webservice/nginx/docs/nginx-Reuse-confd.md` | configuration |
 | `webservice/nginx/docs/nginx-Transfer-Encoding.md` | Phenomenon |
 | `webservice/nginx/docs/nginx-conf.md` | 最佳实践 |
+| `webservice/nginx/docs/nginx-cors-deep-dive.md` | CORS 深度解析：从 UI/API 域名拓扑到 Nginx 全链路授信配置 |
 | `webservice/nginx/docs/nginx-cpu.md` | To compare the NGINX configurations for versions 1.20.1 and 1.26.0, I’ll analyze the provided ./configure options, highlight differences,... |
 | `webservice/nginx/docs/nginx-debug-log-example.md` | Nginx Debug日志配置示例 |
 | `webservice/nginx/docs/nginx-enhance-chatgpt-claude.md` | chatpgtp |
@@ -2486,6 +2597,16 @@
 | `webservice/nginx/ingress-control/summary-tls-issue.md` | **1. Problem Analysis** |
 | `webservice/nginx/ingress-control/verify-tls.md` | 查看 Secret 基本信息 |
 | `webservice/nginx/nginx-cert/nginx-cert-dynamic-update.md` | Nginx 动态证书更新方案：多租户 SSL 证书热更新架构 |
+| `webservice/nginx/nginx-gce-rolling/README.md` | nginx-gce-rolling — GCE Nginx 多租户配置与证书动态化 |
+| `webservice/nginx/nginx-gce-rolling/docs/00-requirements.md` | 00 — 需求梳理（Requirements） |
+| `webservice/nginx/nginx-gce-rolling/docs/01-architecture.md` | 01 — 总体架构 |
+| `webservice/nginx/nginx-gce-rolling/docs/02-decoupling-design.md` | 02 — 解耦设计：如何「解耦」又「密切结合」 |
+| `webservice/nginx/nginx-gce-rolling/docs/03-layout.md` | 03 — 目录树与文件路径规范 |
+| `webservice/nginx/nginx-gce-rolling/docs/04-operations.md` | 04 — 部署、迁移、监控与排障 |
+| `webservice/nginx/nginx-gce-rolling/docs/05-alternatives.md` | 05 — 备选方案对比与选型 |
+| `webservice/nginx/nginx-gce-rolling/docs/06-decryption-and-hotload.md` | 06 — 深度探索：加密的证书，如何解密之后还能被 nginx「动态加载」 |
+| `webservice/nginx/nginx-gce-rolling/docs/07-default-server-and-fallback.md` | 07 — 默认 server 与兜底行为：请求到底落到了哪里 |
+| `webservice/nginx/nginx-gce-rolling/docs/08-bucket-cert-decrypt-script.md` | 08 — Bucket `cert/` 证书增量解密脚本 |
 | `webservice/nginx/nginx-logs/nginx-logrotate-best-practice-limited-disk.md` | 磁盘空间受限环境下的 Nginx Logrotate 最佳实践 |
 | `webservice/nginx/nginx-logs/nginx-logrotate-frequent-rotation.md` | 高频轮转策略 - 平稳的磁盘空间管理 |
 | `webservice/nginx/nginx-logs/nginx-reload-logrotate-debug.md` | Nginx Logrotate 配置详解与调试指南 |
@@ -2535,6 +2656,7 @@
 | `webservice/squid/docs/squid-start.md` | error |
 | `webservice/squid/docs/squid-upload.md` | Linux buffer |
 | `webservice/squid/squid-gcs-sync-exploration.md` | Squid GCS Config Sync Automation - Architecture Discovery |
+| `webservice/webservice-mindmap.md` | WebService 知识点分析 |
 
 ### Linux Documentation
 
@@ -2659,7 +2781,9 @@
 | `linux/docs/ubuntu-source-diff.md` | 官方主源 |
 | `linux/docs/user-add.md` | summary |
 | `linux/docs/wget.md` | 参数说明： |
+| `linux/how-to-write-makefile.md` | How to Write a Makefile —— 从零到能维护 |
 | `linux/howgit/How-to-get-commitid.md` | 如何获取 Rebase 后 PR 的最新 Commit ID |
+| `linux/howgit/How-to-understand-git-diff-a-b-prefix.md` | 读懂 git diff 输出：diff --git a/xxx b/xxx 到底在说什么 |
 | `linux/howgit/How-to-understand-git-pull-rebase.md` | How-to understand git pull --rebase |
 | `linux/howgit/How-to-understand-tree-id-and-commit-id.md` | 如何理解 Git 的 Tree ID 与 Commit ID |
 | `linux/howgit/README.md` | How Git |
@@ -2701,6 +2825,7 @@
 | `linux/ish/README.md` | ISH 知识库 |
 | `linux/ish/docs/a-shell.md` | Using ssh-keygen -b 1024 -t rsa |
 | `linux/ish/docs/update-oh-zsh.md` | 1. Manual Update |
+| `linux/linux-mindmap.md` | Linux 知识点分析 |
 | `linux/linux-os-optimize/linux-nginx-system-optimize-calude4-5.md` | GCP Linux 实例系统限制优化脚本 |
 | `linux/linux-os-optimize/linux-system-optimize-chatgpt.md` | ========================================== |
 | `linux/linux-os-optimize/merged-scripts.md` | Shell Scripts Collection |
@@ -2745,6 +2870,8 @@
 | `linux/network/forward-reverse/curl-request-squid.md` | my request |
 | `linux/network/forward-reverse/explorer-egress-flow-enhance.md` | GKE Egress 代理流程图集合 (增强版) |
 | `linux/network/forward-reverse/squid-proxy-nginx.md` | Nginx与Squid代理配置分析 |
+| `linux/network/gce-dual-nic-nat-gateway-requirements.md` | GCE 双网卡 NAT Gateway 节点池需求说明 |
+| `linux/network/mail-apply.md` | Exchange Application Integration 申请方案（GKE API → Squid → NAT → On-prem Exchange） |
 | `linux/network/nhf-egress-ip.md` | NHF 出网源 IP 定位:给 on-prem 邮件服务器授权白名单该填什么 |
 | `linux/network/nhf-static-egress-ip.md` | NHF 出口 IP 固定化:预留静态 IP 并绑定到 MIG 实例 |
 | `linux/network/smtp-egress-nhf-squid-analysis.md` | GKE 公网出网发邮件：NHF 三层路由与 Squid 代理可行性分析 |
@@ -2873,6 +3000,7 @@
 | `safe/docs/wget-ssl.md` | 要获取一个HTTPS网站的证书链，你可以使用以下几种方法： |
 | `safe/fix-cve/cve-cwe.md` | 简答：**"修复漏洞"这个动作最终落在 CWE 上，而"闭环/验收"落在 CVE 上。** |
 | `safe/fix-cve/how-to-autofix-cve.md` | GCP 上自动修复 CVE / Violation —— 可行性探索与方案设计 |
+| `safe/fix-cve/how-to-fix-cve-2026-121876-ubuntu-24.04-systemd.md` | Ubuntu 24.04 Docker Image：CVE-2026-121876 修复方案 |
 | `safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md` | Base Image 受限时如何修 CVE —— 「准入引进」路径 与 「Dockerfile 精简」路径 |
 | `safe/fix-cve/how-to-fix-dex-base-image.md` | dex Base Image 修复 Runbook —— alpine 3.21 EOL |
 | `safe/fix-cve/how-to-maintain-upstream-images-bak.md` | 上游镜像持续维护方案 —— 从 Git 分支控制面到 GAR 制品面的闭环 |
@@ -2919,6 +3047,11 @@
 | `safe/how-to-fix-violation/remediation-strategies.md` | Container Security Remediation Strategies |
 | `safe/responsibilities/package-depend.md` | Sonar scan cover |
 | `safe/responsibilities/snoar-code-coverage.md` | 关于代码覆盖率的这一部分，在我的实际工作经验中，是用户提供自己的 Dockerfile 之后，我们有一个 base image。 |
+| `safe/safe-mindmap.md` | Safe 安全知识点分析 |
+| `safe/secret-manage/README.md` | Secret Manager 方案探索 |
+| `safe/secret-manage/rust-secret-ecosystem.md` | Rust 生态里的 Secret 相关清单 |
+| `safe/secret-manage/rust-toolchain-and-secret-manager.md` | rustc / rustup / cargo 与 Secret Manager 的关系 |
+| `safe/secret-manage/vault-rust-init-container-poc.md` | HashiCorp Vault + Rust init container —— POC 方案设计 |
 | `safe/ssl/OpenSSL-curl.md` | OpenSSL as Telnet & Curl Replacement in Kubernetes Pods |
 | `safe/ssl/README.md` | SSL / TLS |
 | `safe/ssl/certificate-truststore.md` | Certificate Truststore Issue 总结 |
@@ -2971,6 +3104,7 @@
 | `safe/ssl/openssl.md` | 你可以使用 openssl s_client 命令来测试一个 HTTPS 站点是否可以正常访问，并检查 SSL/TLS 的握手过程。以下是具体的步骤和命令： |
 | `safe/ssl/request-flow.md` | HTTPS 完整请求流程 — 从 URL 到像素(OSI 7 层视角) |
 | `safe/ssl/sni.md` | /etc/nginx/nginx.conf(最小 demo,仅用于 §5.2 展示可行性) |
+| `safe/ssl/tls10-scan-finding-verification.md` | TLS 1.0 扫描发现核查报告 |
 | `safe/ssl/verify-baidu.md` | ./verify-domain-ssl-enhance.sh <host> |
 | `safe/ssl/why-san.md` | Why SAN |
 | `safe/wiz/Summary-TODO.md` | summary |
@@ -3020,6 +3154,7 @@
 | `sre/monitor/opentelemetry/opentelemetry-k8s-special.md` | Opentelemetry K8S Special |
 | `sre/monitor/opentelemetry/opentelemetry-operator.md` | 当 Operator 检测到 annotation=true 时自动注入以下 sidecar |
 | `sre/shell-lib-testing-best-practices.md` | Shell Lib 复用与 Shell 测试最佳实践 — 研究笔记 |
+| `sre/sre-mindmap.md` | SRE 知识点分析 |
 | `sre/sre-todo.md` | outbound HTTP 调用 metric(成功率 / 错误码分布 |
 
 ### macOS/iOS Documentation
@@ -3029,7 +3164,9 @@
 | `macos/README.md` | macOS |
 | `macos/apple/README.md` | 🍎 Apple Notes CLI 工具 |
 | `macos/caffeinate.md` | caffeinate |
+| `macos/capture/numbered-annotation.md` | macOS 区域截图 + 自动编号标注：可行性探索 |
 | `macos/capture/smartshot.md` | 推荐实现方式 |
+| `macos/capture/xcode-clt-why.md` | macOS 上 Xcode 与 Xcode CLT：为什么企业强制要求装，且"没 CLT 连 git 都没有" |
 | `macos/docs/app-network-observer.md` | macOS APP 网络域名观察脚本 |
 | `macos/docs/apple-container-101.md` | macOS Apple `container` CLI 入门 |
 | `macos/docs/btop.md` | 将默认排序设为CPU |
@@ -3053,12 +3190,15 @@
 | `macos/ios/ocr/Reade.md` | Xcode 里 Product → Run 可以直接跑 |
 | `macos/ios/ocr/nas-ocr.md` | nas 部署 paddleocr-vl-pipeline |
 | `macos/ios/speak-screen.md` | ✅ **开启 Speak Screen（英文系统）的方法** |
+| `macos/macos-mindmap.md` | macOS 知识点分析 |
 | `macos/native-tools/README.md` | native-tools |
 | `macos/native-tools/macos-tools.md` | Personal portable CLI tools |
 | `macos/terminal/Rex/How-to-view-markdown.md` | How to view Markdown（在终端里直接 Review Markdown） |
 | `macos/terminal/Rex/README.md` | Rex |
 | `macos/terminal/Rex/Rex-Kitty-Graphics.md` | Rex × Kitty 图形协议：在窗格里画图 |
 | `macos/terminal/Rex/Rex-Markdown-for-pi.md` | Rex Markdown for Pi |
+| `macos/terminal/Rex/Rex-Markdown-html-preview.md` | Rex Markdown 支持 HTML 预览（本地改动记录） |
+| `macos/terminal/Rex/Rex-Markdown-tools-migration.md` | Rex Markdown 运行时目录迁移（~/.pi/tools/ → ~/.local/share/rex-markdown/） |
 | `macos/terminal/Rex/mdview-setup-and-dependencies.md` | mdview 依赖清单与跨机安装指南 |
 | `macos/terminal/Rex/mdview.md` | mdview 是什么（技术说明） |
 | `macos/trans/README.md` | Translation App |
@@ -3069,6 +3209,7 @@
 | File Path | Title |
 | :--- | :--- |
 | `database/README.md` | Database |
+| `database/database-mindmap.md` | Database 知识点分析 |
 | `database/redis/README.md` | Redis 知识库 |
 | `database/redis/docs/In-transit-encryption.md` | **✅** |
 | `database/redis/docs/gcp-redis.md` | Q |
@@ -3095,6 +3236,7 @@
 | `concept/api-service/docs/api.md` | API 平台演进：从标准 API 到多模式服务支持 |
 | `concept/api-service/python-api-demo/explore-deployment-env.md` | 深入探索 Kubernetes Deployment 中的环境变量 |
 | `concept/api-service/python-api-demo/python-health-demo/README.md` | Python Health Check & Env Var Demo |
+| `concept/concept-mindmap.md` | Concept 方法论知识点分析 |
 | `concept/docs/README.md` | Concept 知识库 |
 | `concept/docs/model-driven-thinking.md` | 从命令驱动到模型驱动 |
 | `concept/docs/rfc.md` | Request for Comments (RFC) |
@@ -3105,6 +3247,7 @@
 | :--- | :--- |
 | `ai-newsletter/2026-07-01-ai-trending.md` | 🤖 AI 早报 · 2026-07-01 |
 | `ai/README.md` | AI |
+| `ai/ai-mindmap.md` | AI 知识点分析 |
 | `ai/concept/INSTALL.md` | 安装指南 |
 | `ai/concept/PROJECT_SUMMARY.md` | 本地知识库智能检索系统 - 项目总结 |
 | `ai/concept/QUICKSTART.md` | 快速开始指南 |
@@ -3118,6 +3261,7 @@
 | `ai/docs/debug-ollama.md` | 一键全查 |
 | `ai/docs/embedder-batch-size-tuning.md` | Embedder `batch_size` Tuning — Ollama `/v1/embeddings` 长 Batch 压力探索 |
 | `ai/docs/llam-server.md` | how to upgrade it |
+| `ai/docs/llama-server-install-macos.md` | llama-server 在 macOS 上的安装与升级（Homebrew bottle 坏了，改自编译） |
 | `ai/docs/ollama-warmup-pattern.md` | Ollama `/v1/embeddings` Hang Bug — Warmup Pattern (macOS 实战视角) |
 | `ai/docs/ollama.md` | ollama list |
 | `ai/docs/prompt.md` | Linux & Cloud Infrastructure Expert Prompt |
@@ -3180,6 +3324,7 @@
 | `OPA-Gatekeeper/docs/why-using-gke-policy-controller.md` | Why GKE Policy Controller — Fleet-Level Centralized Management |
 | `OPA-Gatekeeper/docs/why-using-open-gatekeeper.md` | GKE Open-Source OPA Gatekeeper 单集群与多集群支持分析 |
 | `OPA-Gatekeeper/merged-scripts.md` | Shell Scripts Collection |
+| `OPA-Gatekeeper/opa-gatekeeper-mindmap.md` | OPA Gatekeeper 知识点分析 |
 | `OPA-Gatekeeper/policy-controller-vs-open-source-comparison.md` | GKE Policy Controller vs 开源 OPA Gatekeeper 深度对比评估报告 |
 
 ### General Documentation
@@ -3206,6 +3351,7 @@
 | `English/docs/strengh.md` | 💪 太棒了！今天我们来玩单词 “strength” 的语言游戏。 |
 | `English/docs/talk-architecture.md` | Architecture Talk Guide - English & Chinese对照 |
 | `English/docs/thanks.md` | Subject: Thank you for your help and support |
+| `English/english-mindmap.md` | English 知识点分析 |
 | `OpenAI/README.md` | OpenAI |
 | `OpenAI/docs/English.md` | 我需要系统性学习英语，请按照一定的顺序为我列举 8000 个常用英语单词（注意，不需要一次性列举所有，每次 3 个）。使用印欧语音变规律提供单词，包含发音，例句，词根记忆方法（词根加粗显示），详细描述和联想宫殿。示例：**Capable** [ˈkeɪpəbl]: 有能力的... |
 | `OpenAI/docs/README.md` | OpenAI & AI Tools 知识库 |
@@ -3217,12 +3363,19 @@
 | `OpenAI/docs/pic.md` | Prompt share To unwind after a long week I invite you to generate people being kind to animals. Share your creations. prompt: a person ca... |
 | `OpenAI/docs/trans.md` | Optimized prompt: Would you be able to help me translate input English into Chinese or translate my spoken Chinese into English? |
 | `OpenAI/docs/web-development.md` | Copy, paste and submit a prompt in the Messages tab. See the magic for yourself! :魔法棒: |
+| `OpenAI/openai-mindmap.md` | OpenAI 与 AI 工具知识点分析 |
 | `README.md` | Knowledge |
 | `best-practices/README.md` | Best Practices 索引 — 全仓导航 |
 | `bin/sync-html-to-docs.md` | Sync HTML files from knowledge workspace to docs directory |
 | `bin/sync-skills.md` | sync-skills.py |
 | `cloud/README.md` | Cloud |
+| `cloud/cloud-mindmap.md` | Cloud 知识点分析 |
 | `develop/README.md` | Develop |
+| `develop/develop-mindmap.md` | Develop 应用开发知识点分析 |
+| `develop/rust/README.md` | Rust 开发环境 |
+| `develop/software-abstraction-mechanisms.md` | 可替换组件的抽象机制 · 从 Handler 到一整族设计手法 |
+| `develop/software-engineering-concept-map.md` | 软件工程概念地图 · 开发者的高层心智模型 |
+| `develop/software-properties.md` | 软件系统的关键性质 · 开发者应该主动考虑的那几十个"性质" |
 | `docs/README.md` | Sync URL Manifest |
 | `flow/Excalidraw/README.md` | Excalidraw |
 | `flow/Excalidraw/excalidraw-first.md` | Excalidraw Data |
@@ -3245,6 +3398,7 @@
 | `flow/draw/docs/onboarding.md` | sequenceDiagram |
 | `flow/draw/docs/renew-cert.md` | 对应的流程图（Mermaid格式） |
 | `flow/draw/docs/url.md` | Url |
+| `flow/flow-mindmap.md` | Flow 流量链路知识点分析 |
 | `flow/flow-nginx-enhance/Summary.md` | 架构优化总结：HTTPS负载均衡器 + Cloud Armor + 金丝雀部署实施方案 |
 | `flow/flow-nginx-enhance/all-flow.md` | 架构流程图集合 - All Flow Charts |
 | `flow/flow-nginx-enhance/canary-deployment.md` | Nginx 金丝雀部署配置详解 |
@@ -3255,6 +3409,7 @@
 | `gif/README.md` | GIF |
 | `gif/docs/shio-code.md` | 使用说明 |
 | `git-analysis-weekly.md` | Weekly Git Log Analysis |
+| `knowledge-mindmap.md` | Knowledge 知识库总览分析 |
 | `knowledge/README.md` | Knowledge |
 | `knowledge/docs/akamai.md` | Akamai的主要产品和服务 |
 | `knowledge/docs/aws-gcp.md` | 以下是 AWS 与 GCP 部分主要产品和服务的对比，重点关注同类服务的名称和功能对比： |
@@ -3279,6 +3434,7 @@
 | `other/docs/枚举.md` | Java |
 | `other/explorer-knowledge.md` | Personal Knowledge Base Management & Search Strategies |
 | `other/neofetch.md` | - https://github.com/dylanaraps/neofetch |
+| `other/other-mindmap.md` | Other 杂项知识点分析 |
 | `other/ppt/README.md` | PPT (PowerPoint) 知识库 |
 | `other/ppt/docs/appd-bt.md` | 200个Business Transaction的限制 |
 | `other/ppt/docs/appd-why-custom.md` | 1. **业务隔离和独立性** |
@@ -3289,4 +3445,5 @@
 | `shortcut/README.md` | Shortcut |
 | `shortcut/docs/merged-scripts.md` | Shell Scripts Collection |
 | `shortcut/docs/trans.md` | - prompt |
+| `system-design/system-design-cheatsheet-cn.md` | 系统设计速查表（System Design Cheatsheet） |
 | `system-design/system-design-cheatsheet.md` | System Design Cheatsheet |
