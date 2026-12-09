@@ -1180,7 +1180,7 @@
 | `gcp/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
+| `gcp/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
 | `gcp/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -3257,6 +3257,7 @@
 | `ai/docs/README.md` | AI (Artificial Intelligence) 知识库 |
 | `ai/docs/agent-tree.md` | This guy literally created an agent to replace all his employees |
 | `ai/docs/ai-agent.md` | AI Agent的基本原理 |
+| `ai/docs/api-docs-to-skills.md` | 从 API 文档到可复用 Skill：一条"AI 辅助的内部工具自动化"流水线 |
 | `ai/docs/chunk_size_overlap_batch_size_explorer.md` | Chunk / Batch / Context-Window 关系探索 — embeddinggemma 2K 视角 |
 | `ai/docs/debug-ollama.md` | 一键全查 |
 | `ai/docs/embedder-batch-size-tuning.md` | Embedder `batch_size` Tuning — Ollama `/v1/embeddings` 长 Batch 压力探索 |
@@ -3265,6 +3266,7 @@
 | `ai/docs/ollama-warmup-pattern.md` | Ollama `/v1/embeddings` Hang Bug — Warmup Pattern (macOS 实战视角) |
 | `ai/docs/ollama.md` | ollama list |
 | `ai/docs/prompt.md` | Linux & Cloud Infrastructure Expert Prompt |
+| `ai/docs/skill-authoring-playbook.md` | 把 Skill 写好的手艺：技巧手册 + 深化加工任务书 |
 | `ai/prompt/English-prompt.md` | Claude |
 | `ai/prompt/README.md` | Prompt 知识库 |
 | `ai/prompt/architectrue-cn.md` | GKE & GCP 架构技术合作伙伴提示 |

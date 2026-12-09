@@ -17,6 +17,8 @@ ai/
 ├── llam-server.md                      # llama-server (llama.cpp) 本地推理笔记
 ├── llama-server-install-macos.md        # macOS 上装 llama-server: brew bottle 坏了 → 源码自编译
 ├── chunk_size_overlap_batch_size_explorer.md  # chunk/batch/context 关系探索 + 文件大小决策树
+├── api-docs-to-skills.md                   # 从 API 文档生成可复用 Skill 的方案探索(contract / 决策表 / 回归集)
+├── skill-authoring-playbook.md             # Skill 写作技巧手册 + 可投喂 AI 的深化加工任务书
 ├── .claude/                            # Claude相关配置或工具
 └── README.md                           # 本说明文件
 ```
@@ -33,6 +35,8 @@ ai/
 - `llam-server.md`: llama.cpp `llama-server` 本地推理笔记(对比 Ollama)
 - `llama-server-install-macos.md`: **macOS 上 `llama-server` 装不起来的根因与解法**——Homebrew `llama.cpp 1.0.0` 的 bottle 链接了 ggml 已废弃的拆分 dylib(`libggml-cpu.1.dylib` 等),`dyld` 直接失败;给出从上游源码编译的完整命令(含 `-DLLAMA_UI_GZIP=OFF`、`-DCMAKE_INSTALL_RPATH` 两个必须参数)、与 brew 共存、验证与升级流程
 - `chunk_size_overlap_batch_size_explorer.md`: **三参数关系可视化**(context window / chunk / batch),文件大小 → 配置推荐决策树,含100KB/200KB/500KB/1MB 具体数字推导
+- `api-docs-to-skills.md`: **方案探索**——把 Jira / Confluence 这类 SaaS 的 API 文档转成 Agent Skill 的完整流水线:文档采集(OpenAPI / 内网 wiki / MCP)→ 机器可读 contract → SKILL.md 决策表(FIXED/MODEL/ASK)→ 已有 Python 脚本薄封装 → 录制的回归集验证;含 Jira/Confluence 常见 API 速查与易错点
+- `skill-authoring-playbook.md`: **工艺手册**——把 skill 写好的 12 条技巧(description 路由公式 / 渐进披露 / 决策表 / preflight / 错误阶梯 / 副作用闸门 / 幂等 / few-shot 边界覆盖等)、AI 当作者/审稿人/测试生成器的三种用法、24 分评审打分表、API 漂移的反脆弱手段,以及一份**可直接投喂 AI 的分阶段深化加工任务书**
 
 ## 快速检索
 - AI代理相关: 查看 `ai-agent.md` 和 `agent-tree.md`
@@ -41,6 +45,8 @@ ai/
 - llama-server 安装/升级(macOS): 查看 `llama-server-install-macos.md`(brew 装不上时看这篇)
 - Embedding 模型稳定性: 查看 `ollama-warmup-pattern.md`(cold-start)+ `embedder-batch-size-tuning.md`(稳态吞吐)
 - OCR: 查看 `Python-ocr.md`
+- 内部 SaaS(Jira/Confluence)接进 AI 工作流: 查看 `api-docs-to-skills.md`
+- 怎么把 skill 写好 / 让 AI 加工: 查看 `skill-authoring-playbook.md`
 
 ## 相关 Skill / 仓库
 - 配套 RAG 实现: `~/git/rag/` (基于 Ollama 的本地 RAG pipeline)
