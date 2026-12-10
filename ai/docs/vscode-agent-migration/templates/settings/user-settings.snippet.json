@@ -1,0 +1,28 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "gcloud config list": true,
+    "gcloud config get-value": true,
+    "gcloud auth list": true,
+    "gcloud container clusters list": true,
+    "gcloud container clusters describe": true,
+    "kubectl version": true,
+    "kubectl config": true,
+    "kubectl get": true,
+    "kubectl describe": true,
+    "kubectl logs": true,
+    "kubectl explain": true,
+    "kubectl delete": false,
+    "kubectl apply": false,
+    "kubectl patch": false,
+    "kubectl replace": false,
+    "kubectl edit": false,
+    "kubectl exec": false,
+    "kubectl cp": false,
+    "kubectl port-forward": false,
+    "kubectl drain": false,
+    "kubectl cordon": false,
+    "/--force\\b/": { "approve": false, "matchCommandLine": true }
+  },
+  "chat.agent.sandbox.enabled": true,
+  "chat.agentHost.shellTool.initScript.enabled": true
+}

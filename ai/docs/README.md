@@ -47,7 +47,22 @@ ai/
 - OCR: 查看 `Python-ocr.md`
 - 内部 SaaS(Jira/Confluence)接进 AI 工作流: 查看 `api-docs-to-skills.md`
 - 怎么把 skill 写好 / 让 AI 加工: 查看 `skill-authoring-playbook.md`
+- 把 pi / OpenCode 迁到 VS Code Agent(含 GCP/K8s 访问与 .zshrc 变量影响评估): 查看 `vscode-agent-migration/README.md`
 
 ## 相关 Skill / 仓库
 - 配套 RAG 实现: `~/git/rag/` (基于 Ollama 的本地 RAG pipeline)
 - 实测脚本: `~/git/rag/scripts/probe_embedder_batch.py`(batch_size 调优) + `scripts/probe_chunk_tokens.py`(corpus token 分布)
+
+## vscode-agent-migration/ (新增)
+
+把 pi / OpenCode 的 skills / agents / 指令 / MCP / provider 配置迁移到 VS Code 的 GitHub Copilot Agent 的调研与设计。
+
+- `vscode-agent-migration/README.md`: 总览与文档地图
+- `vscode-agent-migration/01-迁移总览与概念映射.md`: pi/OpenCode → VS Code 概念与目录映射、版本降级路径
+- `vscode-agent-migration/02-Skills迁移规范.md`: SKILL.md 规范、批量迁移、软链农场
+- `vscode-agent-migration/03-指令与自定义Agent与Hooks.md`: 全局指令 / custom agent / hooks / pi 扩展降级
+- `vscode-agent-migration/04-GCP与Kubernetes实操方案.md`: GCP 项目切换、GKE 登录、kubectl 运维三层方案与合规基线
+- `vscode-agent-migration/05-环境变量与密钥影响评估.md`: .zshrc 里的 token 在 Agent 下是否生效(实测 + 5 套方案)
+- `vscode-agent-migration/06-迁移执行手册.md`: 交给公司 AI 的 Phase 0-6 可执行手册
+- `vscode-agent-migration/07-验收清单与故障排查.md`: 验收清单与故障排查表
+- `vscode-agent-migration/templates/`: GCP/GKE skill、custom agent、指令、MCP、设置片段与校验脚本
