@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-09
+**Last Updated:** 2026-12-10
 
 ## Shell Scripts (`.sh`)
 
@@ -217,6 +217,7 @@
 
 | File Path | Description |
 | :--- | :--- |
+| `gcp/glb/emergency-cutoff.sh` | emergency-cutoff.sh - 临时切断 GCP 公网入口（GLB + Cloud Armor）用户流量。 |
 | `gcp/lb/lb-get-ssl-infor.sh` | get-forwarding-rule.sh (v2 — bash + jq only) |
 | `gcp/lb/lb-poc-from-mig.sh` | Lb Poc From Mig |
 | `gcp/lb/lb-poc-gen.sh` | lb-poc-gen.sh — 从已有 MIG 探索 LB 依赖链，并生成 POC 创建命令 |
@@ -578,6 +579,9 @@
 | `ai/concept/kb_search.sh` | 快速知识库搜索脚本 (不使用 AI) |
 | `ai/concept/setup.sh` | 安装依赖和设置别名 |
 | `ai/docs/ocrp.sh` | /Users/lex/.local/bin/ocrp |
+| `ai/docs/vscode-agent-migration/templates/scripts/env-preflight.sh` | Environment preflight for running AI agents (VS Code Copilot harness) on macOS. |
+| `ai/docs/vscode-agent-migration/templates/scripts/link-skills-to-copilot.sh` | Build a symlink farm that exposes skills from one or more source roots inside a |
+| `ai/docs/vscode-agent-migration/templates/scripts/with-agent-env.sh` | with-agent-env.sh |
 | `concept/api-service/python-api-demo/python-health-demo/generate_certs.sh` | Default password if not set |
 | `fm.sh` | fm.sh - Format markdown files using local Ollama AI (Shell only version) |
 | `gh-weekly-dashboard.sh` | gh-weekly-dashboard.sh — GitHub Weekly Activity Dashboard (beautified v2) |
@@ -1016,6 +1020,7 @@
 | `devops/distroless/04-distroless-with-buildpacks.md` | distroless × CNB / buildpacks —— 让「统一基础镜像」和「统一构建治理」合成一件事 |
 | `devops/distroless/05-enterprise-ci-automation.md` | 企业落地：GitHub 分支 → Cloud Build → 镜像家族自动化闭环 |
 | `devops/distroless/06-operations-without-shell.md` | 没有 shell 怎么运维 —— distroless 镜像的运行期操作手册 |
+| `devops/distroless/07-scratch-vs-distroless.md` | `scratch` 与 distroless —— 概念对比、组合模型与选型规则 |
 | `devops/distroless/README.md` | Distroless —— 极简运行时镜像体系与企业落地 |
 | `devops/helm-render-options/README.md` | Helm 渲染的其他实现方式 —— 方案探索（GKE / API 形态） |
 | `devops/helm-render-options/docs/01-requirements-and-constraints.md` | 01 —— 需求拆解与硬约束 |
@@ -1180,7 +1185,7 @@
 | `gcp/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
+| `gcp/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
 | `gcp/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -1391,6 +1396,7 @@
 | File Path | Title |
 | :--- | :--- |
 | `gcp/glb/glb+psc.md` | 对 Master Project 的 ILB Forwarding Rule 开启 Global Access |
+| `gcp/glb/glb-emergency-cutoff.md` | GCP 公网入口「临时下线」方案手册（GLB / Cloud Armor / MIG backend） |
 | `gcp/glb/glb-gtm.md` | glb-gtm — GCP Cloud Load Balancing 的跨 Region 流量分配机制 |
 | `gcp/glb/glb-retry-timeout.md` | GCP GLB 多层架构超时与重试机制设计指南 |
 | `gcp/glb/glb.md` | current status |
@@ -3267,6 +3273,19 @@
 | `ai/docs/ollama.md` | ollama list |
 | `ai/docs/prompt.md` | Linux & Cloud Infrastructure Expert Prompt |
 | `ai/docs/skill-authoring-playbook.md` | 把 Skill 写好的手艺：技巧手册 + 深化加工任务书 |
+| `ai/docs/vscode-agent-migration/01-迁移总览与概念映射.md` | 01 · 迁移总览与概念映射 |
+| `ai/docs/vscode-agent-migration/02-Skills迁移规范.md` | 02 · Skills 迁移规范 |
+| `ai/docs/vscode-agent-migration/03-指令与自定义Agent与Hooks.md` | 03 · 指令、自定义 Agent、Hooks 与 pi 扩展的迁移 |
+| `ai/docs/vscode-agent-migration/04-GCP与Kubernetes实操方案.md` | 04 · GCP 与 Kubernetes 实操方案（VS Code Agent 视角） |
+| `ai/docs/vscode-agent-migration/05-环境变量与密钥影响评估.md` | 05 · 环境变量与密钥影响评估（.zshrc 里的 token 在 VS Code Agent 下还生效吗） |
+| `ai/docs/vscode-agent-migration/06-迁移执行手册.md` | 06 · 迁移执行手册（可直接交给“公司里的 AI”执行） |
+| `ai/docs/vscode-agent-migration/07-验收清单与故障排查.md` | 07 · 验收清单与故障排查 |
+| `ai/docs/vscode-agent-migration/README.md` | VS Code Agent 迁移设计（从 pi / OpenCode 迁到 VS Code） |
+| `ai/docs/vscode-agent-migration/templates/README.md` | templates · 可直接复制的模板与脚本 |
+| `ai/docs/vscode-agent-migration/templates/agents/code-simplifier.agent.md` | --- |
+| `ai/docs/vscode-agent-migration/templates/agents/gcp-operator.agent.md` | Hard rules |
+| `ai/docs/vscode-agent-migration/templates/instructions/copilot-instructions.md` | 用户级通用规范（示例：把 pi 的 APPEND_SYSTEM.md 迁移到这里） |
+| `ai/docs/vscode-agent-migration/templates/instructions/gcp.instructions.md` | GCP / Kubernetes 资源文件规范 |
 | `ai/prompt/English-prompt.md` | Claude |
 | `ai/prompt/README.md` | Prompt 知识库 |
 | `ai/prompt/architectrue-cn.md` | GKE & GCP 架构技术合作伙伴提示 |
