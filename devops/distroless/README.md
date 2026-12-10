@@ -26,6 +26,7 @@
 | [04-distroless-with-buildpacks.md](04-distroless-with-buildpacks.md) | **distroless × CNB/buildpacks**：distroless 在 CNB 里的角色是 **run image**；ABI 兼容性承诺到底承诺了什么；rebase 什么时候成立、什么时候必须重建；自建 builder 的拼装方式；内部 buildpack 与 distroless 的配合；何时用 Dockerfile、何时用 CNB | 要把「统一基础镜像」和「统一构建治理」两件事合成一件事的团队 |
 | [05-enterprise-ci-automation.md](05-enterprise-ci-automation.md) | **理想状态的落地**：GitHub 分支 → Cloud Build Trigger → 构建 → 扫描 → 签名 → 推 GAR → 晋级部署；控制面/构建面/制品面三层分工；触发器矩阵（push / PR / 定时 / 上游漂移）；Cloud Build 配置模板；镜像来源三选一；四阶段落地路线与排错手册 | 要把镜像家族纳入 CI 治理的平台团队 / 要做「定时重建」的人 |
 | [06-operations-without-shell.md](06-operations-without-shell.md) | **没有 shell 怎么运维**：调试手段矩阵（debug tag / kubectl debug / ephemeral container / sidecar）、PID 1 与信号转发、探针怎么做（没有 wget/curl）、配置注入、nginx/squid 的具体运维要点、升级回滚 | 值班 SRE / 要把 distroless 镜像真正投到生产的团队 |
+| [07-scratch-vs-distroless.md](07-scratch-vs-distroless.md) | **`scratch` 与 distroless 的概念对比与选型规则**：纠正「`scratch` 是 Build Image 的一部分」这个错位（它其实是 **runtime base**）；**漏洞面四维度模型**（OS 包 / 语言运行时 / 应用依赖 / 运行期能力）；两者是**同一条轴上的两个刻度**，真正的差异只有两条——**底座维护责任**与**CVE 修复单位**（一个 base digest vs 整个 rootfs）；给出**组合模型**（按角色分工，而不是把两套技术混在一个镜像里）、**8 条选型规则**、**CVE 认定词表**（FIXED / NOT_AFFECTED / MITIGATED / ACCEPTED_RISK）、以及**收益最大化的三个拐点** | 搞清楚「我们到底在选什么」 / 要写基础镜像规范 / 做 CVE 评审口径认定的人 |
 
 ---
 
@@ -45,7 +46,7 @@
 | 发布方式 | **GitHub push → Cloud Build**（`.cloudbuild/cloudbuild.yaml` → bazel-remote 远程缓存 → `:sign_and_push` → crane push + cosign 签名） |
 | EOL 政策 | `static/base/base-nossl/cc` = Debian 14 发布日 + 1 年；`java*/node*/python*` = Debian 14 发布日 + 3 个月 |
 | 在 CNB 里的角色 | **run image**（运行底座），不是 build image |
-| 入门路径 | **00（概念地图）→ 01（是什么）→ 02（内部家族）→ 按需选 03–06**；三个心智模型先立住，其余都是细节 |
+| 入门路径 | **00（概念地图）→ 01（是什么）→ 02（内部家族）→ 07（scratch 对比与选型规则）→ 按需选 03–06**；三个心智模型先立住，其余都是细节 |
 | 最大的坑 | **没有 shell** → `ENTRYPOINT` 必须用 vector 形式；**glibc 版本必须 ≥ 构建环境**；**探针里没有 wget/curl** |
 
 ---

@@ -2,13 +2,13 @@
 
 Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / image-packaging / hermes documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
-本文档覆盖 `devops/` 下的 **47 篇文档 / 8 个子域**。
+本文档覆盖 `devops/` 下的 **48 篇文档 / 8 个子域**。
 
 > **一句话结论**
-> ★ 这个目录只有 47 篇，但每篇都是**一个完整的范式**：
+> ★ 这个目录只有 48 篇，但每篇都是**一个完整的范式**：
 > `kubeops/`（6 篇）把 **Operator 范式**讲透，
 > `buildpacks/`（4 篇）把 **CNB 生态**讲透，
-> `distroless/`（8 篇）把 **极简运行时镜像 + 企业 CI 闭环**讲透，
+> `distroless/`（9 篇）把 **极简运行时镜像 + 企业 CI 闭环**讲透，
 > `docker/`（4 篇）讲**镜像怎么搬、怎么改、怎么瘦身**，
 > `helm-render-options/` + `helm-sidecar/`（22 篇）讲**Helm 渲染该放在哪一层**。
 
@@ -19,7 +19,7 @@ Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / imag
 1. **`kubeops/`（6 篇）** — Operator 是什么、Reconcile Loop、GitHub push → K8s 交付、交付范式对比、动手实践
 2. **`buildpacks/`（4 篇）** — CNB 生态、`lifecycle` 参考实现、**企业内部镜像构建治理**、`imgutil` 镜像操作库
 3. **`docker/`（4 篇）** — 镜像离线打包与压缩（dexidp/dex 实测）+ **crane 镜像操作 CLI** + `FROM scratch` 与多阶段构建
-4. **`distroless/`（8 篇）** — 零基础概念地图 + 极简运行时镜像的概念 / 内部 `distroless-*` 家族目录学 / 上游构建与发布机制 / **distroless × CNB** / **GitHub → Cloud Build 自动化闭环** / 无 shell 运维
+4. **`distroless/`（9 篇）** — 零基础概念地图 + 极简运行时镜像的概念 / 内部 `distroless-*` 家族目录学 / 上游构建与发布机制 / **distroless × CNB** / **GitHub → Cloud Build 自动化闭环** / 无 shell 运维 / **`scratch` 与 distroless 的概念对比与选型规则**
 5. **`helm-render-options/`（11 篇）** — Helm 渲染的 6 条替代路径（集群内 Job / 服务 API / Cloud Build+Webhook / GitOps / 准入期 / 回写 Git）
 6. **`helm-sidecar/`（11 篇）** — Helm 渲染 + sidecar 注入的方案探索，含「不要把 helm 塞进 sidecar」的结论
 7. **`hermes-bot-team/`、`hermes-perf/`（3 篇）** — 4-Bot 团队与性能/Token 消耗治理
@@ -77,6 +77,11 @@ mindmap
       无shell运维
         调试矩阵
         探针与PID1
+      scratch对比选型
+        runtimebase概念
+        漏洞面四维度
+        CVE修复单位
+        认定词表
     镜像离线
       离线打包
       压缩
@@ -147,7 +152,7 @@ mindmap
 `03-from-scratch-multi-stage-build.md`：**`FROM scratch` 与多阶段构建**——
 零文件系统底座的原理，以及它与 CVE 修复的真实关系（**只消除 OS 包维度漏洞面，不修复漏洞**）。
 
-### 4. Distroless 零基础概念地图与极简运行时镜像（`distroless/`，8 篇）
+### 4. Distroless 零基础概念地图与极简运行时镜像（`distroless/`，9 篇）
 
 这一组是 **「底座形态 + 企业流水线」** 两条线的合流点。
 
@@ -159,6 +164,7 @@ mindmap
 - `04-distroless-with-buildpacks.md`：**distroless × CNB** —— distroless 在 CNB 里的角色是 **run image**；**实测**官方镜像 config（`User=0` / 空 entrypoint / 17 层）对照规范逐条核验；**ABI 兼容性到底承诺了什么**；rebase 成立与不成立的边界；**官方 distroless 没有 `io.buildpacks.rebasable` label → 必须自建 run image** 才能 rebase。
 - `05-enterprise-ci-automation.md`：**GitHub 分支 → Cloud Build → 制品面的自动化闭环** —— 控制面/构建面/制品面/运行面**四层分离**；**触发器矩阵**（github / schedule / pubsub / manual）与「上游漂移 → Pub/Sub → 重建」的事件化链路；Cloud Build 配置模板（含 staging/prod 双仓库的必要性）；签名与 Binary Authorization 准入；P0–P3 落地路线与排错手册。
 - `06-operations-without-shell.md`：**没有 shell 怎么运维** —— 调试手段矩阵（ephemeral container / 调试 Pod / `:debug` 变体 / crane 静态分析）；**PID 1 与 SIGTERM 转发**（squid 必须用静态编译 wrapper）；**探针别写 `command: ["wget"]`**；nginx / squid 的具体运维要点；digest 引用带来的精确回滚。
+- `07-scratch-vs-distroless.md`：**`scratch` 与 distroless 的概念对比与选型规则** —— 纠正「`scratch` 是 Build Image 的一部分」这个概念错位（它其实是 **runtime base**，与 Build Image 同属一条多阶段流水线的两个角色）；提出**漏洞面四维度模型**（①OS 包 ②语言运行时 ③应用依赖 ④运行期能力），说明两者**只动 ①④**，真修永远在 builder；把 scratch 与 distroless 定位成**同一条轴（底座最小化程度）上的两个刻度**，差异只有两条——**底座维护责任**与**CVE 修复单位**（一个 base digest vs 整个 rootfs）；给出**组合模型**（按角色分工：基础设施镜像用 distroless 底座、应用镜像用 distroless、特殊镜像才 scratch）、**8 条选型规则**、**CVE 认定词表**（FIXED / NOT_AFFECTED / MITIGATED / ACCEPTED_RISK）与**收益最大化的三个拐点**（门禁 fail-closed / 出现 RCE 二次利用 / 拉取调度是瓶颈）。
 
 ### 5. Helm 渲染该放在哪一层（`helm-render-options/`、`helm-sidecar/`，22 篇）
 `helm-render-options/`：**6 条渲染实现路径**的横向探索——
@@ -207,6 +213,7 @@ mindmap
   → distroless/README.md
   → distroless/01-what-is-distroless.md（概念与代价清单）
   → distroless/02-internal-image-catalogue.md（内部家族来源与自建路线）
+  → distroless/07-scratch-vs-distroless.md（scratch 对比与选型规则）
   → distroless/04-distroless-with-buildpacks.md（run image / ABI / rebase）
   → distroless/05-enterprise-ci-automation.md（触发器与门禁闭环）
   → ../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md
@@ -250,7 +257,8 @@ mindmap
   [distroless/03-upstream-build-and-release.md](./distroless/03-upstream-build-and-release.md) ·
   [distroless/04-distroless-with-buildpacks.md](./distroless/04-distroless-with-buildpacks.md) ·
   [distroless/05-enterprise-ci-automation.md](./distroless/05-enterprise-ci-automation.md) ·
-  [distroless/06-operations-without-shell.md](./distroless/06-operations-without-shell.md)
+  [distroless/06-operations-without-shell.md](./distroless/06-operations-without-shell.md) ·
+  [distroless/07-scratch-vs-distroless.md](./distroless/07-scratch-vs-distroless.md)
 - [buildpacks/README.md](./buildpacks/README.md) ·
   [buildpacks/lifecycle.md](./buildpacks/lifecycle.md) ·
   [buildpacks/enterprise-image-build.md](./buildpacks/enterprise-image-build.md) ·
