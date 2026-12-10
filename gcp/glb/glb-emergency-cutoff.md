@@ -124,7 +124,10 @@ gcloud compute security-policies rules delete 1 --security-policy=$POLICY
 
 **要点 / 坑**
 
-- **priority 0 是保留的默认 allow 规则**，不能用来插规则；要取比现有最小 priority 更小的值。
+- **数字越小 = 优先级越高**（gcloud 原话："0 is the highest priority and 2147483647 is the lowest"）。
+  **priority 0 被隐式的默认 allow 规则占用**，API 不允许自定义规则用 0，
+  所以 **priority=1 就是自定义规则能用的最高优先级**——它会在所有其它自定义规则之前被评估，
+  命中即拒绝，后续规则（allow / rate limit / throttle）不再参与。
   如果现有最小已经是 1，就只能**原地修改** priority=1 那条规则（先记下它的原始
   `expression` / `action`，恢复时改回去），或者把它删掉重建两条。
 - 一个 backend service **只能挂一个** security policy。所以「新建一个策略再 attach」会
