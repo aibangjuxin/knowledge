@@ -16,7 +16,8 @@
 # 选项：
 #   --policy NAME        Cloud Armor security policy 名称
 #   --backend-service BS backend service 名称（用它反查 policy）
-#   --priority N         规则优先级，默认 1（必须小于该 policy 现有规则的最小 priority）
+#   --priority N         规则优先级，默认 1（合法范围 0~2147483646；0 = 最高优先级；
+#                        2147483647 保留给默认 allow 规则，不能用；同 policy 内 priority 必须唯一）
 #   --action ACT         deny-404 | deny-403 | redirect   （默认 deny-404）
 #   --redirect-url URL   --action redirect 时必填
 #   --project P          项目 ID（默认取 gcloud 当前配置）
@@ -111,7 +112,7 @@ if [[ "$ACTION" == "block" ]]; then
               | jq -r --argjson p "$PRIORITY" '.rules[]? | select(.priority==$p) | .expression' || true)
   if [[ -n "$EXISTING" ]]; then
     echo "ERROR: priority=$PRIORITY 已被占用（expression=$EXISTING）。" >&2
-    echo "       请换一个更小的 --priority（0 是保留的默认 allow 规则，不能用）。" >&2
+    echo "       请换一个还没被占用的 --priority（0 合法且是最高优先级；被保留的是 2147483647）。" >&2
     exit 2
   fi
 

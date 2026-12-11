@@ -82,8 +82,10 @@
 
 ### A. Cloud Armor：加一条「全量拒绝」规则 ★推荐
 
-**原理**：Cloud Armor security policy 挂在 backend service 上，规则自上而下匹配，
-第 0 条是保留的默认 allow 规则，我们新增一条 **priority 最小** 的规则，
+**原理**：Cloud Armor security policy 挂在 backend service 上，规则按 **priority 从小到大** 依次评估，
+数字越小越先评估（**0 = 最高优先级**）。每个策略都自带一条**隐式的默认 allow 规则，
+它的 priority 固定是 2147483647（最低优先级、最后评估）**——保留的是 2147483647，**不是 0**。
+所以自定义规则的 priority 可以用 **0 ~ 2147483646**，我们新增一条 **priority 尽量小** 的规则，
 用 `expression: "true"` 匹配所有请求，动作选 `deny-404` / `deny-403`，
 请求在 **GFE/Envoy 边缘**就被拒，**根本不会回源到 MIG**——所以后端完全不受影响。
 
@@ -102,11 +104,11 @@ gcloud compute security-policies export $POLICY \
 gcloud compute backend-services describe $BS \
   --format="value(securityPolicy)"        # 期望输出 $POLICY
 
-# 2) 看现有规则的 priority（必须选一个比它们都小的数字）
+# 2) 看现有规则的 priority（要插在最前面，就选一个比它们都小的数字；最小可用 0）
 gcloud compute security-policies describe $POLICY \
-  --format="value(rules[].priority)"      # 期望输出如 10 100 1000
+  --format="value(rules[].priority)"      # 期望输出如 10 100 1000（末尾还有 2147483647 的默认 allow 规则）
 
-# 3) 加一条全量拒绝规则（dry-run 时先加 --preview）
+# 3) 加一条全量拒绝规则（dry-run 时先加 --preview；priority=0 也可以，是最高优先级）
 gcloud compute security-policies rules create 1 \
   --security-policy=$POLICY \
   --action=deny-404 \
@@ -125,11 +127,15 @@ gcloud compute security-policies rules delete 1 --security-policy=$POLICY
 **要点 / 坑**
 
 - **数字越小 = 优先级越高**（gcloud 原话："0 is the highest priority and 2147483647 is the lowest"）。
-  **priority 0 被隐式的默认 allow 规则占用**，API 不允许自定义规则用 0，
-  所以 **priority=1 就是自定义规则能用的最高优先级**——它会在所有其它自定义规则之前被评估，
+  **priority=0 可以正常设置**：它是自定义规则能用的**最高优先级**（最先评估）。
+  官方取值范围是 **0 ~ 2147483646（含）**；被保留的是 **2147483647（INT-MAX）**——
+  那条**隐式的默认 allow 规则**（match-all、永远最后评估）所在的位置，自定义规则不能占用。
+  同一个 policy 内 **priority 必须唯一**（不能两条同 priority）。
   命中即拒绝，后续规则（allow / rate limit / throttle）不再参与。
-  如果现有最小已经是 1，就只能**原地修改** priority=1 那条规则（先记下它的原始
+  如果现有最小已经是 0，就只能**原地修改** priority=0 那条规则（先记下它的原始
   `expression` / `action`，恢复时改回去），或者把它删掉重建两条。
+  > 本手册早期版本曾误写「priority 0 被默认 allow 规则占用、不能用」——**这是错的**：
+  > 保留给默认规则的是 2147483647；0 合法，且是最高优先级。详见附录 D。
 - 一个 backend service **只能挂一个** security policy。所以「新建一个策略再 attach」会
   **顶掉原有策略**（原策略里的规则会失效）——除非确实想整体换策略，否则**不要**这么做。
 - `deny-404` vs `deny-403`：语义上「服务临时下线」用 404 更贴切（资源不存在），
@@ -443,7 +449,7 @@ jsonPayload.enforcedSecurityPolicy.name="example-armor-policy"
 | 删 forwarding rule / proxy | 用户只看到超时，问题难定位；同 proxy 域名全挂 | 用 Armor deny 或 URL map 改路由 |
 | 改 DNS A 记录 | 题目约束不允许；且证书/回源都受影响 | 在 LB 策略层解决 |
 | 新建 policy 并 attach 到已有 backend service | 顶掉原策略，原有 WAF/限流/白名单全部失效 | 在原策略上加规则 |
-| 只用 priority=0 插规则 | 0 是保留的默认 allow 规则 | 用比现有最小 priority 更小的值 |
+| 以为 priority=0 被保留而不敢用，白白让出最高优先级 | 0 其实合法且是最高优先级；被保留的 2147483647 才是默认规则所在 | 要最高优先级就直接用 0（合法范围 0~2147483646） |
 | MIG 缩容到 0 却不管 autoscaler | 几秒内被 autoscaler 拉回来 | 先 `stop-autoscaling` / `update-autoscaling --min-num-replicas=0` |
 | 手工改 GKE 的 NEG endpoint | controller 会 reconcile 回去 | scale Deployment / 挂 Armor |
 | 只改一半实例的 nginx | 新旧实例行为不一致 | 先缩容到 0 再更新模板 |
@@ -457,6 +463,8 @@ variable "armor_cutoff" { type = bool, default = false }
 
 resource "google_compute_security_policy" "main" {
   rule {
+    # priority 合法范围 0 ~ 2147483646；0 = 最高优先级。
+    # 2147483647 保留给默认 allow 规则（由 API 自动生成，不要自己写）。
     priority    = 1
     action      = var.armor_cutoff ? "deny(404)" : "allow"
     expression  = "true"
@@ -496,6 +504,42 @@ resource "google_compute_security_policy" "main" {
 | 挡指定 UA | `origin.user_agent == "badbot"` |
 
 > 表达式是 CEL 子集，写错会在控制台报错但**不会影响已有规则**；上线前用 `--preview` 先验。
+
+## 附录 D：Cloud Armor 规则 priority 速查（已核对官方文档）
+
+| 取值 | 谁能用 | 说明 |
+|:--|:--|:--|
+| **0** | ✅ 自定义规则可用 | **最高优先级，最先评估** |
+| 1 ~ 2147483646 | ✅ 自定义规则可用 | 数字越大优先级越低；允许留空档，方便以后插规则 |
+| **2147483647**（INT-MAX） | ❌ **保留** | 隐式的**默认 allow 规则**（match-all）所在位置，永远最后评估 |
+
+- 同一个 security policy 内 **priority 必须唯一**，重复会直接报错。
+- 评估规则：**数字从小到大**；命中第一条匹配的规则即执行其 action，后面的规则不再评估。
+- 官方出处（已核对）：
+  - [Security policy overview → Rule evaluation order](https://docs.cloud.google.com/armor/docs/security-policy-overview)
+    —— "The minimum numeric priority is 0."、"The priority for each rule must be set to a number from
+    **0 to 2147483646 inclusive**. The priority value **2147483647, also known as INT-MAX, is reserved
+    for the default rule**."
+  - [Create and view Cloud Armor security policy rules](https://docs.cloud.google.com/armor/docs/create-security-policy-rules)
+    —— 控制台 Priority 输入框："enter an integer from **0 to 2,147,483,646**"、
+    "The **default rule has a priority of 2,147,483,647**"。
+  - [Compute REST reference: securityPolicies](https://cloud.google.com/compute/docs/reference/rest/v1/securityPolicies)
+    —— "There must always be a default rule which is a rule with **priority 2147483647** and match all
+    condition"；以及 "If no rules are provided when creating a security policy, a default rule with action
+    \"allow\" will be added."
+  - `gcloud compute security-policies rules create --help`
+    —— "Rules are evaluated in order from highest priority to lowest priority where **0 is the highest
+    priority** and 2147483647 is the lowest priority."
+
+**自己验证默认规则在哪儿**：
+
+```bash
+gcloud compute security-policies describe $POLICY --format=json \
+  | jq '.rules[] | {priority, action, expression}' | sort -n
+# 期望：最后一条 priority=2147483647 action=allow（match-all），这就是被保留的那个位置
+```
+
+---
 
 ## 附录 B：常用网段
 
