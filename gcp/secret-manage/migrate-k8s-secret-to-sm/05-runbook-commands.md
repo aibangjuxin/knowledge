@@ -2,6 +2,8 @@
 
 > 全部命令已按 Google 官方文档核对。示例中的尖括号变量需替换。
 > 敏感值一律**不打印明文**，用长度/哈希校验。
+>
+> 📌 只想要「能直接抄的命令 + 常见错误写法对照」，看 [12-quick-start-two-paths.md](12-quick-start-two-paths.md)。
 
 ---
 
@@ -26,9 +28,9 @@ export GSM_PROJECT_ID="$PROJECT_ID"   # secret 所在项目（可与集群项目
 ## 1. 集群侧：启用 add-on
 
 ```bash
-# 1.1 前置检查
+# 1.1 前置检查（workloadIdentityConfig 是 v1 API 里的现行字段，workloadPoolConfig 已废弃）
 gcloud container clusters describe $CLUSTER --location $LOCATION \
-  --format="yaml(currentMasterVersion, workloadPoolConfig, secretManagerConfig)"
+  --format="yaml(currentMasterVersion, workloadIdentityConfig, secretManagerConfig, secretSyncConfig)"
 
 # 1.2 开启 Secret Manager add-on + 自动轮换（默认 120s，最小 60s）
 gcloud container clusters update $CLUSTER --location $LOCATION \
@@ -39,6 +41,13 @@ gcloud container clusters update $CLUSTER --location $LOCATION \
 # 1.3 验证
 gcloud container clusters describe $CLUSTER --location $LOCATION | grep secretManagerConfig -A 4
 ```
+
+> ⚠️ **CLI 版本自检**：`--enable-secret-manager-rotation` / `--secret-manager-rotation-interval` /
+> `--enable-secret-sync*` 是较新 gcloud 才有的 flag。报 `unknown flag` 就先升级：
+> Homebrew `brew upgrade google-cloud-sdk`；官方安装包 `gcloud components update`；
+> Secret Sync 官方要求 gcloud ≥ `378.0.0`。
+> 判定 WI Federation 是否启用：
+> `gcloud container clusters describe $CLUSTER --location $LOCATION --format="value(workloadIdentityConfig.workloadPool)"`（非空即已启用）。
 
 **Standard 集群**还需要承载业务 Pod 的节点池启用 metadata server：
 
@@ -167,10 +176,10 @@ spec:
   provider: gke                 # 必须是 gke
   parameters:
     secrets: |
-    - resourceName: "projects/my-project/secrets/my-secret/versions/1"
-      path: "password.txt"
-    - resourceName: "projects/my-project/secrets/my-cert/versions/latest"
-      path: "tls.crt"
+      - resourceName: "projects/my-project/secrets/my-secret/versions/1"
+        path: "password.txt"
+      - resourceName: "projects/my-project/secrets/my-cert/versions/latest"
+        path: "tls.crt"
 ```
 
 > `provider: gke` + driver `secrets-store-gke.csi.k8s.io` 是 GKE 托管 add-on 的固定组合。

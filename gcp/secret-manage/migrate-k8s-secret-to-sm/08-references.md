@@ -44,6 +44,7 @@
 | Workload Identity Federation for GKE | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity> |
 | 使用 Secret Manager add-on（含 GKE 侧说明） | <https://cloud.google.com/kubernetes-engine/docs/how-to/add-ons/secret-manager> |
 | GKE Policy Controller（准入控制） | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/policy-controller> |
+| GKE REST API（集群字段：`workloadIdentityConfig` / `secretManagerConfig` / `secretSyncConfig`） | <https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters> |
 | GKE 安全最佳实践 | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/security-best-practices> |
 | 私有集群出网 / 代理 | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/private-clusters> |
 | VPC Service Controls | <https://docs.cloud.google.com/vpc-service-controls/docs/overview> |
@@ -75,4 +76,24 @@
 - `AccessSecretVersion` = DATA_READ → Data Access 审计日志（默认不开启）。
 - Payload ≤ 64 KiB；Access 配额 90,000 次/分钟/项目；全局 secret 加版本 2 qps / 120 qpm。
 - 最佳实践明确建议：避免用文件系统和环境变量传递密钥；同步到其他存储（如 K8s Secret）前需评估该存储的访问控制、审计与加密是否达标。
+
+### 5.1 二次复核（2026-12-13）
+
+针对网上/AI 生成内容里流传的错误写法，逐条核对：
+
+- **SPC 格式**：GKE 托管 add-on 用 `apiVersion: secrets-store.csi.x-k8s.io/v1` + `provider: gke` + `spec.parameters.secrets[]`（`resourceName` / `path`）。
+  `apiVersion: secretmanager.gcp.io/v1beta1` + `provider: cloud-secret-manager` + `secretObjects` 是**开源** Secrets Store CSI Driver 的 GCP provider 写法，**不适用于**托管 add-on。
+- **CSI driver 名**：`secrets-store-gke.csi.k8s.io`（托管 add-on）；`secretmanager.storage.gcp.io` 不存在。
+- **卷引用方式**：托管 add-on 用 `volumeAttributes.secretProviderClass`；`volumeHandle` 是开源 CSI 的写法。
+- **`resourceName` 格式**：`projects/PROJECT_ID/secrets/NAME/versions/VERSION`；区域 secret 为 `projects/PROJECT_ID/locations/LOCATION/secrets/NAME/versions/VERSION`，且 location 必须与集群区域一致。
+- **Secret Sync CRD**：只有 `kind: SecretSync`（`apiVersion: secret-sync.gke.io/v1`），**没有** `SecretSyncConfig`。
+- **Secret Sync 轮换**：官方支持 `--enable-secret-sync-rotation` / `--secret-sync-rotation-interval`（默认 120s，最小 60s）——不是"不能轮换"。
+- **add-on 与 Sync 的关系**：官方 Limitations 明确写明 add-on **不支持** "Sync as Kubernetes Secret"，要同步请用 Secret Sync 功能。
+- **CLI 命令**：写版本是 `gcloud secrets versions add`（没有 `gcloud secret versions create`）。
+- **集群字段名**（v1 API）：`workloadIdentityConfig.workloadPool`（`workloadPoolConfig` 已不存在）、
+  `secretManagerConfig.{enabled,rotationConfig.{enabled,rotationInterval}}`、`secretSyncConfig.{enabled,rotationConfig.{enabled,rotationInterval}}`；
+  **不存在** `workloadIdentityFederationStatus` 字段。
+- **本机 gcloud 526.0.1 实测**：`clusters update --help` 只有 `--enable-secret-manager`，
+  尚无 `--enable-secret-manager-rotation` / `--secret-manager-rotation-interval` / `--enable-secret-sync*`；报 unknown flag 时先升级 CLI。
+  官方文档使用的 flag 名本身是正确的（见上方 add-on 与 Secret Sync 两篇文档）。
 

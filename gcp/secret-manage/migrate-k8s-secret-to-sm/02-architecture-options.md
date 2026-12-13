@@ -56,8 +56,8 @@ spec:
   provider: gke                 # 注意：不是开源驱动的 gcp
   parameters:
     secrets: |
-    - resourceName: "projects/PROJECT_ID/secrets/SECRET_NAME/versions/SECRET_VERSION"
-      path: "password.txt"
+      - resourceName: "projects/PROJECT_ID/secrets/SECRET_NAME/versions/SECRET_VERSION"
+        path: "password.txt"
 ```
 
 ```yaml

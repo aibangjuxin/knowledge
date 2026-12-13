@@ -84,6 +84,88 @@ sequenceDiagram
 3. **生产 secret 不设 expiration**（误删即事故）；临时环境才用。
 4. 旧版本清理纳入季度例行（对应 R10）。
 
+### 4.5 Secret ID 命名与层级（项目级 vs 文件夹级）
+
+#### 4.5.1 命名模板
+
+沿用仓库既有的 SMS 规范（见 [../../sa-secret-manage.md](../../sa-secret-manage.md)）：
+
+`<space>-<region>-<api>-<purpose>`
+
+示例：`myproj-asia-east1-myapp-db-password`
+
+| 段 | 含义 | 规则 |
+|----|------|------|
+| `space` | 业务空间 / 事业群 | 与 GSM 所在项目一致 |
+| `region` | 密钥归属区域 | 与集群区域、regional secret 的 location 保持一致 |
+| `api` | 应用 / 服务标识 | 与 KSA、应用名同名，便于反查 |
+| `purpose` | 用途 | `db-password` / `api-key` / `signing-key` / `ca-cert` |
+
+硬性约束：
+
+1. 字符集：**小写字母 + 数字 + 连字符**；不使用下划线、驼峰、空格、中文。
+2. 长度 ≤ 63（保持各段可读，便于人工排查与审计）。
+3. **环境（dev/staging/prod）不写进 Secret 名**，用 label `env=prod` 表达，避免"名字带 prod 的密钥被非 prod 复用"。
+4. 禁止同一 Secret 跨环境复用；跨环境需要时各自建一份。
+5. **禁止用 Secret 名承载"用途之外"的信息**（如不写 `owner-team-a`、不写 `2024-01` 这类易过期信息）。
+
+#### 4.5.2 层级：项目级 vs 文件夹级
+
+| 维度 | **项目级 Secret（默认）** | 文件夹级 / 跨项目共享 |
+|------|------------------------|-------------------|
+| 适用 | 单个业务线 / 团队的绝大多数密钥 | 平台级共享密钥（统一第三方 API key、跨集群公共证书） |
+| IAM | 单 secret 资源级授予 KSA principal（最小权限） | 文件夹级 IAM 继承，**天然放大权限**，易出现"拿到一个角色读全部密钥" |
+| 配额 | 按项目计（access 90k/min per project） | 访问量分散到多个项目，限流口径变复杂 |
+| 区域化 | regional secret 在项目内指定 location | 跨区域复制策略需额外评估 |
+| 审计 | Data Access 日志在 folder/org 层开启即可覆盖 | 同左，但 principal 与 secret 不在同一项目，溯源需跨项目拼装 |
+| 变更影响面 | 只影响本项目 | 一个角色的变更影响多个项目 |
+| 结论 | ✅ 默认 | ⚠️ 需安全团队书面批准，且必须绑定明确的平台 owner |
+
+**决策规则**：
+
+1. 默认一律**项目级**；跨项目共享视为例外。
+2. 允许文件夹级 / 跨项目共享需同时满足：① 同一生命周期与同一轮换策略；② 有平台级 owner（不是某个业务团队）；③ 已在台账登记并说明为何不能 per-app 拆分。
+3. 跨项目读取的标准做法（**不需要**文件夹级角色）：
+
+```bash
+# secret 在项目 A，集群在项目 B：在 A 上给 B 的 WI principal 授 secretAccessor
+gcloud secrets add-iam-policy-binding $SECRET_NAME --project=$GSM_PROJECT_ID --role=roles/secretmanager.secretAccessor --member="principal://iam.googleapis.com/projects/$CLUSTER_PROJECT_NUMBER/locations/global/workloadIdentityPools/$CLUSTER_PROJECT_ID.svc.id.goog/subject/ns/$NS/sa/$KSA"
+```
+
+> 注意 principal 里的 pool 始终属于**集群所在项目**，secret 所在项目只是被授权方。
+
+#### 4.5.3 必备 label
+
+每个 GSM Secret 必须带以下 label（缺一不予通过 Gate 1）：
+
+```text
+app=<应用名>   env=<dev|staging|prod>
+owner=<团队或责任人>   sensitivity=<L0|L1|L2|L3>
+purpose=<用途短标签>   rotation=<周期，如 60d>
+```
+
+> label 同时是**证据包 E3**（GSM 清单）与后续治理（批量轮换、批量清理、看板分组）的依据。
+
+### 4.6 版本数量上限与保留窗口
+
+"版本策略"不只是"引用哪个版本"，还包括**留多少、留多久**。
+
+| Secret 类型 | 建议保留版本上限 | 保留窗口 | 说明 |
+|------------|----------------|---------|------|
+| 生产 L3（签名密钥 / 主密钥） | ≤ 3 | 当前 + 上一个 | 密钥影响面大，旧版本越少越好 |
+| 生产 L2（DB / 第三方凭证） | ≤ 5 | 当前 + 最近 4 个 | 覆盖 2 周内的误操作回滚 |
+| 生产 L1（内部服务凭证） | ≤ 3 | 当前 + 最近 2 个 | |
+| 证书类 | ≤ 3 | 当前 + 上一个 + 待生效下一个 | 便于证书提前预置 |
+| 非生产 | ≤ 10 | 不限 | 便于回滚与调试，但需季度清理 |
+
+规则：
+
+1. **保留窗口必须 ≥ 业务最长回滚窗口**（建议 4 周，与旧 K8s Secret 保留期对齐，见 [../04-implementation-plan.md](../04-implementation-plan.md) §7）。
+2. **生产 secret 不设 expiration**；版本清理靠定期作业，不靠自动过期。
+3. 清理顺序固定：`disable` → 观察 ≥ 1 周 → `destroy`（每次 destroy 都是一条 ADMIN_WRITE 审计记录，可追溯）。
+4. GSM 按**版本数**计费，版本数是主要成本项 → 季度版本治理必须落到人（见 [../06-security-compliance.md](../06-security-compliance.md) §7）。
+5. 批量清理前先核对"该版本是否仍被 SPC 引用"（SPC 里写的是具体版本号，销毁在用的版本 = 直接挂应用）。
+
 ## 5. Compliance Impact
 
 - 单 secret 粒度授权 → 满足"最小权限"。
@@ -106,6 +188,10 @@ sequenceDiagram
 | 版本可回滚 | 试点演练：指向坏版本 → 改回旧版本号 → 滚动 | 业务恢复 |
 | 退役安全 | disable → 观察 → destroy 演练 | 无中断 |
 | 无孤儿 | 定期扫描无消费方的 secret | 清单可处置 |
+| 命名合规 | 抽查 Secret 名是否符合 `<space>-<region>-<api>-<purpose>` 且字符集 / 长度合规 | 100% 合规 |
+| 层级合规 | 检查是否存在"文件夹级 / 跨项目共享密钥"且无平台 owner | 0 例外或全部有书面批准 |
+| label 完整 | `gcloud secrets list --format=json` 检查 app / env / owner / sensitivity | 100% 齐全 |
+| 版本数达标 | 统计每个 secret 的 enabled 版本数 | 不超过 §4.6 上限 |
 
 ## 8. Revisit Triggers
 

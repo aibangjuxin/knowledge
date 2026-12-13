@@ -22,3 +22,21 @@ d) Mount the secret to the pod（将密钥挂载到 Pod） <https://docs.cloud.g
 2. 配置认证 — 使用 Workload Identity 让 Pod 内的应用获得访问 Secret Manager 的权限
 3. 声明密钥 — 通过 SecretProviderClass 之类的资源指定要拉取的具体密钥
 4. 挂载使用 — 在 Pod 的 volume 配置中引用，把密钥以文件形式挂载进容器
+
+---
+
+## 后续文档（2026-12-13 补充）
+
+上面这段是**需求背景 + 官方四步法**摘录。要动手落地，请看本目录下的正式方案：
+
+| 文档 | 用途 |
+|------|------|
+| [migrate-k8s-secret-to-sm/README.md](migrate-k8s-secret-to-sm/README.md) | 方案总入口：索引、脚本、版本约束、三个大坑 |
+| [migrate-k8s-secret-to-sm/12-quick-start-two-paths.md](migrate-k8s-secret-to-sm/12-quick-start-two-paths.md) | **两条路径速查**：add-on（CSI 挂载）vs Secret Sync 的可复制命令/YAML + 10 条高频错误写法对照 |
+| [migrate-k8s-secret-to-sm/02-architecture-options.md](migrate-k8s-secret-to-sm/02-architecture-options.md) | 四种目标架构对比与选型结论 |
+| [migrate-k8s-secret-to-sm/05-runbook-commands.md](migrate-k8s-secret-to-sm/05-runbook-commands.md) | 端到端命令手册（发现 → 建密 → 授权 → SPC → 改造 → 验证 → 清理） |
+
+> ⚠️ 如果你手上还有一份"两方案对比"的速查稿，请先对照
+> [12-quick-start-two-paths.md](migrate-k8s-secret-to-sm/12-quick-start-two-paths.md) 第 6 节的错误写法对照表：
+> 常见的 `provider: cloud-secret-manager`、`driver: secretmanager.storage.gcp.io`、
+> `kind: SecretSyncConfig`、`gcloud secret versions create` 都是**错的**，照抄会失败。

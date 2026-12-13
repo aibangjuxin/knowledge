@@ -78,6 +78,10 @@ mindmap
 | 敏感度分级 | 人工标注：口令 / 证书私钥 / API Key / 签名密钥 / 仅配置 | 决定是否必须走方案 C（SDK 直读） |
 | 归属团队与联系人 | 从 metadata label/annotation 找 owner | 无 owner 的 Secret 列入"待认领"，先补齐再迁 |
 | 是否公共/共享 Secret | 多 namespace 引用同一个 Secret | 共享 Secret 是权限放大重灾区，需拆成 per-app |
+| **Secret 类型分流** | 按类型分类：Opaque / kubernetes.io/tls / dockerconfigjson / SA token / helm release | 见 [10-discovery-and-triage.md](10-discovery-and-triage.md) §1 的处置矩阵（不同类型处置路径完全不同） |
+| **敏感度分级** | L0~L3，决定轮换 SLA 与目标方案 | 见 [10-discovery-and-triage.md](10-discovery-and-triage.md) §2 |
+| **Violation 命中定位** | 命中的规则 ID + 命中对象 + 判定口径 | 见 [10-discovery-and-triage.md](10-discovery-and-triage.md) §3（脚本 09 输出 violation-hits.csv） |
+| ConfigMap 混淆排查 | ConfigMap 里的敏感值 / Secret 里的普通配置 | 双向扫；配置类应迁回 ConfigMap，它们不是密钥 |
 
 ## 3. 消费方式评估（能不能不改代码）
 
@@ -155,6 +159,8 @@ mindmap
 | SPC 存放位置 | 建议与 Deployment 同目录（或单独 secrets/ 目录），随 Git 管理 |
 | 流水线权限 | CI 身份需能创建 SPC（不敏感），但**不应**有 GSM 写权限 |
 | 环境差异 | dev/staging/prod 用不同 SPC（不同 secret 名/版本），不要共用 |
+| 密钥写入流水线 | 谁在写 GSM 版本、用什么身份、值从哪来 | 见 [11-cicd-and-secret-sync-pipeline.md](11-cicd-and-secret-sync-pipeline.md)：写入方与读取方权限必须分离 |
+| 命名与层级 | Secret ID 命名模板、项目级 vs 文件夹级 | 见 [adr/ADR-003](adr/ADR-003-secret-granularity-and-versioning.md) §4.5 |
 
 ## 10. 准入与防回流评估（如何防止又建 K8s Secret）
 

@@ -27,6 +27,11 @@
 | R18 | Operator 自行创建 K8s Secret，绕过治理 | 中 | 中 | 单独与安全团队对齐口径，纳入白名单审计 | |
 | R19 | 审计日志未开启，无法证明可追溯 | 中 | **高** | Gate 1 强制检查：能查到一条 AccessSecretVersion | |
 | R20 | 团队不知道新流程，绕过 SMS 自行建密 | 中 | 中 | 准入策略 + onboarding 文档 + 培训 | |
+| R21 | imagePullSecrets 口径未定 → 无法彻底禁止 Secret 类型，violation 无法关闭 | 中 | 高 | Wave 0 明确口径（[adr/REVIEW-PACKAGE.md](adr/REVIEW-PACKAGE.md) Q3）；优先改用 Artifact Registry + WI 拉取 | |
+| R22 | Secret 命名 / 层级混乱（跨环境复用、文件夹级共享密钥） | 中 | 中 | 强制命名模板 + label（ADR-003 §4.5）；跨项目共享需书面批准 | |
+| R23 | 版本数无上限，成本与暴露面持续上升 | 中 | 中 | 版本数上限与保留窗口（ADR-003 §4.6）+ 季度清理作业 | |
+| R24 | 轮换流水线被攻破 / 明文落 CI 日志 | 低 | **高** | 写密钥流水线只用临时身份 + 单 secret 的 secretVersionAdder；禁 set -x；临时文件 shred（[11-cicd-and-secret-sync-pipeline.md](11-cicd-and-secret-sync-pipeline.md)） | |
+| R25 | 盘点口径不清（Violation 是"对象存在"还是"可被未授权读取"） | 中 | 高 | Wave 0 书面确认判定口径并产出命中清单（[10-discovery-and-triage.md](10-discovery-and-triage.md) §3） | | 
 
 ---
 

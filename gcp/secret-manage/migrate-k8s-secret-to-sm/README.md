@@ -1,6 +1,6 @@
 # GKE Kubernetes Secret → Google Secret Manager 迁移方案
 
-> 状态：方案草稿 v1.0（2026-06）
+> 状态：方案草稿 v1.1（2026-12 增补速查文档与错误写法对照）
 > 主题：将 GKE 集群中原生 `Kubernetes Secret` 迁移到 `Google Secret Manager (GSM)`，用于关闭"高安全性平台不允许使用 K8s Secret"的合规 violation。
 > 范围：架构评估 + 实施计划 + 可执行 Runbook + 盘点脚本。
 
@@ -37,7 +37,10 @@
 | 07 | [07-risk-register.md](07-risk-register.md) | 风险登记册（含缓解措施与责任人占位） | 全员 |
 | 08 | [08-references.md](08-references.md) | 全部官方文档链接（已核对可访问） | 查资料时 |
 | 09 | [09-smooth-migration-playbook.md](09-smooth-migration-playbook.md) | **平滑迁移手册**（上百条 API 场景）：5 条路径、工作量模型、影子迁移四阶段 | 全员（重点） |
-| 10 | [adr/](adr/README.md) | **正式 ADR（架构决策记录）**：6 条决策 + 评审包，提交安全/合规评审用 | 评审人 |
+| 10 | [10-discovery-and-triage.md](10-discovery-and-triage.md) | **盘点深化**：Secret 类型分类处置矩阵、敏感度分级、Violation 命中定位（哪些规则命中了谁） | 盘点人 / 安全 |
+| 11 | [11-cicd-and-secret-sync-pipeline.md](11-cicd-and-secret-sync-pipeline.md) | **CI/CD 集成**：三种"同步"的分工、密钥写入流水线、GitOps 清单流水线、身份与权限 | 平台 / CI owner |
+| 12 | [12-quick-start-two-paths.md](12-quick-start-two-paths.md) | **两条路径速查**：add-on（CSI 挂载）vs Secret Sync 的可复制命令/YAML + **10 条高频错误写法对照表** | 动手前先看这个 |
+| 13 | [adr/](adr/README.md) | **正式 ADR（架构决策记录）**：6 条决策 + 评审包，提交安全/合规评审用 | 评审人 |
 
 ## 2. 脚本
 
@@ -52,6 +55,7 @@
 | [scripts/06-preflight-check.sh](scripts/06-preflight-check.sh) | 迁移前置检查：版本/add-on/WI/节点/SPC/IAM/审计/残留 |
 | [scripts/07-shadow-verify.sh](scripts/07-shadow-verify.sh) | 影子验证：旧 Secret 值 vs 新 CSI 文件值（只比哈希） |
 | [scripts/08-safe-rollout.sh](scripts/08-safe-rollout.sh) | 批量灰度滚动 + 失败自动回滚 + 观察窗口健康检查 |
+| [scripts/09-violation-triage.sh](scripts/09-violation-triage.sh) | **盘点深化**：按类型分流 Secret + 拉取准入策略命中对象 + 标出仍在用 env 注入的工作负载 |
 | [tools/fetch-doc.py](tools/fetch-doc.py) | 抓取 Google Cloud 文档正文（本次所有结论均用该工具逐条核对过） |
 
 示例清单（CSV 模板 + Deployment/SecretSync YAML 片段）见 [assets/sample-manifests.md](assets/sample-manifests.md)。
@@ -74,9 +78,13 @@
 2. **env 变量注入无法自动轮换。** env 在容器启动时固化，Secret Manager 换了版本也不会更新。CSI 文件挂载 + 应用支持重读文件，才是免重启轮换的唯一路径。
 3. **Secret 名字不是 Secret 值。** K8s Secret 里一个对象可能含多个 key（`username`/`password`/`ca.crt`），迁移到 GSM 时要决定：拆成多个 GSM Secret，还是一个 Secret 多版本 + 一个文件多行。**推荐前者**（一个语义一个 Secret，便于最小权限与轮换）。
 
+> 还有一类坑是**字段名/命令名写错**（`provider: cloud-secret-manager`、`driver: secretmanager.storage.gcp.io`、`kind: SecretSyncConfig`、`gcloud secret versions create` ……）。
+> 这类错误网上和 AI 生成内容里很常见，照抄必失败 —— 完整对照表见 [12-quick-start-two-paths.md](12-quick-start-two-paths.md) 第 6 节。
+
 ## 5. 相关既有笔记（仓库内）
 
 - [migrate-k8s-secret-to-gcp-secret-manged.md](../migrate-k8s-secret-to-gcp-secret-manged.md) — 本次需求的原始背景（官方 CSI 四步法）
+- [12-quick-start-two-paths.md](12-quick-start-two-paths.md) — **动手前速查**：两条路径的可复制命令 + 错误写法对照
 - [gcp-secret-manage-rotate.md](../gcp-secret-manage-rotate.md) — 密钥轮换与 GKE Pod 生效机制
 - [sa-secret-manage.md](../sa-secret-manage.md) — RT GSA / KSA 绑定与角色分配的既有规范
 - [gke/gke-secret-manager.md](../../gke/gke-secret-manager.md) — GKE Secret Manager 集成深度分析（历史版本，字段名以本目录 05 号文档为准）
