@@ -1,0 +1,15 @@
+# 环境变量（含真实凭据，禁止提交）
+.env
+*.env
+.env.*
+!.env.example
+
+# 本地 token 状态
+token.json
+token.json.bak
+*.token.json
+state/
+
+# 日志
+*.log
+logs/

@@ -1,6 +1,6 @@
 # Safe
 ## 目录结构
-```safe/├── docs/├── Control-and-Compliance/├── cert/├── certs/├── cross-site/├── cwe/├── cyberflows/├── docs/├── gcp-safe/├── get-token/├── how-to-fix-violation/├── responsibilities/├── scripts/├── docs/├── ingress-ssl/├── scripts/├── text/├── ssl/├── secret-manage/├── tools/├── wiz/├── README.md```
+```safe/├── docs/├── Control-and-Compliance/├── cert/├── certs/├── cross-site/├── cwe/├── cyberflows/├── docs/├── gcp-safe/├── get-token/├── token-refresh/├── how-to-fix-violation/├── responsibilities/├── scripts/├── docs/├── ingress-ssl/├── scripts/├── text/├── ssl/├── secret-manage/├── tools/├── wiz/├── README.md```
 ## 子目录内容
 - `Control-and-Compliance/`: 子目录: docs
 - `cert/`: 文件: DigiCert-Assessment-Guide.md, DigiCert-EKU-Migration-Plan.md, README.md, check_eku.sh, digicert_impact_assessment.sh ... (共 6 个文件)
@@ -11,6 +11,7 @@
 - `docs/`: 文档目录
 - `gcp-safe/`: 文件: BUG-FIX-EXPLANATION.md, CHANGELOG.md, DEPLOY.md, IMPROVEMENTS.md, INDEX.md ... (共 33 个文件)
 - `get-token/`: 文件: .env.example, .gitignore, OPTIMIZATION.md, README.md, curl-token.sh
+- `token-refresh/`: API Token 刷新机制（周期刷新 + 本地保存）: README.md, refresh_token.py, refresh-token.sh, .env.example, .gitignore
 - `how-to-fix-violation/`: 文件: README.md, automation-scripts.md, ci-cd-integration.md, detection-tools.md, quick-reference.md ... (共 6 个文件)
 - `responsibilities/`: 文件: package-depend.md, snoar-code-coverage.md
 - `scripts/`: 脚本目录

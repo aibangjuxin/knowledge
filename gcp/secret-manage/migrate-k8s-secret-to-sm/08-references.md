@@ -1,0 +1,78 @@
+
+---
+
+# 08 · 参考文档（全部已核对可访问）
+
+## 1. 核心：Secret Manager + GKE 集成
+
+| 主题 | 链接 |
+|------|------|
+| **Secret Manager add-on 使用指南（主文档）** | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component> |
+| ↳ 启用 add-on | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#install-managed-CSI-component> |
+| ↳ 配置 Workload Identity 认证 | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#configure-workload-identity> |
+| ↳ 定义要挂载的 secret（SPC） | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#identify_secrets> |
+| ↳ 挂载到 Pod（volume） | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#create-volume> |
+| ↳ 从开源 Secrets Store CSI Driver 迁移 | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#migrate> |
+| ↳ 关闭 add-on | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#disable-managed-CSI-component> |
+| **Secret Sync（同步为 K8s Secret）** | <https://docs.cloud.google.com/secret-manager/docs/sync-k8-secrets> |
+| GKE 集成 Release Notes | <https://docs.cloud.google.com/secret-manager/docs/gke-release-notes> |
+
+## 2. Secret Manager 能力
+
+| 主题 | 链接 |
+|------|------|
+| 概览 | <https://docs.cloud.google.com/secret-manager/docs/overview> |
+| IAM 访问控制与角色 | <https://docs.cloud.google.com/secret-manager/docs/access-control> |
+| 最佳实践（含"不要用 env / 文件传递密钥"） | <https://docs.cloud.google.com/secret-manager/docs/best-practices> |
+| 审计日志（Data Access / Admin Activity 对照） | <https://docs.cloud.google.com/secret-manager/docs/audit-logging> |
+| 密钥轮换 | <https://docs.cloud.google.com/secret-manager/docs/secret-rotation> |
+| 轮换建议 | <https://docs.cloud.google.com/secret-manager/docs/rotation-recommendations> |
+| 新增密钥版本 | <https://docs.cloud.google.com/secret-manager/docs/add-secret-version> |
+| 创建与管理 secret | <https://docs.cloud.google.com/secret-manager/docs/creating-and-accessing-secrets> |
+| CMEK | <https://docs.cloud.google.com/secret-manager/docs/cmek> |
+| 区域化 secret（Regional secrets） | <https://docs.cloud.google.com/secret-manager/regional-secrets/overview-rs> |
+| 事件通知（Event Notification） | <https://docs.cloud.google.com/secret-manager/docs/event-notifications> |
+| 备份与恢复 | <https://docs.cloud.google.com/secret-manager/docs/secret-backup-and-restore-overview> |
+| 配额与限制 | <https://docs.cloud.google.com/secret-manager/quotas> |
+| GSM vs K8s Secret 对比 | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-secrets-comparison> |
+| 自定义约束（Custom Constraints） | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-custom-constraints> |
+
+## 3. GKE / Workload Identity / 准入
+
+| 主题 | 链接 |
+|------|------|
+| Workload Identity Federation for GKE | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity> |
+| 使用 Secret Manager add-on（含 GKE 侧说明） | <https://cloud.google.com/kubernetes-engine/docs/how-to/add-ons/secret-manager> |
+| GKE Policy Controller（准入控制） | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/policy-controller> |
+| GKE 安全最佳实践 | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/security-best-practices> |
+| 私有集群出网 / 代理 | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/private-clusters> |
+| VPC Service Controls | <https://docs.cloud.google.com/vpc-service-controls/docs/overview> |
+
+## 4. 本仓库内相关笔记
+
+| 主题 | 路径 |
+|------|------|
+| 本次需求的原始背景 | [../migrate-k8s-secret-to-gcp-secret-manged.md](../migrate-k8s-secret-to-gcp-secret-manged.md) |
+| 轮换与 Pod 生效机制 | [../gcp-secret-manage-rotate.md](../gcp-secret-manage-rotate.md) |
+| KSA/GSA 规范 | [../sa-secret-manage.md](../sa-secret-manage.md) |
+| SMS Onboarding 流程 | [../onboarding.md](../onboarding.md) |
+| GKE SM 集成分析（历史） | [../../gke/gke-secret-manager.md](../../gke/gke-secret-manager.md) |
+| KSA + WI 注解脚本 | [../../gke/workload-identify.md](../../gke/workload-identify.md) |
+| Java 侧 GSM 调用 | [../flow-secret-java.md](../flow-secret-java.md)、[../Java-SMS.md](../Java-SMS.md) |
+| 早期 GSM 迁移脚本 | [../../migrate-gcp/migrate-secret-manage/](../../migrate-gcp/migrate-secret-manage/) |
+
+---
+
+## 5. 文档核对记录
+
+本目录所有涉及 Google 平台行为的结论，均通过 [tools/fetch-doc.py](tools/fetch-doc.py) 抓取官方文档正文逐条核对（2026-06）。核对要点：
+
+- add-on 最低版本 `1.27.14-gke.1042001`；自动轮换最低 `1.32.2-gke.1059000`；轮换间隔默认 120s / 最小 60s。
+- Secret Sync 最低 GKE `1.33`，gcloud `378.0.0`。
+- add-on **不支持** "Sync as Kubernetes Secret"；同步请用 Secret Sync 功能。
+- add-on 不支持 Windows 节点。
+- driver 名 `secrets-store-gke.csi.k8s.io`，provider `gke`。
+- `AccessSecretVersion` = DATA_READ → Data Access 审计日志（默认不开启）。
+- Payload ≤ 64 KiB；Access 配额 90,000 次/分钟/项目；全局 secret 加版本 2 qps / 120 qpm。
+- 最佳实践明确建议：避免用文件系统和环境变量传递密钥；同步到其他存储（如 K8s Secret）前需评估该存储的访问控制、审计与加密是否达标。
+

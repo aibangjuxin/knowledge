@@ -1,0 +1,24 @@
+这次的内容确实是 Google Secret Manager 相关文档了。以下是完整提取的信息：
+
+前提说明
+
+For self-managed Cluster, please refer to the official google guide:
+Use Secret Manager add-on with Google Kubernetes Engine | Google Cloud Documentation
+
+（对于自管理集群，请参考 Google 官方指南：在 GKE 上使用 Secret Manager 附加组件）
+
+配置步骤（a–d）
+步骤 操作说明 文档链接
+a) Enable GKE Secret Manager add-on（启用 GKE Secret Manager 附加组件） <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#install-managed-CSI-component>
+b) Configure applications to authenticate to the Secret Manager（配置应用向 Secret Manager 进行身份认证） <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#configure-workload-identity>
+c) Define which secrets to mount（定义要挂载哪些密钥） <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#identify_secrets>
+d) Mount the secret to the pod（将密钥挂载到 Pod） <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#create-volume>
+
+要点归纳
+
+这四个步骤构成了 GKE 上通过 Secret Manager CSI 驱动挂载密钥的标准流程：
+
+1. 安装组件 — 在集群上启用 Secret Manager 附加组件（CSI 驱动）
+2. 配置认证 — 使用 Workload Identity 让 Pod 内的应用获得访问 Secret Manager 的权限
+3. 声明密钥 — 通过 SecretProviderClass 之类的资源指定要拉取的具体密钥
+4. 挂载使用 — 在 Pod 的 volume 配置中引用，把密钥以文件形式挂载进容器
