@@ -21,6 +21,8 @@ nginx/
 ## 子目录说明 (按功能分类)
 ### docs/ - 文档
 - `nginx-conf.md`: Nginx配置文件详解
+- `nginx-conf-syntax-error.md`: **配置语法错误速查** —— `emerg invalid number of arguments`（add_header 参数个数）等启动即失败的排查与修复
+- `nginx-add-header-space-check.sh`: 配套验证脚本 —— 空格/引号如何影响 `add_header` 参数个数（23 个用例，本机 nginx 或 docker 一键复现）
 - `nginx-feature.md`: Nginx功能特性
 - `nginx-110.md`, `nginx-111.md`: Nginx版本相关
 - `nginx-enhance.md`, `nginx-enhance-chatgpt-claude.md`: Nginx性能增强
@@ -64,6 +66,8 @@ nginx/
 - L4/stream 分流: 查看 `docs/` 目录中的 `nginx-l4-stream-explorer.md`, `nginx-l4-proxy.md`, `L7+L4.md` 文件
 - 集群统一出网: 查看 `docs/` 目录中的 `nginx-l4-user-case.md` 与 `gke-egress-proxy/` 目录
 - 错误处理: 查看 `docs/` 目录中的 `nginx-502.md`, `nginx-499-502.md`, `nginx-error.md`
+- 启动即失败 (配置语法错): 先看 `docs/nginx-conf-syntax-error.md`（`[emerg]` 类报错），再用 `nginx -t` / `nginx -T` 定位
+- add_header 参数个数 / 空格引号问题: 跑 `bash docs/nginx-add-header-space-check.sh` 复现行为矩阵
 - 安全配置: 查看 `docs/` 目录中的 `nginx-mtls.md`, `nginx-safe.md`
 - 跨域/CORS: **先看 `docs/cors-unified-guide.md`**（统一手册）；深入看 `docs/nginx-cors-deep-dive.md`（原理与模板）、`docs/cors-chain-locate.md`（链式定位）；配套 `docs/nginx-cors-snippet.conf`（配置模板）、`docs/cors-preflight-check.sh`（预检自检）、`docs/cors-chain-probe.sh`（逐跳探针）
 - 日志管理: 查看 `docs/` 目录中的 `nginx-log.md` 及 `nginx-logs/` 目录

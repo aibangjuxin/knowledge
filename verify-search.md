@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-10
+**Last Updated:** 2026-12-14
 
 ## Shell Scripts (`.sh`)
 
@@ -280,6 +280,15 @@
 | `gcp/secret-manage/list-secret/list-secrets-groups-sa.sh` | GCP Secret Manager - Groups 和 ServiceAccounts 快速查询 |
 | `gcp/secret-manage/list-secret/test-increment-fix.sh` | 测试脚本：验证计数器修复 |
 | `gcp/secret-manage/list-secret/verify-gcp-secretmanage.sh` | 设置颜色输出 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/00-inventory-k8s-secrets.sh` | 00-inventory-k8s-secrets.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/01-create-sm-secrets.sh` | 01-create-sm-secrets.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/02-gen-secretproviderclass.sh` | 02-gen-secretproviderclass.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/03-verify-migration.sh` | 03-verify-migration.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/04-batch-inject-csi.sh` | 04-batch-inject-csi.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/06-preflight-check.sh` | 06-preflight-check.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/07-shadow-verify.sh` | 07-shadow-verify.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/08-safe-rollout.sh` | 08-safe-rollout.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/09-violation-triage.sh` | 09-violation-triage.sh |
 | `gcp/secret-manage/ob/docker/auth.sh` | auth.sh —— 在 jumpbox 容器里完成授权，产出 Python SDK 可用的 ADC |
 | `gcp/secret-manage/ob/docker/build.sh` | build.sh —— 构建不可变（immutable）发布镜像 |
 | `gcp/secret-manage/ob/docker/entrypoint.sh` | entrypoint.sh —— 容器入口 |
@@ -418,6 +427,7 @@
 | :--- | :--- |
 | `webservice/nginx/docs/cors-chain-probe.sh` | cors-chain-probe.sh |
 | `webservice/nginx/docs/cors-preflight-check.sh` | cors-preflight-check.sh |
+| `webservice/nginx/docs/nginx-add-header-space-check.sh` | nginx add_header 空格 / 引号 行为验证脚本 |
 | `webservice/nginx/ingress-control/check-tls-secret-ns.sh` | TLS Secrets Namespace Validation Script |
 | `webservice/nginx/ingress-control/check-tls-secret.sh` | 用法: ./check-tls-secret.sh <secret-name> <namespace> |
 | `webservice/nginx/ingress-control/check-tls-secret2.sh` | TLS Secret Validation Script |
@@ -539,6 +549,7 @@
 | `safe/scripts/domain_intel.sh` | A comprehensive domain reconnaissance script based on the workflow from kali.md |
 | `safe/scripts/explorer-domain-claude.sh` | Domain Explorer Script - Claude Optimized Version |
 | `safe/scripts/git.sh` | Git |
+| `safe/token-refresh/refresh-token.sh` | 脚本说明：用现有凭据刷新 API Token，并原子写入本地状态文件 |
 
 ### SRE/Monitoring Scripts
 
@@ -1613,6 +1624,29 @@
 | `gcp/secret-manage/list-secret/merge-secret-data.md` | jq script to merge secret info and IAM policy |
 | `gcp/secret-manage/list-secret/merged-scripts.md` | Shell Scripts Collection |
 | `gcp/secret-manage/list-secret/summary.md` | list-all-secrets-simple-optimized.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-gcp-secret-manged.md` | 后续文档（2026-12-13 补充） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/01-context-and-scope.md` | 01 · 背景、范围与边界 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/02-architecture-options.md` | 02 · 目标架构选项与选型 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/03-assessment-checklist.md` | 03 · 评估清单：迁移前必须盘清与决策的 14 类事项 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/04-implementation-plan.md` | 04 · 实施计划（Wave 0 → Wave 5） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/05-runbook-commands.md` | 05 · Runbook 命令手册（端到端） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/06-security-compliance.md` | 06 · 安全与合规控制设计 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/07-risk-register.md` | 07 · 风险登记册 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/08-references.md` | 08 · 参考文档（全部已核对可访问） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/09-smooth-migration-playbook.md` | 09 · 平滑迁移手册（上百条 API 场景） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/10-discovery-and-triage.md` | 10 · 现状盘点与 Violation 命中定位（Discovery 深化） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/11-cicd-and-secret-sync-pipeline.md` | 11 · CI/CD 集成与密钥同步流水线 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/12-quick-start-two-paths.md` | 12 · 两条路径速查（Add-on 挂载 vs Secret Sync） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/README.md` | GKE Kubernetes Secret → Google Secret Manager 迁移方案 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-001-secret-backend-and-injection-pattern.md` | ADR-001 · 密钥存储后端与注入模式 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-002-identity-model.md` | ADR-002 · 运行时身份模型（WI Federation principal vs GSA） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-003-secret-granularity-and-versioning.md` | ADR-003 · 密钥粒度与版本引用策略 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-004-secret-sync-transitional-bridge.md` | ADR-004 · Secret Sync 的定位（过渡桥梁，不可作为关闭依据） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-005-admission-control-and-prevention.md` | ADR-005 · 防回流准入控制 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-006-rotation-and-application-readiness.md` | ADR-006 · 轮换模型与应用就绪度 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/README.md` | ADR 索引（本目录） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/REVIEW-PACKAGE.md` | 评审包（提交安全 / 合规 / 架构评审用） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/assets/sample-manifests.md` | 示例清单（可直接复制修改后使用） |
 | `gcp/secret-manage/ob/ARCHITECTURE.md` | obflow —— 架构说明 |
 | `gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md` | Python 模块加载与日志流转 —— 完整机制说明 |
 | `gcp/secret-manage/ob/README.md` | ob/ —— SMS Secret Manager Onboarding |
@@ -2516,6 +2550,7 @@
 | `webservice/nginx/docs/nginx-Reuse-confd-en.md` | Nginx Configuration Management: Unifying Multiple API Entry Points |
 | `webservice/nginx/docs/nginx-Reuse-confd.md` | configuration |
 | `webservice/nginx/docs/nginx-Transfer-Encoding.md` | Phenomenon |
+| `webservice/nginx/docs/nginx-conf-syntax-error.md` | Nginx 配置语法错误速查（emerg invalid number of arguments 等） |
 | `webservice/nginx/docs/nginx-conf.md` | 最佳实践 |
 | `webservice/nginx/docs/nginx-cors-deep-dive.md` | CORS 深度解析：从 UI/API 域名拓扑到 Nginx 全链路授信配置 |
 | `webservice/nginx/docs/nginx-cpu.md` | To compare the NGINX configurations for versions 1.20.1 and 1.26.0, I’ll analyze the provided ./configure options, highlight differences,... |
@@ -3113,6 +3148,7 @@
 | `safe/ssl/tls10-scan-finding-verification.md` | TLS 1.0 扫描发现核查报告 |
 | `safe/ssl/verify-baidu.md` | ./verify-domain-ssl-enhance.sh <host> |
 | `safe/ssl/why-san.md` | Why SAN |
+| `safe/token-refresh/README.md` | API Token 刷新机制（本地保存 + 周期刷新） |
 | `safe/wiz/Summary-TODO.md` | summary |
 | `safe/wiz/gemini-wiz.md` | Wiz 在 GCP 与 GKE 环境中的全面应用指南 |
 | `safe/wiz/wiz-base-information.md` | **Wiz 在 GCP / GKE 中的工作原理概览** |
@@ -3286,6 +3322,7 @@
 | `ai/docs/vscode-agent-migration/templates/agents/gcp-operator.agent.md` | Hard rules |
 | `ai/docs/vscode-agent-migration/templates/instructions/copilot-instructions.md` | 用户级通用规范（示例：把 pi 的 APPEND_SYSTEM.md 迁移到这里） |
 | `ai/docs/vscode-agent-migration/templates/instructions/gcp.instructions.md` | GCP / Kubernetes 资源文件规范 |
+| `ai/nightly-plan.md` | 夜间知识整理 —— 执行方案 |
 | `ai/prompt/English-prompt.md` | Claude |
 | `ai/prompt/README.md` | Prompt 知识库 |
 | `ai/prompt/architectrue-cn.md` | GKE & GCP 架构技术合作伙伴提示 |
@@ -3293,6 +3330,7 @@
 | `ai/prompt/enhance-prompt.md` | 目标： |
 | `ai/prompt/jira-pm.md` | You are a project team member familiar with software development workflows and cloud platforms (GCP, GKE, K8S, Kong, etc.). |
 | `ai/prompt/sre-prompt.md` | You are a Platform SRE responsible for responding to user-reported issues on an API platform. |
+| `ai/to.md` | macOS 本地 AI 夜间自学习与知识库自动整理方案 |
 
 ### OPA Gatekeeper Documentation
 
