@@ -1,0 +1,35 @@
+{
+    "$schema": "https://lnav.org/schemas/format-v1.schema.json",
+    "example_app_text": {
+        "title": "demo-app 纯文本日志",
+        "description": "demo-app.py 以纯文本格式输出的日志：<ISO8601时间> <LEVEL> <logger> <message> key=value ...",
+        "file-pattern": "app\\.txt$",
+        "regex": {
+            "line": {
+                "pattern": "^(?<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z)\\s+(?<level>DEBUG|INFO|WARN|ERROR)\\s+(?<logger>[A-Za-z0-9_.\\-]+)\\s+(?<body>.*)$"
+            }
+        },
+        "level-field": "level",
+        "body-field": "body",
+        "level": {
+            "error": "ERROR",
+            "warning": "WARN",
+            "info": "INFO",
+            "debug": "DEBUG"
+        },
+        "value": {
+            "level": {
+                "kind": "string"
+            },
+            "logger": {
+                "kind": "string",
+                "identifier": true
+            }
+        },
+        "sample": [
+            {
+                "line": "2026-01-01T00:00:00.000Z INFO  http.access  GET /api/work -> 200 method=GET path=/api/work http_status=200 duration_ms=1.23 client=127.0.0.1 trace_id=abcdef123456"
+            }
+        ]
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "$schema": "https://lnav.org/schemas/format-v1.schema.json",
+    "example_app_json": {
+        "title": "demo-app JSON 日志",
+        "description": "demo-app.py 以 JSON Lines 格式输出的日志（timestamp/level/logger/message + 自定义字段）",
+        "file-pattern": "app\\.jsonl$",
+        "file-type": "json",
+        "timestamp-field": "timestamp",
+        "level-field": "level",
+        "body-field": "message",
+        "line-format": [
+            {
+                "field": "__timestamp__"
+            },
+            " ",
+            {
+                "field": "__level__",
+                "text-transform": "uppercase",
+                "auto-width": true
+            },
+            " ",
+            {
+                "field": "logger"
+            },
+            " ",
+            {
+                "field": "message"
+            }
+        ],
+        "level": {
+            "error": "ERROR",
+            "warning": "WARN",
+            "info": "INFO",
+            "debug": "DEBUG"
+        },
+        "value": {
+            "timestamp": {
+                "kind": "string"
+            },
+            "level": {
+                "kind": "string"
+            },
+            "logger": {
+                "kind": "string",
+                "identifier": true
+            },
+            "message": {
+                "kind": "string"
+            },
+            "method": {
+                "kind": "string"
+            },
+            "path": {
+                "kind": "string",
+                "identifier": true
+            },
+            "http_status": {
+                "kind": "integer"
+            },
+            "duration_ms": {
+                "kind": "float"
+            },
+            "trace_id": {
+                "kind": "string",
+                "identifier": true
+            },
+            "queue_depth": {
+                "kind": "integer"
+            }
+        },
+        "sample": [
+            {
+                "line": "{\"timestamp\": \"2026-01-01T00:00:00.000Z\", \"level\": \"INFO\", \"logger\": \"http.access\", \"message\": \"GET /api/work -> 200\", \"method\": \"GET\", \"path\": \"/api/work\", \"http_status\": 200, \"duration_ms\": 1.23}"
+            }
+        ]
+    }
+}
