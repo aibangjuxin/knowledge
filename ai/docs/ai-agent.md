@@ -1,542 +1,366 @@
-AI Agent是一种能够自主感知环境、进行决策并执行动作的智能实体，通常基于大型语言模型（LLM）等先进技术构建。以下是对AI Agent的原理、应用和构建过程的详细介绍。
+# AI Agent 到底是什么
 
-## AI Agent的基本原理
+> **一句话定义**
+> Agent = **一个能自己决定「下一步做什么」并且真的去做**的 LLM 程序。
+> 不是更聪明的模型，而是**多了一个回路（loop）+ 一双能动手的手（tools）**。
 
-**1. 感知与数据收集**  
-AI Agent首先通过各种信息源（如客户互动、交易历史和社交媒体）收集数据。这些数据为理解客户查询的背景和细微差别提供了基础[1][5]。高级AI Agent能够实时整合和处理数据，以便更有效地响应查询。
+> **读法**
+> 本文是概念层（What / Why），实操层见
+> [ai-agent-raw-notes.md](./ai-agent-raw-notes.md)（早期抓取笔记）、
+> [skill-authoring-playbook.md](./skill-authoring-playbook.md)（怎么把能力写成 Skill）、
+> [vscode-agent-migration/README.md](./vscode-agent-migration/README.md)（工程落地）。
 
-**2. 决策过程**  
-通过使用复杂的机器学习模型，AI Agent分析收集到的数据，识别模式并做出决策。例如，它可以根据过去的互动和当前情境判断最合适的响应。这一过程通过不断学习和适应来提升其决策能力[1][2]。
-
-**3. 动作执行**  
-AI Agent在做出决策后，会执行相应的行动。它能够自动化处理任务，从简单回答到复杂问题解决，甚至多任务处理[1][5]。
-
-## AI Agent的应用
-
-AI Agent在多个领域中展现了其广泛的应用潜力，包括但不限于：
-
-- **客户服务**：自动处理客户查询，提高响应效率。
-- **个人助理**：帮助用户管理日常任务，如日程安排和信息检索。
-- **数据分析**：自动化数据处理和报告生成，支持决策制定。
-- **游戏与娱乐**：在游戏中提供智能对手或辅助角色，增强用户体验[2][4][8]。
-
-## AI Agent对LLM研究的贡献
-
-AI Agent的发展推动了对LLM的深入研究。以下是其主要贡献：
-
-- **自主性与反应性**：LLM展现了在没有人类干预下进行自主决策的能力，能够根据环境输入动态调整输出[7][8]。
-- **语言理解与推理能力**：LLM在语言理解、推理和记忆方面表现卓越，为Agent提供了强大的基础支持，使其能够有效执行复杂任务[4][7]。
-- **优化执行序列**：通过反思机制，LLM能够根据反馈不断调整决策，提高执行效果[7][9]。
-
-## 如何构建AI Agent
-
-构建AI Agent通常包括以下几个关键步骤：
-
-1. **技术选型**：选择合适的技术栈以满足特定需求。
-2. **算法设计**：针对不同任务设计合适的算法，例如使用Transformer模型进行自然语言处理。
-3. **数据采集与清洗**：收集并标注训练数据，以确保模型训练的有效性。
-4. **模型训练与优化**：选择合适的参数，通过实验优化模型性能。
-5. **集成与部署**：将AI Agent集成到实际应用中，并确保其能实时响应用户需求[3][4][9]。
-
-AI Agent作为一种新兴技术，正不断推动智能化应用的发展，其在多个领域中的应用潜力也在持续扩展。
-
-Citations:
-[1] https://relipasoft.com/blog/what-is-an-ai-agent-a-thorough-look-at-its-structure-benefits-use-cases-types-and-how-to-create-it-plus-comparison-with-generative-ai/
-[2] https://mirai-agenda.com/posts/ai-agent
-[3] https://docs.lanyingim.com/quest/how-to-build-ai-agent-from-scratch-40-20240710-2-3-1720598472.html
-[4] https://blog.csdn.net/weixin_36488653/article/details/137116528
-[5] https://aws.amazon.com/jp/what-is/ai-agents/
-[6] https://codelabs.developers.google.com/devsite/codelabs/building-ai-agents-vertexai?hl=ja
-[7] https://www.icnma.com/%E4%B8%80%E6%96%87%E6%90%9E%E6%87%82al-agent%EF%BC%9A%E5%9F%BA%E4%BA%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%BB%A3%E7%90%86/
-[8] https://www.automationanywhere.com/jp/company/blog/automation-ai/what-are-ai-agents-and-why-everyone-talking-about-them
-[9] https://www.gptbots.ai/zh_CN/blog/how-to-use-agent-to-build-ai-service
-[10] https://www.woshipm.com/ai/6082990.html
-[11] https://ai-market.jp/technology/ai-agent/
-[12] https://docs.databricks.com/ja/generative-ai/agent-framework/create-agent.html
-[13] https://www.ai-souken.com/article/ai-agent-overview
-[14] https://gihyo.jp/article/2024/09/how-to-create-a-chatbot-using-an-ai-agent
-[15] https://usknet.com/dxgo/contents/dx-technology/what-is-ai-agent/
-
-
-利用AI Agent来提高API平台的设计速度和确保功能可靠性，可以通过以下几个方面进行优化：
-
-## 提高设计速度
-
-**1. 自动化生成API设计方案**  
-AI Agent可以分析历史数据和用户需求，自动生成最佳的API设计方案。这种自动化不仅加快了设计过程，还减少了人为错误的可能性[2]。
-
-**2. 代码生成与测试**  
-通过输入API需求和设计文档，AI Agent能够自动生成相应的API代码及测试代码，并进行自动化测试。这种方式大幅度提高了开发效率，允许开发者专注于更复杂的逻辑和创新功能[2]。
-
-**3. 实时反馈与优化建议**  
-AI Agent可以监控API的性能并提供实时反馈，帮助开发人员快速识别并解决潜在问题。系统会在发现性能瓶颈时自动发出警告，并提供优化建议，从而加速迭代过程[2][3]。
-
-## 确保功能可靠性
-
-**1. 自动化测试与监控**  
-AI Agent可以执行全面的自动化测试，确保每个API功能在不同场景下都能正常工作。此外，通过持续监控API的性能指标，AI Agent能够及时发现异常并采取措施[2][4]。
-
-**2. 数据驱动的决策支持**  
-利用机器学习算法，AI Agent能够分析用户行为和反馈数据，从而优化API的可用性和易用性。这种数据驱动的方法确保了API能够适应用户需求变化，提高整体可靠性[2][5]。
-
-**3. 记忆与学习机制**  
-引入记忆模块使得AI Agent能够存储历史交互信息，从而在后续操作中提供更精准的响应。这种学习机制使得Agent能够不断提升其性能，以适应不断变化的环境和用户需求[5][9]。
-
-## 总结
-
-通过上述方式，AI Agent不仅能显著提高API平台的设计速度，还能增强功能的可靠性。利用AI技术进行自动化设计、实时监控和智能优化，为开发团队提供了强有力的支持，使其能够更高效地响应市场需求。
-
-Citations:
-[1] https://docs.lanyingim.com/quest/ai-agent-design-development-40-20240710-3-3-1720602095.html
-[2] https://developer.aliyun.com/article/1207339
-[3] https://cloud.baidu.com/article/3387085
-[4] https://docs.feishu.cn/article/wiki/I71OwAWOViomgckiBrQcSbZqnqg
-[5] https://www.explinks.com/blog/wx-comprehensive-understanding-of-ai-agents-a-guide-to-ai-intelligent-agent-architecture/
-[6] https://docs.feishu.cn/v/wiki/Uwh7wnNN0iWbwqknboocnmMlnbe/a9
-[7] https://www.shaqiu.cn/article/5pOm9kXnLE1A
-[8] https://juejin.cn/post/7427455855971958820
-[9] https://www.explinks.com/blog/wx-comprehensive-10000-word-analysis-of-ai-agent-architecture-with-apis-and-rpas-as-key-focuses/
-[10] https://www.53ai.com/news/LargeLanguageModel/2024091150842.html
-
-
-
-
-
-在本地基于您的文档和代码设计一个AI Agent是完全可行的，尤其是在Mac上。以下是一些步骤和建议，可以帮助您加速新代码的开发和知识点的总结。
-
-## 1. 环境准备
-
-### 安装必要的软件
-- **Ollama**: Ollama是一个开源项目，支持在本地运行大型语言模型（LLM）。您可以访问Ollama的官方网站下载并安装适用于Mac的版本[3]。
-- **LangChain**: 这是一个开源Python库，提供了构建AI应用所需的模块和工具，可以帮助您与大型语言模型集成[7]。
-
-### 设置Python环境
-确保您的Mac上安装了Python（推荐使用Python 3.8及以上版本），并使用`pip`安装LangChain和其他依赖库：
-```bash
-pip install langchain
-```
-
-## 2. 构建AI Agent
-
-### 创建AI Agent
-使用LangChain和Ollama，您可以创建一个简单的AI Agent。以下是一个基本示例：
-
-```python
-from langchain import OpenAI, create_react_agent
-
-# 初始化模型
-llm = OpenAI(model="mistral")
-
-# 创建Agent执行器
-agent_executor = create_react_agent(llm)
-
-# 发送消息并获取响应
-response = agent_executor.invoke({"messages": [("user", "请总结我的文档内容")]})
-
-for message in response['messages']:
-    print(message.content)
-```
-这个示例展示了如何通过用户输入来调用AI Agent，并获取相应的总结[1]。
-
-## 3. 利用文档进行学习
-
-### 文档导入
-将您的文档和代码作为知识库导入到AI Agent中。您可以通过文本文件或数据库存储这些信息，然后在Agent中进行调用。
-
-### 自然语言处理
-利用LLM的能力，您可以让Agent对文档内容进行自然语言处理，例如提取关键信息、生成摘要或回答相关问题。这将加速新代码的开发，并帮助您快速回顾知识点。
-
-## 4. 功能探索与迭代
-
-### 实时反馈与迭代
-通过不断与Agent交互，您可以收集反馈并逐步优化功能。例如，您可以询问Agent关于新功能的实现方法或最佳实践，从而提高开发效率。
-
-### 自动化任务
-利用AI Agent自动化一些重复性任务，如代码生成、文档整理等，这将释放您的时间，让您专注于更具创造性的工作。
-
-## 总结
-
-通过在Mac上部署Ollama和LangChain，您可以构建一个本地AI Agent，利用自己的文档和代码来加速开发过程。该Agent不仅能帮助您总结知识点，还能探索新功能，从而提升整体工作效率。
-
-Citations:
-[1] https://www.digitaloceans.cn/business-advise/601/
-[2] https://ascii.jp/elem/000/004/241/4241851/
-[3] https://blog.csdn.net/2401_82469710/article/details/144355618
-[4] https://qiita.com/nohanaga/items/d3cc240758e41ee3ec3f
-[5] https://juejin.cn/post/7287131174266044473
-[6] https://www.watch.impress.co.jp/docs/news/1646892.html
-[7] https://juejin.cn/post/7414310200674435087
-[8] https://note.com/yoshiyuki_hongoh/n/nd0decacd12db
-[9] https://www.waytoagi.com/question/7626
-[10] https://gihyo.jp/article/2024/12/google-agentspace
-[11] https://www.53ai.com/news/qianyanjishu/2024062986731.html
-[12] https://felo.ai/ja/blog/felo-ai-agent-search/
-
-
-
-
-使用LM Studio构建一个本地AI Agent，可以利用您的文档和代码来加速开发过程。以下是详细的步骤和建议，帮助您实现这一目标。
-
-## 1. 安装和设置LM Studio
-
-### 下载与安装
-- 前往LM Studio的官方网站，下载适合您Mac系统的安装包，并按照说明进行安装。
-- 确保您已成功安装并能够启动LM Studio。
-
-### 配置本地模型
-- 在LM Studio中，选择要下载和运行的本地模型（如Llama系列或其他支持的模型）。
-- 启动模型后，记下服务器的基本URL（例如 `http://localhost:1234/v1`），这将用于后续的API调用。
-
-## 2. 构建AI Agent
-
-### 使用LangChain
-LangChain是一个开源Python库，可以帮助您轻松构建AI应用。以下是创建AI Agent的基本步骤：
-
-#### 安装LangChain
-在终端中运行以下命令以安装LangChain：
-```bash
-pip install langchain
-```
-
-#### 编写代码
-使用以下示例代码来创建您的AI Agent：
-
-```python
-from langchain import OpenAI, initialize_agent, load_tools
-
-# 配置环境变量（可选）
-import os
-os.environ["SERPAPI_API_KEY"] = "your_api_key"  # 如果需要在线搜索工具
-
-# 加载本地模型
-llm = OpenAI(model="your_model_name", base_url="http://localhost:1234/v1")
-
-# 加载工具（如有需要）
-tools = load_tools(["serpapi"], llm=llm)
-
-# 初始化代理
-agent = initialize_agent(tools, llm, agent_type="ZERO_SHOT_REACT_DESCRIPTION", verbose=True)
-
-# 测试代理
-response = agent.invoke({"messages": [("user", "请总结我的文档内容")]})
-print(response)
-```
-
-### 解释代码
-- **加载模型**：指定您在LM Studio中运行的本地模型。
-- **加载工具**：根据需要加载其他工具（如搜索引擎API）。
-- **初始化代理**：创建AI Agent并设置其工作方式。
-- **测试代理**：通过输入消息与Agent交互，获取响应。
-
-## 3. 文档与知识点整合
-
-### 导入文档
-将您的文档内容转化为Agent可以理解的格式。可以使用文本文件、Markdown文件或数据库来存储这些信息。
-
-### 知识点总结与功能探索
-利用Agent的问答能力，您可以询问关于文档内容的问题，获取知识点总结。例如：
-```python
-response = agent.invoke({"messages": [("user", "请告诉我关于X功能的要点")]})
-print(response)
-```
-
-### 自动化任务
-通过设置特定的指令，您可以让Agent自动生成代码或文档。例如：
-```python
-response = agent.invoke({"messages": [("user", "生成一个处理用户输入的函数")]})
-print(response)
-```
-
-## 4. 持续迭代与优化
-
-### 收集反馈
-定期与Agent互动并根据反馈调整其功能和响应。这将帮助您不断优化Agent的性能。
-
-### 扩展功能
-随着使用的深入，可以考虑扩展Agent的功能，例如集成更多工具、支持复杂任务或添加自定义逻辑。
-
-## 总结
-
-通过以上步骤，您可以在Mac上利用LM Studio和LangChain构建一个本地AI Agent。该Agent能够帮助您总结知识点、探索新功能，并提升整体工作效率。通过不断迭代和优化，您将能够实现更高效的软件开发流程。
-
-Citations:
-[1] https://aimazing.site/docs/Autogen-Studio-%E8%AE%BE%E7%BD%AE-AI-Agent-%E6%AD%A5%E9%AA%A4
-[2] https://www.iaiol.com/news/53868.html
-[3] https://juejin.cn/post/7414310200674435087
-[4] https://cloud.google.com/products/agent-builder?hl=zh-CN
-[5] https://53ai.com/news/hangyeyingyong/1452.html
-[6] https://top.aibase.com/tool/pearai
-[7] https://www.aibase.com/zh/tool/13668
-
-
-
-# How to fix python error 
-
-在安装Python包时遇到“externally-managed-environment”错误，通常是因为您的Python环境受到管理限制。以下是解决此问题的几种方法：
-
-## 解决方案
-
-### 1. 使用虚拟环境
-
-创建一个虚拟环境是推荐的解决方案，可以避免对系统Python环境的影响。
-
-```bash
-# 创建一个新的虚拟环境
-python3 -m venv myenv || python3 -m venv nba
-
-# 激活虚拟环境
-source myenv/bin/activate || source nba/bin/activate
-
-# 在虚拟环境中安装所需的包
-pip install langchain faiss-cpu transformers llama-cpp-python|| python3.13 -m pip install --upgrade pip
-```
 ---
+
+## 0. 三十秒版
+
+一个能被称为 Agent 的系统，必须凑齐 **5 件事**：
+
+| # | 组件 | 一句话 | 缺了会怎样 |
+|---|------|--------|-----------|
+| 1 | **模型** Model | 负责"想"的那颗大脑（LLM / reasoning model） | 没有推理能力 |
+| 2 | **指令** Instructions | 告诉它"你是谁、边界在哪、怎么做事" | 变成通用问答机 |
+| 3 | **工具** Tools | 读写外部世界的接口（CLI / API / MCP / 文件） | 只会说，不会做 |
+| 4 | **回路** Loop | 「思考 → 选工具 → 执行 → 读结果 → 再思考」的循环 | 只能一次性回答 |
+| 5 | **状态** State | 记住已经做过什么、下一步要做什么（记忆 / 任务清单） | 长任务跑偏 |
+
+再配上第 6 件（安全边界）：**权限与护栏**——哪些动作需要人工批准。
+
+```text
+Agent = Model ⊗ Instructions ⊕ Tools ⊕ Loop ⊕ State ⊕ Guardrails
+```
+
+---
+
+## 1. 先拆掉三个常见误解
+
+| 常见说法 | 事实 |
+|:--|:--|
+| "Agent 就是 LLM" | LLM 是**大脑**；Agent = 大脑 + 手（工具）+ 眼睛（感知）+ 记事本（记忆）+ 权限 |
+| "Agent 就是聊天机器人" | 聊天机器人**被动应答**；Agent **主动**、可多步、可产生副作用（改了文件、发了消息） |
+| "Agent 就是 RAG" | RAG 是"给模型喂知识"；Agent 是**自己决定要不要检索、检索什么** |
+| "Agent 就是 Prompt" | Prompt 表达意图；Agent 需要**执行回路**才能把意图变成动作 |
+| "用了 Agent 就不需要人" | 真正的生产 Agent 大多带**人在环（Human-in-the-loop）**：计划审批、危险动作二次确认 |
+
+一句话区分：
+
+```text
+LLM  = 会思考
+RAG  = 会查资料
+Workflow = 按剧本干活（确定性强，不可乱来）
+Agent = 自己决定剧本怎么演（自主性高，代价是可控性下降）
+```
+
+---
+
+## 2. 经典定义与工程定义
+
+**经典（Russell & Norvig, AIMA）**：Agent 是**任何通过传感器感知环境、通过执行器作用于环境**的东西。
+Agent 的行为由**感知函数（perception function）** 映射到**动作（action）**。
+
+**工程（今天大家说的那个）**：一个以 LLM 为策略（policy）的程序，
+它在一个**循环**里反复做四件事：
+
+```mermaid
+flowchart LR
+    U["用户目标 / 事件触发"] --> O["感知<br/>Observe"]
+    O --> T["思考<br/>Think / Plan"]
+    T --> D{"需要外部动作?"}
+    D -- "是" --> A["执行<br/>Act：调用工具"]
+    A --> O
+    D -- "否" --> F["交付<br/>Answer / Artifact"]
+    F --> U
+    T -. "达到终止条件?" .-> X["停止"]
+```
+
+这段图就是 **ReAct**（Reason + Act）范式，也是所有现代 coding agent（Claude Code、pi、Copilot Agent）的骨架。
+区别只在于：**工具有多强、上下文怎么管、护栏怎么设、循环跑多久**。
+
+---
+
+## 3. 核心概念清单
+
+> 每一节都是：**是什么 → 关键词 → 在本仓库的对应物 → 常见误解**。
+
+### 3.1 模型（Model / LLM）
+
+- **是什么**：执行推理的引擎。分「通用对话模型」和「推理模型（reasoning model）」两类；后者会先"想"再答，适合长链路任务。
+- **关键词**：temperature、max tokens、context window、structured output、tool calling、thinking tokens。
+- **本仓库**：[ollama.md](./ollama.md)、[llam-server.md](./llam-server.md)、[llama-server-install-macos.md](./llama-server-install-macos.md)（本地跑）。
+- **误解**：模型越强 Agent 就越好。**错**——Agent 的效果往往卡在工具描述、上下文组织和护栏上，而不是模型智力。
+
+### 3.2 指令层（Instructions）
+
+- **是什么**：系统级约束——角色、输出格式、边界、流程。与"用户这次说的话"（task prompt）不是一回事。
+- **关键词**：system prompt、routing rules、CLAUDE.md / AGENTS.md、custom agent 定义。
+- **本仓库**：[AGENTS.md](../../AGENTS.md)（仓库级硬规则）、[ai/.claude/agents/](../.claude/agents/)（30+ 角色人格）、[skills/](../../skills/)（可按需加载的能力包）。
+- **误解**：Prompt 写得越长越好。**错**——长指令会挤占上下文预算，且降低遵从度。**指令要分层、要可路由**。
+
+### 3.3 工具（Tools / Function Calling / MCP）
+
+- **是什么**：Agent 唯一能"改变世界"的通道。每个工具都有：**名字、参数 schema、描述、副作用**。
+- **关键词**：tool schema、function calling、MCP（Model Context Protocol）、tool result、副作用标记。
+- **本仓库**：[vscode-agent-migration/templates/mcp/mcp-config.json](./vscode-agent-migration/templates/mcp/mcp-config.json)、[ai-agent-raw-notes.md](./ai-agent-raw-notes.md) 里的本地 Ollama / LM Studio 调用。
+- **误解**：工具越多越强。**错**——工具多了会**误选**。经验值：给 Agent 暴露 5~15 个高质量工具，而不是 100 个。
+
+> **工具描述就是 Prompt**。模型靠 tool 的 description 判断"什么时候用它"，描述含糊 → 选错工具。
+
+### 3.4 控制回路（Agent Loop）
+
+- **是什么**：驱动 Agent 反复"想—做—看"的循环，以及它的**终止条件**。
+- **关键词**：max iterations、stop condition、step budget、trajectory、sub-loop。
+- **关键**：必须有**硬上限**。没有上限的 Agent = 会话烧钱小怪兽（见 §8 失败模式）。
+- **本仓库**：[README.md](./README.md) 中记录的 Pi / OpenCode / VS Code Agent 的循环差异。
+
+### 3.5 状态与记忆（State & Memory）
+
+| 类型 | 存哪 | 生命周期 | 典型实现 |
+|:--|:--|:--|:--|
+| **短期记忆** | 上下文窗口 | 单次任务 | message history、scratchpad |
+| **任务状态** | 结构化 state / todo | 单次任务 | 待办清单、计划文件 |
+| **长期记忆（语义）** | 向量库 / 知识库 | 跨会话 | Embedding + 检索（本仓库的 `ai/concept/`） |
+| **长期记忆（情节）** | 日志 / trace | 跨会话 | 历史轨迹、失败案例库 |
+
+- **关键词**：context window、compaction（压缩历史）、RAG、episodic / semantic memory、checkpoint、session。
+- **本仓库**：[ai/concept/](../concept/)（把整个知识库变成本地可检索的 RAG）、[chunk_size_overlap_batch_size_explorer.md](./chunk_size_overlap_batch_size_explorer.md)（chunk / batch / context 三者关系——**检索不准的根因常在这里**）。
+- **误解**：上下文窗口大就等于记得住。**错**——窗口大 ≠ 记得准，注意力被稀释后**中段信息**会丢失。
+
+### 3.6 规划（Planning / Task Decomposition）
+
+- **是什么**：把一个大目标拆成可执行的小步，决定顺序与依赖。
+- **关键词**：planner、task decomposition、todo list、scratchpad、re-planning。
+- **两种流派**：
+  - **先规划后执行（Plan-then-Act）**：一次出完整计划，人审批后照做——**可预测，适合生产**。
+  - **边做边规划（ReAct）**：走一步看一步——**灵活，适合探索型任务**。
+- **本仓库**：[vscode-agent-migration/06-迁移执行手册.md](./vscode-agent-migration/06-迁移执行手册.md)（Phase 0-6 分解即典型计划模板）。
+
+### 3.7 反思与校验（Reflection / Verifier）
+
+- **是什么**：执行前后自我检查——"这个结果对吗？""要不要重来？"
+- **关键词**：self-critique、critic / verifier、retry、guardrail check、LLM-as-judge。
+- **本仓库**：[api-docs-to-skills.md](./api-docs-to-skills.md)（录制的回归集 = 给 Skill 装的验证器）。
+- **注意**：反思**不能替代**确定性检查。能用脚本判定的，就别让模型自己"感觉"。
+
+### 3.8 多 Agent（Multi-Agent）
+
+| 拓扑 | 结构 | 适合 |
+|:--|:--|:--|
+| **Orchestrator–Worker**（主管-工人） | 主管 Agent 拆任务 → 多个 worker 并行 → 汇总 | 任务可并行、边界清晰 |
+| **Supervisor**（监督者） | 主管既是执行者，也是路由者 | 任务类型多样、需要动态派活 |
+| **Handoff**（交接） | Agent 之间互相转交，链路短 | 客服分流、流水线 |
+| **Swarm**（群体） | 无中心，自组织协作 | 开放式探索（成本高，可控性差） |
+| **Subagent**（子代理） | 主 Agent 派一个隔离上下文的子任务 | 大范围搜索（避免污染主上下文） |
+
+- **关键词**：delegation、context isolation、role、shared state、blackboard。
+- **本仓库**：[agent-tree.md](./agent-tree.md)（30+ 角色按职能分 7 组）、[ai/.claude/agents/](../.claude/agents/)、[Genkit agents-multi-agent.md](../../skills/.qwen/skills/developing-genkit-go/references/agents-multi-agent.md)。
+- **误解**：多 Agent 一定比单 Agent 强。**错**——**协调成本是真实的**。单 Agent + 好工具通常能解决 80% 的问题；多 Agent 要在"任务确实可并行分解"时才划算。
+
+### 3.9 人在环（Human-in-the-loop, HITL）
+
+- **是什么**：在关键节点把决定权交回人。
+- **三种常见形态**：
+  1. **计划审批**：Agent 出计划，人点"同意"才执行。
+  2. **动作审批**：高危动作（删资源、发生产请求、花钱）单独确认。
+  3. **结果复核**：Agent 干完，人只看产出。
+- **关键词**：approval mode、plan mode、escalation、dry-run、guardrail gate。
+- **本仓库**：[vscode-agent-migration/05-环境变量与密钥影响评估.md](./vscode-agent-migration/05-环境变量与密钥影响评估.md)（Agent 下 token 是否生效——**人在环之前必须先想清楚权限边界**）。
+
+### 3.10 权限与护栏（Guardrails / Sandbox）
+
+- **是什么**：限制 Agent 能碰什么、碰到什么程度、碰之前要不要问。
+- **关键词**：permission model、allow-list、sandbox、blast radius、read-only mode、audit log。
+- **本仓库**：仓库根 [AGENTS.md](../../AGENTS.md) 里的脱敏闸门规则（这就是一条**机器执行的护栏**）。
+
+### 3.11 可观测性与评估（Observability & Eval）
+
+- **是什么**：记录 Agent 做过什么（trace），并判断它做得好不好（eval）。
+- **关键词**：trace / span、session、trajectory eval、LLM-as-judge、regression set、golden set。
+- **本仓库**：[api-docs-to-skills.md](./api-docs-to-skills.md) 的"回归集"、Pi 的 codemode 调用日志。
+
+### 3.12 上下文工程（Context Engineering）
+
+- **是什么**：2025 年后取代"Prompt Engineering"的说法——**决定每一轮把什么放进窗口**。
+- **关键词**：progressive disclosure（渐进披露）、compaction、sub-agent 隔离、just-in-time 加载、token budget、cache（prompt cache）。
+- **对应物**：**Skill** 就是渐进披露的工程形态——`SKILL.md` 先只暴露一行描述，用到了才加载全文。
+- **本仓库**：[skill-authoring-playbook.md](./skill-authoring-playbook.md)（description 路由公式 / 渐进披露 / 决策表）、[skills/](../../skills/)。
+
+---
+
+## 4. Agent 与相邻概念对照
+
+| 概念 | 主动性 | 有工具 | 有回路 | 有状态 | 典型用途 |
+|:--|:--:|:--:|:--:|:--:|:--|
+| **LLM 调用** | ✗ | ✗ | ✗ | ✗ | 单次生成 |
+| **Chatbot** | 低 | 少量 | ✗ | 会话级 | 问答 |
+| **RAG 应用** | 低 | 检索 | ✗ | 知识库 | 知识问答 |
+| **Workflow / 流水线** | ✗（剧本固定） | ✓ | ✓（预设） | ✓ | 确定性批处理 |
+| **Copilot** | 半（人主导） | ✓ | 短 | ✓ | 人机结对写码 |
+| **Agent** | ✓ | ✓ | ✓ | ✓ | 开放式多步任务 |
+| **Skill / 插件** | ✗（无回路） | 附带脚本 | ✗ | ✗ | 复用能力包 |
+| **MCP Server** | ✗（被动服务） | 提供工具 | ✗ | ✗ | 标准化工具接入 |
+
+---
+
+## 5. 自主度分级 L0–L5
+
+| 级别 | 名称 | 谁做决定 | 例子 |
+|:--|:--|:--|:--|
+| **L0** | 纯生成 | 人 | "帮我写封邮件" |
+| **L1** | 建议式 | 人（AI 给方案） | 补全代码、给 diff |
+| **L2** | 局部代理 | AI（单步） | "查一下这个 Pod 为什么 CrashLoop" |
+| **L3** | 流程代理 | AI（多步 + 人审批计划） | "排查并修复这个集群的证书过期问题" |
+| **L4** | 监督代理 | AI（多步 + 关键动作需确认） | "升级 GKE 并验证，升级前问我" |
+| **L5** | 自治代理 | AI（自己定计划、执行、验收） | 夜间"巡检-修复-出报告"闭环 |
+
+> **工程建议**：从 L2/L3 起步，不要一上来就奔 L5。
+> 每升一级，**可控性下降、成本上升、审计难度增加**。
+> 仓库里 [nightly-plan.md](../nightly-plan.md) 就是 L5 形态的尝试。
+
+---
+
+## 6. 形态分类
+
+**按编排方式**：单 Agent · 顺序工作流 · 并行扇出 · 层级（主管-工人）· 群体。
+
+**按部署形态**：
+
+| 形态 | 代表 | 特点 |
+|:--|:--|:--|
+| CLI coding agent | Claude Code、pi、OpenCode | 终端即工作台，人在环密集 |
+| IDE Agent | VS Code Copilot Agent | 编辑器上下文 + diff 审查 |
+| 平台型 | Vertex AI Agent Engine / AgentSpace、LangGraph、AutoGen、Genkit | 有会话/状态/部署托管 |
+| 嵌入式 | 客服机器人、后台任务代理 | 事件驱动，边界窄 |
+| 自定义 Agent | `.claude/agents/`、`skills/` 里的角色 | 人格 + 职责 + 输出格式 |
+
+**按领域**：客服 · SRE 运维 · 数据分析 · 研究 · 编码 · 安全运营。
+
+---
+
+## 7. 最小可用 Agent（真的能跑的骨架）
+
 ```python
-#!/Users/lex/python/nba/bin/python3
+# 最小 Agent：模型 + 工具 + 循环 + 状态 + 硬上限 + 审批闸门
+import json, subprocess
 
-import sys
-import requests
-from bs4 import BeautifulSoup
-import re
-from datetime import datetime
+TOOLS = {
+    "read_file":  {"desc": "读取文件内容", "args": ["path"], "side_effect": False},
+    "run_cmd":    {"desc": "执行只读 shell 命令", "args": ["cmd"], "side_effect": False},
+}
 
-def scrape_player_matchup(url):
-    # 添加请求头，模拟浏览器访问
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.5',
-        'Referer': 'https://www.landofbasketball.com',
-        'Connection': 'keep-alive',
-    }
-    
-    try:
-        # 添加超时和重试机制
-        for attempt in range(3):
-            try:
-                response = requests.get(url, headers=headers, timeout=10)
-                response.raise_for_status()  # 检查响应状态
-                break
-            except requests.RequestException as e:
-                if attempt == 2:  # 最后一次尝试
-                    print(f"错误: 无法访问页面: {e}")
-                    return None
-                time.sleep(2)  # 重试前等待
-    soup = BeautifulSoup(response.text, 'html.parser')
-    
-    # 获取标题（哪两位球员的对决）
-    title = soup.find('h1').text.strip()
-    
-    # 获取球员的对决总体统计
-    summary_div = soup.find('div', class_='center')
-    summary_text = summary_div.get_text(strip=True) if summary_div else ""
-    # 提取对决次数
-    num_games_match = re.search(r'Games:\s*(\d+)', summary_text)
-    num_games = num_games_match.group(1) if num_games_match else "N/A"
-    
-    # 提取球员名字
-    players = re.findall(r'([A-Za-z\s]+\w+):', summary_text)
-    player1 = players[0] if len(players) > 0 else "Player 1"
-    player2 = players[1] if len(players) > 1 else "Player 2"
-    
-    # 获取详细对决表格
-    tables = soup.find_all('table', class_='center')
-    
-    # 存储每场比赛的数据
-    games_data = []
-    
-    if tables and len(tables) >= 2:
-        # 第二个表格通常包含详细比赛记录
-        games_table = tables[1]
-        rows = games_table.find_all('tr')
-        
-        # 跳过表头，处理每一行
-        for row in rows[1:]:
-            cols = row.find_all('td')
-            if len(cols) >= 10:
-                date_str = cols[0].text.strip()
-                try:
-                    # 转换日期格式
-                    date_obj = datetime.strptime(date_str, '%b %d, %Y')
-                    date = date_obj.strftime('%Y-%m-%d')
-                except:
-                    date = date_str
-                
-                # 提取比赛信息
-                game_info = {
-                    'date': date,
-                    'player1_team': cols[1].text.strip(),
-                    'player2_team': cols[2].text.strip(),
-                    'result': cols[3].text.strip(),
-                    'player1_stats': cols[4].text.strip(),
-                    'player2_stats': cols[5].text.strip()
-                }
-                games_data.append(game_info)
-    
-    # 生成Markdown表格
-    markdown = f"# {title}\n\n"
-    markdown += f"总计比赛次数: {num_games}\n\n"
-    
-    # 创建表格头部
-    markdown += f"| 日期 | {player1}队伍 | {player2}队伍 | 比赛结果 | {player1}数据 | {player2}数据 |\n"
-    markdown += "| --- | --- | --- | --- | --- | --- |\n"
-    
-    # 添加每一行数据
-    for game in games_data:
-        markdown += f"| {game['date']} | {game['player1_team']} | {game['player2_team']} | {game['result']} | {game['player1_stats']} | {game['player2_stats']} |\n"
-    
-    return markdown
+def call_tool(name, args):
+    spec = TOOLS[name]
+    if name == "read_file":
+        with open(args["path"]) as f:
+            return f.read()
+    if name == "run_cmd":
+        return subprocess.run(args["cmd"], shell=True, capture_output=True,
+                              text=True, timeout=30).stdout
+    raise ValueError(name)
 
-def main():
-    if len(sys.argv) != 2:
-        print("用法: python a.py <url>")
-        print("例如: python a.py https://www.landofbasketball.com/games_between/lebron_james_vs_nikola_jokic.htm")
-        return
-    
-    url = sys.argv[1]
-    markdown = scrape_player_matchup(url)
-    
-    if markdown:
-        print(markdown)
-        
-        # 将结果保存到文件
-        output_file = "player_matchup.md"
-        with open(output_file, 'w', encoding='utf-8') as f:
-            f.write(markdown)
-        print(f"\n结果已保存到 {output_file}")
-
-if __name__ == "__main__":
-    main()
+def agent_loop(llm, goal, max_steps=8, need_approval=()):
+    """llm(messages, tools) -> {tool_call: (name, args)} | {text: str}"""
+    messages = [{"role": "user", "content": goal}]
+    todo, steps = [], 0
+    while steps < max_steps:                       # ← 硬上限，防止烧钱/死循环
+        steps += 1
+        out = llm(messages, list(TOOLS))
+        if "text" in out:                          # 模型认为完成了
+            return {"answer": out["text"], "steps": steps, "todo": todo}
+        name, args = out["tool_call"]
+        if name in need_approval:                  # ← 人在环闸门
+            if input(f"允许执行 {name}({args}) ? [y/N] ") not in ("y", "yes"):
+                messages.append({"role": "user", "content": "用户拒绝了该操作，请换方案"})
+                continue
+        result = call_tool(name, args)
+        messages.append({"role": "assistant", "content": json.dumps(out, ensure_ascii=False)})
+        messages.append({"role": "tool", "name": name, "content": str(result)[:8000]})  # 截断，防上下文爆
+    return {"answer": "达到步数上限，未完成", "steps": steps, "todo": todo}
 ```
 
-python3 -m venv nba
-source nba/bin/activate
-python3.13 -m pip install --upgrade pip
-/Users/lex/python/nba/bin/pip3 install requests beautifulsoup4
+要点只有五条，但每条都是实战里踩出来的：
 
+1. `max_steps` 硬上限；
+2. 工具结果**截断**，否则一次 `cat` 就撑爆上下文；
+3. 高副作用动作走审批闸门；
+4. 失败时**把错误喂回模型**，而不是直接崩；
+5. `todo` 显式记录"已完成什么"，这比让模型自己回忆可靠。
 
-python nba.py https://www.landofbasketball.com/games_between/lebron_james_vs_nikola_jokic.htm
-Traceback (most recent call last):
-  File "/Users/lex/python/nba/nba.py", line 3, in <module>
-    from bs4 import BeautifulSoup
-ModuleNotFoundError: No module named 'bs4'
+---
 
-fix 
+## 8. 常见失败模式 ↔ 防御手段
 
-https://www.landofbasketball.com/games_between/lebron_james_vs_nikola_jokic.htm
+| 症状 | 根因 | 防御 | 本仓库相关 |
+|:--|:--|:--|:--|
+| 选错工具 | tool description 含糊 | 写"什么时候用/什么时候不用"；精简工具集 | [api-docs-to-skills.md](./api-docs-to-skills.md) |
+| 无限循环 | 没有终止条件 | max_steps + 进度检查点 | §7 代码 |
+| 检索不准 | chunk / overlap / 上下文窗口配置错 | 用三参数决策树调参 | [chunk_size_overlap_batch_size_explorer.md](./chunk_size_overlap_batch_size_explorer.md) |
+| 上下文污染 | 多任务混在一个会话 | 子代理隔离 + 阶段性压缩 | [skill-authoring-playbook.md](./skill-authoring-playbook.md) |
+| 幻觉参数 | 让模型"猜" API | 契约化 + 预检脚本 + 录制的回归集 | [api-docs-to-skills.md](./api-docs-to-skills.md) |
+| 越权执行 | 权限模型缺失 | 只读默认 + 危险动作审批 | [vscode-agent-migration/05](./vscode-agent-migration/05-环境变量与密钥影响评估.md) |
+| 成本失控 | 无 token 预算 | 分层模型 + 缓存 + 步数上限 | [tokeneconomizer](../../skills/tokeneconomizer/) |
+| 结果不可信 | 没有验证器 | 给 Skill 装回归集 | [api-docs-to-skills.md](./api-docs-to-skills.md) |
 
+---
 
-/Users/lex/python/nba/bin/python3 nba.py https://www.landofbasketball.com/games_between/lebron_james_vs_nikola_jokic.htm
-# 403 Error - Forbidden
+## 9. 把概念落到本仓库（Agent 映射表）
 
-总计比赛次数: N/A
+| 概念 | 本仓库对应物 |
+|:--|:--|
+| **指令层** | [AGENTS.md](../../AGENTS.md)、[ai/prompt/](../prompt/) |
+| **角色人格（Subagent 的一种）** | [ai/.claude/agents/](../.claude/agents/)（7 组 30+ 角色） |
+| **能力包（渐进披露）** | [skills/](../../skills/)、[skill-authoring-playbook.md](./skill-authoring-playbook.md) |
+| **工具协议（MCP）** | [templates/mcp/mcp-config.json](./vscode-agent-migration/templates/mcp/mcp-config.json) |
+| **人在环** | Pi / Copilot 的 approval + plan 模式；[vscode-agent-migration/03](./vscode-agent-migration/03-指令与自定义Agent与Hooks.md) |
+| **权限与护栏** | [AGENTS.md](../../AGENTS.md) 的脱敏闸门；[README.md](./README.md) 的环境变量影响评估 |
+| **长期记忆 / RAG** | [ai/concept/](../concept/)（本地知识库检索） |
+| **可观测性** | Pi codemode 调用日志、[verify-search.md](../../verify-search.md) |
+| **评估** | [api-docs-to-skills.md](./api-docs-to-skills.md) 的回归集 |
+| **本地模型** | [ollama.md](./ollama.md)、[llam-server.md](./llam-server.md) |
+| **L5 自治尝试** | [nightly-plan.md](../nightly-plan.md) |
 
-| 日期 | Player 1队伍 | Player 2队伍 | 比赛结果 | Player 1数据 | Player 2数据 |
-| --- | --- | --- | --- | --- | --- |
+---
 
+## 10. 术语表（EN → CN）
 
-结果已保存到 player_matchup.md
+| English | 中文 | 一句话 |
+|:--|:--|:--|
+| Agent | 智能体 | 会自己决定下一步并执行的程序 |
+| LLM | 大语言模型 | 推理引擎 |
+| Reasoning model | 推理模型 | 先思考后作答的模型 |
+| Tool / Function calling | 工具 / 函数调用 | 模型请求外部动作的机制 |
+| MCP | 模型上下文协议 | 标准化接入工具与数据源 |
+| Agent loop | 智能体回路 | 思考—执行—观察的循环 |
+| ReAct | 推理+行动 | 交替进行推理与调用工具的范式 |
+| Plan-then-Act | 先规划后执行 | 出计划→人批准→执行 |
+| Orchestrator | 编排者 | 拆分与调度任务的 Agent |
+| Subagent | 子代理 | 独立上下文执行子任务 |
+| Handoff | 交接 | Agent 之间转交任务 |
+| Swarm | 群体 | 无中心的多 Agent 协作 |
+| HITL | 人在环 | 关键节点交回人决定 |
+| Guardrail | 护栏 | 限制行为的规则与闸门 |
+| Sandbox | 沙箱 | 隔离的执行环境 |
+| Blast radius | 影响半径 | 一次错误操作的最大破坏范围 |
+| State | 状态 | 任务进展的结构化记录 |
+| Checkpoint | 检查点 | 可恢复的中间快照 |
+| Compaction | 压缩 | 上下文超限时的历史摘要 |
+| Context engineering | 上下文工程 | 决定每轮塞什么进窗口 |
+| Progressive disclosure | 渐进披露 | 用到才加载（Skill 的核心） |
+| RAG | 检索增强生成 | 先检索再生成 |
+| Embedding | 向量化 | 文本的稠密向量表示 |
+| Chunking | 分块 | 文档切分策略 |
+| Trajectory | 轨迹 | 一次任务的完整动作序列 |
+| LLM-as-judge | 模型评委 | 用模型给输出打分 |
+| Eval / Golden set | 评估集 | 固定用例 + 期望答案 |
+| Prompt cache | 提示缓存 | 复用前缀以省 token |
 
+---
 
-### 2. 使用pipx
+## 11. 延伸阅读（本仓库内）
 
-如果您只想安装命令行工具，可以使用`pipx`。首先，确保您安装了`pipx`：
-
-```bash
-brew install pipx
-pipx ensurepath
-```
-
-然后，使用`pipx`安装您的Python包：
-
-```bash
-pipx install langchain
-pipx install faiss-cpu
-pipx install transformers
-pipx install llama-cpp-python
-```
-
-### 3. 修改pip配置
-
-如果您希望在全局环境中安装包，可以修改`pip`的配置，允许覆盖系统包管理。请注意，这可能会导致系统不稳定，因此不推荐这种方法。
-
-- **临时解决**：使用`--break-system-packages`标志：
-
-```bash
-pip install langchain faiss-cpu transformers llama-cpp-python --break-system-packages
-```
-
-- **永久解决**：编辑或创建`~/.config/pip/pip.conf`文件，添加以下内容：
-
-```ini
-[global]
-break-system-packages = true
-```
-
-### 4. 使用Homebrew安装Python
-
-如果您使用的是系统自带的Python，建议通过Homebrew重新安装Python，以避免权限问题。
-
-```bash
-brew install python
-```
-
-然后，确保使用Homebrew安装的`pip`来管理您的包。
-
-## 总结
-
-通过创建虚拟环境或使用`pipx`，您可以轻松地在Mac上管理Python包，而不会遇到“externally-managed-environment”的问题。这些方法不仅能解决当前的问题，还能帮助您保持系统的整洁和稳定。
-
-Citations:
-[1] https://elfan.hashnode.dev/setup-local-chat-with-our-own-data
-[2] https://qiita.com/momotaro98/items/f6998c2f383f590da461
-[3] https://python.langchain.com/docs/integrations/llms/llamacpp/
-[4] https://pipx.pypa.io/stable/installation/
-[5] https://www.kaggle.com/code/rishitjakharia/qwen2-llama-cpp-rag
-[6] https://mac.install.guide/python/pipx
-[7] https://mac.install.guide/python/pip-install
-
-
-
-python3 -m venv lexaienv
-source lexaienv/bin/activate
-
-python3 -m pip install langchain faiss-cpu transformers llama-cpp-python
-python3 -m pip install langchain-community langchain-core faiss-cpu transformers llama-cpp-python sentence-transformers
-
-
-coda 
-export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890
-/opt/homebrew/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-brew install --cask miniconda
-conda --version
-
-conda --version
-conda 24.11.1
-
-conda install langchain -c conda-forge
-Channels:
- - conda-forge
- - defaults
-Platform: osx-arm64
-Collecting package metadata (repodata.json): | 
-
-
-在macOS系统 我安装了conda install langchain -c conda-forge
-那么我如何利用这个langchain 使用本地LM Studio构建一个本地AI Agent，可以利用您的文档和代码来加速开发过程
-
-
-
-curl http://localhost:1234/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "llama-3.2-3b-instruct",
-    "messages": [
-      { "role": "system", "content": "Always answer in rhymes. Today is Thursday" },
-      { "role": "user", "content": "What day is it today? and help me translate to Chinese" }
-    ],
-    "temperature": 0.7,
-    "max_tokens": -1,
-    "stream": false
-}'
+- [ai-agent-raw-notes.md](./ai-agent-raw-notes.md) —— 早期抓取笔记（原理、API 平台、本地 Ollama/LM Studio 实践）
+- [skill-authoring-playbook.md](./skill-authoring-playbook.md) —— 怎么把能力写成可路由的 Skill
+- [api-docs-to-skills.md](./api-docs-to-skills.md) —— 从 API 文档到可验证 Agent 能力的流水线
+- [agent-tree.md](./agent-tree.md) —— 30+ Agent 人格的目录结构
+- [ai/ai-mindmap.md](../ai-mindmap.md) —— `ai/` 全目录知识地图
+- [Genkit agent 概念参考](../../skills/.qwen/skills/developing-genkit-go/references/) —— state / sessions / multi-agent / HITL / background / branching / deployment
+- [vscode-agent-migration/](./vscode-agent-migration/) —— 把这套概念迁移到 VS Code Copilot Agent 的完整方案

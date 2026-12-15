@@ -7,7 +7,8 @@
 ```
 ai/
 ├── agent-tree.md                       # AI代理树结构相关知识
-├── ai-agent.md                         # AI代理相关概念和实践
+├── ai-agent.md                         # ★ AI Agent 概念地图(模型/指令/工具/回路/状态/护栏)
+├── ai-agent-raw-notes.md              # AI 早期抓取笔记(原始素材,含 Ollama/LM Studio 本地实践)
 ├── prompt.md                           # 提示工程相关知识
 ├── Python-ocr.md                       # Python OCR 实践笔记
 ├── debug-ollama.md                     # Ollama 调试技巧
@@ -25,7 +26,8 @@ ai/
 
 ## 文件说明
 - `agent-tree.md`: 记录AI代理的层级结构和关系
-- `ai-agent.md`: AI代理的详细概念、实现和应用
+- `ai-agent.md`: **AI Agent 概念主线**——30 秒版定义、5 大组件(模型/指令/工具/回路/状态)+护栏、ReAct 回路图、12 个核心概念(Model/Instructions/Tools/Loop/State&Memory/Planning/Reflection/Multi-Agent/HITL/Guardrails/Observability/Context Engineering)、与 LLM·RAG·Workflow 的对照表、自主度 L0–L5 分级、最小可跑 Agent 代码、8 类失败模式↔防御、以及本仓库 Agent 映射表
+- `ai-agent-raw-notes.md`: 早期抓取的原始素材(原理科普 / API 平台 / Ollama·LM Studio 本地 Agent / Python 排错 / 抓取脚本)
 - `prompt.md`: 提示工程的最佳实践和技巧
 - `Python-ocr.md`: Python OCR 库选型与实践
 - `debug-ollama.md`: Ollama 常见问题排查
@@ -39,7 +41,9 @@ ai/
 - `skill-authoring-playbook.md`: **工艺手册**——把 skill 写好的 12 条技巧(description 路由公式 / 渐进披露 / 决策表 / preflight / 错误阶梯 / 副作用闸门 / 幂等 / few-shot 边界覆盖等)、AI 当作者/审稿人/测试生成器的三种用法、24 分评审打分表、API 漂移的反脆弱手段,以及一份**可直接投喂 AI 的分阶段深化加工任务书**
 
 ## 快速检索
-- AI代理相关: 查看 `ai-agent.md` 和 `agent-tree.md`
+- **AI Agent 是什么(概念主线)**: 查看 `ai-agent.md`；角色人格清单看 `agent-tree.md`；早期素材看 `ai-agent-raw-notes.md`
+- 怎么把能力做成 Agent 可调用的 Skill: 查看 `skill-authoring-playbook.md`
+- Agent 工程落地(迁移到 VS Code / MCP / 权限): 查看 `vscode-agent-migration/README.md`
 - 提示工程: 查看 `prompt.md`
 - 本地 LLM / Embedding 部署: 查看 `ollama.md` + `debug-ollama.md`
 - llama-server 安装/升级(macOS): 查看 `llama-server-install-macos.md`(brew 装不上时看这篇)
