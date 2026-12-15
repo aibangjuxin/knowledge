@@ -1,6 +1,6 @@
 # GCP Secret Manager 密钥轮换与 GKE Pod 生效机制
 
-> 核对时间：2026-12-08。本文结论逐条对照 Google Cloud 与 Kubernetes 官方文档验证，链接见文末「参考文档」。
+> 核对时间：2026-12-15（§3.5 为本次新增，专门拆解「自动轮换默认间隔」）。本文结论逐条对照 Google Cloud 与 Kubernetes 官方文档验证，链接见文末「参考文档」。
 > 适用范围：GKE（Standard / Autopilot）+ Secret Manager（全局级 / 区域级）。
 > 本版重写了早期拼接的 ChatGPT / Claude 两份回答稿，修正了其中若干过时或错误的结论，见 §9「修订说明」。
 
@@ -19,6 +19,8 @@ Secret Manager 里把密钥换成新版本后，GKE 的 Pod 要不要重启，**
 | Kubernetes Secret → **环境变量** | **是** | env 在容器启动时注入，运行中不可变 |
 | 应用运行时**自己调 Secret Manager API** | 取决于应用实现 | 每次按需拉取 = 否；启动读一次并缓存 = 是 |
 | initContainer / 启动时一次性拉取 | 是 | 只在 Pod 启动时执行一次 |
+
+> **先纠正一个命名误解**：「自动轮换默认间隔 120 秒」不是每 120 秒换一次密钥值，也不是 Pod 每 120 秒自动加载一次。它只是平台**每 120 秒检查一次 Secret Manager 有没有新版本，并把新值下发到挂载文件 / Kubernetes Secret**。文件变了之后应用用不用新值，仍取决于应用是否重读。负载、费用与间隔怎么选，见 §3.5。
 
 ```mermaid
 graph TD
@@ -229,6 +231,102 @@ gcloud secrets add-iam-policy-binding SECRET_NAME \
     --member=principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME
 ```
 
+### 3.5 「自动轮换默认间隔」到底是什么：Pod 会自动加载吗？负载多大？间隔设多少？
+
+这一节同时适用于 §2 的 Secret Manager add-on（CSI 文件挂载）和 §3 的 Kubernetes Secret Sync。两者的默认间隔都是 **120 秒**、最小 **60 秒**，但它们是**两个独立的集群级开关**，改一个不影响另一个。
+
+#### 3.5.1 先把三个都叫「轮换」的东西分开
+
+| 名字 | 实际动作 | 谁负责 |
+| --- | --- | --- |
+| Secret Manager 轮换时间表（§5.1） | 到点发一条 Pub/Sub `SECRET_ROTATE` 消息，提醒你去生成新凭据 | 你的轮换作业生成新值、写入新版本 |
+| **GKE 自动轮换间隔（本节）** | **周期性检查 Secret Manager，把新版本下发到 Pod 挂载文件（CSI）或 Kubernetes Secret（Secret Sync）** | GKE add-on / 同步控制器 |
+| 应用重读 / 热加载 | 进程发现文件变了，把内存里的旧凭据换成新凭据，必要时重建连接池 / 客户端 | 应用自己，或 sidecar 发 SIGHUP |
+
+所以端到端生效需要三段都通：**新版本被写进 Secret Manager → 平台按间隔下发 → 应用重读并采用**。GKE 官方对 CSI 的说法是：开启自动轮换后，add-on 周期性检查新版本，发现后更新 Pod 卷里的挂载文件，无需重启 Pod；对 Secret Sync 则写得更直白：同步控制器只更新 Kubernetes Secret，**应用必须自己检测并重载新值**。官方从未承诺「进程会自动用上新值」。
+
+#### 3.5.2 Pod 会自动加载吗？——文件会自动更新，进程不会自动采用
+
+- **不会重启 Pod，也不会重启容器**，环境变量更不会变。变的只是 tmpfs 挂载文件的内容（CSI），或 Kubernetes Secret 对象、再由 kubelet 投影到 volume 文件（Secret Sync）。
+- 应用如果**启动时读一次就缓存**（最常见），文件更新对它毫无作用，它会一直用旧值，直到 Pod 重启。这时把间隔从 120s 改成 60s 没有任何收益，只是让磁盘上的文件更新得更快。
+- 应用如果**监听文件变更（inotify）、周期性重读、或每次使用时读文件**，新值才会在「平台下发 + 应用检测」之后生效。
+- 以 **env 注入**的密钥与本节无关：间隔只决定 Kubernetes Secret 对象多久更新一次，运行中容器的 env 永远是启动时的旧值，必须滚动重启。
+- 还有一个前提常被漏掉：`SecretProviderClass` 里写的是 `versions/latest`（或可移动的别名），轮询才可能拿到新版本；如果写死 `versions/7`，版本内容不可变，轮询多少次都是同一个值，新版本必须靠改 SPC + 发布来推进。`latest` 的代价见 §4.1：坏版本会按本节的间隔自动扩散到全部 Pod，没有灰度窗口。
+
+#### 3.5.3 那「应用自动重读」的意义是什么？
+
+文件只是**投递**，进程内存、连接池、SDK 客户端里缓存的凭据才是**实际在用的东西**。重读补的是最后一公里：
+
+1. **不重启换凭据**：数据库密码、API key、TLS 证书轮换时不用滚动重启全部 Pod，避免重启带来的容量抖动和冷启动。
+2. **缩短旧凭据暴露窗口**：密钥泄露后写入新版本，重读的应用在间隔内切到新值，旧值可以尽快禁用；不重读的应用则要等下一次发布才真正脱离旧值。
+3. **让平台间隔有意义**：总生效延迟 ≈ 平台间隔 + 应用检测延迟。平台 120s、应用每 5 分钟才重读一次，最坏就是约 7 分钟，平台调得再短也被应用侧吃掉。两边要对齐：应用用 inotify 监听时检测延迟≈0，总延迟就由平台间隔决定。
+
+合格的重读实现至少要做到：**内容 hash 变了才动作**（不要每次文件被重写、mtime 变了就重建连接池）、新值先校验再**原子替换**、校验失败保留旧值并告警、新连接用新凭据而旧连接自然排空。轮换期间外部系统必须让**新旧凭据同时有效**，重叠窗口至少覆盖「间隔 + 应用检测 + 回滚观察」——间隔设 15 分钟，重叠窗口就不要只留 15 分钟，建议至少 2 倍间隔起步。
+
+#### 3.5.4 对系统负载的影响：本地可忽略，账单与审计日志按规模放大
+
+本地负载基本不用担心：单个 secret 上限 64 KiB，通常只有几十到几百字节；检查动作是节点上 driver / 控制器的一次 API 调用加一次 tmpfs 文件重写，不重启 Pod、不拉镜像、不重新调度。真正随规模放大的是三件事：
+
+1. **Secret Manager API 调用量与费用**。Access 操作按 $0.03 / 万次计费（每月前 1 万次免费，按账单账户计），配额为每项目 90,000 次/分钟。官方没有公开 GKE 托管实现每次检查是否都真正 access 载荷、是否按节点/SPC 去重，因此下面按**上界模型**估算：假设每个「消费单元」每间隔触发一次 access。CSI 的消费单元按 Pod × secret 数算（每个 Pod 的卷独立刷新）；Secret Sync 由控制器统一同步，消费单元按 SecretSync × secret 数算，**与 Pod 副本数无关**，这是两者负载模型最大的区别。
+
+   每消费单元的调用量（30 天/月）：
+
+   | 间隔 | 次/天 | 次/月 |
+   | --- | --- | --- |
+   | 60s | 1,440 | 43,200 |
+   | **120s（默认）** | **720** | **21,600** |
+   | 300s（5 分钟） | 288 | 8,640 |
+   | 900s（15 分钟） | 96 | 2,880 |
+   | 3600s（1 小时） | 24 | 720 |
+
+   举例：100 个 Pod × 每 Pod 3 个 secret = 300 个消费单元走 CSI，120s 间隔上界约 **648 万次/月 ≈ $19.4/月**（扣免费额度后），平均 150 次/分钟，只占配额的约 0.17%——**配额不是瓶颈，费用也谈不上贵，但不是零**。同样的 300 个单元改 300s 约 $7.8/月，改 900s 约 $2.6/月。若走 Secret Sync 且只有 3 个 SecretSync，120s 也只是 3 个单元，费用可忽略。实际值请以账单和审计日志为准，上界模型只用于选间隔时量级判断。
+
+2. **审计日志量**。若开启了 Secret Manager 的 Data Access 审计日志，每次 access 都可能产生一条日志；300 个单元 120s 就是每天约 21.6 万条，日志存储与检索成本可能比 API 费用本身更显眼。
+
+3. **应用侧的伪负载**。如果 watcher 不做 hash 比对、文件每次被重写就触发热重载，连接池/客户端会每间隔重建一次，这才是能真正打到下游的负载。修法在应用侧（见 §3.5.3），不是调大间隔掩盖。
+
+另外注意**同步对齐的突发**：集群刚开启轮换、节点批量重启后，大量 Pod 的检查可能挤在同一时间窗口。平均 QPS 很低不代表瞬时不尖，规模大时留意 Secret Manager 的 429 与 driver 日志；官方未承诺检查时刻带随机抖动。
+
+#### 3.5.5 变更频率很低时，间隔设多少？
+
+**不要按变更频率选，要按「能接受的最坏生效延迟」选。** 密钥一年只换两次，但泄露时你希望新值多久内全量生效、旧值多久能禁用，这个数才是间隔的上限。变更稀少只说明绝大多数检查是空转——空转的代价已在 §3.5.4 量化，通常小到不值得为它牺牲应急速度。
+
+| 场景 | 建议间隔 | 理由 |
+| --- | --- | --- |
+| 规模小（消费单元 ≲100）、应用会重读 | **保持默认 120s** | 上界费用约 $6.5/月以内，负载可忽略；换来的是泄露/误配时 2 分钟级收敛，没必要动 |
+| 一般生产、变更低频、希望省一点调用与日志 | **300s（5 分钟）** | 调用量降为默认的 40%，最坏生效延迟仍在 5 分钟量级，多数应急流程可接受。这是本文的推荐值 |
+| Pod 很多（上千消费单元）、变更以计划内轮换为主、新旧凭据重叠窗口 ≥1 小时 | **900s（15 分钟）** | 调用量降为默认的 1/7.5；代价是计划外轮换最坏 15 分钟才全量生效，runbook 里要写明 |
+| 3600s（1 小时） | 仅当轮换全是计划内、重叠窗口数小时、且应急手段是滚动重启而非等下发 | 官方示例里出现过 3600s，说明可设；但它把「自动」基本退化成「每小时对一次账」，应急时不能指望它 |
+| 60s（最小值） | 一般不建议 | 调用量是默认的 2 倍，收益只是最坏延迟从 2 分钟压到 1 分钟；且 kubelet/driver 的实际调度粒度可能让有效延迟大于设定值，间隔是目标值不是硬 SLA。只有短命证书/令牌且有明确 <2 分钟收敛要求时才考虑 |
+
+两个结构性约束，选间隔前先确认：
+
+- **间隔是集群级的，不是按 secret 的。** 同一集群所有走 CSI 的 secret 共用一个间隔（Secret Sync 同理，另一个开关）。所以要按集群里**最紧急的那个 secret** 定间隔；如果只有一个 secret 需要快、其余都慢，优先考虑把快的那个改走应用直调 API（§4）或单独集群，而不是把全集群压到 60s。
+- **应用不重读 / env 注入时，间隔设多少都一样。** 先修重读或改文件挂载，再谈间隔；否则短间隔只会给人「已经自动轮换了」的错觉。
+
+#### 3.5.6 改间隔的命令（示例 300s，二选一，只改你实际用的那条链路）
+
+```bash
+# 先看当前配置（只读）
+gcloud container clusters describe CLUSTER_NAME --location=LOCATION \
+  | grep -i -A 4 'secret.*config'
+
+# CSI add-on：改轮换间隔
+gcloud container clusters update CLUSTER_NAME \
+    --location=LOCATION \
+    --enable-secret-manager \
+    --enable-secret-manager-rotation \
+    --secret-manager-rotation-interval=300s
+
+# Kubernetes Secret Sync：改轮换间隔（与上面相互独立）
+gcloud container clusters update CLUSTER_NAME \
+    --location=LOCATION \
+    --enable-secret-sync-rotation \
+    --secret-sync-rotation-interval=300s
+```
+
+改完后验证不要只看配置，要做一次端到端演练：给测试 secret 加一个新版本，计时观察挂载文件内容变化、应用日志确认已采用新值、旧值禁用后无报错。三段时间分别对应 §3.5.1 的三段，哪段慢就修哪段。应急轮换也不要干等间隔：写入新版本后可直接滚动重启关键工作负载或按文件 hash 确认下发完成，再禁用旧版本。
+
 ---
 
 ## 4. 应用运行时直接调用 Secret Manager API
@@ -421,7 +519,7 @@ Helm 安装时对应 `enableSecretRotation: true` 与 `rotationPollInterval`。
 
 ## 10. 落地路线
 
-1. **短期（不能改应用）**：启用 GKE Secret Manager add-on 并开启自动轮换，密钥改为**文件挂载**注入；配 sidecar watcher（inotifywait + SIGHUP）触发主进程热重载。彻底避开 env 注入。
+1. **短期（不能改应用）**：启用 GKE Secret Manager add-on 并开启自动轮换，密钥改为**文件挂载**注入；配 sidecar watcher（inotifywait + SIGHUP）触发主进程热重载。彻底避开 env 注入。轮换间隔规模小保持默认 120s，一般生产可设 300s，选型依据见 §3.5.5，不要按变更频率选、要按可接受的最坏生效延迟选。
 2. **中期（可改应用）**：应用改为按需调用 Secret Manager API（Workload Identity + 版本检测 + 原子替换 + 连接池重建），密钥版本绑定采用官方「方法 1：发布流程中解析」，轮换可随发布灰度、可回滚。
 3. **长期**：建立轮换演练与 playbook —— Secret Manager 轮换时间表 + Pub/Sub + Cloud Run 轮换作业标准化，配套监控（Secret Manager 审计日志、CSI 拉取失败率、SecretSync 状态）与告警。
 
@@ -438,3 +536,5 @@ Helm 安装时对应 `enableSecretRotation: true` 与 `rotationPollInterval`。
 - [Set expiration date for a regional secret](https://cloud.google.com/secret-manager/regional-secrets/set-expiration-regional-secrets)（TTL、IAM Conditions）
 - [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)（env 注入、volume 更新、subPath 行为）
 - [Secrets Store CSI Driver — Auto rotation of mounted contents and synced Kubernetes Secrets](https://github.com/kubernetes-sigs/secrets-store-csi-driver/blob/main/docs/book/src/topics/secret-auto-rotation.md)（alpha 特性、RequiresRepublish、SecretProviderClassPodStatus）
+- [Secret Manager pricing](https://cloud.google.com/secret-manager/pricing)（access 操作 $0.03/万次、每月前 1 万次免费，§3.5.4 费用估算依据）
+- [Secret Manager quotas and limits](https://cloud.google.com/secret-manager/quotas)（access 配额 90,000 次/分钟/项目、单版本上限 64 KiB，§3.5.4 依据）
