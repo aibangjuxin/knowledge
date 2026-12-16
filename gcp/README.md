@@ -20,7 +20,7 @@
 - `gke/`: 子目录: docs
 - `glb/`: 文件: emergency-cutoff.sh, glb+psc.md, glb-emergency-cutoff.md, glb-retry-timeout.md, glb.md, target-https-proxies.md
 - `housekeep/`: 文件: instance-delete.md
-- `iam/`: 文件: project-iam-tighten-design.md, README.md — Project 级 IAM 权限收敛（Tighten IAM Control）总体设计：四控制面 + 四象限评估框架、GKE/GCE 收敛要点、收敛杠杆与路线图
+- `iam/`: 文件: project-iam-tighten-design.md, project-iam-tighten-design-deepseek.md, README.md; 子目录: scripts — Project 级 IAM 权限收敛（Tighten IAM Control）设计文档（两版）+ 只读盘点脚本（iam-audit / iam-bindings / iam-identity-graph / iam-keys-audit / iam-who-can）
 - `ingress/`: 文件: backend-servie.md, control.md, gateway-httproute.md, gateway-lex.md, gke-ingress-stephen.md ... (共 21 个文件)
 - `lb/`: 文件: backend-service.md, backend-timeout.md, compare-forward-peering.md, forwardingrule-monitor.md, global-https.md ... (共 18 个文件)
 - `logs/`: 子目录: docs, scripts, splunk
