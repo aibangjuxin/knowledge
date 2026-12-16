@@ -5,6 +5,7 @@
 | 文件 | 内容 |
 |:--|:--|
 | [cleanup-policy-assessment.md](cleanup-policy-assessment.md) | Cleanup policy 评估报告：参数模型、调整方式（CLI/控制台/Terraform）、删除时间逻辑、镜像使用情况判定、风险矩阵与 Runbook |
+| [cleanup-policy-design.md](cleanup-policy-design.md) | 清理策略**设计稿**：在用集合三层采集、发布侧 tag 规范与策略映射、非生产范围与生产隔离、S0–S8 门禁式执行流程（dry run 评审 → 关闭 dry run → 验证留痕）、风险登记与待确认问题 |
 
 ## 脚本
 
