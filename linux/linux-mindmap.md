@@ -187,6 +187,8 @@ QUIC、MTU、`nc`、限流与内存回收。
 - `How-to-understand-tree-id-and-commit-id.md`：**三种视角**看同一件事——
   Git 是**内容寻址的键值数据库**；
 - `How-to-understand-git-pull-rebase.md`：引用 Pro Git 原文讲机制；
+- `How-to-understand-git-tag-branch-and-cicd-trigger.md`：**ref 与 tag 的真相**——
+  tag 只是 ref、「最新」没有内建排序、CI 是事件驱动而非挑「最新那个」；
 - `codeowners-guide.md`：**CODEOWNERS 决策表** + "生效规则比放哪里更容易翻车"；
 - `github-repo-role-permissions.md`：Collaborator 5 档权限逐项核对；
 - `docs/bfg.md`：BFG 替代 `git filter-branch`；

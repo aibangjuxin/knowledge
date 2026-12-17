@@ -24,6 +24,7 @@ howgit/
 - `housekeep-branch.md`: 分支整理
 - `ignore.md`: Git忽略文件配置
 - `git-sheet.md`: Git常用命令速查
+- `git-ref-concept-table.md`: ref / tag / branch / commit 概念速查表（CI/CD 触发器术语、排查清单）
 - `git-error.md`: Git错误处理
 - `webhook.md`: Git Webhook配置
 - `Release-git.md`: Git发布流程
@@ -40,6 +41,7 @@ howgit/
 - Git工作流程: 查看 `docs/` 目录中的 `git-flow.md`
 - Git日志: 查看 `docs/` 目录中的 `git-log.md`
 - Git rebase: 查看 `docs/` 目录中的 `git-rebase.md`
+- Tag/ref/CI 触发: 查看 `docs/git-ref-concept-table.md` 与 `../How-to-understand-git-tag-branch-and-cicd-trigger.md`
 - 分支管理: 查看 `docs/` 目录中的 `housekeep-branch.md` 和 `fork.md`
 - 错误处理: 查看 `docs/` 目录中的 `git-error.md`
 - 配置忽略: 查看 `docs/` 目录中的 `ignore.md`

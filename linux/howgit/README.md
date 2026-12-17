@@ -19,6 +19,7 @@ howgit/
 ├── codeowners-guide.md                  # CODEOWNERS 完全指南 —— 文件放哪、语法、ruleset 门禁、单人仓库死锁
 ├── gh-user-guide.md                       # GitHub CLI (gh) 实用指南 —— PR/Issue/CI 全流程,终端内完成不打开浏览器
 ├── lazygit-guide.md                       # LazyGit 实战指南 —— 终端 Git TUI 快捷键、"某段命令/配置对应的 commit" 检索、git-delta、备选工具对比
+├── How-to-understand-git-tag-branch-and-cicd-trigger.md  # 理解 ref/tag/branch/commit 体系 —— 以及"CI/CD 会自动拉起最新 tag 吗"这个误解
 └── README.md
 ```
 
@@ -32,12 +33,13 @@ howgit/
 - `why-to-using-githubapps.md`: **为什么用 GitHub Apps** —— GitHub App 是什么(first-class actor + 1h token + fine-grained permission)、跟 OAuth App / PAT / Webhook 的根本区别,以及"GitHub 变更 → GitLab pipeline" 的 3 条真实路径(自建 App / GitLab external repo / pull mirror)。**关键澄清:GitHub App 装不到 GitLab 上**,装在 GitHub 自己的 repo/org 上
 - `github-repo-role-permissions.md`: GitHub 仓库角色权限(RBAC)详解
 - `codeowners-guide.md`: **CODEOWNERS 完全指南** —— 文件放在 `.github/`(优先级最高)、`docs/`(最低,且会被站点构建吃掉)还是仓库根;GitHub 与 GitLab 位置优先级不同;pattern 语法与三个不支持的写法(`!`取反 / `[a-z]` 字符范围 / `\#` 转义);如何与 branch protection / ruleset 的 `require_code_owner_review` 组合;**单人仓库开了这个门禁必然死锁**(PR 作者不能批准自己的 PR)
+- `How-to-understand-git-tag-branch-and-cicd-trigger.md`: **Git 引用体系扫盲 + CI/CD 触发机制** —— Git 里只有「内容(object)」和「名字(ref)」两样东西,branch 与 tag 同属 ref 层;tag 的轻量/附注之分、`^{commit}` peel、**「最新 tag」没有内建排序**(`--sort=-v:refname` vs 字典序)、**`git push` 默认不推 tag**;**核心澄清:「CI/CD 会自动拉起最新 tag 做 build+deploy」默认不成立** —— CI 是事件驱动(响应某个 ref 被 push),不是状态轮询,构建的是**被推的那个** tag 而不是「最新的那个」;deploy 那半句通常还要过 environment/approval 门禁;附 GitHub Actions / GitLab CI / Jenkins 三种触发写法、概念总表与 12 步排查清单
 - `lazygit-guide.md`: **LazyGit 实战指南** —— macOS 已安装 lazygit 0.66.3 + git-delta 0.20.1;TUI 面板布局与 Files/Commits/Branches/Remotes/Stash 快捷键速查;**「某个 git 命令 / 一段配置有没有对应 commit」的两套解法**(lazygit 按文件看 + `git log -S/-G/--grep`、`git blame -L` 按字符串查);git-delta 配置;gitui/tig/fzf 备选工具对比;常见坑(含本仓库自带 push 闸门,别用 lazygit 的 push 覆盖它)
 
 ## 子目录内容
 
 - `config/`: 4 文件
-- `docs/`: 31 文件(含 `gh.md` —— 指向 `../gh-user-guide.md` 的入口指针)
+- `docs/`: 32 文件(含 `gh.md` —— 指向 `../gh-user-guide.md` 的入口指针;`git-ref-concept-table.md` —— ref/tag/branch/commit 概念速查表)
 - `gitimg/`: 5 文件
 - `scripts/`: 4 文件
 - `scripts_new/`: 1 文件
@@ -53,6 +55,11 @@ howgit/
 
 1. 先读 `How-to-understand-git-diff-a-b-prefix.md` —— 搞清 `a/` `b/` 是「改动前/改动后」而不是分支,以及 `index` 行那两个 hash 是什么
 
+如果你在纠结「打 tag 之后 CI/CD 会不会自动构建/部署」:
+
+1. 先读 `How-to-understand-git-tag-branch-and-cicd-trigger.md` —— 搞清 tag 只是 ref、「最新」要自己排序、CI 是事件驱动
+2. 再翻 `docs/git-ref-concept-table.md` —— 一页速查表(ref 命名空间 / commit-branch-tag 对照 / 触发器术语 / 排查 12 步)
+
 如果你想搞懂 GitHub 协作 + 自动化的"权限 + 事件"体系:
 
 1. 先读 `why-to-using-githubapps.md` —— 理解 App / OAuth / PAT / Webhook 四种身份,以及 GitHub→GitLab 触发的 3 条路径
@@ -66,3 +73,5 @@ howgit/
 - `why-to-using-githubapps.md` §3.4 / §4.1 (webhook) ↔ `docs/webhook.md` (裸 webhook 的 chatgpt 风格教程) — 前者讲 App 自带 webhook 带身份,后者只讲裸 webhook
 - `codeowners-guide.md` §6.2 (ruleset API 写法) ↔ `gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` —— 后者把 `require_code_owner_review` 当成独立 rule type,实际它是 `pull_request` 规则的参数
 - `codeowners-guide.md` §2.3 (平台对照) ↔ `github-repo-role-permissions.md` —— 前者管"谁审",后者管"谁能做什么"
+- `How-to-understand-git-tag-branch-and-cicd-trigger.md` (tag/release 流水线语义) ↔ `codeowners-guide.md` (ruleset / protected tag) —— 后者提供"怎么强制 tag 不可变"的落地方案
+- `How-to-understand-git-tag-branch-and-cicd-trigger.md` §4.6 / §8.2 (tag 不可变与 push 规则) ↔ `How-to-understand-tree-id-and-commit-id.md` (commit id 为何会变) —— tag 指向的是 commit id,commit id 变了 tag 的含义就变了
