@@ -32,6 +32,7 @@ docker/
 - `mac-Docker-nas.md`: Mac Docker与NAS相关
 - `merged-scripts.md`: 合并脚本相关
 - `network-multitool.md`: 网络多工具相关
+- `how-to-mini-dockerfile.md`: 如何构建最小 Docker 镜像（scratch / distroless / buildx 全面指南）
 - `utf-8.md`: UTF-8编码相关
 
 ### scripts/ - 脚本
