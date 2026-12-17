@@ -41,6 +41,14 @@ ok()   { echo "  [PASS] $1"; PASS=$((PASS+1)); }
 warn() { echo "  [WARN] $1"; WARN=$((WARN+1)); }
 bad()  { echo "  [FAIL] $1"; FAIL=$((FAIL+1)); }
 
+# GKE 版本比较: 用 sort -V 做版本序, 不能用 bash 的 [[ a < b ]] 字符串比较.
+# 字符串比较会把 "1.27.9" 判为 >= "1.27.14" (因为 '9' > '1'), 导致低版本集群被误判为达标.
+# version_lt A B -> A 的版本序是否小于 B
+version_lt() {
+  [[ "$1" == "$2" ]] && return 1
+  [[ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -1)" == "$1" ]]
+}
+
 echo "== 1. 集群连通性与版本 =="
 if ! kubectl cluster-info >/dev/null 2>&1; then
   bad "kubectl 无法连接集群 (检查 kubeconfig / 当前 context)"
@@ -56,7 +64,7 @@ DESC_ARGS+=(--format=json)
 DESC=$(gcloud "${DESC_ARGS[@]}" 2>/dev/null || echo "{}")
 VERSION=$(echo "$DESC" | jq -r '.currentMasterVersion // ""')
 AUTOPILOT=$(echo "$DESC" | jq -r '.autopilot.enabled // false')
-POOL=$(echo "$DESC" | jq -r '.workloadPoolConfig.workloadPoolId // ""')
+POOL=$(echo "$DESC" | jq -r '.workloadIdentityConfig.workloadPool // ""')
 SM_ENABLED=$(echo "$DESC" | jq -r '.secretManagerConfig.enabled // false')
 SM_ROTATION=$(echo "$DESC" | jq -r '.secretManagerConfig.rotationConfig.enabled // false')
 SM_INTERVAL=$(echo "$DESC" | jq -r '.secretManagerConfig.rotationConfig.rotationInterval // ""')
@@ -64,8 +72,8 @@ SM_INTERVAL=$(echo "$DESC" | jq -r '.secretManagerConfig.rotationConfig.rotation
 echo "  cluster=$CLUSTER version=$VERSION autopilot=$AUTOPILOT"
 if [[ -z "$VERSION" ]]; then
   warn "无法读取 GKE 版本 (gcloud 无权限?), 请人工确认 >= 1.32.2-gke.1059000"
-elif [[ "$VERSION" < "1.32.2-gke.1059000" ]]; then
-  if [[ "$VERSION" < "1.27.14-gke.1042001" ]]; then
+elif version_lt "$VERSION" "1.32.2-gke.1059000"; then
+  if version_lt "$VERSION" "1.27.14-gke.1042001"; then
     bad "GKE 版本 $VERSION 过低: add-on 需 >= 1.27.14-gke.1042001, 自动轮换需 >= 1.32.2-gke.1059000"
   else
     warn "GKE 版本 $VERSION 可用 add-on, 但不支持自动轮换 (需 >= 1.32.2-gke.1059000)"
@@ -90,7 +98,7 @@ echo "== 3. Workload Identity Federation =="
 if [[ -n "$POOL" ]]; then
   ok "WI Federation 已启用 (pool=$POOL)"
 else
-  bad "未检测到 workloadPoolConfig, Standard 集群需 --workload-pool=PROJECT_ID.svc.id.goog"
+  bad "未检测到 workloadIdentityConfig.workloadPool, Standard 集群需 --workload-pool=PROJECT_ID.svc.id.goog"
 fi
 
 echo "== 4. 节点 metadata server (仅 Standard) =="

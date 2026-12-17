@@ -51,7 +51,7 @@
 |---|------|------|
 | C1 | Secret Manager add-on 需要 GKE ≥ `1.27.14-gke.1042001`；自动轮换需要 ≥ `1.32.2-gke.1059000` | 老集群需先升级 |
 | C2 | Secret Sync 需要 GKE ≥ `1.33` | 过渡方案受限于版本 |
-| C3 | Workload Identity Federation for GKE 必须开启 | Standard 集群要确认 `workloadPoolConfig` |
+| C3 | Workload Identity Federation for GKE 必须开启 | Standard 集群要确认 `workloadIdentityConfig.workloadPool` 非空 |
 | C4 | CSI driver 名称是 `secrets-store-gke.csi.k8s.io`，provider 是 `gke`（**不是**开源的 `secrets-store.csi.k8s.io` / `gcp`） | 存量开源 CSI Driver 需改字段 |
 | C5 | add-on **不支持** Windows 节点 | Windows 节点池上的应用走别的路 |
 | C6 | Secret payload ≤ **64 KiB**；项目级 access 配额 **90,000 次/分钟** | 大文件、批量 Pod 拉取需评估 |

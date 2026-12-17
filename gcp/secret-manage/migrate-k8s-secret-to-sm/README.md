@@ -40,7 +40,8 @@
 | 10 | [10-discovery-and-triage.md](10-discovery-and-triage.md) | **盘点深化**：Secret 类型分类处置矩阵、敏感度分级、Violation 命中定位（哪些规则命中了谁） | 盘点人 / 安全 |
 | 11 | [11-cicd-and-secret-sync-pipeline.md](11-cicd-and-secret-sync-pipeline.md) | **CI/CD 集成**：三种"同步"的分工、密钥写入流水线、GitOps 清单流水线、身份与权限 | 平台 / CI owner |
 | 12 | [12-quick-start-two-paths.md](12-quick-start-two-paths.md) | **两条路径速查**：add-on（CSI 挂载）vs Secret Sync 的可复制命令/YAML + **10 条高频错误写法对照表** | 动手前先看这个 |
-| 13 | [adr/](adr/README.md) | **正式 ADR（架构决策记录）**：6 条决策 + 评审包，提交安全/合规评审用 | 评审人 |
+| 13 | [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) | **CVE 轴与 Violation 轴的双轴映射**：哪些 CVE 被迁移关闭、哪些必须靠升级关闭（GCP-2025-006 等）+ 双轴证据对照表 | 安全 / 合规（提交前必读） |
+| 14 | [adr/](adr/README.md) | **正式 ADR（架构决策记录）**：6 条决策 + 评审包，提交安全/合规评审用 | 评审人 |
 
 ## 2. 脚本
 
@@ -56,6 +57,7 @@
 | [scripts/07-shadow-verify.sh](scripts/07-shadow-verify.sh) | 影子验证：旧 Secret 值 vs 新 CSI 文件值（只比哈希） |
 | [scripts/08-safe-rollout.sh](scripts/08-safe-rollout.sh) | 批量灰度滚动 + 失败自动回滚 + 观察窗口健康检查 |
 | [scripts/09-violation-triage.sh](scripts/09-violation-triage.sh) | **盘点深化**：按类型分流 Secret + 拉取准入策略命中对象 + 标出仍在用 env 注入的工作负载 |
+| [scripts/10-cve-exposure-check.sh](scripts/10-cve-exposure-check.sh) | **CVE 暴露面自查**：GCP-2025-006 / CVE-2023-2878 / CVE-2025-7445 / CVE-2024-3177 逐项判定，输出 findings + 汇总（FAIL 必须清零） |
 | [tools/fetch-doc.py](tools/fetch-doc.py) | 抓取 Google Cloud 文档正文（本次所有结论均用该工具逐条核对过） |
 
 示例清单（CSV 模板 + Deployment/SecretSync YAML 片段）见 [assets/sample-manifests.md](assets/sample-manifests.md)。
@@ -80,6 +82,16 @@
 
 > 还有一类坑是**字段名/命令名写错**（`provider: cloud-secret-manager`、`driver: secretmanager.storage.gcp.io`、`kind: SecretSyncConfig`、`gcloud secret versions create` ……）。
 > 这类错误网上和 AI 生成内容里很常见，照抄必失败 —— 完整对照表见 [12-quick-start-two-paths.md](12-quick-start-two-paths.md) 第 6 节。
+
+## 4.1 关于 CVE 的那一条（别漏）
+
+如果整改要求里除了 violation 还提到 **CVE**，务必先读 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md)：
+
+- **迁移能关闭的是"Violation 轴"**（集群内不再有承载敏感值的 K8s Secret、密钥级可审计、可轮换、防回流）。
+- **CVE 轴要单独立项**：例如 **GCP-2025-006**（CSI Provider 的 SA token 泄露）**同时影响托管 add-on 与自建 Provider**，修复方式是**升级节点池版本**，不因迁移而关闭。
+- 迁移**消除**了 CVE-2024-3177 所需的 `envFrom` 注入前提，但该 CVE 仍需升级 kube-apiserver 正式修复 —— **不要写成"已修复"**。
+- 自查脚本：[scripts/10-cve-exposure-check.sh](scripts/10-cve-exposure-check.sh)（FAIL 项必须清零）。
+- ⚠️ 用了托管 add-on = 密钥安全水位**绑定 GKE 版本** → "GKE 版本升级"从此是安全合规动作，必须进例行流程。
 
 ## 5. 相关既有笔记（仓库内）
 

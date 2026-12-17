@@ -8,6 +8,7 @@
 | 主题 | 链接 |
 |------|------|
 | **Secret Manager add-on 使用指南（主文档）** | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component> |
+| ↳ GKE 侧集成发布说明（含逐版本安全补丁） | <https://docs.cloud.google.com/secret-manager/docs/gke-release-notes> |
 | ↳ 启用 add-on | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#install-managed-CSI-component> |
 | ↳ 配置 Workload Identity 认证 | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#configure-workload-identity> |
 | ↳ 定义要挂载的 secret（SPC） | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component#identify_secrets> |
@@ -42,12 +43,22 @@
 | 主题 | 链接 |
 |------|------|
 | Workload Identity Federation for GKE | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity> |
-| 使用 Secret Manager add-on（含 GKE 侧说明） | <https://cloud.google.com/kubernetes-engine/docs/how-to/add-ons/secret-manager> |
+| 使用 Secret Manager add-on（GKE 侧说明） | <https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component> |
 | GKE Policy Controller（准入控制） | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/policy-controller> |
 | GKE REST API（集群字段：`workloadIdentityConfig` / `secretManagerConfig` / `secretSyncConfig`） | <https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters> |
-| GKE 安全最佳实践 | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/security-best-practices> |
+| GKE 安全最佳实践（加固集群） | <https://docs.cloud.google.com/kubernetes-engine/docs/how-to/hardening-your-cluster> |
 | 私有集群出网 / 代理 | <https://docs.cloud.google.com/kubernetes-engine/docs/concepts/private-clusters> |
 | VPC Service Controls | <https://docs.cloud.google.com/vpc-service-controls/docs/overview> |
+| **GKE 应用层加密 Secret**（etcd 内第二层防护） | <https://docs.cloud.google.com/kubernetes-engine/docs/how-to/encrypting-secrets> |
+
+## 3.1 CVE 与安全公告（本方案技术路径上的）
+
+| 主题 | 链接 |
+|------|------|
+| Google Cloud 安全公告总表 | <https://docs.cloud.google.com/support/bulletins> |
+| GKE 安全公告 | <https://docs.cloud.google.com/kubernetes-engine/security-bulletins> |
+| Kubernetes 官方 CVE feed | <https://kubernetes.io/docs/reference/issues-security/official-cve-feed/> |
+| Secret Manager GKE integration release notes（含逐版本安全补丁） | <https://docs.cloud.google.com/secret-manager/docs/gke-release-notes> |
 
 ## 4. 本仓库内相关笔记
 

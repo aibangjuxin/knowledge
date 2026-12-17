@@ -31,7 +31,11 @@
 | R22 | Secret 命名 / 层级混乱（跨环境复用、文件夹级共享密钥） | 中 | 中 | 强制命名模板 + label（ADR-003 §4.5）；跨项目共享需书面批准 | |
 | R23 | 版本数无上限，成本与暴露面持续上升 | 中 | 中 | 版本数上限与保留窗口（ADR-003 §4.6）+ 季度清理作业 | |
 | R24 | 轮换流水线被攻破 / 明文落 CI 日志 | 低 | **高** | 写密钥流水线只用临时身份 + 单 secret 的 secretVersionAdder；禁 set -x；临时文件 shred（[11-cicd-and-secret-sync-pipeline.md](11-cicd-and-secret-sync-pipeline.md)） | |
-| R25 | 盘点口径不清（Violation 是"对象存在"还是"可被未授权读取"） | 中 | 高 | Wave 0 书面确认判定口径并产出命中清单（[10-discovery-and-triage.md](10-discovery-and-triage.md) §3） | | 
+| R25 | 盘点口径不清（Violation 是"对象存在"还是"可被未授权读取"） | 中 | 高 | Wave 0 书面确认判定口径并产出命中清单（[10-discovery-and-triage.md](10-discovery-and-triage.md) §3） | |
+| R26 | **GCP-2025-006（CSI Provider SA token 泄露）未修复**：托管 add-on 与自建 Provider **均受影响**，修复需升级**节点池**版本 | 中 | **高** | Wave 1 纳入节点池版本核查；跑 [scripts/10-cve-exposure-check.sh](scripts/10-cve-exposure-check.sh)；证据见 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) §1.1 | |
+| R27 | **把"迁移完成"当成"CVE 已修复"提交**，安全团队驳回 → 返工 | **高** | 中 | 严格双轴举证（Violation 轴交迁移证据，CVE 轴交升级记录）；评审材料用 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) §5 的话术 | |
+| R28 | **用了托管 add-on 后安全水位绑定 GKE 版本**：GKE 不升级 → 驱动层 CVE 补丁拿不到 | 中 | **高** | 把 Secret Manager GKE integration release notes 的安全补丁跟踪纳入例行流程（季度）（[13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) §2） | |
+| R29 | **自建开源 CSI 组件的 CVE 无人跟踪**（CVE-2023-2878 / CVE-2025-7445） | 中 | 高 | ADR-001 已决定不新引入方案 D；存量的必须在 Wave 1 完成升级与日志级别收敛 | | 
 
 ---
 
@@ -40,4 +44,5 @@
 1. **R2/R3/R11/R19 是本项目的四个关键风险**：分别对应改造量、轮换有效性、防回流、可追溯性。任何一项未闭环，都不能进入 Wave 4/5。
 2. 高风险项必须有**可演练的回滚方案**，且演练结果要有时间戳记录。
 3. 任何"为了赶进度"的例外，都要写进证据包 E8，并指定责任人与到期日。
+4. **R26/R27/R28 是 CVE 轴的三个关键风险**：分别对应"迁移引入的攻击面没修"、"把迁移当 CVE 修复提交"、"安全水位绑死在 GKE 版本上"。它们**不随迁移完成而自动关闭**，必须由平台运维并行推进（见 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md)）。
 

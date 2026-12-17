@@ -4,7 +4,7 @@
 |----|------|
 | **状态** | `Draft` |
 | **日期** | 2026-06 |
-| **关联** | [ADR-001](ADR-001-secret-backend-and-injection-pattern.md)、[ADR-003](ADR-003-secret-granularity-and-versioning.md)、[../gcp-secret-manage-rotate.md](../gcp-secret-manage-rotate.md) |
+| **关联** | [ADR-001](ADR-001-secret-backend-and-injection-pattern.md)、[ADR-003](ADR-003-secret-granularity-and-versioning.md)、[../../gcp-secret-manage-rotate.md](../../gcp-secret-manage-rotate.md) |
 
 ---
 

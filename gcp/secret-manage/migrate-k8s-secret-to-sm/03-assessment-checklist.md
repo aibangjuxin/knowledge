@@ -61,7 +61,7 @@ mindmap
 |--------|--------|----------|
 | GKE 版本 | `gcloud container clusters describe CLUSTER --location LOC --format="value(currentMasterVersion)"` | ≥ `1.32.2-gke.1059000`（要自动轮换）；≥ `1.27.14-gke.1042001`（仅挂载） |
 | add-on 状态 | `gcloud container clusters describe ... | grep secretManagerConfig -A 4` | 期望看到 enabled: true 与 rotation 配置 |
-| WI Federation | `gcloud container clusters describe ... --format="value(workloadPoolConfig.workloadPoolId)"` | 非空；Standard 需 `--workload-pool=PROJECT_ID.svc.id.goog` |
+| WI Federation | `gcloud container clusters describe ... --format="value(workloadIdentityConfig.workloadPool)"` | 非空；Standard 需 `--workload-pool=PROJECT_ID.svc.id.goog` |
 | 节点池 metadata server | `kubectl get nodes -o jsonpath='{range .items[*]}{.metadata.labels.iam\.gke\.io/gke-metadata-server-enabled}{"\n"}{end}'` | Standard 集群需要 true 的节点池承载 Pod |
 | 集群类型 | Standard / Autopilot | 决定是否加 nodeSelector（Autopilot 加了会被拒） |
 | 节点 OS | `kubectl get nodes -o wide` | Windows 节点不支持 add-on（约束 C5） |
@@ -164,7 +164,7 @@ mindmap
 
 ## 10. 准入与防回流评估（如何防止又建 K8s Secret）
 
-- GKE Policy Controller 或 OPA Gatekeeper：拒绝创建 `Secret` 类型资源（仓库已有 [OPA-Gatekeeper/](../../OPA-Gatekeeper/) 积累）。
+- GKE Policy Controller 或 OPA Gatekeeper：拒绝创建 `Secret` 类型资源（仓库已有 [../../../OPA-Gatekeeper/](../../../OPA-Gatekeeper/) 积累）。
 - 先 `audit` / `dryrun` 跑一段时间产出违规清单，再切 `enforce`。
 - 豁免名单（exceptions）要登记 owner 与到期时间，避免变成永久漏洞。
 - Git 侧 CI 检查：渲染结果里出现 `kind: Secret` 直接失败。
@@ -205,6 +205,25 @@ mindmap
 | 值班 | CSI 挂载失败 / 密钥不可读 的应急 Runbook |
 | 成本 | GSM 按版本数计费，版本治理纳入常规运维 |
 | 培训 | 应用团队需知道"为什么不能再用 env"以及新的申请路径 |
+
+## 14.1 CVE 轴评估（**与 §1~§13 并行，不可省略**）
+
+> 完整映射见 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md)。
+> 原则：**Violation 轴与 CVE 轴并行推进、各自独立举证**。迁移关闭前者，CVE 靠升级关闭。
+
+| 检查项 | 怎么查 | 判定标准 |
+|--------|--------|---------|
+| **GCP-2025-006**（CSI Provider SA token 泄露） | `scripts/10-cve-exposure-check.sh`；节点池版本 `gcloud container node-pools list` | 节点池 ≥ 各分支修复版（1.27.16 / 1.28.15 / 1.29.11 / 1.30.6 / 1.31.1 及以后）；无 SPC 使用 `nodePublishSecretRef` |
+| **CVE-2023-2878**（CSI driver 日志泄露 token） | `kubectl get csidriver secrets-store.csi.k8s.io -o jsonpath='{.spec.tokenRequests}'` + 驱动日志级别 | 自建驱动 ≥ 1.3.3 **且** 日志级别 ≤ 1；用托管 add-on 则由 Google 负责 |
+| **CVE-2025-7445**（sync-controller 日志泄露 token） | `kubectl get deploy -A \| grep secrets-store-sync-controller` | 无自建 sync-controller；若有则 ≥ v0.0.2 |
+| **CVE-2024-3177**（绕过 mountable secrets 策略） | 查 `enforce-mountable-secrets` 注解 + env/envFrom 残留 | 迁移后 env 残留为 0（**消除利用前提**）；正式修复仍需升级 kube-apiserver |
+| **CVE-2020-856x 类**（密钥泄漏到组件日志） | 组件日志级别 + 日志关键字扫描 | 组件版本已修复；CSI 驱动日志中无 token 关键字 |
+| **ingress-nginx 系列**（Secret 跨 ns 读取） | `kubectl get deploy -A \| grep ingress-nginx` | 组件已升级；TLS 类 Secret 残留登记进 E8 |
+| **GKE 版本 → 安全补丁水位** | 对照 [Secret Manager GKE integration release notes](https://docs.cloud.google.com/secret-manager/docs/gke-release-notes) 的 Security patches | 集群版本 ≥ 最近一个含安全补丁的版本；并纳入季度升级 SLA |
+| 整改要求里的 CVE 原文 | 向安全团队索取 CVE ID 与判定口径 | **书面确认**是"对象存在"还是"可被未授权读取"，还是具体 CVE（见 [13 号文档](13-cve-and-bulletin-mapping.md) §0） |
+
+> ⚠️ **不要把"迁移完成"写成"已修复 CVE"**。正确表述见 [13 号文档](13-cve-and-bulletin-mapping.md) §5 的话术模板。
+
 
 ---
 

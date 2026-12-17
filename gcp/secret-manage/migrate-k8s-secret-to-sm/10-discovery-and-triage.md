@@ -77,7 +77,7 @@ kubectl get secrets -A -o json | jq -r '
 | 机制 | 能否直接定位"哪个 K8s Secret 命中" | 查询方式 | 备注 |
 |------|--------------------------------------|---------|------|
 | **GKE Policy Controller**（含约束模板 / GKE TEP） | ✅ 能 | `kubectl get constraints` → `status.violations` | 最常见的命中来源；audit 模式会列出违规对象 |
-| **OPA Gatekeeper**（自建） | ✅ 能 | `kubectl get constraints -o json` | 仓库已有 [../../OPA-Gatekeeper/](../../OPA-Gatekeeper/) 积累 |
+| **OPA Gatekeeper**（自建） | ✅ 能 | `kubectl get constraints -o json` | 仓库已有 [../../../OPA-Gatekeeper/](../../../OPA-Gatekeeper/) 积累 |
 | GKE TEP（如 `k8snoenvvarsecrets` 禁 env 注入 Secret） | ✅ 能 | `kubectl get constraints -o json` | 命中对象是 **Pod/Container**，不是 Secret 本身 → 迁移后**必须连带清掉 env 注入**，否则仍会命中 |
 | **Security Command Center / SHA** | ⚠️ 部分 | `gcloud scc findings list` | 主要报"暴露面"类问题（公开访问、弱口令、明文密钥泄露），一般不逐个列 K8s Secret 对象 |
 | **Binary Authorization** | ❌ **不直接检测 Secret 对象** | — | BA 管的是**镜像准入**（attestation / attestor）；它与 K8s Secret 的唯一交集是 **imagePullSecrets 凭据**——凭据泄露可导致镜像冒用，但 BA 本身不会报"存在 K8s Secret" |

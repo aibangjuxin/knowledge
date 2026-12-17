@@ -52,7 +52,7 @@ spec:
         #      valueFrom: {secretKeyRef: {name: db-cred, key: password}}
 ```
 
-**结论**：单点改动 ≤ 10 行，且高度模板化 → **完全可以脚本化**（见 [scripts/04-batch-inject-csi.py](scripts/04-batch-inject-csi.py)）。
+**结论**：单点改动 ≤ 10 行，且高度模板化 → **完全可以脚本化**（见 [scripts/04-batch-inject-csi.sh](scripts/04-batch-inject-csi.sh)）。
 
 ### 1.2 真实成本模型
 
@@ -129,7 +129,7 @@ graph TB
 
 1. 盘点（[scripts/00-inventory-k8s-secrets.sh](scripts/00-inventory-k8s-secrets.sh)）→ 得到 `namespace/工作负载 → secret/key` 矩阵。
 2. 人工确认"每个工作负载要挂哪些 GSM secret"（决策表，见 §3）。
-3. 用 [scripts/04-batch-inject-csi.py](scripts/04-batch-inject-csi.py) 对**仓库内的 YAML**做幂等改写：
+3. 用 [scripts/04-batch-inject-csi.sh](scripts/04-batch-inject-csi.sh) 对**仓库内的 YAML**做幂等改写：
    - 加 `serviceAccountName`、CSI 卷、`volumeMounts`；
    - 可选移除 `env.valueFrom.secretKeyRef`；
    - 默认只输出 **unified diff**，人工 review 后再合入。

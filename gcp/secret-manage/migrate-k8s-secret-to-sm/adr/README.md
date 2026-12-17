@@ -30,6 +30,7 @@
 | [../07-risk-register.md](../07-risk-register.md) | 风险登记册（对应各 ADR 的 Consequences） |
 | [../10-discovery-and-triage.md](../10-discovery-and-triage.md) | 盘点深化：类型分流、敏感度分级、Violation 命中定位 |
 | [../11-cicd-and-secret-sync-pipeline.md](../11-cicd-and-secret-sync-pipeline.md) | CI/CD 集成：清单流水线 / 密钥写入流水线 / 运行时读取的分工 |
+| [../13-cve-and-bulletin-mapping.md](../13-cve-and-bulletin-mapping.md) | **CVE 轴与 Violation 轴的双轴映射**（哪些 CVE 靠升级关闭、哪些被迁移消除）+ 双轴证据对照表 |
 
 > 阅读顺序建议：评审人读 01 → 02 → ADR-001 → 其余 ADR；执行人读 03 → 04 → 05。
 

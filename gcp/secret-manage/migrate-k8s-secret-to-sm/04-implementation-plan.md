@@ -67,7 +67,7 @@ gantt
    ```bash
    # 检查版本与 WI Federation
    gcloud container clusters describe CLUSTER --location LOC \
-     --format="value(currentMasterVersion, workloadPoolConfig.workloadPoolId)"
+     --format="value(currentMasterVersion, workloadIdentityConfig.workloadPool)"
 
    # 启用 Secret Manager add-on + 自动轮换（120s 默认）
    gcloud container clusters update CLUSTER --location LOC \
@@ -93,7 +93,16 @@ gantt
 5. **配额**
    - 检查 access quota（90k/min per project），按最大集群 Pod 数估算峰值，必要时申请提升。
 
-**产出**：平台就绪检查表（全部打勾）、迁移前基线快照。
+6. **CVE 轴并行推进**（详见 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md)）
+   ```bash
+   # 跑一次 CVE 暴露面自查（GCP-2025-006 / CVE-2023-2878 / CVE-2025-7445 / CVE-2024-3177）
+   ./scripts/10-cve-exposure-check.sh -c $CLUSTER -l $LOCATION
+   ```
+   - **节点池版本**需满足 GCP-2025-006 修复版（1.27.16 / 1.28.15 / 1.29.11 / 1.30.6 / 1.31.1 及以后）→ 修复在**节点池**，不在控制面，必须单独排升级窗口。
+   - 若集群里有**自建**开源 CSI / sync-controller（CVE-2023-2878 / CVE-2025-7445），必须升级并收敛日志级别。
+   - **升级与迁移错峰**（对应 R16）：节点池升级不要与迁移发布同一天。
+
+**产出**：平台就绪检查表（全部打勾）、迁移前基线快照、CVE 暴露面自查报告。
 
 **Gate 1**
 - [ ] add-on 已启用且 `secretManagerConfig` 可见
@@ -101,6 +110,8 @@ gantt
 - [ ] Data Access 日志已开启并能查到一条 AccessSecretVersion
 - [ ] 试点应用的 secret 已在 GSM 创建并写入版本
 - [ ] IAM 已在**单个 secret** 上绑定 KSA principal（secretAccessor）
+- [ ] **节点池版本已含 GCP-2025-006 修复**（`10-cve-exposure-check.sh` 无 FAIL）
+- [ ] **自建 CSI / sync-controller 已清零或升级**（CVE-2023-2878 / CVE-2025-7445）
 
 
 ---
@@ -262,7 +273,8 @@ flowchart LR
 **Gate 5**
 - [ ] 证据包齐备并通过安全团队复核
 - [ ] violation 状态更新为 closed / accepted-with-plan
-- [ ] 长期机制有 owner 与周期
+- [ ] **CVE 轴证据单独成册**（升级记录 + `10-cve-exposure-check.sh` 无 FAIL），**不与 violation 证据混为一谈**（见 [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) §3）
+- [ ] 长期机制有 owner 与周期（含 GKE 版本升级 SLA 与 CVE 补丁跟踪）
 
 ---
 
