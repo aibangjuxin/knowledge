@@ -1,0 +1,2 @@
+- I need to verify our project different subnet can directly connected.
+- Now, I'm simply thinking it maybe it can directly use the curl command to connect to the different GKE external balance server.
