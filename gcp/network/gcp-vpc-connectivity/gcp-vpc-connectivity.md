@@ -34,6 +34,8 @@
 
 **1. VPC 的作用域。** AWS 的 VPC 在一个 Region 里，所以原图是「一个 VPC、三个 AZ、九个 Subnet」。GCP 的 VPC network 是 Global 资源，Subnet 才是 Regional 的。两个 Region 的 Subnet 天然用内网 IP 互通，不需要 Peering，也不需要网关。这是 AWS 背景的人转 GCP 时第一个要换的脑子。
 
+> 展开阅读：[跨 Region 的 Subnet 天然互通：多个 GKE 分布在不同 Subnet 的连通性](gke-cross-region-subnet-communication.md)
+
 **2. Project 是网络的组织单位。** AWS 图里没有 Project 这一层。GCP 企业网络的地基是 Shared VPC：Host Project 拥有 VPC、Subnet、路由和防火墙，Service Project 只往共享 Subnet 里部署 GKE/VM，权限按 Subnet 用 IAM 授权。所以 GCP 版的中心不是单个 VPC，而是 Host Project + 多个 Service Project。
 
 **3. Subnet 不分公私，GKE 住在 Secondary Range 里。** 是否暴露看资源有没有外部 IP 和防火墙规则，而不是 Subnet 类型。另外 GKE 的 Pod/Service IP 在 Subnet 的 Secondary Range 里，规划 CIDR 时必须一起算——这是原图完全没有、但 GCP 平台团队天天碰的东西。
