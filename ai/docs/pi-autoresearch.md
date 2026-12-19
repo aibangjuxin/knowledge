@@ -4,6 +4,10 @@
 > 上游：<https://github.com/davebcn87/pi-autoresearch> ｜ 官方站点：<https://davebcn87.github.io/pi-autoresearch/>
 > 灵感来源：[karpathy/autoresearch](https://github.com/karpathy/autoresearch)
 
+> **姊妹篇**
+> [pi-autoresearch 原理与内部实现](./pi-autoresearch-internals.md) 讲**它到底怎么工作**——
+> 源码级状态机（loop.ts）、判定算法、git 账本协议，以及一次本机实测复盘。
+
 本文档基于**本机已安装版本 v2.4.0**（安装位置 `~/.pi/agent/npm/node_modules/pi-autoresearch`）整理，
 覆盖安装校验、命令、工具参数、`.auto/` 会话文件、Pareto 多目标、置信度、计时、hooks、finalize、快捷键与故障排查。
 

@@ -21,6 +21,7 @@ ai/
 ├── api-docs-to-skills.md                   # 从 API 文档生成可复用 Skill 的方案探索(contract / 决策表 / 回归集)
 ├── skill-authoring-playbook.md             # Skill 写作技巧手册 + 可投喂 AI 的深化加工任务书
 ├── pi-autoresearch.md                       # pi 扩展 pi-autoresearch 使用手册(自主实验回路)
+├── pi-autoresearch-internals.md             # ★ pi-autoresearch 原理与内部实现(状态机/判定算法/git 账本协议)
 ├── .claude/                            # Claude相关配置或工具
 └── README.md                           # 本说明文件
 ```
@@ -40,6 +41,7 @@ ai/
 - `chunk_size_overlap_batch_size_explorer.md`: **三参数关系可视化**(context window / chunk / batch),文件大小 → 配置推荐决策树,含100KB/200KB/500KB/1MB 具体数字推导
 - `api-docs-to-skills.md`: **方案探索**——把 Jira / Confluence 这类 SaaS 的 API 文档转成 Agent Skill 的完整流水线:文档采集(OpenAPI / 内网 wiki / MCP)→ 机器可读 contract → SKILL.md 决策表(FIXED/MODEL/ASK)→ 已有 Python 脚本薄封装 → 录制的回归集验证;含 Jira/Confluence 常见 API 速查与易错点
 - `pi-autoresearch.md`: **pi 扩展 pi-autoresearch 使用手册**——自主实验回路(改代码→跑基准→keep/discard→回滚→循环)的完整用法：`/autoresearch` 子命令、`experiment_set`/`experiment` 工具参数、`.auto/` 会话文件(prompt.md/measure.sh/checks.sh/config.json)、多目标 Pareto 模式、置信度评分(MAD)、TIMING 计时、hooks 钩子、`finalize` 整理可评审分支、快捷键开启与故障排查、**脚本化/非交互驱动踩坑**（必须显式 `/autoresearch` 激活、与 pi-codemode-extension 冲突、两段式 `pi -p` + `pi -c` 配方）、**mp 项目实战案例**（渲染提速 5×，输出逐字节不变）
+- `pi-autoresearch-internals.md`: **pi-autoresearch 原理与内部实现**——源码级拆解:Extension(基建) vs Skill(领域知识) 的分层、`loop.ts` 纯状态机(event→step→effect,三相位 off/paused/on)、**"无限循环"不是定时器而是 Pi 原生 `{continue:true}` 边界**、`experiment` 工具 18 步执行管线、`METRIC`/`TIMING` 协议与格式闸门、**git 账本协议**(keep 纯代码提交 / discard 存 `refs/autoresearch/attempts/<N>` + 回滚)、Pi 会话树为主 + `.auto/log.jsonl` 为辅的持久化、确定性压缩、MAD 置信度与 Pareto/geomean 判定;附**本机实测复盘**(RPC 模式跑通 4 轮把 Python 循环优化到 O(1))与**已知坑**(discard 时 `git clean -fdq` 会删未跟踪文件、`git add -A` 会卷进无关文件、print 模式驱动不了)
 - `skill-authoring-playbook.md`: **工艺手册**——把 skill 写好的 12 条技巧(description 路由公式 / 渐进披露 / 决策表 / preflight / 错误阶梯 / 副作用闸门 / 幂等 / few-shot 边界覆盖等)、AI 当作者/审稿人/测试生成器的三种用法、24 分评审打分表、API 漂移的反脆弱手段,以及一份**可直接投喂 AI 的分阶段深化加工任务书**
 
 ## 快速检索
@@ -54,7 +56,7 @@ ai/
 - 内部 SaaS(Jira/Confluence)接进 AI 工作流: 查看 `api-docs-to-skills.md`
 - 怎么把 skill 写好 / 让 AI 加工: 查看 `skill-authoring-playbook.md`
 - 把 pi / OpenCode 迁到 VS Code Agent(含 GCP/K8s 访问与 .zshrc 变量影响评估): 查看 `vscode-agent-migration/README.md`
-- 让 pi 自主跑优化循环(性能/体积/训练指标): 查看 `pi-autoresearch.md`
+- 让 pi 自主跑优化循环(性能/体积/训练指标): 查看 `pi-autoresearch.md`(怎么用) + `pi-autoresearch-internals.md`(原理/内部机制/实测复盘)
 
 ## 相关 Skill / 仓库
 - 配套 RAG 实现: `~/git/rag/` (基于 Ollama 的本地 RAG pipeline)
