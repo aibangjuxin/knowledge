@@ -1,0 +1,6 @@
+{
+  "maxIterations": 20,
+  "timeGoalSeconds": 300,
+  "minDeltaPercent": 1.0,
+  "failureStreakLimit": 5
+}
