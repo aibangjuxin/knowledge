@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-14
+**Last Updated:** 2026-12-20
 
 ## Shell Scripts (`.sh`)
 
@@ -289,6 +289,7 @@
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/07-shadow-verify.sh` | 07-shadow-verify.sh |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/08-safe-rollout.sh` | 08-safe-rollout.sh |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/09-violation-triage.sh` | 09-violation-triage.sh |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/10-cve-exposure-check.sh` | 10-cve-exposure-check.sh |
 | `gcp/secret-manage/ob/docker/auth.sh` | auth.sh —— 在 jumpbox 容器里完成授权，产出 Python SDK 可用的 ADC |
 | `gcp/secret-manage/ob/docker/build.sh` | build.sh —— 构建不可变（immutable）发布镜像 |
 | `gcp/secret-manage/ob/docker/entrypoint.sh` | entrypoint.sh —— 容器入口 |
@@ -370,6 +371,11 @@
 | `gcp/gke/script/upgrade-gke-cluster.sh` | upgrade-gke-cluster.sh — GKE 集群升级脚本 |
 | `gcp/gke/script/upgrade-gke-node.sh` | upgrade-gke-node.sh — GKE Node Pool 升级脚本 |
 | `gcp/gke/script/verify-gke-cluster-upgrade.sh` | verify-gke-cluster-upgrade.sh — GKE 集群升级记录验证脚本 |
+| `gcp/iam/scripts/iam-audit.sh` | GCP 项目级 IAM 权限审计（只读）。对应 gcp/iam/project-iam-tighten-design*.md |
+| `gcp/iam/scripts/iam-bindings.sh` | 查询 / 验证项目 IAM 绑定（只读）。 |
+| `gcp/iam/scripts/iam-identity-graph.sh` | 画"身份图"并算「提权路径长度 N1」（只看 actAs/委派边，只读）。 |
+| `gcp/iam/scripts/iam-keys-audit.sh` | 盘点项目内 Service Account 的 user-managed key（只读）。 |
+| `gcp/iam/scripts/iam-who-can.sh` | 有效权限反查（只读）——回答"谁真的能做这件事"，而不是"policy 里写了什么"。 |
 | `gcp/terraform/scripts/apply-from-resourceset.sh` | apply-from-resourceset.sh — provision a new GCP project from a resourceset YAML. |
 | `gcp/terraform/scripts/introspect-project.sh` | introspect-project.sh — dump an existing GCP project's infra into resourceset YAML. |
 | `gcp/tools/git.sh` | Git |
@@ -556,6 +562,11 @@
 | File Path | Description |
 | :--- | :--- |
 | `sre/header-tracing/scripts/header-trace.sh` | header-trace.sh — Hop-by-hop header trace helper for a multi-hop proxy chain. |
+| `sre/lnav-demo/install-format.sh` | 把本目录的自定义 lnav 格式安装到用户级配置目录，之后任何目录都能用 |
+| `sre/lnav-demo/lnav-headless.sh` | 无界面（headless）模式演示：lnav -n 可以当日志分析工具用 |
+| `sre/lnav-demo/lnav-live.sh` | lnav 直接跟踪模拟服务的 stdout（lnav -e 会执行命令并把输出当成日志看） |
+| `sre/lnav-demo/lnav-view.sh` | 打开 lnav 查看演示日志（自动带上自定义格式，多文件按时间合并） |
+| `sre/lnav-demo/run-demo.sh` | run-demo.sh —— lnav 演示的一键脚本 |
 | `sre/monitor/gce-disk/rolling-recreate-instances.sh` | rolling-recreate-instances.sh |
 
 ### macOS/iOS Scripts
@@ -983,6 +994,7 @@
 | `cloud/k8s/vpa/how-to-setting-vpa-value.md` | 您的理解**基本正确**，但需要稍作精确化以更贴合 Kubernetes VPA 的工作机制。我们可以这样更严谨地表述： |
 | `cloud/k8s/vpa/vpa-concept.md` | **1. 什么是垂直扩展（Vertical Scaling）** |
 | `cloud/k8s/vpa/vpa-config.md` | GKE 中垂直 Pod 自动扩展器 (VPA) 与 Deployment 内存配置的精确对应关系分析 |
+| `cloud/k8s/vpa/vpa-inplace-resize-k8s-1.38.md` | Kubernetes v1.38 Pod 级资源与原地扩缩容 —— 与 VPA 的关系 |
 
 ### CI/CD Pipeline Documentation
 
@@ -1196,7 +1208,7 @@
 | `gcp/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
+| `gcp/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
 | `gcp/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -1637,6 +1649,8 @@
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/10-discovery-and-triage.md` | 10 · 现状盘点与 Violation 命中定位（Discovery 深化） |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/11-cicd-and-secret-sync-pipeline.md` | 11 · CI/CD 集成与密钥同步流水线 |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/12-quick-start-two-paths.md` | 12 · 两条路径速查（Add-on 挂载 vs Secret Sync） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/13-cve-and-bulletin-mapping.md` | 13 · CVE 与 Violation 的双轴映射（为什么"迁到 Secret Manager"不等于"漏洞已修"） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/15-migration-assessment-framework.md` | K8S Secret → GCP Secret Manager 迁移评估框架（需求侧） |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/README.md` | GKE Kubernetes Secret → Google Secret Manager 迁移方案 |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-001-secret-backend-and-injection-pattern.md` | ADR-001 · 密钥存储后端与注入模式 |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-002-identity-model.md` | ADR-002 · 运行时身份模型（WI Federation principal vs GSA） |
@@ -1734,11 +1748,15 @@
 | :--- | :--- |
 | `gcp/network/cross-project-mig.md` | Cross-Project MIG / Backend Service 跨项目调用 |
 | `gcp/network/flow-api-timeout.md` | 请求分析 |
+| `gcp/network/gcp-vpc-connectivity/gcp-vpc-connectivity.md` | 一张图看懂 GCP VPC 与连接方式：Shared VPC、PSC、VPC Peering、NCC |
+| `gcp/network/gcp-vpc-connectivity/gke-cross-region-subnet-communication.md` | 跨 Region 的 Subnet 天然互通：多个 GKE 分布在不同 Subnet 的连通性 |
+| `gcp/network/gcp-vpc-connectivity/todo.md` | - I need to verify our project different subnet can directly connected. |
 | `gcp/network/google-cross-project-service.md` | GCP Cross-Project Service Referencing 深度解析 |
 | `gcp/network/latest-status.md` | Latest Status |
 | `gcp/network/nat-timeout-gemini.md` | Cloud NAT TCP TIME_WAIT Timeout 变更架构评估 (Gemini) |
 | `gcp/network/nat-timeout.md` | Cloud NAT TCP TIME_WAIT 从 120s 到 30s 的影响评估 |
 | `gcp/network/nat.md` | case |
+| `gcp/network/ncc.md` | NCC（Network Connectivity Center）基础概念 |
 | `gcp/network/neg.md` | NEG |
 | `gcp/network/network-endpoint-groups.md` | 1. 列出所有相关 NEG |
 | `gcp/network/proxy.md` | Google 的认证方式 |
@@ -2151,6 +2169,7 @@
 | `gcp/adr/README.md` | GCP Architecture Decision Records (ADR) |
 | `gcp/artifact-registry/README.md` | Artifact Registry |
 | `gcp/artifact-registry/cleanup-policy-assessment.md` | Artifact Registry Cleanup Policy 评估报告 |
+| `gcp/artifact-registry/cleanup-policy-design.md` | GAR 清理策略设计：以「在用镜像保护集」为核心的白名单式清理 |
 | `gcp/gcp-cloud-build/README.md` | Cloud Build |
 | `gcp/gcp-cloud-build/cloudbuild-guide.md` | Cloud Build 实操指南（GCP） |
 | `gcp/gcp-cloud-build/gcp-cloud-build-concepts.md` | GCP Cloud Build: Comprehensive Concepts Guide |
@@ -2169,6 +2188,9 @@
 | `gcp/gcp-mindmap.md` | GCP 知识点分析 |
 | `gcp/gsutil.md` | 以下提供一种快速删除 GCP buckets 中文件的方式，建议使用 gsutil 命令，该工具支持并行处理，从而大大加快删除速度。下面是步骤和示例： |
 | `gcp/housekeep/instance-delete.md` | GCP 资源清理指南 |
+| `gcp/iam/README.md` | IAM 治理（Project 级权限收敛） |
+| `gcp/iam/project-iam-tighten-design-deepseek.md` | GCP Project 级 Tighten IAM Control —— 第二视角（DeepSeek） |
+| `gcp/iam/project-iam-tighten-design.md` | GCP Project 级 IAM 权限收敛（Tighten IAM Control）——总体设计探索 |
 | `gcp/misc/Capacity-Planning-and-Backup-Strategy.md` | **问题总结** |
 | `gcp/misc/High-availability.md` | current configure |
 | `gcp/misc/Resilience.md` | GCP API 平台弹性增强规划 |
@@ -2198,6 +2220,12 @@
 | File Path | Title |
 | :--- | :--- |
 | `gateway/README.md` | Gateway |
+| `gateway/concepts/README.md` | 网关核心概念：Transform / Logging / Circuit Breaker |
+| `gateway/concepts/circuit-breaker.md` | Circuit Breaker（熔断）概念详解 |
+| `gateway/concepts/implementations-comparison.md` | 各平台 Transform / Logging 能力对照 |
+| `gateway/concepts/logging.md` | Logging（网关日志）概念详解 |
+| `gateway/concepts/microservices-concepts-8-slides.md` | 微服务核心概念（8 张图） |
+| `gateway/concepts/transform.md` | Transform（报文转换）概念详解 |
 | `gateway/docs/Design.md` | Claude |
 | `gateway/docs/README.md` | Gateway 知识库 |
 | `gateway/docs/current-q.md` | 问题分析 |
@@ -2826,6 +2854,7 @@
 | `linux/howgit/How-to-get-commitid.md` | 如何获取 Rebase 后 PR 的最新 Commit ID |
 | `linux/howgit/How-to-understand-git-diff-a-b-prefix.md` | 读懂 git diff 输出：diff --git a/xxx b/xxx 到底在说什么 |
 | `linux/howgit/How-to-understand-git-pull-rebase.md` | How-to understand git pull --rebase |
+| `linux/howgit/How-to-understand-git-tag-branch-and-cicd-trigger.md` | Git 引用体系扫盲：commit / branch / tag / ref，以及「CI/CD 会自动拉起最新 Tag 吗」 |
 | `linux/howgit/How-to-understand-tree-id-and-commit-id.md` | 如何理解 Git 的 Tree ID 与 Commit ID |
 | `linux/howgit/README.md` | How Git |
 | `linux/howgit/codeowners-guide.md` | CODEOWNERS 完全指南：文件放哪、语法、门禁组合 |
@@ -2843,6 +2872,7 @@
 | `linux/howgit/docs/git-flow.md` | 当涉及到Git的工作流程时，有很多不同的工作流程模型，最常见的是Git Flow。以下是一个简单的Git Flow的Mermaid流程图示例： |
 | `linux/howgit/docs/git-log.md` | 显示最近20次提交涉及的文件列表 |
 | `linux/howgit/docs/git-rebase.md` | 方法一：使用 `git rebase`（保持线性历史） |
+| `linux/howgit/docs/git-ref-concept-table.md` | Git ref / tag / branch / commit 概念速查表 |
 | `linux/howgit/docs/git-sheet.md` | the default when no argument is provided |
 | `linux/howgit/docs/housekeep-branch.md` | 切换到主分支 |
 | `linux/howgit/docs/how-git-working.md` | Certainly! I'd be happy to create a flowchart that illustrates how Git works. Git is a distributed version control system, and its workfl... |
@@ -3040,7 +3070,9 @@
 | `safe/docs/waf.md` | WAF(Web 应用程序防火墙)是一种专门用于保护 Web 应用程序安全的防火墙。它的主要功能包括: |
 | `safe/docs/wget-ssl.md` | 要获取一个HTTPS网站的证书链，你可以使用以下几种方法： |
 | `safe/fix-cve/cve-cwe.md` | 简答：**"修复漏洞"这个动作最终落在 CWE 上，而"闭环/验收"落在 CVE 上。** |
+| `safe/fix-cve/how-to-agent-cve-remediation-exploration.md` | 基于本地 AI Agent（PI / OpenCode）的 CVE 自动研判与修复可行性探索 |
 | `safe/fix-cve/how-to-autofix-cve.md` | GCP 上自动修复 CVE / Violation —— 可行性探索与方案设计 |
+| `safe/fix-cve/how-to-design-vulnerability-remediation-platform.md` | 把 CVE 修复建成「持续运行的自动化平台」：分层治理方案 |
 | `safe/fix-cve/how-to-fix-cve-2026-121876-ubuntu-24.04-systemd.md` | Ubuntu 24.04 Docker Image：CVE-2026-121876 修复方案 |
 | `safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md` | Base Image 受限时如何修 CVE —— 「准入引进」路径 与 「Dockerfile 精简」路径 |
 | `safe/fix-cve/how-to-fix-dex-base-image.md` | dex Base Image 修复 Runbook —— alpine 3.21 EOL |
@@ -3174,6 +3206,9 @@
 | `sre/header-tracing/references/nginx-layer.md` | nginx 层 Header 语义详解 |
 | `sre/header-tracing/references/runtime-layer.md` | Runtime 层 Header 接收与验证 |
 | `sre/header-tracing/webservice/nginx/docs/nginx-header-debug.md` | nginx-header-debug |
+| `sre/lnav-demo/README.md` | lnav 日志查看实验环境（demo） |
+| `sre/lnav-demo/docs/lnav-usage.md` | lnav 使用参考（以本机 0.14.1 为准） |
+| `sre/lnav-demo/docs/simulation-record.md` | 模拟过程记录：用一个「会不停打日志」的服务来验证 lnav |
 | `sre/monitor/README.md` | Monitor 知识库 |
 | `sre/monitor/docs/Capacity-Forecasting.md` | GKE 容量预测与主动监控 (Capacity Forecasting & Proactive Monitoring) |
 | `sre/monitor/docs/FailedScheduling.md` | **🧩 一、问题分析** |
@@ -3219,6 +3254,7 @@
 | `macos/docs/macOS-monitor-connect.md` | summary |
 | `macos/docs/macos-container.md` | 创建配置目录 |
 | `macos/docs/my-macos-power-requirement.md` | Mac mini 电源管理方案 |
+| `macos/docs/nushell-guide.md` | Nushell（nu）在 macOS 上的使用指导手册 |
 | `macos/docs/open-file.md` | BundleID Extension Role |
 | `macos/docs/powermetrics.md` | 从 `sudo powermetrics -h` 的帮助信息来看，有几个选项和 sampler 可以帮助你获取系统的功耗信息： |
 | `macos/docs/rg.md` | **ripgrep（rg）使用手册（macOS）** |
@@ -3298,7 +3334,8 @@
 | `ai/docs/Python-ocr.md` | - /Users/lex/git/knowledge/ai/ocr-ollama-3.py 目前这个最稳定 |
 | `ai/docs/README.md` | AI (Artificial Intelligence) 知识库 |
 | `ai/docs/agent-tree.md` | This guy literally created an agent to replace all his employees |
-| `ai/docs/ai-agent.md` | AI Agent的基本原理 |
+| `ai/docs/ai-agent-raw-notes.md` | AI Agent的基本原理 |
+| `ai/docs/ai-agent.md` | AI Agent 到底是什么 |
 | `ai/docs/api-docs-to-skills.md` | 从 API 文档到可复用 Skill：一条"AI 辅助的内部工具自动化"流水线 |
 | `ai/docs/chunk_size_overlap_batch_size_explorer.md` | Chunk / Batch / Context-Window 关系探索 — embeddinggemma 2K 视角 |
 | `ai/docs/debug-ollama.md` | 一键全查 |
@@ -3307,6 +3344,11 @@
 | `ai/docs/llama-server-install-macos.md` | llama-server 在 macOS 上的安装与升级（Homebrew bottle 坏了，改自编译） |
 | `ai/docs/ollama-warmup-pattern.md` | Ollama `/v1/embeddings` Hang Bug — Warmup Pattern (macOS 实战视角) |
 | `ai/docs/ollama.md` | ollama list |
+| `ai/docs/opencode-autoresearch-migration.md` | 把 pi-autoresearch 的方法论迁移到 OpenCode |
+| `ai/docs/opencode-autoresearch/templates/AGENTS.autoresearch.md` | Autoresearch Mode |
+| `ai/docs/opencode-autoresearch/templates/README.md` | autoresearch 参考素材（OpenCode） |
+| `ai/docs/pi-autoresearch-internals.md` | pi-autoresearch 原理与内部实现 |
+| `ai/docs/pi-autoresearch.md` | pi-autoresearch 使用手册 |
 | `ai/docs/prompt.md` | Linux & Cloud Infrastructure Expert Prompt |
 | `ai/docs/skill-authoring-playbook.md` | 把 Skill 写好的手艺：技巧手册 + 深化加工任务书 |
 | `ai/docs/vscode-agent-migration/01-迁移总览与概念映射.md` | 01 · 迁移总览与概念映射 |
@@ -3419,6 +3461,7 @@
 | `OpenAI/docs/chattts.md` | To activate this environment, use |
 | `OpenAI/docs/claude-cloudflare.md` | Cloudflare 自身不要代理（容易被反爬虫判断）所以 Cloudflare 域名必须直连 |
 | `OpenAI/docs/concept.md` | 温度（Temperature） |
+| `OpenAI/docs/fix-gemini-region-loon.md` | Fix Gemini 地区不支持（Loon 路由排查记录） |
 | `OpenAI/docs/pic.md` | Prompt share To unwind after a long week I invite you to generate people being kind to animals. Share your creations. prompt: a person ca... |
 | `OpenAI/docs/trans.md` | Optimized prompt: Would you be able to help me translate input English into Chinese or translate my spoken Chinese into English? |
 | `OpenAI/docs/web-development.md` | Copy, paste and submit a prompt in the Messages tab. See the magic for yourself! :魔法棒: |

@@ -42,6 +42,7 @@
 | 12 | [12-quick-start-two-paths.md](12-quick-start-two-paths.md) | **两条路径速查**：add-on（CSI 挂载）vs Secret Sync 的可复制命令/YAML + **10 条高频错误写法对照表** | 动手前先看这个 |
 | 13 | [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) | **CVE 轴与 Violation 轴的双轴映射**：哪些 CVE 被迁移关闭、哪些必须靠升级关闭（GCP-2025-006 等）+ 双轴证据对照表 | 安全 / 合规（提交前必读） |
 | 14 | [adr/](adr/README.md) | **正式 ADR（架构决策记录）**：6 条决策 + 评审包，提交安全/合规评审用 | 评审人 |
+| 15 | [15-migration-assessment-framework.md](15-migration-assessment-framework.md) | **需求侧评估框架**（源issue）：盘点/架构/IAM/应用改造四类思考点 + Requirements 清单 | 立项与评审 |
 
 ## 2. 脚本
 
@@ -96,6 +97,7 @@
 ## 5. 相关既有笔记（仓库内）
 
 - [migrate-k8s-secret-to-gcp-secret-manged.md](../migrate-k8s-secret-to-gcp-secret-manged.md) — 本次需求的原始背景（官方 CSI 四步法）
+- [15-migration-assessment-framework.md](15-migration-assessment-framework.md) — **需求侧评估框架**（源 issue 原文合并）：迁移前要评估的思考点与 Requirements 清单
 - [12-quick-start-two-paths.md](12-quick-start-two-paths.md) — **动手前速查**：两条路径的可复制命令 + 错误写法对照
 - [gcp-secret-manage-rotate.md](../gcp-secret-manage-rotate.md) — 密钥轮换与 GKE Pod 生效机制
 - [sa-secret-manage.md](../sa-secret-manage.md) — RT GSA / KSA 绑定与角色分配的既有规范

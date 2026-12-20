@@ -12,7 +12,7 @@
 > | **[how-to-fix-dex-base-image.md](./how-to-fix-dex-base-image.md)** | 具体 case 的可执行 runbook：dex 的 alpine 3.21 EOL 到底怎么修（Phase 0–4、验证、回滚、防复发） |
 > | **[how-to-fix-cve-with-base-image-constraints.md](./how-to-fix-cve-with-base-image-constraints.md)** | 当「直接换 base」走不通时：受管控 base 的准入引进流程，以及「在 Dockerfile 里卸掉用不到的包」这条替代路径 |
 >
-> 关联：[cve-cwe.md](./cve-cwe.md)（CVE 与 CWE 的分工）、[../how-to-fix-violation/](../how-to-fix-violation/)（已有的检测工具与 CI 集成资料）
+> 关联：[cve-cwe.md](./cve-cwe.md)（CVE 与 CWE 的分工）、[../how-to-fix-violation/](../how-to-fix-violation/)（已有的检测工具与 CI 集成资料）、[how-to-design-vulnerability-remediation-platform.md](./how-to-design-vulnerability-remediation-platform.md)（平台级分层治理方案：五层架构、Base Image 收敛、三阶段实施）
 >
 > 本文只做**方案**（流程 + 架构 + 工具选型 + 验证契约），**不含可执行脚本**。所有 gcloud 命令均在本机 `gcloud 526.0.1` 上验证过命令与参数存在性；标注「需实测」的表示效果需在你们项目里跑一次确认。
 
