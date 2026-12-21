@@ -27,7 +27,7 @@
 - `migrate-gcp/`: 子目录: migrate-dns, migrate-secret-manage, migration-info, pop-migrate
 - `misc/`: 文件: Capacity-Planning-and-Backup-Strategy.md, High-availability.md, Resilience.md, appd-ppt.md, big-memory-cpu.md ... (共 11 个文件)
 - `mtls/`: 子目录: mtls-test, trust-config
-- `network/`: 子目录: psc-sre, psc-subnet
+- `network/`: 子目录: psc-sre, psc-subnet, firewall（Firewall 与 network tag 语义：多条规则共用同一 tag 时的匹配与并集语义、验证命令、可复现实验）
 - `psa-psc/`: 子目录: psc-sql, psc-sql-flow-demo, psc-dr (PSC 跨 Region DR：GKE + 跨项目 Cloud SQL 双 Endpoint 切流评估、演练 Runbook、部署/校验脚本)
 - `pub-sub/`: 子目录: css2, pub-sub-cmek
 - `recaptcha/`: 文件: recaptcha.md
