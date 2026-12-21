@@ -236,6 +236,82 @@ mail.smtp.from = api-notification@example.com               # 需要该账号对
 2. `Server Name` 是否强制要求「正向 + 反向 DNS 均可解析」？若只做展示用途，
    可以申请纯逻辑名，但要在申请备注里写明「暂无 A 记录」。
 
+### 2.4 场景：发送方不是「服务器」，而是 GKE 里的 Pod
+
+**背景**：应用是 GKE 里的 Deployment / Pod，没有固定主机、没有固定 IP，出网还要经过 Squid + NAT。
+
+**核心结论**：
+
+> Server Name 不是「机器名」，而是**一段稳定的逻辑身份 + 一条 DNS 契约**。
+
+RFC 5321 §4.1.1.1 要求 EHLO / HELO 传的是**域名**（不能是裸 IP，也不能是集群内部名）；
+§4.1.4 进一步给出反向解析（FCR）要求：这个域名最好能解析回**发送方的 IP 地址**。
+
+而本场景中 Exchange 看到的发送方 IP 是 **NAT 出口 IP**，不是 Pod IP。所以判据只有一条：
+
+> **Exchange 看到的源 IP（做 PTR 反查）必须与 Server Name 对得上。**
+
+#### 2.4.1 三种可选方案
+
+| 方案 | Server Name 填什么 | DNS 要求 | 优点 | 缺点 |
+| --- | --- | --- | --- | --- |
+| A | NAT 出口设备的真实 FQDN | 已有 A + PTR | 天然满足 RFC，声誉检查直接通过 | 名字是网络设备名，业务语义弱 |
+| B ✅ | 专用逻辑名 `mail-api.prod.example.com` | A 记录 → NAT 出口 IP，**且该 NAT 出口 IP 的 PTR 也要设成同一个名字** | 语义清晰、稳定、与 Pod 生命周期解耦 | 需要网络团队配合改两条 DNS（正向 A + 反向 PTR） |
+| C | 纯逻辑名，不落 DNS | 无 | 申请快 | Exchange 若做 DNS / PTR 校验会被拒，需团队书面确认 |
+
+> 方案 B 的关键是**正反向对齐**：`mail-api.prod.example.com` 的 A 记录指向 NAT 出口 IP，
+> 且 NAT 出口 IP 的 PTR 反查也返回 `mail-api.prod.example.com`。两边对不上，声誉检查照样会挂。
+
+**绝对不要**：
+
+| 错误填法 | 为什么不行 |
+| --- | --- |
+| Pod 自身 hostname，如 `api-7d9f8b-x2k4.prod.svc.cluster.local` | 每次滚动更新都变；集群内 DNS 外部解析不了；RFC 5321 的要求不满足 |
+| 裸 IP 地址 | RFC 5321 要求传域名（或 address literal 形式），Exchange 侧常直接拒绝或降级处理 |
+| `api.prod.example.com`（用户访问 API 的入口） | 它指向 Ingress / 外部 LB，与 SMTP 源 IP 无关，反查对不上 |
+
+#### 2.4.2 关键澄清：Server Name ≠ 发件人域
+
+| | Server Name | From Address / 发件域 |
+| --- | --- | --- |
+| 所属层 | SMTP 会话层（EHLO 声明） | 邮件内容层（信封发件人 + 头部） |
+| 作用 | 连接授权、TLS、声誉反查、日志标识 | 收件人显示、SPF / DKIM 签名、退信处理 |
+| 本方案取值 | `mail-api.prod.example.com` | `api-notification@example.com` |
+| 两者关系 | 可以不同；DKIM 签名用的是**发件域**，与 Server Name 无关 | |
+
+#### 2.4.3 应用侧必须显式覆盖 EHLO 名
+
+JavaMail 默认用**本机 hostname**（即 Pod 名）做 EHLO：
+
+```properties
+mail.smtp.host = exchange.prod.example.com
+mail.smtp.localhost = mail-api.prod.example.com   # 覆盖 Pod 默认 hostname = Server Name
+mail.smtp.port = 587
+mail.smtp.starttls.enable = true
+```
+
+不显式设置的话，Exchange 日志里会出现 `EHLO api-7d9f8b-x2k4`，随每次发布漂移，
+既无法与申请单里的 Server Name 对上，也会触发反查失败。
+
+#### 2.4.4 多副本 / 多出口时的取值规则
+
+- 同一应用的所有副本（以及滚动更新期间的新旧 Pod）用**同一个** Server Name。
+- 若有多个 NAT 出口 IP：要么统一把 PTR 都指向同一 Server Name；
+  要么每个出口用不同 Server Name，并在 Exchange 侧登记 **Server Name → IP** 的对应关系。
+- Pod 生命周期变化不应引起任何 Exchange 侧配置变更 —— 这是「逻辑名」方案的最大价值。
+
+#### 2.4.5 写给 Exchange 团队的说明句
+
+```text
+The sending workload is a containerized application running in a private GKE
+cluster; it has no dedicated server host. All SMTP egress is routed through the
+corporate NAT Gateway, so the Exchange server observes the NAT source address.
+
+The Server Name mail-api.prod.example.com is a stable logical identity for the
+application, not a physical host name. Forward and reverse DNS for it are
+aligned to the NAT egress address.
+```
+
 ---
 
 ## 3. 网络授权设计
