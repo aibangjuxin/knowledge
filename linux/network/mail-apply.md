@@ -51,12 +51,12 @@ flowchart TD
 
 | 表单字段 | 推荐填写内容 | 说明 |
 | --- | --- | --- |
-| Server Name | `mail-api.prod.example.com` | 建议使用稳定的应用逻辑 FQDN |
+| Server Name | `mail-api.prod.example.com` | 建议使用稳定的应用逻辑 FQDN；= **主机身份**，详见 [2.3](#23-server-name-与-service-nameservice-account-name-的区别) |
 | IP Address | 按 Exchange 团队要求填写 | 如果要求具体 IP，提供 NAT 出口 IP |
 | IP Range | 留空 | 避免和 Subnet 重复 |
 | IP Subnet | `10.100.0.0/18` | 需确认该地址池是 Exchange 实际看到的源地址范围 |
 | Shared Mailbox Name/s | `<api-notification@example.com>` | 应用使用的共享邮箱 |
-| Service Account Name/s | `api-prod-mail-svc` | 实际的 Exchange / AD 服务账号 |
+| Service Account Name/s | `api-prod-mail-svc@corp.example.com` | 实际的 Exchange / AD 服务账号；= **权限主体**，详见 [2.3](#23-server-name-与-service-nameservice-account-name-的区别) |
 | Client ID / App ID | 实际 OAuth Client ID | 如果使用 OAuth 应用认证 |
 | Reply Capabilities | No | 只发送通知邮件时 |
 | From Address | `<api-notification@example.com>` | 固定发件地址 |
@@ -137,6 +137,104 @@ Microsoft 官方文档中的 `RemoteIPRanges` 就支持这些格式。（Microso
 如果有多个固定出口 IP，可以直接登记多个 IP，而不是开放整个 `/18`。
 
 > ⚠️ **注意**：不能仅因为地址属于这个 NAT Pool，就假定 Exchange 一定会看到它。需要从 Exchange 连接日志或网络抓包确认 NAT 后的源地址。
+
+### 2.3 Server Name 与 Service Name（Service Account Name）的区别
+
+「Exchange Application Integration」这类表单里经常同时出现 `Server Name` 和 `Service Name`
+（或 `Service Account Name/s`）两个字段，字面都像「名字」，但它们属于**完全不同的身份层**。
+
+| 维度 | Server Name | Service Name / Service Account Name |
+| --- | --- | --- |
+| 它回答的问题 | 「这台发信服务器**叫什么**？」 | 「这台服务器**以谁的身份**发信？」 |
+| 身份层 | 网络 / 协议层（主机身份） | 目录 / 权限层（主体身份） |
+| 典型格式 | FQDN：`mail-api.prod.example.com` | AD 账号：`api-prod-mail-svc` 或 UPN：`api-prod-mail-svc@corp.example.com` |
+| 协议体现 | `EHLO/HELO` 名字、TLS 证书 hostname 校验、DNS 正向 + 反向解析 | `AUTH` 用户名、SASL / XOAUTH2 的 subject、OAuth Client ID → Service Principal |
+| Exchange 侧落地 | Receive Connector 的 `Fqdn`、连接来源服务器标识、证书匹配 | Authentication mechanism、Permission Group、`Send As` 授权、共享邮箱映射 |
+| 需要 DNS 吗 | 通常需要：A 记录 + PTR 反查 | 不需要 |
+| 变更触发场景 | 换机房 / 换机器 / 换出口 IP | 换认证方式 / 轮换凭据 / 账号迁移 |
+| 能否留空 | 一般必填 | 匿名 relay 场景才可留空 |
+
+**一句话记法**：
+
+> `Server Name` 决定「网络上看你是谁」，`Service Name` 决定「权限上你是谁」。
+> 两者是**多对多**关系：一个 Server Name 可以挂多个服务账号，同一个服务账号也可以被多套应用共用。
+
+#### 2.3.1 Server Name 具体被用在哪
+
+1. **SMTP 会话身份** —— 客户端在 `EHLO` 时声明的域名，Exchange 侧记录为连接来源。
+2. **TLS 校验** —— STARTTLS 下客户端按 Server Name 校验服务器证书 SAN；
+   反向由 Exchange 按「源 IP + Server Name」匹配 Receive Connector 的 `Fqdn`。
+3. **反向 DNS / 声誉检查** —— Exchange 的 IP 信誉检查会做 PTR 反查，结果应与 Server Name 一致，
+   否则可能被判为「冒名发信」而拒收或打上垃圾邮件标记。
+4. **日志与审计** —— 连接日志、传输日志、消息追踪里出现的是这个名字。
+
+因此它必须是**真实存在且可解析的 FQDN**：不能填 IP、不能带 URL scheme、不能带下划线。
+
+> 如果只想申请一个「逻辑名」而不建 A 记录，必须先与 Exchange 团队确认是否会做 DNS 校验，
+> 否则会出现「申请通过但连接被拒」的典型坑。
+
+#### 2.3.2 Service Name / Service Account 具体被用在哪
+
+1. **认证** —— SMTP AUTH 用它；或 OAuth 模式下由 Client ID 换 Token，Token 内携带该账号的 UPN。
+2. **发件权限** —— 该账号需要对共享邮箱拥有 `Send As`，否则 `MAIL FROM:<共享邮箱>` 会被拒：
+   `550 5.7.1 Access denied`。
+3. **Permission Group** —— 如果 Receive Connector 的 Authentication 限定了 `Authenticated users`
+   以外的组，账号必须被加入该组，否则认证通过但发信仍被拒。
+4. **审计归属** —— Exchange 审计日志里「谁发的」记的是这个账号，而不是 Server Name。
+
+**三个容易混的概念**：
+
+| 概念 | 是什么 | 表单里对应哪个字段 |
+| --- | --- | --- |
+| Service Account（AD 账号） | 登录凭据，机器可用的 AD 账号 | `Service Account Name/s` |
+| Service Principal（Entra ID / Azure AD） | OAuth 应用注册对象，有 GUID | `Client ID / App ID` |
+| Exchange Service / Receive Connector | Exchange 服务端对象（负责收信） | `Message Routing` |
+
+三者的关系：Service Principal 拿到 Token → Token 里带着 Service Account 的 UPN →
+Exchange 用 UPN 匹配权限并记审计。**两者通常成对出现，缺一不可。**
+
+#### 2.3.3 在应用侧怎么落地（JavaMail 示例）
+
+```properties
+# --- Server Name 侧 ---
+mail.smtp.host = exchange.prod.example.com        # Exchange 服务器地址（注意：不是 Server Name）
+mail.smtp.port = 587
+mail.smtp.starttls.enable = true
+mail.smtp.localhost = mail-api.prod.example.com   # EHLO 声明的名字 = Server Name
+mail.smtp.ssl.trust = exchange.prod.example.com   # 校验证书的 hostname
+
+# --- Service Account 侧 ---
+mail.smtp.auth = true
+mail.smtp.username = api-prod-mail-svc@corp.example.com   # Service Account
+mail.smtp.password = <secret>
+mail.smtp.from = api-notification@example.com               # 需要该账号对共享邮箱有 Send As
+```
+
+**排查口诀**：
+
+| 现象 | 大概率原因 |
+| --- | --- |
+| `EHLO` 阶段被拒、TLS hostname mismatch | **Server Name** 填错 / 没建 A 记录或 PTR |
+| `AUTH` 阶段 `535 Authentication failed` | **Service Name** 填错、账号未开通或凭据过期 |
+| `MAIL FROM` 阶段 `550 5.7.1 Access denied` | Service Account 缺 `Send As` 权限，或未加入 Permission Group |
+
+#### 2.3.4 填表速查（字段 ↔ 作用点 ↔ 典型报错）
+
+| 表单字段 | 应填 | 生效作用点 | 填错的典型报错 |
+| --- | --- | --- | --- |
+| Server Name | `mail-api.prod.example.com` | EHLO / TLS / DNS | TLS hostname mismatch、连接被 Receive Connector 拒绝 |
+| Service Account Name/s | `api-prod-mail-svc@corp.example.com` | AUTH / `Send As` 授权 | 535 Authentication failed、550 5.7.1 Access denied |
+| Shared Mailbox Name/s | `api-notification@example.com` | From 地址 | 550 Sender not allowed |
+| IP Subnet | `10.100.0.0/18` | Receive Connector `RemoteIPRanges` | 连接超时 / 被防火墙丢弃 |
+| Client ID / App ID | OAuth Client ID | Token 换取 | invalid_client / unauthorized_client |
+
+#### 2.3.5 需要向 Exchange 团队确认的两个歧义点
+
+1. 表单上的 `Service Name` 到底指 **AD Service Account**、**Entra ID Service Principal**，
+   还是 Exchange 侧的 **Service / Connector**？三者格式完全不同
+   （`svc-name` / GUID / 完整 DN 路径），填错格式可能被表单校验拒绝，或建出无效对象。
+2. `Server Name` 是否强制要求「正向 + 反向 DNS 均可解析」？若只做展示用途，
+   可以申请纯逻辑名，但要在申请备注里写明「暂无 A 记录」。
 
 ---
 
@@ -286,6 +384,7 @@ The Exchange server should see the translated NAT source IP address when receivi
 ```text
 - Application FQDN: mail-api.prod.example.com
 - SMTP Source IP Pool: 10.100.0.0/18
+- Service Account: api-prod-mail-svc@corp.example.com
 - Mailbox: <api-notification@example.com>
 - Sender Address: <api-notification@example.com>
 - TLS: Enabled
@@ -297,8 +396,14 @@ The Exchange server should see the translated NAT source IP address when receivi
 1. Can Exchange authorize the application based on the NAT source IP subnet?
 2. Is the application FQDN required to have forward and reverse DNS records?
 3. Does the Server Name need to match the SMTP EHLO identity?
-4. Which SMTP endpoint, port and authentication mechanism should the application use?
-5. Does the Exchange team require a dedicated Receive Connector for this application?
+4. Does the Server Name require forward AND reverse DNS records to exist?
+5. In the form, does "Service Name" mean an AD Service Account, an Entra ID
+   Service Principal (OAuth app registration), or an Exchange-side Service/Connector?
+   Which format (sAMAccountName / UPN / GUID) do you expect?
+6. Which SMTP endpoint, port and authentication mechanism should the application use?
+7. Does the Exchange team require a dedicated Receive Connector for this application?
+8. Which Permission Group must the service account be added to, and does it need
+   "Send As" on the shared mailbox api-notification@example.com?
 
 ---
 
@@ -308,8 +413,9 @@ The Exchange server should see the translated NAT source IP address when receivi
 
 | 项目 | 最终设计 |
 | --- | --- |
-| Application Identity | `mail-api.prod.example.com` |
+| Application Identity (Server Name) | `mail-api.prod.example.com` |
 | API Endpoint | `api.prod.example.com` |
+| Service Account (Permission Identity) | `api-prod-mail-svc@corp.example.com` |
 | Workload | GKE Private API |
 | Egress Proxy | Squid |
 | NAT Source Pool | `10.100.0.0/18` |
