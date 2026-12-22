@@ -2,15 +2,16 @@
 
 Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / image-packaging / hermes documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
-本文档覆盖 `devops/` 下的 **48 篇文档 / 8 个子域**。
+本文档覆盖 `devops/` 下的 **51 篇文档 / 9 个子域**。
 
 > **一句话结论**
-> ★ 这个目录只有 48 篇，但每篇都是**一个完整的范式**：
+> ★ 这个目录只有 51 篇，但每篇都是**一个完整的范式**：
 > `kubeops/`（6 篇）把 **Operator 范式**讲透，
 > `buildpacks/`（4 篇）把 **CNB 生态**讲透，
 > `distroless/`（9 篇）把 **极简运行时镜像 + 企业 CI 闭环**讲透，
 > `docker/`（4 篇）讲**镜像怎么搬、怎么改、怎么瘦身**，
-> `helm-render-options/` + `helm-sidecar/`（22 篇）讲**Helm 渲染该放在哪一层**。
+> `helm-render-options/` + `helm-sidecar/`（22 篇）讲**Helm 渲染该放在哪一层**，
+> `github-issue/`（3 篇）讲**Issue 怎么管、CVE 结论怎么被审计**。
 
 ---
 
@@ -23,6 +24,7 @@ Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / imag
 5. **`helm-render-options/`（11 篇）** — Helm 渲染的 6 条替代路径（集群内 Job / 服务 API / Cloud Build+Webhook / GitOps / 准入期 / 回写 Git）
 6. **`helm-sidecar/`（11 篇）** — Helm 渲染 + sidecar 注入的方案探索，含「不要把 helm 塞进 sidecar」的结论
 7. **`hermes-bot-team/`、`hermes-perf/`（3 篇）** — 4-Bot 团队与性能/Token 消耗治理
+8. **`github-issue/`（3 篇）** — GitHub Issue 管理最佳实践（元数据体系 / 状态机 / 回溯机制）+ **CVE 场景的 triage 判定与回溯**（"这个 CVE 不合理 / 修不了"怎么写、怎么被审计）
 
 ---
 
@@ -107,6 +109,20 @@ mindmap
       使用指南
       性能诊断
       Token消耗治理
+    GitHub Issue
+      元数据体系
+        issueType与label
+        milestone与project
+        子Issue与依赖
+      状态机
+        status与关闭原因
+      回溯机制
+        closingKeywords
+        duplicate标记
+      CVE判定
+        存在性与可达性
+        结论词表
+        Dependabot dismiss映射
 ```
 
 ---
@@ -181,9 +197,30 @@ mindmap
   **Hermes 性能与 Token 消耗：诊断结论与解决方案**——
   与 `ucp/argocd-topics/session-token-usage.md` 属同一条线。
 
+### 7. GitHub Issue 管理与 CVE 判定回溯（`github-issue/`，3 篇）
+
+这一组是**「治理工具怎么用」+「治理结论怎么被审计」**两条线的交点。
+
+- `README.md`：**目录索引 + 速查卡**（issue type ≤25 / 默认 10 个 label / sub-issue ≤100 与 8 层嵌套 /
+  status 七态 / 关闭原因三种 / PR↔issue 关联上限各 10 / Dependabot dismiss 口径）。
+- `00-issue-management-best-practice.md`：**Issue 管理最佳实践（通用）**——
+  能力边界与"不擅长什么" → 元数据体系（issue type / label / milestone / project / sub-issue / 依赖）→
+  生命周期与状态机（**"用 `completed` 关掉一个决定不做的事 = 报表口径失真"**）→
+  模板与分诊（issue forms、`.github/ISSUE_TEMPLATE/`、saved replies）→
+  **关联与回溯机制**（closing keywords 只对默认分支生效、duplicate 三种官方标记方式）→
+  自动化与 gh CLI → 12 条反模式 → 仓库落地清单。
+- `01-cve-triage-with-github-issues.md`：**CVE 场景落地**——
+  Issue ↔ CVE 映射模型（**CVE ID 是台账主键，Issue 是决策载体**）→
+  **Triage 判定树**（存在性 → 可达性 → 可修复性 → 风险接受，缺一维就不成立）→
+  **「CVE 不合理 / 无法修复」四类场景**（误报 / 无补丁 / 风险可接受 / 重复）各自的
+  判定标准、必需证据、批准人、**复议触发条件** → 结论词表（沿用 07 文档的
+  FIXED / NOT_AFFECTED / MITIGATED / ACCEPTED_RISK，补 WONTFIX / DUPLICATE / INVALID）→
+  标签与看板字段 → **Dependabot dismiss 映射**（**先有 Issue 结论，再 dismiss alert**）→
+  GHSA / CVE 发布规范 → 证据链与四条审计要求。
+
 ---
 
-## 五条阅读路线
+## 六条阅读路线
 
 ```
 路线 A · 想理解 Operator 范式（2 小时）
@@ -217,6 +254,13 @@ mindmap
   → distroless/04-distroless-with-buildpacks.md（run image / ABI / rebase）
   → distroless/05-enterprise-ci-automation.md（触发器与门禁闭环）
   → ../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md
+
+路线 F · 想把 CVE 结论管成可审计的流程（1.5 小时）
+  github-issue/README.md（速查卡 + 判定词表）
+  → github-issue/00-issue-management-best-practice.md（元数据 / 状态机 / 回溯机制）
+  → github-issue/01-cve-triage-with-github-issues.md（triage 判定树 + dismiss 映射）
+  → distroless/07-scratch-vs-distroless.md（CVE 认定词表来源）
+  → ../safe/fix-cve/how-to-use-dependabot.md（告警侧能力边界）
 ```
 
 ---
@@ -234,6 +278,10 @@ mindmap
    把「公司统一用什么 JDK / 基础镜像怎么修 CVE」这类决定，
    从「所有仓库改一遍 Dockerfile」变成「改一个 builder 镜像的 tag/digest」——
    后者在供应链层面物理上不会漂移。
+5. **`github-issue/` 补的是「结论怎么被审计」这一段**：
+   CVE 治理真正难的不是修，是**判定"这个 CVE 不合理 / 修不了"并让它经得起复核**——
+   判定树（存在性→可达性→可修复性→风险接受）+ 证据分级 + 复议日期 + dismiss 映射，
+   正好接在 `distroless/07` 的 CVE 认定词表和 `safe/fix-cve/` 的修复闭环之间。
 
 ---
 
@@ -259,6 +307,9 @@ mindmap
   [distroless/05-enterprise-ci-automation.md](./distroless/05-enterprise-ci-automation.md) ·
   [distroless/06-operations-without-shell.md](./distroless/06-operations-without-shell.md) ·
   [distroless/07-scratch-vs-distroless.md](./distroless/07-scratch-vs-distroless.md)
+- [github-issue/README.md](./github-issue/README.md) ·
+  [github-issue/00-issue-management-best-practice.md](./github-issue/00-issue-management-best-practice.md) ·
+  [github-issue/01-cve-triage-with-github-issues.md](./github-issue/01-cve-triage-with-github-issues.md)
 - [buildpacks/README.md](./buildpacks/README.md) ·
   [buildpacks/lifecycle.md](./buildpacks/lifecycle.md) ·
   [buildpacks/enterprise-image-build.md](./buildpacks/enterprise-image-build.md) ·

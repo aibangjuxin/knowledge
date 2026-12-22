@@ -49,7 +49,7 @@
 | `sre/`     | SRE practices: SLOs, error budgets, incident response                                   |
 | `monitor/` | Observability: logging, metrics, tracing, alerting                                      |
 | `logs/`    | Log analysis: patterns, grep tricks, log diving                                         |
-| `devops/`  | Delivery & automation: CI/CD pipelines, GitOps vs Operator paradigms, `devops/kubeops/`, `devops/buildpacks/`, `devops/distroless/` |
+| `devops/`  | Delivery & automation: CI/CD pipelines, GitOps vs Operator paradigms, `devops/kubeops/`, `devops/buildpacks/`, `devops/distroless/`, `devops/github-issue/`（GitHub Issue 管理最佳实践 + CVE triage 判定与回溯） |
 
 ### Reference & Productivity
 
