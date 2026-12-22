@@ -5,6 +5,10 @@
 >
 > **不包含**：Falcon Console 侧的策略配置（Prevention Policy / Sensor Update Policy 的具体规则编写）、
 > GKE DaemonSet 部署的完整 Helm 细节（仅给出与 GCE 的差异对比，见 §8）。
+>
+> **配套文档**：本文回答「**怎么装**」；「**在哪个阶段装**」（镜像构建 / 实例模板装配 / 首次启动）的通用判断框架见
+> [gce-instance-build-stages.md](../../gcp/gce/gce-instance-build-stages.md)——
+> Falcon 的结论是「**包在 Stage One、注册在 Stage Three**」，摘要见本文 §2.1。
 
 ---
 
@@ -77,6 +81,27 @@
 | **C. 容器化（systemd 拉容器）** | 官方 `falcon.service` + `falcon.conf`，跑 falcon-sensor 容器镜像 | 与内核解耦、镜像可放 Artifact Registry | 需要 privileged / hostPID，配置更复杂 | COS 节点、GKE 节点、需要统一镜像治理的场景 |
 
 > **多数 GCP 工程场景的答案**：通用 Debian/Ubuntu 实例走 **A**，弹性伸缩/MIG 走 **B**，COS 或 K8s 节点走 **C**。
+
+### 2.1 引入时机：包在 Stage One，注册在 Stage Three
+
+「选哪条路」之外还有第二个决定：**这个包在实例生命周期的哪个阶段引入**。
+完整的判断框架（制品 vs 绑定、六问决策表、阶段契约、反模式）见
+[gce-instance-build-stages.md](../../gcp/gce/gce-instance-build-stages.md)，Falcon 的落位是：
+
+| 阶段 | 做什么 |
+|---|---|
+| **Stage One（镜像构建）** | 预置 `falcon-sensor` 包（.deb/.rpm）；用 `PREP_GOLDEN_IMAGE=true` 安装并**清除 AID**；把 bootstrap 脚本放进 `/opt/bootstrap/` |
+| **Stage Two（装配与交付）** | egress 放行 `*.crowdstrike.com` + DNS 53；Cloud NAT；Secret Manager 存 provisioning token；实例 SA + `secretAccessor`；template metadata 定义 `falcon-cid` / `falcon-cloud` / `falcon-tags` |
+| **Stage Three（首次启动）** | bootstrap 脚本：读 metadata → 用实例 SA 取 token → `falconctl -s -f` 注册 → 轮询等待 AID → 写 guest-attributes 状态 |
+
+**为什么不是「在镜像里就注册完」**：那会把 AID 烤进镜像，从该镜像创建的每台实例在 CrowdStrike 侧
+**共享同一个主机 ID**，资产视图与告警归集全错。
+**为什么不是「整包放 startup script」**：每台开机都要联网下载，盲区从秒级变成分钟级，
+而且要么把 API Client Secret 落到实例上，要么多绕一次 GCS。
+
+> ⚠️ 两个容易忽略的细节：
+> ① `startup-script` **每次开机都会重跑** → Stage Three 的脚本必须幂等；
+> ② startup script 失败**不影响实例状态**（仍是 `RUNNING`）→ 脚本必须自曝状态，否则故障静默。
 
 ---
 
@@ -608,6 +633,7 @@ FALCON_DEBUG=1 bash falcon-linux-install.sh 2>&1 | tee /tmp/falcon-install.log
 **GCP 侧相关**
 
 - GCE 实例 metadata 机制：见 [instance-metadata-and-custom-attributes.md](../../gcp/gce/instance-metadata-and-custom-attributes.md)
+- 实例生命周期阶段与「包在哪个阶段引入」：见 [gce-instance-build-stages.md](../../gcp/gce/gce-instance-build-stages.md)
 - GCP 网络出口与路由：见 [gcp-nat-route.md](../../gcp/gce/gcp-nat-route.md)
 
 ---
