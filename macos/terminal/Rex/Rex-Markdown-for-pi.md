@@ -6,6 +6,8 @@
 >
 > **2026-11-12 追加**：[第十四节](#十四-让-agent-稳定输出可点链接2026-11-12-补充) —— 「Agent 输出的 .md 一个都点不开」的排查与三层自动化改造（system prompt 规则 + 技能 + 自检工具）。
 >
+> **2026-12-22 追加**：[第十五节](#十五-pi-111-升级后链接不再可点2026-12-22-补充) —— Pi 升到 1.11.0 后链接变成「纯文本 + URL」、不再弹分屏预览的根因（一行 scheme 白名单）+ 一键补丁脚本。
+>
 > **延伸**：不想在 Pi 里看文档、想直接在终端里 Review Markdown（glow / fzf / Rex 分屏预览） → [How-to-view-markdown.md](./How-to-view-markdown.md)。
 
 ---
@@ -336,6 +338,8 @@ env HOME=~/.local/state/rex-markdown-browser/home \
 | `~/.pi/agent/APPEND_SYSTEM.md` | **2026-11-12 追加**：把「.md 引用必须写成可点链接」写进 system prompt（见第十四节） |
 | `~/.pi/agent/skills/rex-md-links/SKILL.md` | **2026-11-12 追加**：按需加载的详细规则手册 |
 | `~/.pi/agent/skills/rex-md-links/check.sh` | **2026-11-12 追加**：路径能不能被改写的自检工具 |
+| `~/.local/share/rex-markdown/patch-pi-link-scheme.sh` | **2026-12-22 追加**：给 Pi 1.11+ 打补丁，把 `rex-md:` 加进链接 scheme 白名单（升级 Pi 后重跑） |
+| `macos/terminal/Rex/patch-pi-link-scheme.sh` | 同上脚本的**仓库副本**（可分发给其它机器；仓库里只有脚本本体，不含任何本机路径） |
 
 ---
 
@@ -359,6 +363,7 @@ env HOME=~/.local/state/rex-markdown-browser/home \
 | 链接不可点击 | 没跑 `/reload`；或 Pi 不在 Rex 里；或 Pi 提示 "Rex Markdown requires a local Rex terminal"（当前是远程 Rex server） |
 | **2026-11 起突然全部不可点击** | Rex 升级到 0.1.0-preview.25 后不再注入 `REX_SESSION`，旧版扩展直接 return → 不改写任何链接。修复：扩展改成用 `rex whoami --json` 兜底（见 `~/.pi/agent/extensions/rex-markdown.ts`），改完跑 `/reload` |
 | **Agent 输出的路径点了没反应** | Agent 把路径写成了行内代码 / 纯文本 / 代码块，而不是 `[文字](路径)` 语法 → 扩展根本没得可改写。**详见第十四节** |
+| **Pi 升到 1.11+ 后链接变成「纯文本 + URL」** | Pi 1.11.0 收紧了可点链接的 scheme 白名单，`rex-md:` 被降级为纯文本。**详见第十五节**，修复：`bash macos/terminal/Rex/patch-pi-link-scheme.sh` + **重启 Pi** |
 | 提示 handler 未安装 | 跑 `node ~/.local/share/rex-markdown/install.mjs` |
 | 预览开了但空白/报错 | 看 `~/Library/Application Support/Rex Markdown/handler.log`，以及 Rex 分屏的启动报错；浏览器日志在 `~/.local/state/rex-markdown-browser/state` |
 | 滚动预览很卡/掉帧 | `render.fps` 必须是 30；`terminal-browser config get render.fps`（用上面的 env）确认 |
@@ -848,3 +853,139 @@ node --input-type=module -e '...（见 14.2 第 4 条）'
 # 6. 最后：重启 Pi（或开新会话）让 APPEND_SYSTEM.md 生效
 #    /reload 只够复活旧消息的链接，不够加载新规则
 ```
+
+---
+
+## 🔗 十五、Pi 1.11 升级后链接不再可点（2026-12-22 补充）
+
+> 现象一句话：**Pi 升到 1.11.0 之后，Agent 消息里的 `.md` 链接 hover 出来是一段原始路径（外加 URL 文本），点击不再弹 Rex 分屏预览。**
+> 根因不在 Rex、也不在扩展，而在 **Pi 1.11 新增的「Clickable Markdown file links」把可点链接的 scheme 收窄了**。
+
+### 15.1 现象与快速判定
+
+| 观察点 | 正常 | 坏了（Pi 1.11 未打补丁） |
+| --- | --- | --- |
+| hover 链接显示的目标 | `rex-md://open/<64位hex>` | `file:///Users/.../x.md` 或原始相对路径 |
+| 终端里的显示 | 只有链接文字 | 链接文字 **+ 一段 URL 文本**（纯文本，不可点） |
+| `~/Library/Application Support/Rex Markdown/tickets/` | 有新 ticket | **也有新 ticket**（说明扩展仍在改写，故障在渲染层） |
+| 点击后 | 右侧开 “Markdown” 分屏 | 什么都没发生 |
+
+> 关键判据：**ticket 有 → 扩展正常；hover 不是 `rex-md://` → Pi 渲染层把它降级了。**
+
+### 15.2 根因：Pi 1.11 收紧了「什么链接才算可点」
+
+Pi 1.11.0（2026-12-21）的 CHANGELOG 原文：
+
+```
+- **Clickable Markdown file links**: links to file paths open as `file://` links,
+  links the terminal can't open render as plain text, and the `markdown.showLinkUrls`
+  setting prints link targets next to clickable links.
+- Fixed Markdown links to relative or absolute file paths being styled as clickable but doing nothing;
+  existing files now open as `file://` links (resolved against the session cwd, line suffixes dropped)
+  and other unopenable links render as plain text with their target
+```
+
+对应源码（本机 pi 1.11.0）：
+
+```js
+// dist/utils/paths.js —— 决定「这条链接终端能不能打开」
+export function resolveLinkUrl(href, cwd) {
+    if (/^(https?|mailto|file):/i.test(href))
+        return href;                       // ← 只有这三类 scheme 直接放行
+    const filePath = href.replace(/(:\d+(:\d+)?|#L\d+(-L?\d+)?)$/, "");
+    if (!filePath)
+        return undefined;
+    const absolutePath = resolvePath(filePath, cwd);
+    return existsSync(absolutePath) ? pathToFileURL(absolutePath).href : undefined;  // ← 必须是真实存在的文件
+}
+```
+
+```js
+// pi-tui/dist/components/markdown.js —— 渲染侧
+const url = this.theme.resolveLink ? this.theme.resolveLink(token.href) : defaultLinkUrl(token.href);
+const clickable = url !== undefined && getCapabilities().hyperlinks;
+if (url === undefined) {
+    result += linkText + target + stylePrefix;   // ← 纯文本 + 把 URL 打在后面
+    break;
+}
+```
+
+```js
+// dist/modes/interactive/interactive-mode.js:1181 —— resolveLink 从哪来
+resolveLink: (href) => resolveLinkUrl(href, this.sessionManager.getCwd()),
+```
+
+对上 Rex：扩展把本地 `.md` 链接改写成 **`rex-md://open/<ticket>`**（自定义 scheme）。
+
+- **1.11 之前**：所有 Markdown 链接都渲染成 OSC 8 超链接 → `rex-md://` 照样可点 → Rex 的 URL handler 接住 → 弹分屏。
+- **1.11 之后**：`rex-md:` 既不在 `https?|mailto|file:` 白名单里，也不是「存在的本地文件路径」 → `resolveLinkUrl` 返回 `undefined` → 链接被降级成「纯文本 + URL」。
+
+### 15.3 修复：把 `rex-md:` 加进白名单（一行 patch）
+
+```bash
+# 幂等脚本：升级 Pi 后重跑一次即可
+bash ~/.local/share/rex-markdown/patch-pi-link-scheme.sh
+# 仓库副本（可分发）：macos/terminal/Rex/patch-pi-link-scheme.sh
+```
+
+它做的是把 Pi 里的白名单正则改一行：
+
+```diff
+- if (/^(https?|mailto|file):/i.test(href))
++ if (/^(https?|mailto|file|rex-md):/i.test(href))
+      return href;
+```
+
+实际会命中 3 个文件（脚本会自动先备份成 `*.bak-rexmd`）：
+
+| 文件 | 作用 |
+| --- | --- |
+| `dist/bundle/chunks/chunk-PU26E4N6.js` | **CLI 实际运行的 bundle**（`package.json` 的 `bin` 指向 `dist/bundle/cli.js`） |
+| `dist/bundle/chunks/chunk-HXHRNNYN.js` | pi-tui 的 `defaultLinkUrl` 兜底（主题没设 `resolveLink` 时才用） |
+| `dist/utils/paths.js` | 未打包入口（`main: ./dist/index.js`）用的同一份实现 |
+
+⚠️ **必须重启 Pi 进程**（不是 `/reload`）：bundle 是进程启动时加载的，`/reload` 只会重载扩展、不会重载 Pi 自己的 bundle。
+
+### 15.4 备选方案对比
+
+| 方案 | 效果 | 代价 |
+| --- | --- | --- |
+| **A. patch 白名单（推荐，已采用）** | `rex-md://` 恢复可点，Rex 分屏预览照旧 | 改 `node_modules`，npm 升级会被覆盖 → 重跑脚本 |
+| B. 降级 Pi 到 1.10.x | 旧行为（所有链接都可点） | 丢掉 1.11 新特性；以后升回来还得补 patch |
+| C. 扩展改发 `file://` URL | Pi 认可、可点 | 打开的是系统默认 `.md` 应用，**没有 Rex 的样式化分屏预览** |
+| D. 不处理 | 相对路径会被 Pi 转成 `file://`（可点，默认应用打开） | Rex 分屏预览彻底失效 |
+
+### 15.5 升级 Pi 之后的 checklist
+
+```bash
+pi --version                                  # 1.11+ 需要打补丁
+bash ~/.local/share/rex-markdown/patch-pi-link-scheme.sh
+# 期望输出：patched: .../chunk-PU26E4N6.js 等 3-4 个文件
+```
+
+然后：
+
+- [ ] **重启 Pi**（不是 `/reload`）
+- [ ] Agent 输出的 `[x.md](x.md)` hover 显示 `rex-md://open/<64位hex>`
+- [ ] 点击 → 右侧开 “Markdown” 分屏 → 渲染正常
+- [ ] `ls ~/Library/Application\ Support/"Rex Markdown"/tickets/` 有新 ticket
+- [ ] 已滚过去的旧消息不算数（改写发生在渲染层，旧消息不会回溯）
+
+### 15.6 回滚
+
+```bash
+# 脚本已自动备份为 *.bak-rexmd，直接拷回即可
+cd ~/.local/lib/node_modules/@earendil-works/pi-coding-agent
+cp dist/bundle/chunks/chunk-PU26E4N6.js.bak-rexmd dist/bundle/chunks/chunk-PU26E4N6.js
+cp dist/bundle/chunks/chunk-HXHRNNYN.js.bak-rexmd dist/bundle/chunks/chunk-HXHRNNYN.js
+cp dist/utils/paths.js.bak-rexmd dist/utils/paths.js
+# 再重启 Pi
+```
+
+> 补丁只改 Pi 自己的链接白名单，**不碰 Rex、扩展、bridge.mjs、ticket 机制**，回滚零副作用。
+
+### 15.7 与本仓库的关系
+
+- 本节描述的补丁**作用在本机 `~/.local/lib/node_modules/@earendil-works/pi-coding-agent`**，不在本仓库里，也**不随 git 分发**。
+- 仓库里只保留**脚本本体**：[patch-pi-link-scheme.sh](./patch-pi-link-scheme.sh)（含通用逻辑，不含任何本机路径、不含任何内部代号）。
+- 其它机器照抄：把脚本放到该机、跑一次、重启 Pi 即可。
