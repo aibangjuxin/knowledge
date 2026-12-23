@@ -43,6 +43,9 @@
 | 13 | [13-cve-and-bulletin-mapping.md](13-cve-and-bulletin-mapping.md) | **CVE 轴与 Violation 轴的双轴映射**：哪些 CVE 被迁移关闭、哪些必须靠升级关闭（GCP-2025-006 等）+ 双轴证据对照表 | 安全 / 合规（提交前必读） |
 | 14 | [adr/](adr/README.md) | **正式 ADR（架构决策记录）**：6 条决策 + 评审包，提交安全/合规评审用 | 评审人 |
 | 15 | [15-migration-assessment-framework.md](15-migration-assessment-framework.md) | **需求侧评估框架**（源issue）：盘点/架构/IAM/应用改造四类思考点 + Requirements 清单 | 立项与评审 |
+| 16 | [16-two-proposal-review-and-merged-plan.md](16-two-proposal-review-and-merged-plan.md) | **两份方案评审（A vs B）与合并方案**：取舍判断 + 勘误 + 合并后的执行方案 | 架构师 / 项目经理 |
+| 17 | [17-gateway-listenerset-cert-source-and-secret-manager.md](17-gateway-listenerset-cert-source-and-secret-manager.md) | **入口证书来源探索（v2 修订版）**：Istio / CSM 的 Gateway API 与 ListenerSet 能否改走 GSM（结论：读端只认 K8s Secret；SecretSync 是同步层桥梁，CSI 挂文件只能配 Istio API）。含 0.1 更正清单、修正版 SecretSync YAML、三条路径（A 同步 / B 注入层 / C 换 TLS 终止位置）与版本矩阵 | 架构师 / 安全 |
+| 18 | [18-gateway-listenerset-cert-source-and-secret-manager.md](18-gateway-listenerset-cert-source-and-secret-manager.md) | **17 号在线复核记录**：核心结论不变，修正 ListenerSet 版本线（Gateway API v1.5 / Istio 1.30 起）、CSM 三种形态口径、SecretSync YAML（secrets 字符串块、cert/key 拆两个 GSM secret）；补第三条路（换 TLS 终止位置）与指纹级验证清单。**修正已全部并入 17 号 v2，引用以 17 号为准** | 架构师 / 安全 |
 
 ## 2. 脚本
 
@@ -97,6 +100,8 @@
 ## 5. 相关既有笔记（仓库内）
 
 - [migrate-k8s-secret-to-gcp-secret-manged.md](../migrate-k8s-secret-to-gcp-secret-manged.md) — 本次需求的原始背景（官方 CSI 四步法）
+- [17-gateway-listenerset-cert-source-and-secret-manager.md](17-gateway-listenerset-cert-source-and-secret-manager.md) — **入口（Gateway / ListenerSet）证书来源**能否走 GSM 的专项结论（v2，含更正清单）
+- [18-gateway-listenerset-cert-source-and-secret-manager.md](18-gateway-listenerset-cert-source-and-secret-manager.md) — 17 号的**在线复核记录**（更正依据与原始核对口径；结论已并入 17 号 v2）
 - [15-migration-assessment-framework.md](15-migration-assessment-framework.md) — **需求侧评估框架**（源 issue 原文合并）：迁移前要评估的思考点与 Requirements 清单
 - [12-quick-start-two-paths.md](12-quick-start-two-paths.md) — **动手前速查**：两条路径的可复制命令 + 错误写法对照
 - [gcp-secret-manage-rotate.md](../gcp-secret-manage-rotate.md) — 密钥轮换与 GKE Pod 生效机制
