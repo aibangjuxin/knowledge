@@ -1,0 +1,34 @@
+# gate.yaml —— 本组件的门禁阈值与 SLA
+# 修改本文件 = 修改策略，须平台 + 安全评审（见 CODEOWNERS）。
+# 结构依据 02 篇 §7.2；数字须按团队实际人力校准，不要照抄示例。
+
+gate:
+  # 阻断晋级（G2 候选闸）
+  block:
+    - severity: [critical, high]
+      fix_available: true        # 有修复还不修，不许晋级
+      reachable: [yes, unknown]
+    - violation: [root_user, debug_image, unsigned, mutable_tag_ref, missing_sbom]
+
+  # 允许晋级，但必须开跟踪单 / 走例外流程
+  warn:
+    - severity: [critical, high]
+      fix_available: false       # 无修复：走 R8 缓解 + 限时例外
+    - severity: [medium]
+
+  # 修复时限（天）：披露 → 修复候选晋级
+  sla_days:
+    p0: 1      # 已知被利用 + 可达 + 高权限/公网
+    p1: 7      # Critical/High + 可达 + 有修复
+    p2: 30     # Medium，或 High 但不可达
+    p3: 90     # Low / informational
+
+  exception_max_days: 90         # 例外最长有效期，超限需安全审批
+  base_image_max_age_days: 30    # 基础 digest 超龄未更新，G2 警告
+  under_investigation_max_days: 14  # VEX under_investigation 超期按 affected 处理
+
+scanner:
+  primary: __PRIMARY_SCANNER__   # artifact-analysis | trivy | grype（三选一作主力）
+  # 第二个扫描器只用于争议复核，不作判定依据，避免「换个扫描器就没洞了」。
+  require_sbom: true
+  require_govulncheck: true      # Go 组件：源码模式可达性检查

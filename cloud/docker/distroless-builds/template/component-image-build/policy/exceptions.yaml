@@ -1,0 +1,26 @@
+# exceptions.yaml —— 限时例外清单
+#
+# 纪律（02 篇 §8.2）：
+#   1. 到期自动失效，续期重新审批，不许静默延期。
+#   2. 审批人 != owner，自己不能批自己的例外。
+#   3. 没有补偿控制不批；「觉得风险低」不是补偿控制。
+#   4. 只对具体版本范围有效，新版本默认重新评估。
+#   5. 禁止把 ignore 写进扫描器配置；扫描器只读本文件生成的过滤。
+#
+# 每条必填字段见下方注释示例。当前无例外时保持空列表。
+
+exceptions: []
+
+# - id: EXC-2026-001
+#   cve: CVE-xxxx-xxxxx
+#   component: __COMPONENT__
+#   layer: L2                    # L0 基础镜像 / L1 工具链 / L2 依赖 / L3 内嵌工具 / L4 应用 / L5 策略
+#   reason: 上游未发布修复版本，内部 fork 评估中
+#   compensating_controls:
+#     - __COMPENSATING_CONTROL__
+#   owner: __OWNER__             # 具体的人，不是团队名
+#   approver: __APPROVER__       # 必须与 owner 不同
+#   created: 2026-12-23
+#   expires: 2027-01-22          # 不超过 gate.yaml 的 exception_max_days
+#   exit_condition: 上游发布含修复的版本后 7 天内升级并删除本条
+#   ticket: __TICKET__

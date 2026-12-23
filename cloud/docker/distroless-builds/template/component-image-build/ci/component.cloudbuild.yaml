@@ -1,0 +1,62 @@
+# component.cloudbuild.yaml —— Cloud Build 构建配置（工序单）
+# 只定义步骤顺序与环境；版本号一律由脚本从 versions.conf 读取，
+# 本文件不写版本（01 篇 §4.2）。
+#
+# 前置条件：_BUILDER_IMAGE 指向含 go/docker/syft/扫描器/govulncheck
+# 的 CI 工具镜像（钉 digest），由平台维护。
+
+steps:
+  - id: validate
+    name: ${_BUILDER_IMAGE}
+    entrypoint: bash
+    args: [scripts/00-validate.sh]
+
+  - id: fetch
+    name: ${_BUILDER_IMAGE}
+    entrypoint: bash
+    args: [scripts/10-fetch-source.sh]
+
+  - id: overrides
+    name: ${_BUILDER_IMAGE}
+    entrypoint: bash
+    args: [scripts/20-apply-overrides.sh]
+
+  - id: build-candidate
+    name: ${_BUILDER_IMAGE}
+    entrypoint: bash
+    env: ["PUSH=1", "BUILD_SEQ=${BUILD_ID}"]
+    args: [scripts/30-build-artifact.sh]
+
+  # G2 候选闸：扫描对象是刚推送的候选 digest。
+  # IMAGE_REF 的解析方式依仓库而定（buildx metadata / gcloud artifacts），
+  # 实例化时在此接好，禁止用 tag 代替 digest。
+  - id: scan-and-gate
+    name: ${_BUILDER_IMAGE}
+    entrypoint: bash
+    env: ["SCANNER=${_SCANNER}"]
+    args:
+      - -c
+      - |
+        IMAGE_REF="$(cat evidence/out/candidate-digest.txt)" \
+          scripts/40-scan-and-gate.sh
+
+  - id: evidence
+    name: ${_BUILDER_IMAGE}
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        IMAGE_REF="$(cat evidence/out/candidate-digest.txt)" \
+          scripts/50-collect-evidence.sh
+
+# 注意：本流水线只产候选。晋级正式标签（60-promote.sh）是独立的
+# 人工确认步骤，不在此自动执行（候选/正式分离，02 篇 P5）。
+
+substitutions:
+  _BUILDER_IMAGE: "__CI_BUILDER_IMAGE__@sha256:__CI_BUILDER_DIGEST__"
+  _SCANNER: "__PRIMARY_SCANNER__"   # 与 policy/gate.yaml 的 scanner.primary 一致
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  # provenance / SBOM 的平台级生成在 Artifact Registry 侧开启，
+  # 与 50 脚本的证据包互为补充，全部绑定 digest。

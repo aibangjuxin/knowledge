@@ -1,0 +1,11 @@
+# CODEOWNERS —— 事实与策略文件强制评审
+# versions.conf 是可执行 bash，policy/ 是门禁与例外，
+# 两者都按代码级变更评审（01 篇 §4.3 / 02 篇 §6.3）。
+
+/versions.conf        @__ORG__/__COMPONENT_OWNERS__
+/policy/              @__ORG__/__COMPONENT_OWNERS__ @__ORG__/__SECURITY_TEAM__
+/patches/             @__ORG__/__COMPONENT_OWNERS__
+/scripts/             @__ORG__/__PLATFORM_TEAM__
+/ci/                  @__ORG__/__PLATFORM_TEAM__
+/docker/              @__ORG__/__PLATFORM_TEAM__
+*                     @__ORG__/__COMPONENT_OWNERS__

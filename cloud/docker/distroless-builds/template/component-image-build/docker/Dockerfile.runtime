@@ -1,0 +1,21 @@
+# Dockerfile.runtime —— 运行时镜像定义（镜像缝）
+# 版本一律 build-arg 注入（来自 versions.conf），本文件不写版本号。
+ARG BUILDER_IMAGE
+ARG BASE_IMAGE
+
+# ── builder 阶段：完整工具链，只产出静态二进制 ──────────────
+FROM ${BUILDER_IMAGE} AS build
+ARG MAIN_PACKAGE
+ARG BINARY_NAME
+WORKDIR /src
+# work/src 是 10/20 脚本准备好的上游源码副本（已应用覆盖与补丁）。
+COPY work/src/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" \
+      -o /out/app ${MAIN_PACKAGE}
+
+# ── runtime 阶段：distroless，无 shell、无包管理器 ─────────
+# 修复只能靠重建新 digest，这是设计而非缺陷（02 篇 P2）。
+FROM ${BASE_IMAGE}
+COPY --from=build /out/app /usr/local/bin/app
+USER nonroot:nonroot
+ENTRYPOINT ["/usr/local/bin/app"]

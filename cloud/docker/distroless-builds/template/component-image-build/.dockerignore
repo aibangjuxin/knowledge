@@ -1,0 +1,8 @@
+# 构建上下文只保留 Dockerfile 需要的 work/src，
+# 防止 .git、密钥、本地文件被 COPY 进镜像层。
+.git
+docs
+ci
+policy
+tests
+evidence

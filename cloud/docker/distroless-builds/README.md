@@ -28,6 +28,8 @@
 | # | 文档 | 内容 |
 |---|---|---|
 | 01 | [01-upstream-respin-pattern.md](01-upstream-respin-pattern.md) | ★ **通用骨架 / 4 个变量 / 四条轴 / Git 仓库模板 / Go 专属机制（CVE 修复命令序列）/ 决策树 / 反模式** |
+| 02 | [02-cve-violation-remediation-best-practices.md](02-cve-violation-remediation-best-practices.md) | ★ **CVE / Violation 运营系统：六层归类 / 分诊 / 八条修复路线 / 仓库结构扩展 / 四道门禁 / VEX 与限时例外 / 晋级回滚 / 度量** |
+| 模板 | [template/component-image-build/](template/component-image-build/) | ★ **组件仓库模板骨架（30 个文件）：versions.conf / policy / 六段式 scripts / Cloud Build / Dockerfile / runbook，复制后替换占位符即可实例化** |
 
 ---
 

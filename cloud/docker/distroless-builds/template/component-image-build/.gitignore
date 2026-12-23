@@ -1,0 +1,5 @@
+# 构建工作区与证据产物不进 Git（证据落对象存储，见 evidence/README.md）
+work/
+evidence/out/
+*.log
+.DS_Store
