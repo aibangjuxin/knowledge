@@ -76,3 +76,6 @@ safe/certs/
 
 # Archify working folders (candidates and receipts)
 .archify/
+
+# tgrep 索引目录（本地生成，不入库）
+.tgrep/

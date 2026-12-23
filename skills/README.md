@@ -16,6 +16,7 @@
 - `gke-basics/`: 子目录: assets, references
 - `google-cloud-recipe-networking-observability/`: 子目录: references
 - `google-cloud-recipe-onboarding/`: 子目录: reference
+- `kb-search/`: 文件: SKILL.md
 - `maitreya/`: 文件: SKILL.md
 - `marketing/`: 子目录: app-store-optimizer, content-creator, growth-hacker, instagram-curator, reddit-community-builder ... (共 7 个子目录)
 - `ob/`: 文件: SKILL.md

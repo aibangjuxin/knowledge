@@ -44,6 +44,7 @@ git-apps/ 8 篇（自研 GitHub App / CR Check 专题）
 | **先搞懂所有核心概念和 `bootstrap/` 目录是干嘛的** | [**argo-concept-sheet.md**](./argo-concept-sheet.md) |
 | **App of Apps 是什么？它和 ApplicationSet 怎么选？** | [**app-of-apps.md**](./app-of-apps.md) |
 | 用了 OPA/Gatekeeper 会影响 Argo CD 吗？ | [06](./06-opa-gatekeeper-impact.md) |
+| **Argo CD 的主二进制是啥？和 Gatekeeper 的 `manager` 怎么对应？CVE 面差在哪？** | **[build/01-argocd-main-binary](./build/01-argocd-main-binary.md)** |
 | GitHub App 凭据怎么配？**想改分支改哪里？** | [07](./07-repository-githubapp.md) |
 | 从零到生产的实施顺序和回滚步骤？ | [08](./08-implementation-playbook.md) |
 | 出问题了怎么查？ | [09](./09-troubleshooting.md) |

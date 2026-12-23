@@ -9,6 +9,7 @@ docker/
 ├── docs/                     # Markdown文档
 ├── multistage-builds/        # 多阶段构建相关内容
 ├── byoc/                     # Bring Your Own Container 模式（Vertex AI / Cloud Run / SageMaker / ...）
+├── distroless-builds/        # 上游组件的内部再分发（定制镜像构建 / CVE 快速修复）
 ├── scripts/                  # Shell脚本
 └── README.md                 # 本说明文件
 ```
@@ -19,6 +20,11 @@ docker/
 - `best-practices.md` — 镜像设计、体积、安全、可观测、CI/CD 集成的工程实践
 - `platforms.md` — Vertex AI / Cloud Run / SageMaker / GitHub Actions / Cloudflare Containers 的 BYOC 特例
 - `dockerfile-templates.md` — Python / Node / Go / ML / Static site 五个经过验证的模板
+
+### distroless-builds/ - 上游组件的内部再分发
+- `README.md` — 一页速览 + 索引
+- `01-upstream-respin-pattern.md` — **通用骨架**（六段式流水线 + 四条轴）、4 个决定差异的变量、
+  **Git 仓库标准结构**、**Go 专属机制**（go.mod / MVS / replace / 修 Go CVE 的完整命令序列）、决策树、反模式
 
 ### docs/ - 文档
 - `Dockeffile-user-pass-violation.md`: Dockerfile用户密码违规相关
@@ -44,4 +50,5 @@ docker/
 - Docker优化: 查看 `docs/` 目录中的 `Docker-prune.md`
 - 特殊配置: 查看 `docs/` 目录中的 `Docker-annotations.md`
 - **BYOC 模式（Vertex AI / Cloud Run / SageMaker / ...）**: 查看 `byoc/` 目录
+- **把上游开源组件编成我方定制镜像 / 快速修 CVE / 每天重建**: 查看 `distroless-builds/` 目录
 - 脚本: 查看 `scripts/` 目录
