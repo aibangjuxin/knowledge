@@ -11,6 +11,7 @@ Rex（Superlogical 的 macOS 终端工作区）相关笔记。
 | [mdview.md](./mdview.md) | `mdview` 命令的技术说明：它是我写的胶水脚本，底层调用 Rex CLI + terminal-browser，附逐段执行流程、完整命令、安全模型、排错 |
 | [mdview-setup-and-dependencies.md](./mdview-setup-and-dependencies.md) | **换一台 macOS 跑通 `mdview` 要装什么**：必需/可选依赖清单、终端图形协议要求、`rex` CLI 的解析逻辑、完整安装步骤、验证清单与排错表 |
 | [mdview-zoom-control.md](./mdview-zoom-control.md) | `mdview` 打开 Markdown 的**默认放大率是多少、怎么改**：默认 100%（zoom factor 1.0）的源码级证据链、为什么正文大小跟终端字号走（`rem = basePx`）、快捷键 `cmd+=`/`-`/`0`、以及 terminal-browser 没有 zoom 配置项这回事 |
+| [Rex-smart-splits.md](./Rex-smart-splits.md) | 用 **smart-splits.nvim v3 + smart-splits-backend-rex** 把 Neovim 的 window 和 Rex 的 pane 合成**同一张网格**：backend 原理、两端安装步骤（Neovim 插件 / `~/.config/rex/init.lua` 注册 action）、checkhealth 验证、macOS Option→Alt 与键位被抢这两个坑、卸载回滚 |
 | [Rex-Kitty-Graphics.md](./Rex-Kitty-Graphics.md) | 用 Kitty 图形协议往 Rex 窗格里画图：Rex 支不支持图形协议的验证过程、协议要点、安装步骤、用法（消音词卡 / 任意 PNG）、故障排查 |
 
 ## 脚本
