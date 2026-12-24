@@ -1,9 +1,16 @@
-# 20 · "K8s Secret 只是一个 key" 吗？—— 副本语义澄清与 Violation POC 设计
+# 20 · "Secret 只是一个 key / 只是 mapping" 吗？—— 官方迁移配置（provider: gke + SecretSync）下的 violation 重估
 
-> **文档性质**：一次**独立的探索 + POC 设计记录**，回答一个具体问题：*"迁移到 GSM 后，K8s Secret 里是不是只剩一个 key（引用），真正的 value 还在 GSM？这样是不是就不会触发 violation？"* 只回答这一个问题，并给出**可执行的验证方案**，不改动本目录其他既有方案文档。
-> **核对时间**：2026-12-24
-> **版本基准**：Istio `1.31+` · Gateway API `v1.5.0+`（ListenerSet Standard channel）· **GKE `1.33+`**（Secret Sync 最低版本）· GKE Secret Manager add-on（CSI）
-> **与 [17 号](17-gateway-listenerset-cert-source-and-secret-manager.md) / [18 号](18-gateway-listenerset-cert-source-and-secret-manager.md) / [19 号](19-gateway-listenserset-gsm-switchover-guide.md) 的分工**：17/18 号回答"读端为什么只能认 K8s Secret"；19 号回答"Secret Sync 具体怎么切"；**本文回答"副本 vs 引用"这个语义问题，并把"会不会命中 violation"变成一个可实测的实验**。本文结论与 19 号 §0.1 一致（Secret Sync 必然落副本），但补上了 19 号没做的两件事：**① "key-only" 模型在其他机制下确实存在；② violation 命中与否取决于判定口径，必须实测而不是推断**。
+> **文档性质**：一次**独立探索 + POC 设计记录**（**第 2 版**）。第 1 版问的是"迁到 GSM 后 K8s Secret 是不是只剩一个 key"；本版把基线换成你实际要用的**官方迁移路径**——把 `SecretProviderClass` 的 `provider` 从 `gcp` 改成 `gke`，再建一个 `SecretSync`——并把问题收敛成一句可判定的话：**"在这套配置下，violation 到底有没有被 fix？"**
+> **核对时间**：2026-12-24（第 2 版）
+> **版本基准**：Istio `1.31+` · Gateway API `v1.5.0+`（ListenerSet Standard channel）· **GKE `1.33+`**（Secret Sync 最低版本）· GKE Secret Manager add-on / Secret Sync
+> **与 [17 号](17-gateway-listenerset-cert-source-and-secret-manager.md) / [18 号](18-gateway-listenerset-cert-source-and-secret-manager.md) / [19 号](19-gateway-listenserset-gsm-switchover-guide.md) 的分工**：17 号回答"读端为什么只能认 K8s Secret"；19 号回答"Secret Sync 具体怎么切"（落地手册）；**本文回答"切完之后，合规口径怎么判"**。
+> **与本目录 ADR 的关系**：[ADR-004](adr/ADR-004-secret-sync-transitional-bridge.md) 已把 Secret Sync 定性为"**过渡桥梁，不可作为 violation 关闭依据**"。本文不推翻该 ADR，而是**把它落到具体场景**：在 19 号的 Gateway / ListenerSet TLS 切换上，"mapping 论据"在哪些条款上成立、在哪些条款上不成立，以及要交什么材料。
+> **本版相对第 1 版的实质变化**：
+> 1. 基线从"泛泛的 Secret Sync"换成**官方迁移配置**（含 `provider: gcp → gke` 这一步的真实含义与副作用）；
+> 2. 新增 **§2 逐节点 key/value 归属表**——"评估对应的 key 或者 value"在这里被拆成 6 个节点逐个判定；
+> 3. 新增 **§3「mapping 能否作为豁免理由」的四条件判定**——把"只是 mapping，所以不会有 violation"拆成可被合规方逐条接受或驳回的四个条件；
+> 4. 新增 **§4 迁移前 / 迁移后 violation 对照**——明确区分"这次迁移真正 fix 掉的"与"没有被 fix 的"；
+> 5. POC 改为**迁移前后对照实验**（A0 基线 → A1 迁移后），可直接支撑豁免或整改工单。
 > **证据分级**：`【官方】` 官方文档原文可查 · `【规范】` Gateway API / Kubernetes API 规范 · `【推断】` 依据工作原理推断、**未**找到官方出处 · `【待验证】` 必须在测试集群实测。
 
 ---
@@ -12,534 +19,450 @@
 
 | # | 问题 | 结论 | 依据 |
 |---|------|------|------|
-| Q1 | 你的直觉"K8s Secret 只是 key、value 还在 GSM"对吗？ | **方向对，但在 Secret Sync 这条路上不成立** | Secret Sync 官方明文：控制器"creates a Kubernetes Secret ... This secret contains the data mapped from Secret Manager"（`【官方】`，§2.1） |
-| Q2 | 那"集群里只存指针、value 只在 GSM"这个东西存在吗？ | **存在，而且有两个不同的东西** | ① `SecretProviderClass` 本身就只存指针（`resourceName` + `path`），不含 value；② CSI 挂文件形态下集群里**连 Secret 对象都没有**（`【官方】`，§1.2 / §3.1） |
-| Q3 | Secret Sync 的产物里，哪个对象是"纯 key"？ | `SecretProviderClass` 是纯 key；`SecretSync` 额外造出来的 `Secret` 是**明文副本** | SPC 字段只有 `resourceName` / `path`；SecretSync 的 `sourcePath → targetKey` 把内容搬进 Secret（`【官方】`，§2.2） |
-| Q4 | 字面意义的"引用式 Secret"（里面只写 GSM 路径）能给 Istio 用吗？ | **不能** | Gateway API `certificateRefs` / Istio `credentialName` 的消费契约要求 Secret 里就是 PEM 材料；没人会去解析"这是指针"（`【规范】`，§3.2） |
-| Q5 | 那什么情况下 value 真的只在 GSM？ | ① CSI 挂文件（Pod 内文件 + GSM）；② 自建 agent 现场取（自研）；③ TLS 在集群外终止 | §1.3 / §3 |
-| Q6 | 所以会不会引起 violation？ | **取决于你们的判定口径，不是取决于技术形态** | 五种常见口径 × 三种形态的命中矩阵见 §4.2；**POC 的第一件事是拿到书面口径** |
-| Q7 | POC 要证明什么？ | 证明"**同一份配置，在你们口径下命中与否**"，而不是证明"技术上能不能" | §5；证据表模板 §5.7 可直接贴工单 |
+| Q1 | 你说的"这套配置下 violation 是不是已经 fix 了"？ | **部分 fix**：管理面 / 审计面 / 静态凭据类通常可主张已 fix；**"集群内不得存在承载私钥的 Secret 对象"这一类没有 fix** | §4 对照表 |
+| Q2 | "它只是一种 mapping 关系"这个说法对吗？ | **对，但只对链路的前半段**：`SecretProviderClass` 与 `SecretSync` 都是纯映射；但控制器会造出一个**真实 Secret 对象**，value 在那一步被**物化**进 etcd | 官方原句，§2.3 |
+| Q3 | "真正的取值还是要走我的 GCP Secret Manager"对吗？ | **只在同步那一刻成立**；运行时 Envoy 读的是 **etcd 里的副本**，不再回源 GSM（只有轮换时控制器才回源） | §2.4 时间轴 |
+| Q4 | 哪个节点是"物化点"？ | 只有 1 个：**SecretSync 控制器写出的那个 K8s Secret** | §2.2 / §2.3 |
+| Q5 | `provider: gcp → gke` 这一步改的是什么？ | 改的是**驱动由谁托管、鉴权走谁**（GKE 托管 provider + Workload Identity）；**不改变**"同步产物是真实 Secret"这一事实 | §1.3 |
+| Q6 | 这条迁移路径会不会让暴露面变大？ | **可能会**：同一个 SPC 若仍被 Pod 挂载，文件形态（内存卷）与 Secret 形态（etcd）会**同时存在** | §1.4 / §4.3 ⑥ |
+| Q7 | 照抄官方示例的 `versions/2` 行不行？ | **不建议**：固定版本号不会自动轮换，会在集群里留下**过期私钥副本**——这本身就是一类新的 violation 风险 | §1.2 注 / 19 号 §7.2 ② |
+| Q8 | 怎么把"只是 mapping"论证变成能过审的材料？ | 四条件 + 证据包 + 反例自查（§3 / §4.3），再按 §5 做迁移前后对照 POC | §3–§5 |
 
-**一句话**：
+### 0.1 一句话回答你的顾虑
 
-> **"Secret 只是 key"这个直觉，在 K8s 里确实有对应物——但它叫 `SecretProviderClass`，不叫 `Secret`。**
-> `Secret Sync` 的动作恰恰是**在指针旁边又放了一份明文副本**，
-> 所以：
-> - 想让 value 只留在 GSM → 走 **CSI 挂文件**（代价：Istio 侧不能用 Gateway API / ListenerSet）；
-> - 想保留 ListenerSet 又想不落副本 → **在 K8s 侧没有现成解**（要么自研 agent，要么改用 Istio API 文件路径）；
-> - "到底违不违规"**不能靠推断**，按 §5 的 POC 实测。
+> **你的直觉方向是对的，但落点差一格。**
+>
+> `provider: gke` + `SecretSync` 确实把 **权威存储位置**搬到了 GSM，把 K8s 侧的 Secret 变成**由控制器托管、随 GSM 版本自动更新的派生产物**——
+> 这确实**消灭了"人工维护的静态私钥"这一类 violation**（这是本次迁移最大的合规收益）。
+> 但它**没有消灭"etcd 里存在承载私钥明文的 Secret 对象"这一事实**：
+> 官方文档写得很直白，同步控制器会 "creates a Kubernetes Secret ... This secret contains the data mapped from Secret Manager"。
+>
+> 所以结论不是"有 / 没有 violation"，而是：**你的论证在"管理面"成立，在"存储面"不成立**——分界线就写在规则条文的原话里（§3.3、§4.2）。
 
----
+### 0.2 结论分三层
 
-## 1. 先把语义钉死：证书在集群里只有三种形态
-
-讨论"是不是只有 key"之前，必须先统一"value"指什么。这里把**私钥材料（PEM 文本）**称为 **value**，把"指向 value 的东西"称为 **key / 指针**。
-
-### 1.1 形态一 · 副本（Copy）
-
-```
-[ GSM ] ──复制──> [ K8s Secret 对象：data 里是 PEM 明文(base64) ] ──> [ istiod ] ──> [ Envoy SDS ]
-                    ▲
-                    └── value 完整落在 etcd；谁有 get secret 权限谁就能拿到私钥
-```
-
-- **谁在做**：GKE Secret Sync（`SecretSync`）、开源 CSI driver 的 "Sync as Kubernetes Secret"、External Secrets Operator、cert-manager 写 Secret……
-- **判定**：集群里**存在一个承载私钥明文的 Secret 对象**。
-- **官方口径**：`Secret Manager` 文档明确把 Secret Sync 定位成 add-on 的**替代方案**且"add-on 更安全"，因为 add-on 是"mounts secrets as in-memory files directly into your Pods"（`【官方】`，§2.1 原文）。
-
-### 1.2 形态二 · 引用（Reference / Pointer）
-
-```
-[ GSM ] ──读取──> [ Pod 内文件（内存卷 / tmpfs）：PEM 明文 ]
-              ▲
-              └── 集群里没有任何 Secret 对象承载 value
-```
-
-这里要分清两个东西，别混：
-
-| 对象 | 里面是什么 | 是不是"key-only" | 集群里有 value 吗 |
-|---|---|---|---|
-| `SecretProviderClass`（SPC） | 只有 `resourceName`（`projects/<pid>/secrets/<name>/versions/<ver>`）+ `path` + `provider` | ✅ **是纯 key** | ❌ 没有 |
-| CSI 挂载出来的文件 | PEM 明文 | ❌ 是 value 本身 | ✅ 有，但在 **Pod 内**（内存卷），**不落 etcd** |
-| `SecretSync` 造出来的 `Secret` | PEM 明文（base64） | ❌ 是 value 本身 | ✅ 有，**落 etcd** |
-
-> 📌 **这就是对你直觉最精确的翻译**：
-> **"K8s 里那个只存 key 的东西"是 `SecretProviderClass`。**
-> 你的直觉没错——只是它对应的资源类型不叫 `Secret`。
-> 而 **Secret Sync 做的事情，是在纯 key 旁边又放了一份明文副本**。
-
-### 1.3 形态三 · 外置（Terminate Outside the Mesh）
-
-```
-[ Certificate Manager / 外部 CA ] ──> [ GKE L7 LB 终止 TLS ] ──> [ 后端服务 ]
-                                            ▲
-                                            └── Istio 不参与 TLS 终止；集群内零凭据
-```
-
-- 代价最大（L7 路由能力与证书体系都要让步），但对 "集群内不得有私钥" 的口径是**唯一天然满足**的形态。
-- 详见 17 号 §6.2（路径 C）。
-
-### 1.4 三形态判定表
-
-| 形态 | 集群里有承载私钥的 Secret 对象吗 | value 落在 etcd 吗 | value 只在 GSM 吗 | 谁能直接读到私钥 |
-|---|---|---|---|---|
-| 副本（Secret Sync） | **有** | **是** | 否 | 任何对该 Secret 有 `get` 权限的人 |
-| 引用（CSI 挂文件） | **没有** | **否** | **是**（Pod 内还有一份内存副本） | 能进 Pod / 能读节点的人 |
-| 引用（自研 agent 现场取） | 没有（可再自造一个纯指针 Secret） | 否 | 是 | 同上 + agent 的身份 |
-| 外置（LB 终止） | 没有 | 否 | 是（且 GSM 也不是权威源，是 Certificate Manager） | Google 侧 |
+1. **形态层（技术事实，不容商量）**：这套配置 = **副本形态**。value 的物化点是 K8s Secret 对象，运行时取值走 etcd。**"只是 mapping"只在 SPC / SecretSync 两个对象上成立。**
+2. **规则层（可判定）**：是否命中 violation **取决于规则条文写的是"管理面"还是"存储面"**。→ §3 把条文拆成 4 类条款，§4 给出对照。
+3. **流程层（可交付）**：无论结论如何，**A0→A1 迁移前后对照 POC + 证据包**是把结论钉死的唯一方式 → §5。
 
 ---
-## 2. Secret Sync 到底做了什么（官方原文逐条）
 
-> 本节只引用官方文档原句，**不做修饰**。来源：Secret Manager → *Sync Kubernetes secrets*（docs.cloud.google.com/secret-manager/docs/sync-k8-secrets，`【官方】`）。
+## 1. 基线配置：官方迁移路径，以及它在 19 号场景里的落地形态
 
-### 2.1 官方对 add-on 与 Secret Sync 的取舍原句
+### 1.1 官方迁移三步（原样引）
 
-> "Recommendation: The secret synchronization feature is an **alternative** to the Secret Manager add-on, which **mounts secrets as in-memory files directly into your Pods**. Use the Secret Manager add-on whenever your application supports it, because it is a **more secure method** to access secrets from Secret Manager in GKE."
+来源：Secret Manager → *Sync Kubernetes secrets*（docs.cloud.google.com/secret-manager/docs/sync-k8-secrets，"从现有 Secret Store CSI 驱动程序安装进行迁移"小节，`【官方】`）：
 
-这段话是判断"你的直觉成立吗"的**决定性证据**：
+> "如果您要从现有的 Secret Store CSI 驱动程序安装进行迁移，请按照以下步骤操作：将 `SecretProviderClass` 中的 `provider` 字段从 `gcp` 更新为 `gke`。"
 
-| 官方描述 | 对应形态（§1） | 集群里有承载 value 的 Secret 对象吗 |
+官方示例（`【官方】`）：
+
+```yaml
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: app-secrets-gke
+spec:
+  provider: gke
+  parameters:
+    secrets: |
+      -   resourceName: "projects/87654321/secrets/api-key-secret/versions/2"
+          path: "good1.txt"
+```
+
+> "创建 `SecretSync` 资源。使用以下示例配置："
+
+```yaml
+apiVersion: secret-sync.gke.io/v1
+kind: SecretSync
+metadata:
+  name: my-kube-secret
+  namespace: NAMESPACE
+spec:
+  serviceAccountName: KSA_NAME
+  secretProviderClassName: my-app-secrets
+  secretObject:
+    type: Opaque # Or other Kubernetes Secret types
+    data:
+      -   sourcePath: "my-secret.txt"
+          targetKey: "USERNAME"
+      -   sourcePath: "another-secret.txt"
+          targetKey: "PASSWORD"
+```
+
+**这段官方示例本身就是你要的"mapping 形态"的最小骨架**：
+
+| 片段 | 角色 | 里面有没有凭据 |
 |---|---|---|
-| add-on："mounts secrets as in-memory files directly into your Pods" | 形态二 · 引用 | ❌ **没有** |
-| Secret Sync："an **alternative** to the add-on" | 形态一 · 副本 | ✅ **有** |
+| `provider: gke` | 换用 GKE 托管的 CSI provider | ❌ 无 |
+| `SecretProviderClass` 的 `resourceName` + `path` | **纯 key**（指向 GSM 的哪个版本 / 哪个别名） | ❌ 无 |
+| `SecretSync.secretObject.data[]` 的 `sourcePath → targetKey` | **纯映射规则** | ❌ 无 |
+| 控制器据此造出的 K8s Secret | **产物** | ✅ **有，value 本体** |
 
-**官方自己把 add-on 定位成"更安全的方法"**，而 Secret Sync 是它的替代品（不是升级版）。
-所以：
+### 1.2 迁移到 Gateway / ListenerSet TLS：19 号场景的 YAML 变体
 
-> ✅ **"K8s 侧只有 key、value 在 GSM" = add-on（CSI 挂文件）**
-> ❌ **Secret Sync = 副本形态，K8s 侧有完整 value**
+官方示例是给**应用 secret** 用的（`Opaque` + `USERNAME`/`PASSWORD`）。19 号的 TLS 场景要换成 `kubernetes.io/tls` 与 `tls.crt`/`tls.key`：
 
-### 2.2 Secret Sync 的动作原句
+```yaml
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: gateway-tls
+  namespace: gateway-system
+spec:
+  provider: gke          # ← 迁移第 1 步：gcp → gke
+  parameters:
+    secrets: |
+      - resourceName: "projects/example-project/secrets/gateway-tls-cert/versions/latest"
+        path: "tls.crt"
+      - resourceName: "projects/example-project/secrets/gateway-tls-key/versions/latest"
+        path: "tls.key"
+---
+apiVersion: secret-sync.gke.io/v1
+kind: SecretSync
+metadata:
+  name: gateway-tls
+  namespace: gateway-system
+spec:
+  serviceAccountName: gsm-sync
+  secretProviderClassName: gateway-tls
+  secretObject:
+    type: kubernetes.io/tls      # ← Gateway API 要求这个类型（19 号 §7.2 ① 待验证）
+    data:
+      - sourcePath: "tls.crt"
+        targetKey: "tls.crt"
+      - sourcePath: "tls.key"
+        targetKey: "tls.key"
+```
+
+Gateway / ListenerSet 侧**一行不用改**（19 号 §2.3）：仍然 `certificateRefs` 指向这个被同步出来的 Secret。
+
+> ⚠️ **两个必须改的地方（别照抄官方示例）**：
+> ① `type` 要写 `kubernetes.io/tls`（官方示例的 `Opaque` 不满足 Gateway API）；
+> ② `resourceName` **不要写死 `versions/2`** —— 固定版本号不会自动轮换（19 号 §7.2 ②），结果是集群里长期躺着一份**过期私钥副本**，这恰好制造出"过期凭据 / 孤儿私钥"这一类新的 violation 风险。要么用 `latest`（待验证），要么固定版本 + 定期改 SPC。
+
+### 1.3 `provider: gcp → gke` 这一步到底改了什么
+
+| 维度 | 迁移前（自装 CSI driver，`provider: gcp`） | 迁移后（`provider: gke`） | 对 violation 的影响 |
+|---|---|---|---|
+| 驱动由谁运行 | 自己部署的 Secrets Store CSI Driver + GCP provider | **GKE 托管**的 Secret Manager add-on provider | 托管化本身是合规加分项（组件生命周期、补丁、审计归 Google） |
+| 鉴权方式 | 常见为 SA key / 节点上的凭据 | **Workload Identity**（KSA 绑 IAM，无长期密钥） | **去掉了一类"长期静态凭据"** → 对应 violation 可主张已 fix |
+| 同步行为 | 仅"挂载成文件"（引用形态） | 挂载 + **新增 `SecretSync` → 生成真实 K8s Secret（副本形态）** | **存储面暴露面变大**（若仍挂载，同一份材料同时进内存卷与 etcd） |
+| value 的权威源 | 若 Pod 里再挂 GSM，则 GSM 权威 | GSM 权威（复制/同步而来） | 权威源唯一 → 利于"唯一事实源"类条款 |
+| 是否影响"Secret 是副本" | 挂载形态不是副本 | **仍然是副本** | ❗**这一步不改变"value 物化进 etcd"的事实** |
+
+> 📌 **一句话**：`provider: gcp → gke` 改的是**运维与鉴权面**（托管化、WIF、去掉长期密钥），**不是**"value 只在 GSM"这件事。
+> 真正让 value 物化进 etcd 的是**新建 `SecretSync`** 这一步。
+
+### 1.4 迁移前后系统状态对照（做暴露面盘点用）
+
+| 项 | A0 · 迁移前 | A1 · 迁移后 |
+|---|---|---|
+| SPC | `provider: gcp`（自装 driver 消费） | `provider: gke`（GKE 托管 provider 消费） |
+| 产物 | Pod 内**文件**（内存卷，引用形态） | 文件（若有 Pod 挂载）**+ K8s Secret 对象**（副本形态） |
+| K8s Secret 里有没有私钥明文 | ❌ 无（除非原来还有别的手工 Secret） | ✅ **有**（base64，不是加密） |
+| etcd 里有没有私钥 | ❌ 无 | ✅ **有**（GKE 默认静态加密；开应用层加密则是密文） |
+| 谁能读到私钥 | 能进 Pod / 能读节点的人 | 上面这些 + **任何对该 Secret 有 `get` 权限的主体** |
+| 轮换 | 靠 driver 重新挂载（Pod 侧） | 控制器按 `--secret-sync-rotation-interval` 轮询更新 Secret（**默认 2 分钟**） |
+| 审计 | GSM 访问日志 | GSM 访问日志 + K8s 审计日志（谁读了 Secret） |
+| 生命周期 | 随 Pod 消亡 | **Secret 独立于 Pod 存在**（删除 SecretSync / SPC 后是否清理 = **【待验证】**） |
+
+> ⚠️ **最容易被忽略的一条**：迁移后 Secret **不再随 Pod 消亡**。它会成为一个**集群级常驻副本**——这正是合规扫描器最容易抓到的对象。
+
+---
+
+## 2. 逐节点评估 key / value（"评估对应的 key 或者 value"）
+
+### 2.1 迁移后这条链共有 6 个节点
+
+```
+(1) GSM secret + version            ← 权威源，value 的唯一"原件"
+        │  resourceName = projects/<pid>/secrets/<name>/versions/<v>
+        ▼
+(2) SecretProviderClass              ← 纯 key（只有 resourceName + path）
+        │  path = tls.crt / tls.key
+        ▼
+(3) SecretSync.secretObject.data[]   ← 纯映射规则（sourcePath → targetKey）
+        │  ★ 控制器的读权限边界 = serviceAccountName
+        ▼
+(4) K8s Secret (type: kubernetes.io/tls)  ← ★★ 物化点：value 在这里被写进 etcd
+        │  data["tls.crt"], data["tls.key"]（base64）
+        ▼
+(5) Gateway / ListenerSet certificateRefs  ← 指针（只写 name/kind/group）
+        │  istiod 读 (4)，转成 SDS
+        ▼
+(6) Envoy 进程内存里的证书/私钥        ← 运行态副本（进程内存）
+```
+
+### 2.2 六个节点逐个判定：key 是什么、value 是什么、value 落不落 etcd
+
+| # | 节点 | "key"（指针 / 名字） | "value"（私钥材料本体） | value 在 etcd 吗 | 形态 |
+|---|---|---|---|---|---|
+| 1 | GSM secret version | `projects/<pid>/secrets/<name>/versions/<v>` | **有（原件）** | ❌（在 Google 侧） | 权威源 |
+| 2 | SecretProviderClass | `resourceName` + `path` | **无** | ❌ | **纯 key** ✅ |
+| 3 | SecretSync | `sourcePath` → `targetKey` | **无** | ❌ | **纯映射** ✅ |
+| 4 | K8s Secret | key 名 `tls.crt` / `tls.key` | **有（明文 base64）** | ✅ | **副本** ❌ |
+| 5 | certificateRefs | `name` / `kind` / `group` | 无 | ❌ | 指针 |
+| 6 | Envoy 进程内存 | SDS resource 名 | 有（明文） | ❌（内存） | 运行态副本 |
+
+> 📌 **你的直觉在节点 2、3、5 上字面成立，在节点 1、4、6 上不成立。**
+> 你担心的"会不会还有 violation"，**全部集中在节点 4**（K8s Secret 对象）——因为扫描器看到的就是它。
+
+### 2.3 "映射关系"论证的精确边界：物化点只有 1 个
+
+官方原句（Secret Sync 文档，`【官方】`）：
 
 > "The synchronization controller **creates a Kubernetes Secret** in the specified namespace. This secret **contains the data mapped from Secret Manager**."
 
-> "sourcePath: The SecretSync controller uses this sourcePath to **request the specific secret content** and **convert it into a new Kubernetes Secret**."
+这句话把话说死了：**"mapped from Secret Manager" 描述的是数据来源，不是数据形态。**
+映射的结果是一个**新对象**，对象里装的是 **value 本体**。
 
-> "targetKey: ... defines how the secret content retrieved using the sourcePath is **named and stored in the final Kubernetes Secret object**."
+所以严谨的表述是：
 
-**逐字段拆解**（`【官方】` + `【规范】`）：
-
-| 字段 | 所在对象 | 语义 | 类比 |
-|---|---|---|---|
-| `spec.parameters.secrets[].resourceName` | SecretProviderClass | GSM 资源路径 projects/<pid>/secrets/<name>/versions/<ver> | **key（指针）** ✅ |
-| `spec.parameters.secrets[].path` | SecretProviderClass | 文件名（tls.key / tls.crt） | key 的一部分 |
-| `spec.secretObject.data[].sourcePath` | SecretSync | 指向 SPC 里的某个 path | 读哪个 key |
-| `spec.secretObject.data[].targetKey` | SecretSync | 落到 K8s Secret 里的 key 名（如 tls.key） | 副本的 key 名 |
-| `spec.secretObject.type` | SecretSync | Opaque / tls / docker-registry | 副本的类型 |
-| `spec.serviceAccountName` | SecretSync | 用来访问 GSM 的 SA | 权限边界 |
-
-> 📌 **结论：SecretProviderClass = 你的"key"；SecretSync 造出来的 Secret = 你的"key + value 副本"。**
-> 你的直觉模型在 SPC 上是**字面成立**的，在 SecretSync 产物上**不成立**。
-
-### 2.3 上游 CSI driver："同步成 Secret"是可选开关
-
-开源 kubernetes-csi/secrets-store-csi-driver 的功能列表里明确有 "Supports sync with Kubernetes Secrets"（`【官方】`，README）；
-而 GCP 官方 provider 的 README 写："The driver's rotation and secret syncing functionality is still in **Alpha**"（`【官方】`）。
-
-含义：**"挂载成文件"和"同步成 Secret"是同一个 driver 的两种模式**，前者（挂载）是主路径，后者（同步）是可选开关。
-GKE 托管的 add-on **不支持** "Sync as Kubernetes Secret"（见 12 号 §2.4）。
-
-### 2.4 应用层加密能不能救"副本形态"
-
-GKE 应用层 secrets encryption（`【官方】`，cloud.google.com/kubernetes-engine/docs/how-to/encrypting-secrets）：
-
-> "In GKE version 1.35 or later ... Spanner: application-layer secrets encryption **encrypts all Kubernetes API objects**. etcd: application-layer secrets encryption **primarily encrypts Secrets**."
-> "The Kubernetes API server **returns the decrypted data to the client**."
-
-推论（`【推断】`，但逻辑直接）：
-
-| 问题 | 答案 |
+| 说法 | 对不对 |
 |---|---|
-| 加密后 etcd 里还有私钥吗？ | 密文（不是明文） |
-| 有 get secret 权限的人还能拿到私钥吗？ | **能** —— apiserver 解密后返回 |
-| 合规扫描器（走 apiserver / kubelet / CSI 读）能看到吗？ | **能** |
-| 限制 | 单集群上限 30,000 个 Secret（`【官方】`） |
+| "配置里只有映射关系，没有凭据" | ✅ **对**（SPC / SecretSync / certificateRefs 三个文件里确实没有任何凭据） |
+| "集群里只有映射关系" | ❌ **不对**（节点 4 是被映射出来的 value 本体） |
+| "value 只存在于 GSM" | ❌ **不对**（同步那一刻起，etcd 里就有一份；运行时读的是它） |
+| "这套配置把凭据管理收敛到 GSM" | ✅ **对**（这是它真正的价值，也是 §3 的论证基础） |
 
-> **所以"etcd 加密"最多把"磁盘上可搜到私钥"这一类命中消掉，消不掉"存在 Secret 对象 + 有人能读出私钥"这一类命中。**
-> 判定口径必须问清楚是哪一种（§4）。
+### 2.4 时间轴：value 什么时候被物化，运行时到底从哪儿取值
+
+| 时刻 | 发生了什么 | value 在哪 |
+|---|---|---|
+| t0 | `kubectl apply` SPC + SecretSync | 集群里**还没有** value（两个 YAML 都是纯 key） |
+| t1 | 控制器用 KSA 身份访问 GSM、拉取版本内容 | **物化瞬间**：value 从 GSM 写进 etcd |
+| t2 | 控制器比对哈希，无变化不写 | etcd 里是 t1 的那份 |
+| t3 | istiod 读 Secret → SDS → Envoy | Envoy 内存里是 etcd 那份的**拷贝** |
+| t4 | GSM 上轮换出新版本 | 控制器在下一个轮询间隔（默认 2 分钟）把新 value 写进 etcd |
+| t5 | Envoy 是否换上 | **取决于消费方自行 reload**（19 号 §6 第 3/5 步指纹比对才能证明） |
+
+> ❗ **一个必须纠正的直觉**："真正的取值还是要走我的 GCP Secret Manager" —— **只在 t1 成立**。
+> t2 之后到下一次轮换之前，**所有读取都发生在 etcd / 内存里，不会再回源 GSM**。
+> 这意味着：**"数据来源在 GSM" ≠ "数据在使用时不落在集群"**。合规扫描器也正是沿着 t3 这条路把内容读出来的。
+
+### 2.5 本配置下的形态判定
+
+| 形态 | 本次迁移配置是否属于 | 说明 |
+|---|---|---|
+| 副本（Copy） | ✅ **是**（就 Gateway TLS 而言） | 节点 4 是真实 Secret 对象 |
+| 引用（Reference） | ⚠️ **部分是**（仅当 Pod 仍通过 CSI 挂载读同一份材料时） | 文件形态与 Secret 形态**并存** |
+| 外置（集群外终止 TLS） | ❌ 不是 | 不在本次范围内 |
+
+**对照官方对 add-on 的定性（`【官方】`）**：
+
+> "Recommendation: The secret synchronization feature is an **alternative** to the Secret Manager add-on, which **mounts secrets as in-memory files directly into your Pods**. Use the Secret Manager add-on whenever your application supports it, because it is a **more secure method** to access secrets from Secret Manager in GKE."
+
+官方自己把**挂载成文件**称为"更安全的方法"，把 Secret Sync 定位为 **alternative（替代方案）**，不是"零副本方案"。
+→ **在官方口径里，"只挂载不落 etcd"和"用 Secret Sync 落一个 Secret"是两条不同安全等级的路线**，不能把后者说成前者。
 
 ---
 
-## 3. "字面意义的引用式"怎么落地：三条路
+## 3. "只是 mapping，所以不会有 violation" —— 这个论证要成立，必须同时满足四个条件
 
-### 3.1 路 A · CSI 挂文件（value 只在 GSM + Pod 内存卷）
+### 3.1 四条件（缺一条，论证就塌一半）
 
-**做法**：SecretProviderClass（纯 key）+ Pod `volumes[].csi` 挂载 → Pod 内得到 /var/secrets/.../tls.crt、tls.key 文件，**集群里没有任何 Secret 对象**。
-
-**怎么让 Istio 用上它**：
-
-| 子路径 | 做法 | 代价 |
-|---|---|---|
-| A1 | 改用 **Istio API**（Gateway 的 servers[].tls.certificateChain / privateKey 指向**文件路径**），把文件挂进 istiod Pod | **放弃 Gateway API / ListenerSet**；需改 istiod 部署（EmptyDir/CSI 卷注入）→ 走 17 号 §6 路径 B |
-| A2 | 自建 SDS 适配器，把文件通过 SDS API 喂给 Envoy | 要写代码、istiod 不认第三方 SDS（`【推断】`） |
-
-**A1 是唯一"不落副本 + 不自研"的组合**，代价就是放弃 ListenerSet。
-
-### 3.2 路 B · 引用式 Secret（K8s Secret 里只写 GSM 路径）
-
-````yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: example-tls-pointer
-  namespace: example-project
-type: Opaque
-stringData:
-  gsmpath: projects/example-project/secrets/example-tls/versions/1
-```
-
-**这条路在 Istio 侧走不通**（`【规范】`）：
-
-| 消费方 | 期望的 Secret 内容 | 会不会去解析"这是指针" |
-|---|---|---|
-| Gateway API certificateRefs → istiod | tls.crt / tls.key 是 **PEM 内容** | ❌ |
-| Istio credentialName → SDS | 同上 | ❌ |
-| Envoy SDS | PEM 内容 | ❌ |
-
-**没有官方消费者会去解析"Secret 里写的是个 GSM 路径"**。
-所以这条路要么**自研 agent**（起 sidecar/daemon 读 Secret → 调 GSM → 通过 SDS 或文件喂给 Envoy），要么就是"一个谁也不读的对象"（纯摆设）。
-
-> 📌 **给 POC 的一句实话**：如果你要做"引用式 Secret"，请把它当成**自研工作量**评估，而不是"换个 YAML 字段"。
-
-### 3.3 路 C · TLS 外置（Certificate Manager / 外部 LB 终止）
-
-形态三（§1.3）。集群内零凭据，口径最干净，但 Istio 不参与 TLS 终止 → 详见 17 号 §6.2 路径 C。
-
-### 3.4 三条路对照
-
-| 维度 | 路 A1 · CSI 挂文件 + Istio API | 路 B · 引用式 Secret + 自研 agent | 路 C · 外置终止 |
+| # | 条件 | 为什么是它 | 不满足会怎样 |
 |---|---|---|---|
-| value 落 etcd 吗 | ❌ | ❌（可） | ❌ |
-| 集群里有 Secret 对象吗 | ❌ | ✅（但只含指针） | ❌ |
-| 能用 Gateway API / ListenerSet 吗 | ❌ | ❌（istiod 不认，需自行接管 SDS） | ❌ |
-| 自研工作量 | 小（改部署 + 换 API） | **大**（SDS 适配器、轮换、故障域） | 中（路由与证书体系改造） |
-| 合规口径友好度 | 高 | 高 | 最高 |
+| **C1 权威源唯一** | 同一份材料的**唯一原件**在 GSM；集群里没有第二份人工维护的来源 | mapping 论证的**前提** | 只要还有一份 CI 推送 / 手工 apply 的 Secret，"映射"就只是多了一个来源 |
+| **C2 产物托管** | 目标 Secret **由控制器创建与更新**，人不直接写它 | 决定"这不是静态凭据" | 人工 `kubectl create secret` / `kubectl patch` 会让控制器下次同步覆盖，但**中间窗口里存在非托管副本**（且可能被扫到） |
+| **C3 轮换闭环** | GSM 版本更新 → 控制器自动更新 Secret → 消费方 reload | 决定"副本不会变成过期凭据" | 固定 `versions/2`、rotation 未开、Envoy 不 reload → 集群里长期是**过期私钥**（新的一类 violation） |
+| **C4 审计可追溯** | 每次取 / 更新都能落到 GSM 访问日志 + K8s 审计日志 | 决定"可证明凭据来自受管源" | 无法举证时，扫描器只能按"存在即命中"处理 |
+
+### 3.2 逐条件给证据与取证命令
+
+| 条件 | 取证命令 / 证据 | 期望结果 |
+|---|---|---|
+| C1 | `kubectl -n gateway-system get secret -o json | jq -r '.items[] | select(.metadata.ownerReferences == null) | .metadata.namespace + "/" + .metadata.name'`；`kubectl -n gateway-system get spc gateway-tls -o yaml` | 只有 SecretSync 产出的 Secret 有 owner 引用；SPC 里**只有 resourceName** |
+| C2 | `kubectl -n gateway-system get secret gateway-tls -o jsonpath='{.metadata.ownerReferences}'`；审计日志里"谁 create 过这个 Secret" | owner 是 SecretSync 控制器；无人工 create 记录 |
+| C3 | 轮换一次 GSM 版本 → 观察 `resourceVersion` 变化 → 再对比 `openssl s_client` 抓到的指纹 | Secret 的 `resourceVersion` 前进；**数据面指纹也跟着变**（19 号 §6 第 3/5 步） |
+| C4 | `gcloud logging read 'resource.type="secret_manager_secret"'`（访问日志）；K8s 审计日志里 Secret 的 get 记录 | 能证明"只有 SecretSync 的 KSA 在读 GSM" |
+
+### 3.3 判定口径确认书（第 2 版：把规则**逐字**拆成 4 类条款）
+
+> 这一节是全文最重要的一节。**"会不会有 violation"这个问题，只有条文原文能回答。**
+> 把你手上的规则原文（哪怕只是截图里的措辞）按下面四类拆开，逐条打勾：
+
+```
+A. 主体范围条款：规则约束的对象是"人 / 团队 / CI"还是"集群 / 存储 / 对象"？
+   A1 约束的是"人手工管理凭据"（如"禁止把密钥明文提交到代码库 / 配置仓库"）
+   A2 约束的是"集群内存在承载凭据的 Secret 对象"
+   A3 约束的是"存储层出现凭据明文 / 密文"（etcd 磁盘 / 备份 / 快照）
+
+B. 内容条款：规则禁止的是"明文 PEM 出现在对象里"，还是"任何形态的凭据副本"？
+
+C. 管理条款：规则是否要求"凭据由受管密钥系统下发、可轮换、可审计"？
+   （若要求，则"mapping + 自动轮换 + 审计"就是加分项甚至唯一合规解）
+
+D. 豁免机制：规则是否允许例外条款（exemption / waiver）？由谁批？有效期多久？
+```
+
+**判定速查**（按上表打勾组合）：
+
+| 组合 | 结论 |
+|---|---|
+| A1 + C（管理面为主） | ✅ **本次迁移基本可以主张 violation 已 fix**（配合 §3.2 证据包） |
+| A2 或 A3（存储面为主） | ❌ **未 fix**；只能靠：应用层加密（只对 A3 的"磁盘明文"部分有效）+ 收紧 RBAC + 走豁免流程 |
+| A + B（内容形态） | ❌ **未 fix**：Secret 里有 base64 的 PEM（扫描器解出来就是私钥） |
+| A2 + D（有豁免机制） | ⚠️ **可走豁免**：把"SecretSync 产出的受控副本"登记为豁免项，附 §3.2 证据 + 加密 + RBAC 收紧 + 到期复审 |
+
+### 3.4 口径 × 迁移后配置 的命中矩阵
+
+| 规则类别 | A0 · 迁移前（CSI 挂载 / 自管 Secret） | A1 · 迁移后（provider: gke + SecretSync） | 变化 |
+|---|---|---|---|
+| A1 人工管理凭据 | 挂载形态无命中；自管 Secret 命中 | ✅ 不命中 | **改善** |
+| C 受管下发 / 轮换 / 审计 | 挂载形态部分满足（无自动轮换则不满足） | ✅ 满足（需 C3 成立） | **改善** |
+| A2 存在承载凭据的 Secret 对象 | 挂载形态不命中；自管 Secret 命中 | ❌ **命中** | **恶化**（若原先是挂载形态） |
+| A3 存储层明文 | 挂载形态不命中 | ❌ 命中（默认静态加密 → 密文；开应用层加密后仍是密文） | **恶化** |
+| B 内容形态（PEM 特征） | 挂载形态不命中 | ❌ 命中 | **恶化** |
+| 过期 / 孤儿凭据 | ⚠️ 风险 | ⚠️ 风险（需 C3 + 清理策略） | 需靠 C3 消除 |
+
+> **读法**：这次迁移在**管理面 / 审计面是净收益**，在**存储面 / 内容面是净负债**。
+> 一次迁移同时把这两面都动到，所以**必须先拿到条文（§3.3）再动手**，否则做完才发现走错面。
 
 ---
 
-## 4. Violation 判定：先问口径，再做 POC
+## 4. 迁移前 / 迁移后：哪些 violation 被 fix，哪些没有
 
-**这是整篇文档最重要的方法论**（承接 10 号 §3 的结论：**判定口径必须书面确认，不能推断**）。
+### 4.1 对照表（可直接贴工单）
 
-### 4.1 常见的五种口径
-
-| 口径 | 一句话 | 典型提问 | Secret Sync（副本） | CSI 挂载（引用） |
+| # | violation 类型（常见命名） | 迁移前 | 迁移后 | 说明 |
 |---|---|---|---|---|
-| 口径 1 · **对象存在性** | 集群里不允许存在承载凭据的 Secret 对象 | "有没有扫到非豁免清单里的 Secret？" | ❌ **命中** | ✅ 不命中 |
-| 口径 2 · **内容形态** | Secret 里不允许出现私钥 PEM 特征 | "tls.key 里是不是 BEGIN PRIVATE KEY？" | ❌ **命中** | ✅ 不命中（无 Secret） |
-| 口径 3 · **可达性 / RBAC** | 不允许有主体能 get/list 敏感 Secret | "谁对 secret 有 get 权限？" | ❌ **命中** | ✅ 不命中 |
-| 口径 4 · **静态残留** | etcd 磁盘上不允许出现私钥明文 | "扫 etcd 数据目录有没有 PEM 特征？" | ⚠️ **开应用层加密后不命中**；不加密则命中 | ✅ 不命中 |
-| 口径 5 · **审计可追溯** | 必须能证明凭据来自受管密钥源且有审计 | "有没有 Secret Manager 访问审计日志？" | ✅ 满足 | ✅ 满足（CSI 侧有节点级日志） |
+| 1 | 静态凭据 / 硬编码密钥 | ✅ 已消除 | ✅ 已消除 | GSM 存原件 |
+| 2 | 凭据明文出现在代码库 / CI 变量 / 配置仓库 | ✅ 已消除 | ✅ 已消除 | CI 不再推送私钥 |
+| 3 | 凭据缺少轮换 / 到期未更新 | ❌ 命中 | ✅ **已 fix**（若 C3 成立） | 控制器自动跟随 GSM 版本 |
+| 4 | 凭据缺少审计追溯（不知道谁在用） | ❌ 命中 | ✅ **已 fix**（若 C4 成立） | GSM 访问日志 + K8s 审计日志 |
+| 5 | K8s Secret 中存在承载私钥的对象 | ❌（挂载形态） | ❌ **仍命中** | **物化点无法回避** |
+| 6 | 私钥明文可被 RBAC 主体读取 | ❌（挂载形态） | ❌ **仍命中**（且多了 Secret 这一条路径） | 需收紧 RBAC + 加密 |
+| 7 | etcd / 备份中出现凭据 | ❌（挂载形态） | ❌ **仍命中**（默认静态加密 → 密文；开应用层加密后仍是密文） | 口径细分见 §3.3 A3 |
+| 8 | 长期静态服务账号密钥（SA key） | ❌ 命中 | ✅ **已 fix**（改用 WIF，无 SA key） | `provider: gke` 的附带收益 |
+| 9 | 过期私钥 / 孤儿私钥残留 | ⚠️ 风险 | ⚠️ 风险（需 C3 + 清理策略） | 见 §4.3 反例 ③④⑤ |
 
-> ⚠️ 口径 4 是唯一"Secret Sync + 应用层加密"能翻盘的；口径 1/2/3 一定命中。
-> **所以 POC 的核心价值就是：确认你们到底用哪几条口径。**
+> 📌 第 3 / 4 / 8 条是这次迁移**真正的合规收益**，第 5 / 6 / 7 条是**它带进来的新暴露面**。
+> 材料里必须**两条一起写**：只写前者会被追问"那 etcd 里那份呢"，只写后者会被认为"迁移没意义"。
 
-### 4.2 命中矩阵（同一份配置 × 不同口径）
+### 4.2 规则原话 → 判定（三个典型模板）
 
-| 形态 | 口径1 对象存在 | 口径2 内容 | 口径3 RBAC | 口径4 静态残留 | 口径5 审计 |
-|---|---|---|---|---|---|
-| 副本（Secret Sync，无加密） | 命中 | 命中 | 命中 | 命中 | 满足 |
-| 副本（Secret Sync + 应用层加密） | 命中 | 命中 | 命中 | 不命中 | 满足 |
-| 引用（CSI 挂载） | 不命中 | 不命中 | 不命中 | 不命中 | 满足 |
-| 引用（自研 agent） | 不命中 | 不命中 | 不命中 | 不命中 | 满足 |
-| 外置（LB 终止） | 不命中 | 不命中 | 不命中 | 不命中 | 满足（Certificate Manager 侧） |
+| 规则原话模板 | 判定 | 依据 |
+|---|---|---|
+| "凭据不得以明文形式存储于集群或配置文件中；必须由受管密钥系统（KMS / HSM / GSM）下发并可审计" | ✅ **基本满足**——`SecretSync` 是受管系统下发的**派生产物**；需附 §3.2 证据 + "人工不得直接写该 Secret"的约束 | C1 / C2 / C4 |
+| "集群内不得存在包含私钥材料的 Kubernetes Secret" | ❌ **不满足**，且**无法通过配置绕过**（API 契约限制）；只能走豁免或改架构（17 号路径 C） | §2.3 + 19 号 §0.1 + ADR-004 |
+| "私钥不得落 etcd；必须以文件挂载方式注入" | ❌ **不满足**——但这是**add-on 形态**的要求，Secret Sync 官方自己说两者是 alternative；此时要么改口径，要么退回挂载形态（并放弃 Gateway API 证书引用） | §2.5 官方原文 |
 
-> **读法**：如果你们是口径 1/2/3 → **Secret Sync 这条路无论怎么加密都会命中**，只能改形态（路 A1/B/C）。
-> 如果只有口径 4 → Secret Sync + 应用层加密即可过。
+### 4.3 反例清单：会让"只是 mapping"论证崩塌的 8 个场景
 
-### 4.3 判定口径确认书（开工前必须拿到）
+> 提交材料前逐条自查；命中任何一条，论证不成立。
 
-把下面这张表填出来、让合规方签字，再开始 POC。**否则 POC 做完还是可能被驳回。**
-
-```
-[ ] 口径清单（勾选实际生效的）
-    [ ] 1 对象存在性   [ ] 2 内容形态   [ ] 3 RBAC 可达性
-    [ ] 4 静态残留     [ ] 5 审计可追溯   [ ] 其他：__________
-[ ] 扫描范围：控制面 / 节点 / 容器内 / 镜像 / CI 流水线
-[ ] 豁免清单：哪些 Secret 名/标签/命名空间算豁免
-[ ] 加密是否被认可为缓解手段（口径 4）？加密由谁管 KEK？
-[ ] "value 只在 GSM" 的口径表述是否被接受？写进 POC 报告结论行
-[ ] 判定人 / 复核人 / 报告提交渠道
-```
+| # | 反例 | 后果 | 自查命令 |
+|---|---|---|---|
+| ① | 集群里还存在**同名或同源的旧手工 Secret**（迁移前留下的） | "唯一权威源"被打破，扫描器照样命中 | `kubectl get secret -A -o json | jq -r '.items[] | select(.metadata.ownerReferences == null) | .metadata.namespace + "/" + .metadata.name'` |
+| ② | 有人**手工 `kubectl apply` / `patch` 过** SecretSync 产出的 Secret | 变成非托管副本，且内容可能与 GSM 不一致 | K8s 审计日志查 `verb=patch/update` on `resource=secrets` |
+| ③ | SPC 里写死 `versions/N` 且不再更新 | 副本永远停在旧版本 → 过期私钥 violation | `kubectl get spc -A -o yaml | grep resourceName` |
+| ④ | 集群开了 `--enable-secret-sync` 但**没开 rotation** | 副本永不更新 | `gcloud container clusters describe` 看 `rotationConfig` |
+| ⑤ | 删除 SecretSync / SPC 后**遗留孤儿 Secret** | 集群里留下无人维护的私钥 | `kubectl get secretsync -A` 与 `kubectl get secret -A` 做 owner 对账 |
+| ⑥ | 同一个 SPC **既被 Pod 挂载、又被 SecretSync 同步** | 同一份材料同时出现在内存卷与 etcd → **暴露面扩大**（A0 不命中 → A1 命中） | `kubectl get pod -A -o yaml | grep secretProviderClass` 与 SPC 名字对账 |
+| ⑦ | KSA 的 IAM 过宽（`*` 或 `secretmanager.admin`） | mapping 论证被"这个身份能读所有 secret"打脸 | `gcloud secrets list` + IAM policy 复核 |
+| ⑧ | 应用层加密未开 + 有人有节点 / etcd 备份访问权 | A3 类条款命中 | GKE 集群详情里的加密配置 + 备份策略评审 |
 
 ---
-## 5. POC 设计（本文的主要交付物）
+
+## 5. POC 设计（迁移前后对照）
 
 ### 5.1 POC 要证明什么 / 不证明什么
 
 | | 内容 |
 |---|---|
-| **要证明** | 在**你们的判定口径**下，"GSM → K8s Secret" 这个形态**是否命中 violation**；以及"CSI 挂文件 / 引用式"形态**是否命中** |
-| **要证明（次要）** | Istio（CSM）消费 **Secret Sync 产出的 Secret** 是否可用（功能可行性） |
-| **不证明** | "Secret 只是 key"这个说法在 Secret Sync 下成立 —— 它**不成立**，POC 只是把结论落地成可复现证据 |
-| **不证明** | 自研 SDS 适配器的可行性（那是路 B 的独立立项） |
+| **要证明** | 同一份材料，在 **A0（迁移前）** 与 **A1（迁移后）** 下，各条 violation 条款的命中状态发生了什么变化；并附**可复核的证据** |
+| **要证明（次要）** | Istio（CSM）消费 SecretSync 产出的 Secret 可用，且**轮换能真正生效**（指纹级验证） |
+| **不证明** | "技术上能不能只存 key 不存 value" —— 那条已被证伪（§2.3）；也不试图用 POC 改写条文 |
+| **不证明** | 自研 SDS 适配器可行性（17 号路径 B，独立立项） |
 
-> 📌 **POC 的成功标准不是"不命中"，而是"命中与否被解释清楚"。**
-> 命中 → 说明 Secret Sync 这条路走不通，得换形态（§3）；
-> 不命中 → 说明你们的口径只覆盖 etcd 静态残留，配合加密即可过。
+> 📌 **POC 的成功标准不是"零命中"，而是"命中项的变化被解释清楚、且有证据"。**
+> 迁移后 A1 仍命中 5/6/7 三条是**预期结果**，不写进材料反而会被追问。
 
-### 5.2 实验环境
+### 5.2 实验设计
 
-| 项 | 配置 | 说明 |
+| 臂 | 内容 | 目的 |
 |---|---|---|
-| 集群 | 临时 GKE 集群，**1.33+**（Secret Sync 最低版本），**建议 1.35+**（应用层加密范围更明确） | 生产集群**不要**做实验 |
-| 命名空间 | `example-project` | 与本仓库其它文档统一 |
-| Istio / CSM | 与生产同版本（Gateway API 通道 + ListenerSet） | 若生产未启用 ListenerSet，见 19 号 §7 的降级路径 |
-| GSM | 两个 secret：`example-tls`（tls.crt + tls.key）、`example-app`（对照用普通 secret） | |
-| SA | `example-secret-sync-sa`（WIF 身份，无额外角色也能读那一个 secret） | 最小权限验证点 |
-| 加密 | 做两轮：**关**（默认）与**开**（GKE 应用层加密 + KMS） | 只对口径 4 有意义 |
-| 扫描器 | 复用本仓库 `scripts/00-inventory-k8s-secrets.sh` 与 `scripts/09-violation-triage.sh` | 见 10 号 |
+| **A0 基线** | 现状形态：自管 Secret（CI 推送 base64）或 CSI 挂载 | 给出"迁移前"的扫描基线与命中项清单 |
+| **A1 迁移后** | `provider: gke` + `SecretSync`（§1.2 的 YAML） | 给出"迁移后"的命中项清单 |
+| **A1' 迁移后 + 加固** | 再叠加：应用层加密（KMS）+ 收紧 RBAC + 开 rotation | 证明"存储面条款能缓解到什么程度" |
+| **B 对照** | 同一个 SPC 继续被 Pod 挂载 | 证伪"迁移不会扩大暴露面"这一说法（§4.3 ⑥） |
 
-### 5.3 三个实验臂
+环境：临时 GKE 集群 **1.33+**（建议 1.35+），命名空间 `example-project`；GSM 建 `example-tls-cert` / `example-tls-key`（同 region）；KSA `example-sync-sa` 绑 `roles/secretmanager.secretAccessor`（最小权限）。
 
-```
-                 ┌───────────────────────────────┐
-                 │   臂 A：Secret Sync（副本）      │
-GSM ──► SecretSync ──► K8s Secret(tls.crt/tls.key) ──► istiod ──► Envoy
-                 │   ★ 集群里出现明文副本          │
-                 └───────────────────────────────┘
-
-                 ┌───────────────────────────────┐
-                 │   臂 B：CSI 挂载（引用）        │
-GSM ──► SPC ──► Pod 内存卷文件（tls.crt/tls.key）   │
-                 │   ★ 集群里没有任何 Secret 对象  │
-                 │   ★ Istio 侧需换 API/自研      │
-                 └───────────────────────────────┘
-
-                 ┌───────────────────────────────┐
-                 │   臂 C：字面引用式 Secret       │
-GSM ──► K8s Secret{gsmpath: ...} ──✗──► istiod    │
-                 │   ★ 消费失败（预期失败）        │
-                 └───────────────────────────────┘
-```
-
-### 5.4 臂 A · Secret Sync（副本形态）
-
-**A-0 前置检查**
+### 5.3 A1 关键验证命令
 
 ```bash
-# 集群是否开了 secret sync
-gcloud container clusters describe example-cluster \
-  --region REGION --format='value(addonsConfig.secretManagerConfig)'
-
-# 是否开了轮换（关闭轮换 → 轮换类 violation/过期证书问题）
-gcloud container clusters describe example-cluster \
-  --region REGION --format='value(addonsConfig.secretManagerConfig.rotationConfig)'
-```
-
-**A-1 部署对象**
-
-```yaml
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: example-secret-sync-sa
-  namespace: example-project
----
-apiVersion: secrets-store.csi.x-k8s.io/v1
-kind: SecretProviderClass
-metadata:
-  name: example-tls-spc
-  namespace: example-project
-spec:
-  provider: gke
-  parameters:
-    secrets:
-      - resourceName: projects/example-project/secrets/example-tls/versions/1
-        path: tls.crt
-      - resourceName: projects/example-project/secrets/example-tls/versions/1
-        path: tls.key
----
-apiVersion: secret-sync.gke.io/v1
-kind: SecretSync
-metadata:
-  name: example-tls-sync
-  namespace: example-project
-spec:
-  serviceAccountName: example-secret-sync-sa
-  secretProviderClassName: example-tls-spc
-  secretObject:
-    type: tls
-    data:
-      - sourcePath: tls.crt
-        targetKey: tls.crt
-      - sourcePath: tls.key
-        targetKey: tls.key
-```
-
-**A-2 关键验证命令**
-
-```bash
-# ① 副本确实被造出来了（对象存在性 → 口径 1）
+# ① 同步产物存在（节点 4 物化点）
 kubectl -n example-project get secret example-tls -o name
+kubectl -n example-project get secret example-tls -o jsonpath='{.type}{" "}{.metadata.ownerReferences}{"\n"}'
 
-# ② 副本里确实是私钥明文（内容形态 → 口径 2）
+# ② 内容形态：确实是私钥（这决定了口径 2 类条款命中）
 kubectl -n example-project get secret example-tls \
   -o jsonpath='{.data.tls\.key}' | base64 -d | head -1
 # 期望输出：-----BEGIN PRIVATE KEY-----
 
-# ③ SPC 里只有指针，没有 value（证明"纯 key"对象存在）
+# ③ 纯 key 证据：SPC 里只有指针
 kubectl -n example-project get secretproviderclass example-tls-spc -o yaml
 
-# ④ 谁有读权限（口径 3）
-kubectl auth can-i get secret/example-tls -n example-project --as=system:serviceaccount:example-project:example-secret-sync-sa
+# ④ 只有控制器在写、只有它在读（RBAC）
+kubectl auth can-i get secret/example-tls -n example-project \
+  --as=system:serviceaccount:example-project:example-sync-sa
 kubectl auth can-i list secrets -n example-project
 
-# ⑤ 轮换是否生效（默认 2 分钟）
+# ⑤ 轮换闭环（C3）：GSM 加版本 → 观察 resourceVersion → 比对数据面指纹
 kubectl -n example-project get secret example-tls -o jsonpath='{.metadata.resourceVersion}{"\n"}'
-# 等待 2~3 分钟后再看：GSM 轮换一版 → resourceVersion 应变化
+# 等 2~3 分钟（默认轮询 2 分钟）后再看；再对比 19 号 §6 第 3 / 5 步的指纹
 
-# ⑥ 仓库脚本取证
+# ⑥ 扫描器取证（沿用本仓库脚本）
 bash scripts/00-inventory-k8s-secrets.sh
 bash scripts/09-violation-triage.sh   # 产出 violation-hits.csv
 ```
 
-**A-3 臂 A 的预期结论**
-
-- ①②③ 全部成立 → **"Secret 只是 key" 在臂 A 不成立**：同一个材料同时以 **纯指针**（SPC）和 **明文副本**（Secret）两种形态存在。
-- ④ 若返回 yes → 口径 3 命中，且这条 SA 的权限范围就是审计边界。
-- ⑥ 的 `violation-hits.csv` 就是**可提交证据**（或反证）。
-
-### 5.5 臂 B · CSI 挂载（引用形态）
-
-**B-1 部署 SPC + 一个测试 Pod**
-
-```yaml
-apiVersion: v1
-kind: Pod
-metadata:
-  name: example-csi-probe
-  namespace: example-project
-spec:
-  serviceAccountName: example-secret-sync-sa
-  containers:
-    - name: probe
-      image: gcr.io/distroless/static
-      command: ["/busybox/sh", "-c", "sleep 3600"]
-      volumeMounts:
-        - name: gsm-mount
-          mountPath: /var/secrets/gsm
-          readOnly: true
-  volumes:
-    - name: gsm-mount
-      csi:
-        driver: secrets-store-gke.csi.k8s.io
-        readOnly: true
-        volumeAttributes:
-          secretProviderClass: example-tls-spc
-```
-
-**B-2 关键验证命令**
-
-```bash
-# ① Pod 内确实拿到文件
-kubectl -n example-project exec example-csi-probe -- ls -l /var/secrets/gsm
-
-# ② 集群里没有任何承载该材料的 Secret
-kubectl -n example-project get secret -o name | grep -i example-tls || echo "NO-SECRET-OBJECT"
-
-# ③ CSI 挂载源信息（能看到指向 GSM 的引用）
-kubectl -n example-project get pod example-csi-probe -o jsonpath='{.spec.volumes[?(@.name=="gsm-mount")].csi.volumeAttributes}'
-
-# ④ 再跑一次扫描器，与基线对比
-bash scripts/00-inventory-k8s-secrets.sh
-bash scripts/09-violation-triage.sh
-```
-
-**B-3 臂 B 的 Istio 侧验证（关键）**
-
-臂 B 的材料**不能**直接给 Gateway API 的 `certificateRefs` 用。必须验证"换 API 后能不能work"：
-
-```bash
-# 用 Istio API 的文件路径方式（需把 CSI 卷挂进 istiod）
-istioctl manifest generate --set values.global.proxy.privileged=false > /dev/null
-kubectl -n istio-system get deploy istiod -o yaml | grep -A5 'secrets-store-gke' || echo "NEED-MANUAL-VOLUME-INJECT"
-```
-
-> ⚠️ **臂 B 的 Istio 侧是最大的工作量**：要么改 istiod 部署注入 CSI 卷（放弃 Gateway API / ListenerSet），
-> 要么自研 SDS 适配器。**POC 阶段建议只做到"材料不落副本"这一层，把 Istio 侧可行性单独立项。**
-> 判定口径 1/2/3/4 只看"集群里有没有副本"，**不要求 Istio 已经用上**。
-
-### 5.6 臂 C · 字面引用式 Secret（预期失败，用于证伪）
-
-**C-1 部署**
-
-```yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: example-tls-pointer
-  namespace: example-project
-type: Opaque
-stringData:
-  gsmpath: projects/example-project/secrets/example-tls/versions/1
-```
-
-**C-2 关键验证命令**
-
-```bash
-# ① 内容确认：它是纯指针
-kubectl -n example-project get secret example-tls-pointer -o jsonpath='{.data.gsmpath}' | base64 -d
-
-# ② 让 Gateway 引用它，观察 istiod 行为（预期：解析失败 / TLS 不握手）
-kubectl -n example-project get gateway example-gw -o yaml | grep -A5 certificateRefs
-
-# ③ istiod 日志里的报错（这就是"此路不通"的证据）
-kubectl -n istio-system logs deploy/istiod --tail=200 | grep -i -E 'certificate|secret|pem|parse'
-
-# ④ 数据面症状
-kubectl -n example-project logs deploy/example-gw --tail=50
-```
-
-**C-3 臂 C 的预期结论**
-
-- ②③ 出现"无法把 Secret 内容当 PEM 解析"类错误 → **证实 Istio 侧不认指针**，路 B 必须自研。
-- ④ 数据面 TLS 握手失败。
-- **这条臂的价值**：把"引用式 Secret"从"看起来可行"变成"已被证伪"，避免有人再提这条方案。
-
-### 5.7 判定与证据表（POC 报告模板，可直接贴工单）
+### 5.4 对照取证与结论模板（可直接贴工单）
 
 ```markdown
-## POC 结论：GSM 凭据形态与 violation 判定
+## 迁移前后 violation 对照结论（GSM Secret Sync，provider: gke）
 
-- POC 日期：____
-- 集群版本：GKE ____ ；Istio/CSM ____ ；Gateway API ____
-- 判定口径（依据文档 §4.3 确认书）：勾选的口径 = ____
-- 扫描范围：____ ；豁免清单：____
+- 日期：____ ；集群：GKE ____ ；Istio/CSM ____
+- 规则原文引用：____________________（贴条文）
+- 判定口径拆解（§3.3）：A1 ____ A2 ____ A3 ____ B ____ C ____ D ____
+- 四条件自查（§3.1）：C1 ____ C2 ____ C3 ____ C4 ____
 
-| 臂 | 形态 | 集群内 Secret 对象 | 明文私钥所在 | 口径1 | 口径2 | 口径3 | 口径4 | 口径5 | 扫描器命中项 |
-|---|---|---|---|---|---|---|---|---|---|
-| A | Secret Sync（无加密） | 有 | etcd 明文 | | | | | | |
-| A' | Secret Sync（开应用层加密） | 有 | etcd 密文，apiserver 返回明文 | | | | | | |
-| B | CSI 挂载 | 无 | Pod 内存卷 | | | | | | |
-| C | 引用式 Secret | 有（仅指针） | 无 | | | | | | |
+| 条款 | A0 迁移前 | A1 迁移后 | A1' 加固后 | 证据 |
+|---|---|---|---|---|
+| A1 人工管理凭据 | | | | |
+| A2 存在承载私钥的 Secret | | | | |
+| A3 存储层明文 | | | | |
+| B 内容形态 | | | | |
+| C 受管下发 / 轮换 / 审计 | | | | |
 
-结论（勾选一项）：
-[ ] Secret Sync 形态在现有口径下**不命中** → 可按 19 号执行，仅需补 §4.3 口径确认
-[ ] Secret Sync 形态**命中**口径 X → 必须改形态，优先评估 路 A1（CSI 挂载 + Istio API）
-[ ] 仅口径 4（静态残留）命中 → 开启 GKE 应用层加密 + KMS 即可通过
+结论：
+[ ] 管理面条款（A1 / C）已由本次迁移 fix，附 §3.2 证据包
+[ ] 存储面条款（A2 / A3 / B）未 fix，已提交豁免申请（豁免编号 ____，到期 ____）
+[ ] 若不接受豁免 → 需改架构（17 号路径 C：TLS 终止外置）
 
 证据附件：
-- violation-hits.csv（臂 A / 臂 B 各一份）
-- kubectl get secret -o yaml 截图（证明副本存在，敏感字段打码）
-- SPC yaml（证明是纯指针）
-- istiod 日志（臂 C 证伪）
-- 审计日志导出（GSM access log）
+- violation-hits.csv（A0 / A1 / A1' 各一份）
+- SecretSync yaml + SPC yaml（证明纯映射）
+- K8s 审计日志（证明只有控制器在写）
+- GSM 访问日志（证明 C4）
+- 轮换前后指纹比对（证明 C3）
 ```
 
-### 5.8 POC 的时间与成本估计
+### 5.5 成本估计
 
 | 项 | 估计 |
 |---|---|
-| 口径确认书（找合规方要书面口径） | **0.5–2 人日，且是最大不确定性**（可能卡住整个 POC） |
-| 臂 A 部署 + 验证 | 0.5 人日 |
-| 臂 B 部署 + 验证（不含 Istio 侧） | 0.5 人日 |
-| 臂 C 证伪 | 0.25 人日 |
-| 臂 B 的 Istio 侧打通（**独立立项**） | 2–5 人日（改 istiod 部署或自研 SDS） |
-| 报告与评审 | 0.5 人日 |
+| 拿到书面口径（找合规方要条文并拆解） | **0.5–2 人日，是最大不确定性**（可能直接卡死整条路线） |
+| A0 基线取证 | 0.5 人日 |
+| A1 迁移后取证 + 轮换闭环验证 | 1 人日（轮换要等 ≥2 个轮询间隔） |
+| A1' 加固（应用层加密 + RBAC 收敛） | 1–2 人日（加密改造另计） |
+| B 对照臂 | 0.25 人日 |
+| 报告 + 评审 | 0.5 人日 |
 
-> 结论：**POC 本体 2–3 人日可完成**；真正的成本在"口径确认"和"臂 B 的 Istio 侧打通"。
+> **POC 本体 2–3 人日**；真正的成本在"拿到条文口径"与"豁免评审"。
 
 ---
 
@@ -547,13 +470,14 @@ kubectl -n example-project logs deploy/example-gw --tail=50
 
 | # | 待验证项 | 为什么重要 | 怎么验 |
 |---|---|---|---|
-| 1 | 你们实际生效的 violation 口径（§4.3 清单） | 决定整个方案走向 | 找合规方书面确认 |
-| 2 | GKE 应用层加密在你们版本上覆盖哪些对象（Spanner / etcd） | 决定口径 4 能否翻盘 | 集群上实测 + 官方版本说明 |
-| 3 | Secret Sync 的实际轮换间隔与"副本刷新延迟"对可用性的影响 | 证书轮换期间是否会握手失败 | 臂 A-2 ⑤ 反复观察 |
-| 4 | Secret Sync 是否支持只同步部分 key（少同步一个少一份暴露面） | 能缩小副本面 | 查 SecretSync spec（只允许列 sourcePath）→ 逐个验证 |
-| 5 | GKE add-on 在你们版本上是否支持"既挂载又不同步" | 决定臂 B 能不能纯挂载 | 集群上加 add-on 后查 CSI driver 参数 |
-| 6 | 扫描器（09-violation-triage.sh）判定口径 3 的实现方式 | 决定 RBAC 命中怎么算 | 读脚本 + 实跑 |
-| 7 | Certificate Manager + GKE Gateway（External HTTPS LB）能否与 CSM 并存 | 形态三的可行性 | 官方 GKE Gateway 文档 + 实测（本文档未取到该页全文） |
+| 1 | 规则条文的**原文与适用范围**（尤其 A2 / A3 是否绝对） | 决定本文结论是"已 fix"还是"需豁免" | 找合规方书面确认（§3.3） |
+| 2 | `secretObject.type` 是否接受 `kubernetes.io/tls` | Gateway API 要求该类型；不认则整条路不通 | 建测试 SecretSync，看 `.type`（19 号 §7.2 ①） |
+| 3 | `resourceName` 能否用 `versions/latest` | 决定轮换闭环 C3 能否成立 | 建 SPC 用 `latest`，观察是否跟随轮换（19 号 §7.2 ②） |
+| 4 | istiod / Envoy 是否自动 reload 新证书 | 决定"轮换生效"的证据是否完整 | 轮换一次，比对 Secret 与数据面指纹（19 号 §6） |
+| 5 | SecretSync 生成的 Secret 是否带 managed-by 标签 / 注解 | 决定扫描器能否用标签做**豁免规则**（这会大幅提升"mapping 论证"的可操作性） | `kubectl get secret -o yaml | grep -i managed` |
+| 6 | 删除 SecretSync / SPC / GSM 版本后，Secret 是否被清理 | 决定是否产生**孤儿私钥**（§4.3 ⑤） | 测试集群逐个删除后对账 |
+| 7 | `provider: gke` 在你们集群是否需要额外开启 add-on / 版本门槛 | 迁移第 1 步能否一次做完 | 集群 `addonsConfig` + 官方版本矩阵 |
+| 8 | 同一 SPC 同时被挂载与同步时的实际暴露面 | 决定 §4.3 ⑥ 是理论风险还是现实风险 | 对账 Pod volumes 与 SPC 列表 |
 
 ---
 
@@ -561,43 +485,47 @@ kubectl -n example-project logs deploy/example-gw --tail=50
 
 **官方文档**
 
-- Secret Sync for GKE：<https://docs.cloud.google.com/secret-manager/docs/sync-k8-secrets>
-- Secret Manager add-on（GKE）：<https://cloud.google.com/kubernetes-engine/docs/how-to/secrets-managers>
+- Secret Sync for GKE（含"从现有 CSI 驱动迁移"小节）：<https://docs.cloud.google.com/secret-manager/docs/sync-k8-secrets>
+- Secret Manager add-on（GKE）：<https://docs.cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component>
 - GKE 应用层加密：<https://cloud.google.com/kubernetes-engine/docs/how-to/encrypting-secrets>
-- GKE Gateway 概念：<https://cloud.google.com/kubernetes-engine/docs/concepts/gateway-api>
-- 上游 CSI driver（secrets-store-csi-driver）README：<https://github.com/kubernetes-csi/secrets-store-csi-driver>
-- GCP Secret Manager CSI provider README：<https://github.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp>
+- 上游 CSI driver README：<https://github.com/kubernetes-csi/secrets-store-csi-driver>
 
 **本仓库相关文档**
 
 | 文档 | 关系 |
 |---|---|
-| [10 号](10-discovery-and-triage.md) | violation 命中定位与口径方法论（§4 承接它） |
-| [12 号](12-quick-start-two-paths.md) | add-on vs Secret Sync 参数速查 |
 | [17 号](17-gateway-listenerset-cert-source-and-secret-manager.md) | 读端为什么只能认 K8s Secret（三条路径） |
 | [18 号](18-gateway-listenerset-cert-source-and-secret-manager.md) | 17 号的在线复核记录 |
-| [19 号](19-gateway-listenserset-gsm-switchover-guide.md) | Secret Sync 落地手册（本文 §5 臂 A 的完整操作） |
+| [19 号](19-gateway-listenserset-gsm-switchover-guide.md) | Secret Sync 落地手册（本文 §1.2 / §5.3 的完整操作） |
+| [10 号](10-discovery-and-triage.md) | violation 命中定位与口径方法论 |
+| [ADR-004](adr/ADR-004-secret-sync-transitional-bridge.md) | Secret Sync 的定位：过渡桥梁，不可作为 violation 关闭依据 |
 
 ---
 
 ## 8. 一页速记
 
 ```
-Q: "K8s Secret 只是一个 key，value 还在 GSM" —— 成立吗？
-A: 成立的那个东西叫 SecretProviderClass（只存 resourceName + path）。
-   Secret Sync 造出来的 Secret 是**明文副本**，官方原句 "creates a Kubernetes Secret ...
-   contains the data mapped from Secret Manager"。
-   官方还把"直接挂载内存卷文件"的 add-on 称为 "a more secure method"。
+Q: 官方迁移配置（provider: gcp → gke + SecretSync）是不是已经 fix 了 violation？
+A: 部分 fix。
+   管理面 / 审计面 / 静态凭据面：是（凭据收敛到 GSM、托管下发、自动轮换、可审计，顺带去掉 SA key）。
+   存储面 / 内容面（"集群里存在承载私钥的 Secret 对象"）：否——
+   官方原句 "creates a Kubernetes Secret ... contains the data mapped from Secret Manager"。
 
-Q: 那我要怎么让 value 只留在 GSM？
-A: 路 A1：CSI 挂文件 + 改用 Istio API 文件路径（放弃 Gateway API / ListenerSet）
-   路 B ：引用式 Secret + 自研 SDS agent（Istio 侧不认指针，臂 C 已证伪）
-   路 C ：TLS 外置到 Certificate Manager（Istio 不参与）
+Q: "它只是一种 mapping 关系"这个论证对吗？
+A: 对，但只对链路的前半段：
+   GSM version(原件) → SPC(纯key) → SecretSync(纯映射) → ★K8s Secret(物化点, value 进 etcd)
+   → certificateRefs(指针) → Envoy 内存。
+   "配置里没有凭据" ✅ ；"集群里只有映射" ❌ ；"value 只在 GSM" ❌（t1 之后读取都走 etcd）。
 
-Q: 会不会引起 violation？
-A: 取决于口径：
-   口径1 对象存在 / 口径2 内容形态 / 口径3 RBAC → Secret Sync 必命中，加密无用
-   口径4 etcd 静态残留                  → 开 GKE 应用层加密即可不命中
-   口径5 审计可追溯                    → 两种形态都满足
-   ⇒ 先拿到书面口径（§4.3），再按 §5 做三臂 POC，用 violation-hits.csv 当证据。
+Q: 那我该怎么写材料？
+A: ① 先拿规则原文，拆成 A主体范围 / B内容 / C管理 / D豁免 四类条款；
+   ② 按 C1权威源唯一 / C2产物托管 / C3轮换闭环 / C4审计可追溯 四条件取证；
+   ③ 用 A0→A1 对照 POC 给出命中变化（预期：管理面转绿，存储面仍红）；
+   ④ 存储面走豁免（登记为"SecretSync 受控副本" + 加密 + RBAC 收敛 + 到期复审），
+      不接受豁免才考虑 17 号路径 C 把 TLS 终止外置。
+
+Q: 最容易翻车的三件事？
+A: ① 照抄官方示例的 versions/2（副本不轮换 → 过期私钥）；
+   ② 同一 SPC 又挂载又同步（暴露面扩大）；
+   ③ 没开 rotation / Envoy 不 reload（轮换没闭环，C3 不成立）。
 ```
