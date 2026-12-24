@@ -47,6 +47,7 @@
 | 17 | [17-gateway-listenerset-cert-source-and-secret-manager.md](17-gateway-listenerset-cert-source-and-secret-manager.md) | **入口证书来源探索（v2 修订版）**：Istio / CSM 的 Gateway API 与 ListenerSet 能否改走 GSM（结论：读端只认 K8s Secret；SecretSync 是同步层桥梁，CSI 挂文件只能配 Istio API）。含 0.1 更正清单、修正版 SecretSync YAML、三条路径（A 同步 / B 注入层 / C 换 TLS 终止位置）与版本矩阵 | 架构师 / 安全 |
 | 19 | [19-gateway-listenserset-gsm-switchover-guide.md](19-gateway-listenserset-gsm-switchover-guide.md) | **入口证书切换到 GSM 的落地手册**（对应 issue #3，独立探索）：能不能 → 能但只能间接；接法 → GKE Secret Sync（SPC + SecretSync）；Gateway/ListenerSet 的 YAML 基本不改。含三条独立版本线（Istio 1.31+ / Gateway API v1.5.0+ / **GKE 1.33+**）、Step 0–5 可执行命令与 YAML、官方 Secret Sync 行为细节（默认轮换 2 分钟、消费方须自行 reload）、风险表、5 项待验证；**含硬约束判定：若禁止私钥落 K8s Secret，本文路径直接出局（§0.1）** | 架构师 / 安全 |
 | 18 | [18-gateway-listenerset-cert-source-and-secret-manager.md](18-gateway-listenerset-cert-source-and-secret-manager.md) | **17 号在线复核记录**：核心结论不变，修正 ListenerSet 版本线（Gateway API v1.5 / Istio 1.30 起）、CSM 三种形态口径、SecretSync YAML（secrets 字符串块、cert/key 拆两个 GSM secret）；补第三条路（换 TLS 终止位置）与指纹级验证清单。**修正已全部并入 17 号 v2，引用以 17 号为准** | 架构师 / 安全 |
+| 20 | [20-secret-only-key-semantics-and-violation-poc.md](20-secret-only-key-semantics-and-violation-poc.md) | **"K8s Secret 只是一个 key" 吗？—— 副本语义澄清与 Violation POC 设计**（独立探索）：你的直觉在 **SecretProviderClass** 上字面成立（SPC 只存 resourceName + path），但 **Secret Sync 会额外造一份明文副本**（官方原句 "creates a Kubernetes Secret ... contains the data mapped from Secret Manager"，且官方称直接挂载内存卷的 add-on 是 "a more secure method"）。含三种形态判定表、三条"value 只留 GSM"的路线（CSI 挂载 / 自研 SDS / TLS 外置）、**五种 violation 判定口径 × 形态命中矩阵**、§4.3 口径确认书模板、**三臂 POC 设计**（臂 A 副本 / 臂 B 引用 / 臂 C 引用式 Secret 证伪）+ 可贴工单的证据表模板、成本估计、7 项待验证 | 架构师 / 安全 / 合规 |
 
 ## 2. 脚本
 
@@ -104,6 +105,7 @@
 - [17-gateway-listenerset-cert-source-and-secret-manager.md](17-gateway-listenerset-cert-source-and-secret-manager.md) — **入口（Gateway / ListenerSet）证书来源**能否走 GSM 的专项结论（v2，含更正清单）
 - [18-gateway-listenerset-cert-source-and-secret-manager.md](18-gateway-listenerset-cert-source-and-secret-manager.md) — 17 号的**在线复核记录**（更正依据与原始核对口径；结论已并入 17 号 v2）
 - [19-gateway-listenserset-gsm-switchover-guide.md](19-gateway-listenserset-gsm-switchover-guide.md) — **17 号路径 A 的可执行落地版**（issue #3）：怎么切、切完怎么验、有哪些坑；以及**硬约束下的判定**（K8s 不许落 Secret 材料 → 路径 A 出局与三条出路）
+- [20-secret-only-key-semantics-and-violation-poc.md](20-secret-only-key-semantics-and-violation-poc.md) — **"K8s Secret 只是一个 key" 的语义澄清 + Violation POC 设计**（独立探索）：SPC 是纯指针、Secret Sync 造的是明文副本；五种判定口径 × 形态命中矩阵；**三臂 POC（副本 / 引用 / 引用式证伪）+ 可贴工单的证据表**
 - [15-migration-assessment-framework.md](15-migration-assessment-framework.md) — **需求侧评估框架**（源 issue 原文合并）：迁移前要评估的思考点与 Requirements 清单
 - [12-quick-start-two-paths.md](12-quick-start-two-paths.md) — **动手前速查**：两条路径的可复制命令 + 错误写法对照
 - [gcp-secret-manage-rotate.md](../gcp-secret-manage-rotate.md) — 密钥轮换与 GKE Pod 生效机制
