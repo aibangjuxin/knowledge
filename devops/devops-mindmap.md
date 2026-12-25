@@ -2,16 +2,19 @@
 
 Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / image-packaging / hermes documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
-本文档覆盖 `devops/` 下的 **51 篇文档 / 9 个子域**。
+本文档覆盖 `devops/` 下的 **58 篇文档 / 10 个子域**。
 
 > **一句话结论**
-> ★ 这个目录只有 51 篇，但每篇都是**一个完整的范式**：
+> ★ 这个目录只有 58 篇，但每篇都是**一个完整的范式**：
 > `kubeops/`（6 篇）把 **Operator 范式**讲透，
 > `buildpacks/`（4 篇）把 **CNB 生态**讲透，
 > `distroless/`（9 篇）把 **极简运行时镜像 + 企业 CI 闭环**讲透，
 > `docker/`（4 篇）讲**镜像怎么搬、怎么改、怎么瘦身**，
 > `helm-render-options/` + `helm-sidecar/`（22 篇）讲**Helm 渲染该放在哪一层**，
-> `github-issue/`（3 篇）讲**Issue 怎么管、CVE 结论怎么被审计**。
+> `github-issue/`（3 篇）讲**Issue 怎么管、CVE 结论怎么被审计**，
+> `app-lifecycle/`（7 篇）讲**应用的生命周期与发布编排**——
+> **OLM 是什么、Argo Rollouts / Flagger 怎么做灰度、Operator 怎么打包发布、
+> 以及「GKE 上的服务到底该选哪条路」的决策手册**。
 
 ---
 
@@ -25,6 +28,7 @@ Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / imag
 6. **`helm-sidecar/`（11 篇）** — Helm 渲染 + sidecar 注入的方案探索，含「不要把 helm 塞进 sidecar」的结论
 7. **`hermes-bot-team/`、`hermes-perf/`（3 篇）** — 4-Bot 团队与性能/Token 消耗治理
 8. **`github-issue/`（3 篇）** — GitHub Issue 管理最佳实践（元数据体系 / 状态机 / 回溯机制）+ **CVE 场景的 triage 判定与回溯**（"这个 CVE 不合理 / 修不了"怎么写、怎么被审计）
+9. **`app-lifecycle/`（7 篇）** — **应用生命周期与发布编排**：OLM（Operator Lifecycle Manager）是什么 / **Argo Rollouts 与 Flagger 的渐进式交付** / Operator 的打包与分发（CSV / Bundle / Catalog）/ **决策手册**——GKE 与自研服务各走哪条路
 
 ---
 
@@ -123,6 +127,23 @@ mindmap
         存在性与可达性
         结论词表
         Dependabot dismiss映射
+    AppLifecycle
+      OLM是什么
+        Operator Lifecycle Manager
+        Catalog与Subscription
+        安装计划与升级
+      渐进式交付
+        Argo Rollouts
+        Flagger
+        Cloud Deploy灰度
+      Operator分发
+        CSV与Bundle
+        CatalogSource
+        多租户OperatorGroup
+      决策手册
+        GKE自研服务
+        四种方案对比
+        反模式与检查清单
 ```
 
 ---
@@ -218,9 +239,43 @@ mindmap
   标签与看板字段 → **Dependabot dismiss 映射**（**先有 Issue 结论，再 dismiss alert**）→
   GHSA / CVE 发布规范 → 证据链与四条审计要求。
 
+### 8. 应用生命周期与发布编排（`app-lifecycle/`，7 篇）
+
+这一组回答的是「**一个应用从提交到上线，谁来决定它怎么发布、怎么灰度、怎么回滚**」。
+
+- `README.md`:**目录索引 + 一句话结论 + 消歧**——把交付链拆成三段
+  （期望状态放在哪 → 谁把它落到集群 → 怎么放量），
+  并明确 **OLM 只解决其中「Operator 本身怎么被安装升级」这一小段**。
+- `docs/01-what-is-olm.md`:**OLM 是什么**——OLM v0 的 5 个 CRD
+  （**CSV / Subscription / InstallPlan / CatalogSource / OperatorGroup**）、
+  依赖解析与升级链、**OLM v1 的 operator-controller + catalogd**、
+  以及 8 条常见误解（**"OLM 能管我的应用发布"是最贵的一条**）。
+- `docs/02-lifecycle-landscape.md`:**全景地图**——
+  **「期望状态载体 × 执行者 × 放量策略」三轴模型**、
+  工具横评（Argo CD / Flux / Helm / Rollouts / Flagger / OLM / Crossplane / Config Sync）、
+  选型决策树。
+- `docs/03-gke-cloud-deploy.md`:**GCP / GKE 场景**——
+  **Cloud Deploy** 的 DeliveryPipeline / Target / Approval / Job / DeployPolicy 全套、
+  **GKE 集群型 target**、多集群晋级、与 Config Sync / OLM 的分工边界。
+- `docs/04-own-services.md`:**自研服务场景**——
+  CI+kubectl / Argo CD / Argo CD+Rollouts / Flagger 四种方案对比、
+  **单一写者原则**（GitOps 与 Cloud Deploy 不可同时写同一 Deployment）、
+  什么时候该写 Operator（判据 + 真实成本）。
+- `docs/05-operator-packaging.md`:**Operator 怎么打包与分发**——
+  **CSV → Bundle → Catalog → CatalogSource → Subscription** 的完整链路、
+  **Bundle Dockerfile 的 LABEL 契约**、FBC 目录结构与 `opm` 工具链、
+  **Upgrade Safety Checks**、多租户 OperatorGroup。
+- `docs/06-decision-playbook.md`:**决策手册**——30 秒决策树、
+  三个剧本（GCP 原生 / 开源 GitOps / 扩展分发）、
+  13 条反模式与四组落地检查清单。
+
+> 这七篇连起来是「**OLM 是什么 → 全景与选型 → GKE 上怎么做 → 自研服务怎么管 →
+> Operator 怎么发 → 怎么决策**」，正好补上 `kubeops/` 只讲 Operator 原理、
+> 却没讲「**谁来编排发布**」的那一段。
+
 ---
 
-## 六条阅读路线
+## 七条阅读路线
 
 ```
 路线 A · 想理解 Operator 范式（2 小时）
@@ -261,6 +316,16 @@ mindmap
   → github-issue/01-cve-triage-with-github-issues.md（triage 判定树 + dismiss 映射）
   → distroless/07-scratch-vs-distroless.md（CVE 认定词表来源）
   → ../safe/fix-cve/how-to-use-dependabot.md（告警侧能力边界）
+
+路线 G · 想搞清「应用的生命周期与发布编排」（1.5 小时）
+  app-lifecycle/README.md（三段拆解 + 消歧）
+  → app-lifecycle/docs/01-what-is-olm.md（OLM 到底管什么）
+  → app-lifecycle/docs/02-lifecycle-landscape.md（三轴模型 + 选型决策树）
+  → app-lifecycle/docs/03-gke-cloud-deploy.md（GKE / Cloud Deploy 剧本）
+  → app-lifecycle/docs/04-own-services.md（自研服务四种方案）
+  → app-lifecycle/docs/05-operator-packaging.md（Operator 打包与分发）
+  → app-lifecycle/docs/06-decision-playbook.md（决策树 + 反模式 + 检查清单）
+  → kubeops/docs/04-delivery-paradigms.md（同一问题的另一种切法）
 ```
 
 ---
@@ -282,6 +347,13 @@ mindmap
    CVE 治理真正难的不是修，是**判定"这个 CVE 不合理 / 修不了"并让它经得起复核**——
    判定树（存在性→可达性→可修复性→风险接受）+ 证据分级 + 复议日期 + dismiss 映射，
    正好接在 `distroless/07` 的 CVE 认定词表和 `safe/fix-cve/` 的修复闭环之间。
+6. **`app-lifecycle/` 补的是「谁来编排发布」这一段**：
+   把交付链拆成「期望状态载体 / 执行者 / 放量策略」三轴后，
+   OLM 只是其中「Operator 自身怎么被装与升级」的一小段——
+   **应用自己的 rolling 要么交给 Cloud Deploy（多集群晋级），
+   要么交给 Argo Rollouts / Flagger（单集群灰度与自动回滚），要么老实写 RollingUpdate**。
+   选型错了的代价是**两套控制器互相改同一个 Deployment**，
+   所以「单一写者原则」是这一组最重要的结论。
 
 ---
 
@@ -310,6 +382,13 @@ mindmap
 - [github-issue/README.md](./github-issue/README.md) ·
   [github-issue/00-issue-management-best-practice.md](./github-issue/00-issue-management-best-practice.md) ·
   [github-issue/01-cve-triage-with-github-issues.md](./github-issue/01-cve-triage-with-github-issues.md)
+- [app-lifecycle/README.md](./app-lifecycle/README.md) ·
+  [app-lifecycle/docs/01-what-is-olm.md](./app-lifecycle/docs/01-what-is-olm.md) ·
+  [app-lifecycle/docs/02-lifecycle-landscape.md](./app-lifecycle/docs/02-lifecycle-landscape.md) ·
+  [app-lifecycle/docs/03-gke-cloud-deploy.md](./app-lifecycle/docs/03-gke-cloud-deploy.md) ·
+  [app-lifecycle/docs/04-own-services.md](./app-lifecycle/docs/04-own-services.md) ·
+  [app-lifecycle/docs/05-operator-packaging.md](./app-lifecycle/docs/05-operator-packaging.md) ·
+  [app-lifecycle/docs/06-decision-playbook.md](./app-lifecycle/docs/06-decision-playbook.md)
 - [buildpacks/README.md](./buildpacks/README.md) ·
   [buildpacks/lifecycle.md](./buildpacks/lifecycle.md) ·
   [buildpacks/enterprise-image-build.md](./buildpacks/enterprise-image-build.md) ·

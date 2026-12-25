@@ -34,7 +34,7 @@ Analyze the `knowledge/` repository structure and content. Categorize the top-le
 | `flow/` | 27 | **流量链路与架构图集** |
 | `other/` | 18 | 杂项 + PPT + 已有 mindmap 范例 |
 | `concept/` | 15 | 方法论（模型驱动、RFC） |
-| `devops/` | 13 | Buildpacks / KubeOps / 镜像离线打包 |
+| `devops/` | 58 | Buildpacks / KubeOps / 应用生命周期与发布编排 |
 | `OpenAI/` | 11 | AI 工具用法与 mTLS 验证 |
 | `knowledge/docs/` | 8 | 系统设计权衡、pURL、Akamai 等横向笔记 |
 
@@ -119,6 +119,7 @@ mindmap
         Buildpacks
         KubeOps
         镜像离线打包
+        应用生命周期与发布编排
     SRE与可观测
       sre
         全链路排障
@@ -234,7 +235,7 @@ Git 工作流（rebase / CODEOWNERS / BFG）、Terraform 状态与轮询、QNAP 
 | `gateway/` | Kong CP/DP 职责、插件与鉴权、GKE Gateway API、**No-Gateway 模式**（把版本控制与平滑切换做进网关） |
 | `webservice/` | Nginx（L7/L4、buffering、TLS session、Ingress Controller）、Apache Airflow、Squid（能不能当 L4？）、Egress 代理架构 |
 | `develop/` | Java（Spring Boot / JVM 调优 / Maven 依赖冲突 / HTTPS 证书验证）、Go / Node / Python 平台适配、CI/CD Pipeline、测试（9 类 API 测试 / 压测 / PLE / DR）、**Shell 脚本评审方法论** |
-| `devops/` | Buildpacks / CNB、KubeOps Operator 范式、Docker 镜像离线打包 |
+| `devops/` | Buildpacks / CNB、KubeOps Operator 范式、Docker 镜像离线打包、**应用生命周期与发布编排（OLM / 渐进式发布）** |
 
 ### 4. SRE 与可观测
 
@@ -353,7 +354,7 @@ Concept → Resource Model → Dependencies → Command
 | SRE | [sre/sre-mindmap.md](./sre/sre-mindmap.md) | 排障方法论 / Header 追踪 / 监控 |
 | Database | [database/database-mindmap.md](./database/database-mindmap.md) | Redis 多租户 / SQL / BigQuery |
 | OPA | [OPA-Gatekeeper/opa-gatekeeper-mindmap.md](./OPA-Gatekeeper/opa-gatekeeper-mindmap.md) | 准入控制 / 配额例外 |
-| DevOps | [devops/devops-mindmap.md](./devops/devops-mindmap.md) | Operator 范式 / CNB / 离线打包 |
+| DevOps | [devops/devops-mindmap.md](./devops/devops-mindmap.md) | Operator 范式 / CNB / 离线打包 / 应用生命周期 |
 | Concept | [concept/concept-mindmap.md](./concept/concept-mindmap.md) | 方法论 / API 平台设计 |
 | Flow | [flow/flow-mindmap.md](./flow/flow-mindmap.md) | 流量链路图 / Nginx 增强 |
 | macOS | [macos/macos-mindmap.md](./macos/macos-mindmap.md) | 终端 / 截图 / 系统 |
