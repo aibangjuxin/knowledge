@@ -1,5 +1,10 @@
 # Rex × Neovim：smart-splits 打通窗口网格（安装 + 使用）
 
+> **状态（2026-12-24）：已停用。** 实际使用下来，这套 `<C-h/j/k/l>` / `<A-h/j/k/l>` 跨端键位**抢占了所有 pane 的按键**
+> （shell 里的 `ctrl+h` 删词直接失效），收益抵不过代价，于是两端一起关掉：
+> Neovim 端把 spec 用 `if false then` 包住、Rex 端把 action 注册与键位绑定整段注释。
+> **文件全部保留**，想复活见 §7.4；下面的内容仍然完整（装法、原理、排错），可作参考。
+>
 > **要解决的问题**：Rex 里有多个 pane，Neovim 里又有多个 window，**两套窗口各管各的**，按 `<C-h>` 只会在 Neovim 内部跳，跳到边界就没了。
 >
 > 结论先给：装上 **smart-splits.nvim v3 + smart-splits-backend-rex**，Neovim 的 window 和 Rex 的 pane 就被当成**同一个网格**——
@@ -17,9 +22,10 @@
 | Neovim 端装什么 | `smart-splits.nvim` `v3.0.0` + `rawnly/smart-splits-backend-rex`（后者是前者的 backend） |
 | Rex 端装什么 | 仓库 clone 到 `~/.local/share/rex/plugins/smart-splits-backend-rex`，在 `~/.config/rex/init.lua` 里 `dofile(...).setup({})` |
 | 谁负责跨端移动 | backend 是个**薄封装**，调 `rex do -e <script>` 让 Rex 服务端执行 `rex.session.focus_direction` / `rex.session.resize_pane` |
+| 怎么用 | **§四 使用指南**：键位速查、行为矩阵、5 个日常场景、命令行用法、可调旋钮、FAQ（§4.1 - §4.8） |
 | 怎么验证 | `:checkhealth smart-splits` 全绿；`rex config check` 显示 `actions: 2` |
-| 最大的坑 | **macOS Option 必须发成 Alt**，否则 `<A-h>` 在 Neovim 里永远不触发（详见 §5.1） |
-| 第二个坑 | Rex 端的 `ctrl+h/j/k/l` 绑定会**拦掉所有面板**的这些键，shell 里的 `ctrl+h` 会失效（详见 §5.2） |
+| 最大的坑 | **macOS Option 必须发成 Alt**，否则 `<A-h>` 在 Neovim 里永远不触发（详见 §6.1） |
+| 第二个坑 | Rex 端的 `ctrl+h/j/k/l` 绑定会**拦掉所有面板**的这些键，shell 里的 `ctrl+h` 会失效（详见 §6.2） |
 
 ---
 
@@ -242,9 +248,208 @@ rex config reload
 
 ---
 
-## 四、验证
+## 四、使用指南（日常怎么用）
 
-### 4.1 Neovim 侧：checkhealth
+> 前面三节讲的是"怎么装"，这一节讲"装完之后每天怎么用"。
+> 本机当前状态：**两端都已装好并且健康检查全绿**
+> （`:checkhealth smart-splits` 显示 `Running inside a Rex terminal` + `Connected to Rex server 1.0.1`，
+> `rex keymap` 能看到 8 条绑定），所以下面每一条都可以直接照做。
+
+### 4.1 三十秒上手
+
+| 你想干的事 | 按键 | 结果 |
+| --- | --- | --- |
+| 在 Neovim 的 window 之间左移 | `<C-h>` | 有左邻 window 就切过去；已经最左就跳到左边那个 Rex pane |
+| 从 Rex pane 跳进左边的 Neovim | `<C-h>` | 直接跳（Rex 端绑了键才行，见 §4.4） |
+| 把当前窗口/pane 缩窄 | `<A-h>` | Neovim window 没占满就缩 window；占满了就缩左边的 Rex pane |
+| 换方向 | `<C-j>` / `<C-k>` / `<C-l>`、`<A-j>` / `<A-k>` / `<A-l>` | 语义完全一样，只是换方向 |
+
+一句话：**`<C-h/j/k/l>` 管焦点，`<A-h/j/k/l>` 管大小**，方向键含义一致。
+
+### 4.2 行为矩阵（同一个键在不同位置干什么）
+
+| 焦点在哪 | 按 `<C-h>` | 按 `<A-h>` |
+| --- | --- | --- |
+| Neovim，且有多个 window | 切到左边的 window | 把 Neovim window 缩窄 |
+| Neovim，且只有 1 个 window（已贴边） | 跳到左边的 Rex pane | 把左边的 Rex pane 缩小 |
+| 普通 shell / 其它程序 | 跳到左边的 Rex pane | 把左边的 Rex pane 缩小 |
+
+判定顺序（源码级，也是排错时的思考顺序）：
+
+1. smart-splits 核心先看 **Neovim 内部**有没有相邻 window，有就在 window 之间切；
+2. 没有 → 调 backend 的 `move()` → `rex.session.focus_direction`，焦点落到 Rex 的相邻 pane；
+3. Rex 端的 action 拿到按键后先查**前台进程是不是 nvim**：是 → 把 key 转发回 Neovim（所以第 1 步能成立）；不是 → 直接移动 Rex pane；
+4. resize 同理：Neovim window 还没占满这一列 → 缩 window；占满了 → 缩 Rex pane。
+
+> `<A-h>` 在 Neovim 里走哪条路，取决于 Rex 端有没有绑 `alt+h`：
+> 绑了 → Rex 先转发给 Neovim（需要有一个 app 客户端连着）；没绑 → Rex 透传，Neovim 自己处理，
+> 贴边时再由 backend 去调服务端的 `session.resize_pane`。两条路最终效果一样。
+
+### 4.3 常用场景（照抄即可）
+
+**场景 A：左边 Neovim、右边 shell**
+
+1. 在 Neovim 里按 `<C-h>` → 焦点跳到右边的 shell；
+2. 在 shell 里按 `<C-h>` → 又跳回 Neovim；
+3. 在 Neovim 里按 `<A-h>` → 把 Neovim window 缩窄（贴边后继续按 → 缩小右边的 Rex pane）。
+
+**场景 B：Neovim 里两个 window，右边还有一个 Rex pane**
+
+1. Neovim 里 `<C-w>v` 开第二个 window；
+2. 按 `<C-h>` → 在两个 window 之间左移；
+3. 再按 `<C-h>` → 跳出 Neovim，落到 Rex 的相邻 pane；
+4. 回到 Neovim 后按 `<C-l>` → 方向反着走回来。
+
+**场景 C：从 shell 一路跳进 Neovim 的某个 window**
+
+在 shell 里连按 `<C-h>`：先跳到相邻 pane；如果那个 pane 里跑着 nvim，Rex 会把键转发给 nvim，
+nvim 再在自己的 window 之间跳 —— 所以"从任何 pane 都能进 Neovim"。
+
+**场景 D：只想改 Rex pane 的宽度，不想动 Neovim**
+
+焦点放到那个**没跑 nvim**的 pane 里，按 `<A-h>` → 只缩 Rex pane。
+（这条走 `rex.client.queue('pane.resize', ...)`，需要有 app 客户端连着。）
+
+**场景 E：到边缘自动开一个新 pane**
+
+默认 `move.at_edge = "wrap"`（到边缘会**绕到另一侧**）。想改成"边缘自动 split出新 pane"：
+
+```lua
+-- ~/.config/nvim/lua/plugins/smart-splits.lua
+opts = {
+  mux = { backend = "smart-splits-backend-rex" },
+  move = { at_edge = "split" },   -- wrap（绕圈）/ stop（不动）/ split（开新 pane）
+}
+```
+
+`split` 模式下 backend 会执行 `rex split --split=right|left|above|below`。
+
+### 4.4 安静模式（不想抢 shell 的 `ctrl+h`）
+
+Rex 端的绑定是**在终端看到按键之前就拦掉**，所以 shell 里的 `ctrl+h`（zsh 向后删词）会失效。
+想留出这些键，就把 `~/.config/rex/init.lua` 里那个 `for` 循环删掉，然后：
+
+```bash
+rex config reload
+```
+
+代价：**只能从 Neovim 跳到 Rex pane，不能从 Rex pane 跳进 Neovim**（Neovim 端的功能不受影响）。
+折中做法：只保留 `ctrl+` 绑定、删掉 `alt+` 绑定；或者把 `ctrl+h` 改成不常用的键（§4.6）。
+
+### 4.5 命令行用法（脚本 / 自动化）
+
+backend 本身就是个 `rex` CLI 的薄封装，所以这些命令可以手敲，也可以写进脚本：
+
+```bash
+rex focus left          # 焦点左移（等价于 rex.session.focus_direction）
+rex focus left --wrap   # 到边缘绕圈
+rex focus next          # 按布局顺序走
+rex focus 2             # 按窗口序号
+rex split --split=right # 在焦点 pane 右边开新 pane
+rex split --split=below -- htop
+rex resize              # 调整焦点 block 的大小
+rex do -e '<lua>'       # 跑一段 Lua 脚本（backend 就是这么干活的）
+rex keymap              # 看当前键位 → action 的映射
+rex actions             # 看服务端注册了哪些 action
+```
+
+注意：**这些命令要写在 Rex 开的终端里跑**（`REX_BLOCK` 决定作用于哪个 pane），
+在普通 Terminal.app 里跑会作用到"最近连接的会话"。
+
+### 4.6 可调的旋钮
+
+**Neovim 侧**（`~/.config/nvim/lua/plugins/smart-splits.lua`）：
+
+| 旋钮 | 默认值 | 作用 |
+| --- | --- | --- |
+| `opts.move.at_edge` | `"wrap"` | 到边缘：`wrap` 绕圈 / `stop` 不动 / `split` 开新 pane |
+| `opts.resize.amount` | `3` | 每次缩放多少格（会被 `v:count1` 乘） |
+| `opts.move.same_row` | `false` | 上下移动时是否锁在同一行 |
+| `opts.swap.move_cursor` | `false` | 交换 buffer 后光标是否跟过去 |
+| `opts.move.ignored_filetypes` | `NvimTree` | 这些 filetype 里不触发移动 |
+| `opts.resize.ignored_buftypes` | `nofile, quickfix, prompt` | 这些 buffer 里不触发缩放 |
+| `opts.mux.backend` | — | 必须填 `"smart-splits-backend-rex"` |
+| backend `opts.bin` / `opts.timeout` | `rex` / `2000` | rex 可执行文件路径、单条命令超时（毫秒） |
+
+```lua
+return {
+  "smart-splits-nvim/smart-splits.nvim",
+  version = "^3.0.0",
+  dependencies = {
+    { "rawnly/smart-splits-backend-rex", opts = { timeout = 2000 } },
+  },
+  opts = {
+    mux = { backend = "smart-splits-backend-rex" },
+    move = { at_edge = "split" },   -- 想换就改这里
+    resize = { amount = 5 },
+  },
+  keys = function()
+    local ss = require("smart-splits")
+    return {
+      { "<C-h>", ss.move_cursor_left },
+      { "<C-j>", ss.move_cursor_down },
+      { "<C-k>", ss.move_cursor_up },
+      { "<C-l>", ss.move_cursor_right },
+      { "<A-h>", ss.resize_left },
+      { "<A-j>", ss.resize_down },
+      { "<A-k>", ss.resize_up },
+      { "<A-l>", ss.resize_right },
+      -- 想交换左右 window 的 buffer（API 有，但默认没绑键）：
+      -- { "<C-S-h>", ss.swap_buf_left },
+    }
+  end,
+}
+```
+
+**Rex 侧**（`~/.config/rex/init.lua`）：
+
+| 旋钮 | 说明 |
+| --- | --- |
+| `setup({ resize_amount = 3 })` | 非 Neovim pane 里按 `alt+方向` 的缩放量 |
+| `rex.bind('ctrl+h', 'smart_splits_focus', { direction = 'left', key = 'ctrl+h' })` | `key` **必须和绑定的键一致**，否则 Neovim 收到的是错的键 |
+| 绑 `alt+h/j/k/l` | shell 里就收不到 `alt+h` 了（多数场景无所谓） |
+
+改完都要让服务端重读：
+
+```bash
+rex config check    # 看 bindings / actions 数量
+rex config reload   # 生效
+rex keymap          # 确认绑定真的生效
+```
+
+### 4.7 日常 FAQ
+
+| 现象 | 原因 / 解法 |
+| --- | --- |
+| shell 里 `ctrl+h` 不删词了 | Rex 端绑定抢键，见 §4.4 |
+| `<A-h>` 一点反应都没有 | macOS Option 键没设成发 Alt，见 §6.1 |
+| NvimTree / 命令行窗口里按 `<C-h>` 没反应 | 默认 `ignored_filetypes` / `ignored_buftypes` 把它们排除了 |
+| 想一次缩 5 格 | 按 `5<A-h>`（`v:count1` 倍率），或把 `resize.amount` 调大 |
+| 到边缘后跳到了反方向 | `move.at_edge = "wrap"` 默认绕圈；想停就改 `"stop"` |
+| 缩放完全没反应 | 窗口被 zoom 了；或者没有 app 客户端连着（`rex client list` 看） |
+| 改了 `init.lua` 没生效 | 忘了 `rex config reload` |
+| 改了 nvim 配置没生效 | 重启 nvim（LazyVim 会重新读 spec） |
+| 想看日志 | `~/.local/state/nvim/smart-splits.log` |
+
+### 4.8 一分钟自检清单
+
+```bash
+# 1) Rex 端：8 条绑定 + 2 个 action
+rex keymap | head
+rex actions | head -3
+
+# 2) Neovim 端：健康检查全绿
+nvim --headless "+checkhealth smart-splits" "+silent! w! /tmp/ss-health.txt" +qa
+sed -e 's/\x1b\[[0-9;]*m//g' /tmp/ss-health.txt
+```
+
+人工确认：在 Rex 里开两个 pane 都跑 `nvim`，
+① Neovim 里按 `<C-h>` 能在两个 window 之间跳；② 再按一次能跳出到 Rex 的相邻 pane；
+③ 在空 pane 里按 `<C-h>` 能跳回 Neovim。三条都对 = 网格打通了。
+
+## 五、验证
+
+### 5.1 Neovim 侧：checkhealth
 
 ```
 :checkhealth smart-splits
@@ -282,14 +487,14 @@ nvim --headless "+checkhealth smart-splits" "+silent! w! /tmp/ss-health.txt" +qa
 sed -e 's/\x1b\[[0-9;]*m//g' /tmp/ss-health.txt
 ```
 
-### 4.2 映射是否被覆盖
+### 5.2 映射是否被覆盖
 
 ```bash
 nvim --headless "+lua print(vim.inspect(vim.fn.maparg('<C-h>','n')))" +qa
 # 期望指向 smart-splits.nvim 的 lua 文件，而不是 LazyVim 默认的窗口切换
 ```
 
-### 4.3 手动验收
+### 5.3 手动验收
 
 在 Rex 里开两个 pane，都跑 `nvim`：
 
@@ -299,9 +504,9 @@ nvim --headless "+lua print(vim.inspect(vim.fn.maparg('<C-h>','n')))" +qa
 
 ---
 
-## 五、故障排查
+## 六、故障排查
 
-### 5.1 macOS：Option 必须发成 Alt（最容易踩）
+### 6.1 macOS：Option 必须发成 Alt（最容易踩）
 
 macOS 上默认按 Option+h 打出来的是 `˙`，**不是** Alt+h，所以 Neovim 的 `<A-h>` 永远不触发。
 
@@ -311,7 +516,7 @@ macOS 上默认按 Option+h 打出来的是 `˙`，**不是** Alt+h，所以 Neo
 - 补充：`<A-h>` 这些**不需要**在 Rex 端绑键就能缩放——Rex 会把没绑定的键透传给终端，
   smart-splits 收到后在窗口贴边时才调 backend 去缩放 Rex pane。
 
-### 5.2 Rex 端的键绑定抢走了 shell 的按键
+### 6.2 Rex 端的键绑定抢走了 shell 的按键
 
 现象：shell 里按 `ctrl+h` 没反应（zsh 的"向后删词"没了）。
 
@@ -320,39 +525,39 @@ macOS 上默认按 Option+h 打出来的是 `˙`，**不是** Alt+h，所以 Neo
 修法：编辑 `~/.config/rex/init.lua`，删掉对应那行，再 `rex config reload`。
 想彻底不抢，把整个 `for` 循环删掉即可——Neovim 端的功能不受影响（见 §3.4）。
 
-### 5.3 `checkhealth` 说不在 Rex 终端里
+### 6.3 `checkhealth` 说不在 Rex 终端里
 
 - 在 Rex 的 pane 里跑 nvim，而不是在 Terminal.app / iTerm 里；
 - 或者环境变量被清了：`REX_BLOCK` 必须由 Rex 设置并透传进来。
 
-### 5.4 `rex` 命令找不到
+### 6.4 `rex` 命令找不到
 
 backend 默认 `bin = 'rex'`，靠 `PATH`。Rex 客户端会把它放进终端的 `PATH`；
 手动跑 nvim（不在 Rex 里）就找不到。把可执行文件的绝对路径写进插件 `opts.bin`。
 
-### 5.5 resize 没反应
+### 6.5 resize 没反应
 
 - 窗口被 **zoom** 了（放大状态下不能 resize）；
 - 没有 app 类型客户端连着（`rex client list` 看不到 app 客户端）；
-- `<A-h>` 本身没发成 Alt（见 §5.1）。
+- `<A-h>` 本身没发成 Alt（见 §6.1）。
 
-### 5.6 Rex 端 `dofile` 报找不到文件
+### 6.6 Rex 端 `dofile` 报找不到文件
 
 `~/.config/rex/init.lua` 里的路径要和 §3.1 clone 的位置一致。
 先在**服务端那台机器**上 `ls` 一下；同时注意 `os.getenv('HOME')` 在服务端进程里指向谁的 HOME。
 
 ---
 
-## 六、卸载 / 回滚
+## 七、卸载 / 回滚
 
-### 6.1 Neovim 端
+### 7.1 Neovim 端
 
 ```bash
 rm ~/.config/nvim/lua/plugins/smart-splits.lua
 nvim --headless "+Lazy! clean" +qa      # 清掉不再被 spec 引用的插件目录
 ```
 
-### 6.2 Rex 端
+### 7.2 Rex 端
 
 ```bash
 # 删掉注册与绑定
@@ -363,7 +568,7 @@ rex config reload
 rm -rf ~/.local/share/rex/plugins/smart-splits-backend-rex
 ```
 
-### 6.3 只回滚某一侧
+### 7.3 只回滚某一侧
 
 - 只回滚 **Rex 端**（保留 Neovim 里的 smart-splits）：删 `~/.config/rex/init.lua` 后 `rex config reload`。
   Neovim 里的 `<C-h>` 仍能在**自己 window 之间**跳，但到边缘就不会跳 Rex pane 了。
@@ -372,7 +577,29 @@ rm -rf ~/.local/share/rex/plugins/smart-splits-backend-rex
 
 ---
 
-## 七、版本与前提
+### 7.4 重新启用（从 2026-12-24 的停用状态复活）
+
+停用时只做了**注释 / 守卫**，没删任何文件，所以复活只要反着做一遍：
+
+```bash
+# 1) Neovim 端：去掉 "if false then" 守卫（文件头）与文件尾的 "end"
+#    文件：~/.config/nvim/lua/plugins/smart-splits.lua
+#    然后同步插件并重启 nvim
+nvim --headless "+Lazy! sync" +qa
+
+# 2) Rex 端：取消 ~/.config/rex/init.lua 里那几行注释（dofile + for 循环），然后
+rex config check
+rex config reload
+
+# 3) 验收
+rex keymap | head          # 应该看到 8 条 smart_splits_* 绑定
+nvim --headless "+checkhealth smart-splits" "+silent! w! /tmp/ss-health.txt" +qa
+```
+
+如果只想复活**其中一端**（例如只保留 Neovim 内部 window 间的移动、不再抢 shell 的键），
+就只做第 1 步、不做第 2 步 —— 代价是没法从 Rex pane 跳进 Neovim（见 §3.4 / §4.4）。
+
+## 八、版本与前提
 
 | 项 | 版本 / 值 |
 | --- | --- |
@@ -381,7 +608,7 @@ rm -rf ~/.local/share/rex/plugins/smart-splits-backend-rex
 | backend 协议版本 | 3.0.0（smart-splits 支持 3.0.0 - 4.0.0） |
 | Neovim | 0.12.6（LazyVim + lazy.nvim） |
 | Rex Server | 1.0.1，配置 `~/.config/rex/init.lua` |
-| 平台 | macOS（Option/Alt 差异见 §5.1） |
+| 平台 | macOS（Option/Alt 差异见 §6.1） |
 
 安装时的实际 commit 已写进 `~/.config/nvim/lazy-lock.json`；
 Rex 端那份 clone 的 commit 用 `git -C ~/.local/share/rex/plugins/smart-splits-backend-rex rev-parse HEAD` 查。

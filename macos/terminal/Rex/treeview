@@ -1,0 +1,231 @@
+#!/usr/bin/env bash
+# treeview — 在 Rex 终端里开一个「跟随当前目录」的目录树面板
+#
+#   treeview [DIR]        右侧开分屏面板，实时跟随源终端的 cwd
+#   treeview --left       面板开在左侧
+#   treeview -l [DIR]     不开分屏：直接在当前 pane 打印目录树
+#   treeview --close      关掉本 session 的树面板
+#   treeview --no-follow  面板固定在启动时的目录，不跟随 cd
+#   treeview --level N    树的最大层级（默认 3）
+#   treeview --ignore RE  覆盖忽略规则（tree -I 正则语法）
+#
+# 环境变量: TREE_LEVEL / TREE_WIDTH / TREE_HIDE / TREE_INTERVAL
+
+set -uo pipefail
+
+REX_FALLBACK="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+
+find_rex() {
+  if command -v rex >/dev/null 2>&1; then command -v rex; return 0; fi
+  local c
+  for c in "${REX_BIN_DIR:-}/rex" "$REX_FALLBACK/rex"; do
+    [ -x "$c" ] && { echo "$c"; return 0; }
+  done
+  echo ""
+}
+
+REX=$(find_rex)
+if [ -z "$REX" ]; then
+  echo "treeview: 找不到 rex CLI（REX_BIN_DIR=${REX_BIN_DIR:-未设置}）" >&2
+  exit 127
+fi
+
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+
+# ---------- 小工具 ----------
+
+url2path() {
+  python3 -c '
+import sys, urllib.parse
+u = sys.stdin.read().strip()
+if u.startswith("file://"):
+    print(urllib.parse.unquote(urllib.parse.urlparse(u).path))
+else:
+    print(u)
+'
+}
+
+# 取源 block 的实时 cwd：先 pwd(OSC 7)，拿不到再退回 list_dir
+src_cwd() {
+  local sid=$1 bid=$2 out=""
+  out=$("$REX" api call block.method "$(printf '{"session_id":"%s","block_id":"%s","method":"pwd"}' "$sid" "$bid")" 2>/dev/null \
+        | python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("pwd",""))
+except Exception: print("")')
+  if [ -n "$out" ]; then
+    p=$(printf '%s' "$out" | url2path)
+    case "$p" in
+      /private/tmp) p=/tmp ;;
+      /private/var) p=/var ;;
+    esac
+    printf '%s' "$p"; return 0
+  fi
+  "$REX" api call block.method "$(printf '{"session_id":"%s","block_id":"%s","method":"list_dir","args":{"path":"","limit":1}}' "$sid" "$bid")" 2>/dev/null \
+    | python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("path",""))
+except Exception: print("")'
+}
+
+whoami_field() {
+  "$REX" whoami --json 2>/dev/null | python3 -c "import json,sys
+try: print(json.load(sys.stdin).get('$1',''))
+except Exception: print('')"
+}
+
+api() { "$REX" api call "$1" "$2"; }
+
+# ---------- 渲染 ----------
+
+tree_ignore_default='.git|node_modules|.venv|__pycache__|.mypy_cache|.pytest_cache|dist|build|.next|target|.DS_Store|\.cache'
+
+tree_bin() {
+  if command -v tree >/dev/null 2>&1; then command -v tree; return 0; fi
+  local c
+  for c in /opt/homebrew/bin/tree /usr/local/bin/tree /usr/bin/tree; do
+    [ -x "$c" ] && { echo "$c"; return 0; }
+  done
+  echo ""
+}
+
+render_tree() {
+  local cwd=$1 level=${2:-3} ignore=${3:-$tree_ignore_default}
+  printf '\033[H\033[2J\033[H'
+  printf '\033[1;36m▾ TREE\033[0m  \033[2m%s\033[0m  \033[2m%s\033[0m\n' "$cwd" "$(date '+%H:%M:%S')"
+  local tb; tb=$(tree_bin)
+  if [ -n "$tb" ]; then
+    "$tb" -C --dirsfirst -L "$level" -I "$ignore" "$cwd" 2>/dev/null | tail -n +2
+  else
+    find "$cwd" -maxdepth "$level" -not -path '*/.git/*' 2>/dev/null | head -200
+  fi
+  printf '\n\033[2m[跟随源终端目录 · treeview --close 关面板]\033[0m\n'
+}
+
+# ---------- 面板内部循环（跑在面板自己的终端里） ----------
+
+pane_watch() {
+  local sid=$1 bid=$2 fixed=${3:-}
+  local level=${TREE_LEVEL:-3} ignore=${TREE_HIDE:-$tree_ignore_default}
+  local cwd
+  trap 'printf "\033[H\033[2J\033[H\033[2m[treeview] 已停止\033[0m\n"; exit 0' INT TERM
+  while :; do
+    if [ -n "$fixed" ]; then cwd="$fixed"; else cwd=$(src_cwd "$sid" "$bid"); fi
+    if [ -n "$cwd" ] && [ -d "$cwd" ]; then
+      render_tree "$cwd" "$level" "$ignore"
+    else
+      printf '\033[H\033[2J\033[H\033[2m[treeview] 拿不到源终端的 cwd（源终端可能已关闭）\033[0m\n'
+    fi
+    sleep "${TREE_INTERVAL:-2}"
+  done
+}
+
+# ---------- 参数解析 ----------
+
+SIDE=after; FOLLOW=1; MODE=panel; DIR=""; LEVEL=${TREE_LEVEL:-3}; IGNORE=${TREE_HIDE:-$tree_ignore_default}
+WIDTH=${TREE_WIDTH:-30}
+PANE_SID=""; PANE_BID=""; PANE_FIXED=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --pane-watch) MODE=pane; PANE_SID=$2; PANE_BID=$3; PANE_FIXED=${4:-}; shift 4; continue;;
+    -l|--list) MODE=list; shift; continue;;
+    --close) MODE=close; shift; continue;;
+    --left) SIDE=before; shift; continue;;
+    --right) SIDE=after; shift; continue;;
+    --no-follow) FOLLOW=0; shift; continue;;
+    --follow) FOLLOW=1; shift; continue;;
+    --level) LEVEL=$2; shift 2; continue;;
+    --ignore) IGNORE=$2; shift 2; continue;;
+    --width) WIDTH=$2; shift 2; continue;;
+    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0;;
+    --) shift; [ $# -gt 0 ] && DIR=$1; break;;
+    -*) echo "treeview: 未知参数 $1" >&2; exit 2;;
+    *) DIR=$1; shift; continue;;
+  esac
+done
+
+case "$MODE" in
+  pane)
+    pane_watch "$PANE_SID" "$PANE_BID" "$PANE_FIXED"
+    ;;
+
+  list)
+    target="${DIR:-$PWD}"
+    [ -d "$target" ] || { echo "treeview: $target 不是目录" >&2; exit 1; }
+    printf '\033[1;36m▾ %s\033[0m\n' "$target"
+    tb=$(tree_bin)
+    if [ -n "$tb" ]; then
+      "$tb" -C --dirsfirst -L "$LEVEL" -I "$IGNORE" "$target" 2>/dev/null | tail -n +2
+    else
+      find "$target" -maxdepth "$LEVEL" 2>/dev/null | head -200
+    fi
+    ;;
+
+  close)
+    sid=$(whoami_field session_id)
+    state_dir="${XDG_STATE_HOME:-$HOME/.cache}/treeview"
+    mkdir -p "$state_dir"
+    if [ -f "$state_dir/$sid.pane" ]; then
+      while read -r bid; do
+        [ -n "$bid" ] || continue
+        api block.close "$(printf '{"session_id":"%s","block_id":"%s"}' "$sid" "$bid")" >/dev/null 2>&1
+      done < "$state_dir/$sid.pane"
+      rm -f "$state_dir/$sid.pane"
+      echo "treeview: 面板已关闭"
+    else
+      echo "treeview: 本 session 没有树面板"
+    fi
+    ;;
+
+  panel)
+    sid=$(whoami_field session_id)
+    src_bid="${REX_BLOCK:-}"
+    if [ -z "$src_bid" ] || [ -z "$sid" ]; then
+      echo "treeview: 不在 Rex 终端里跑（拿不到 session/block id），改用 treeview -l" >&2
+      exit 1
+    fi
+    cwd="${DIR:-}"
+    if [ -z "$cwd" ]; then cwd=$(src_cwd "$sid" "$src_bid"); fi
+    [ -n "$cwd" ] && [ -d "$cwd" ] || cwd="$PWD"
+
+    fixed=""
+    [ "$FOLLOW" = "0" ] && fixed="$cwd"
+
+    ratio=$(python3 -c "print(round(1-$WIDTH/100,3))")
+
+    # 面板 = 一个专门跑 watcher 的终端（shell=none，命令直接跑，不跟 shell 抢输入）
+    layout=$(python3 - "$cwd" "$SELF" "$sid" "$src_bid" "$fixed" "$LEVEL" "$IGNORE" <<'PY'
+import json, sys
+cwd, self_path, sid, bid, fixed, level, ignore = sys.argv[1:8]
+cmd = ["/bin/bash", self_path, "--pane-watch", sid, bid, fixed]
+print(json.dumps({"block": {"flavor": "com.superlogical.terminal.shell",
+                           "options": {"cwd": cwd, "shell": "none",
+                                       "command": cmd,
+                                       "env": {"TREE_LEVEL": level, "TREE_HIDE": ignore},
+                                       "path_prepend": ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"]},
+                           "label": "TREE"}}))
+PY
+)
+    args=$(python3 - "$sid" "$src_bid" "$SIDE" "$ratio" "$layout" <<'PY'
+import json, sys
+sid, bid, side, ratio, layout = sys.argv[1:6]
+print(json.dumps({"session_id": sid, "anchor_id": bid, "direction": "horizontal",
+                  "side": side, "ratio": float(ratio), "focus": False,
+                  "layout": json.loads(layout)}))
+PY
+)
+    out=$(api session.new_split "$args" 2>&1)
+    pane_bid=$(printf '%s' "$out" | python3 -c 'import json,sys
+try:
+    d=json.load(sys.stdin); ids=d.get("block_ids") or []
+    print(ids[0] if ids else "")
+except Exception:
+    print("")')
+    if [ -z "$pane_bid" ]; then
+      echo "treeview: 开分屏失败：$out" >&2
+      exit 1
+    fi
+    state_dir="${XDG_STATE_HOME:-$HOME/.cache}/treeview"; mkdir -p "$state_dir"
+    echo "$pane_bid" > "$state_dir/$sid.pane"
+    echo "treeview: 面板已开（$( [ "$SIDE" = before ] && echo 左 || echo 右 )侧，$WIDTH% 宽，$( [ "$FOLLOW" = 1 ] && echo 跟随当前目录 || echo 固定 )"
+    ;;
+esac
