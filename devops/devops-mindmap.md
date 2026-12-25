@@ -2,15 +2,16 @@
 
 Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / image-packaging / hermes documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
-本文档覆盖 `devops/` 下的 **59 篇文档 / 10 个子域**。
+本文档覆盖 `devops/` 下的 **69 篇文档 / 11 个子域**。
 
 > **一句话结论**
-> ★ 这个目录只有 59 篇，但每篇都是**一个完整的范式**：
+> ★ 这个目录只有 69 篇，但每篇都是**一个完整的范式**：
 > `kubeops/`（6 篇）把 **Operator 范式**讲透，
 > `buildpacks/`（4 篇）把 **CNB 生态**讲透，
 > `distroless/`（9 篇）把 **极简运行时镜像 + 企业 CI 闭环**讲透，
 > `docker/`（4 篇）讲**镜像怎么搬、怎么改、怎么瘦身**，
 > `helm-render-options/` + `helm-sidecar/`（22 篇）讲**Helm 渲染该放在哪一层**，
+> `helm-adoption/`（10 篇）讲**已被 kubectl 创建的资源怎么平滑交给 Helm 管**，
 > `github-issue/`（3 篇）讲**Issue 怎么管、CVE 结论怎么被审计**，
 > `app-lifecycle/`（8 篇）讲**应用的生命周期与发布编排**——
 > **OLM 是什么、Argo Rollouts / Flagger 怎么做灰度、Operator 怎么打包发布、
@@ -29,6 +30,7 @@ Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / imag
 7. **`hermes-bot-team/`、`hermes-perf/`（3 篇）** — 4-Bot 团队与性能/Token 消耗治理
 8. **`github-issue/`（3 篇）** — GitHub Issue 管理最佳实践（元数据体系 / 状态机 / 回溯机制）+ **CVE 场景的 triage 判定与回溯**（"这个 CVE 不合理 / 修不了"怎么写、怎么被审计）
 9. **`app-lifecycle/`（8 篇）** — **应用生命周期与发布编排**：OLM（Operator Lifecycle Manager）是什么 / **Argo Rollouts 与 Flagger 的渐进式交付** / Operator 的打包与分发（CSV / Bundle / Catalog）/ **决策手册**——GKE 与自研服务各走哪条路 / **业务层灰度与 API 迁移**——流量切分、版本晋级、CRD 版本与 conversion webhook
+10. **`helm-adoption/`（10 篇）** — **从 kubectl 手工部署迁移到 Helm 接管**：报错模型（`release: not found` vs「资源已存在」）/ `--take-ownership` 接管主方案 / 手工打标兼容方案（Helm < 3.17）/ **chart 保真度对齐**（能不能平滑取决于 chart 而不是命令）/ 迁移 Runbook / 备选方案取舍 / 风险清单与静默失败 / 参考资料与本机验证记录 / **对象名被加前缀的排查**（ServiceAccount/KSA 名字断裂）
 
 ---
 
@@ -108,6 +110,22 @@ mindmap
       方案探索
       注入机制
       不要塞helm本身
+    Helm 接管迁移
+      场景与报错
+        release not found
+        资源已存在
+      接管方案
+        take-ownership
+        手工打标
+      保真度
+        chart逐字段对齐
+        ConfigMap内容回填
+      流程与风险
+        备份与回退
+        卸载语义变化
+      命名与排查
+        SA名前缀断裂
+        两份SA并存
     Hermes
       4Bot团队
       使用指南
@@ -362,6 +380,39 @@ mindmap
    选型错了的代价是**两套控制器互相改同一个 Deployment**，
    所以「单一写者原则」是这一组最重要的结论。
 
+### 9. Helm 接管迁移（`helm-adoption/`，10 篇）
+`helm-adoption/`：**已有 kubectl 创建的资源，如何平滑交给 Helm 管**——
+先厘清一个最容易混淆的点：`helm upgrade` 报 `release: not found`（**缺 release 记录**）
+与 `helm install` 报「资源已存在」（**缺归属标记**）是两个不同的问题，解法不同。
+
+**主方案**是 Helm 3.17+ / 4.x 的 `--take-ownership`：
+它同时跳过归属校验、补写归属标记、把对象拉齐到 release 状态，
+一条 `helm upgrade --install --take-ownership` 完成接管（**第一次必须带 `--no-hooks`**，
+因为没有历史 release 时走的是 install 路径，hook 会被真的执行）。
+更老的版本用「三件套归属元数据」手工打标：
+`app.kubernetes.io/managed-by=Helm` label + `meta.helm.sh/release-name` +
+`meta.helm.sh/release-namespace` 注解。
+
+**但能不能平滑，取决于 chart 保真度，不取决于命令**：
+chart 与线上不一致时，Helm 会把线上改过的 ConfigMap 内容覆盖回去、
+把 chart 没声明的字段 prune 掉、把 `managed-by` 写进 Pod 模板触发滚动更新——
+这些**都不报错**。所以流程是「先对齐 chart → 再备份 → 再 dry-run 审 PATCH → 再接管 → 再逐字段 diff 验证」。
+
+**接管的第二个高频事故是「名字被加了前缀」**：chart 里定义的 ServiceAccount（KSA）
+实际名字变成 `<release>-<chart>-<suffix>`（因为 `fullname` helper 默认拼了 `.Release.Name`）。
+SA 是被引用的身份——Deployment 的 `spec.template.spec.serviceAccountName`、
+SA 上的 `imagePullSecrets`、云身份注解、RBAC 绑定全指着它，
+名字一断就是 `serviceaccount not found` / `ErrImagePull` / 403。
+关键是记住：**Helm 从不改名**，名字在渲染那一步就有了；
+先 `helm template` 离线渲染看名字，再去集群里确认是不是「两份 SA 并存」，
+解法是把名字收敛到**一个 values 变量**（同时驱动 SA 名与引用名），而不是想办法「忽略前缀」——
+Kubernetes 没有别名机制，忽略前缀是做不到的。
+
+接管之后还有三个语义变化必须提前知道：
+`helm uninstall` 会删掉整套资源（不是删一个资源）、
+`helm rollback` 回不到迁移前（revision 1 就是接管后的状态）、
+以及必须清除所有 kubectl 直改旁路，否则 Helm 与 kubectl 会来回拉锯。
+
 ---
 
 ## 关联文档
@@ -377,6 +428,16 @@ mindmap
   [docker/docs/02-crane-cli.md](./docker/docs/02-crane-cli.md) ·
   [helm-render-options/README.md](./helm-render-options/README.md) ·
   [helm-sidecar/README.md](./helm-sidecar/README.md)
+- [helm-adoption/README.md](./helm-adoption/README.md) ·
+  [helm-adoption/docs/01-scenario-and-error-model.md](./helm-adoption/docs/01-scenario-and-error-model.md) ·
+  [helm-adoption/docs/02-take-ownership.md](./helm-adoption/docs/02-take-ownership.md) ·
+  [helm-adoption/docs/03-ownership-metadata-manual-adoption.md](./helm-adoption/docs/03-ownership-metadata-manual-adoption.md) ·
+  [helm-adoption/docs/04-chart-fidelity.md](./helm-adoption/docs/04-chart-fidelity.md) ·
+  [helm-adoption/docs/05-migration-runbook.md](./helm-adoption/docs/05-migration-runbook.md) ·
+  [helm-adoption/docs/06-alternatives-and-tradeoffs.md](./helm-adoption/docs/06-alternatives-and-tradeoffs.md) ·
+  [helm-adoption/docs/07-risks-and-pitfalls.md](./helm-adoption/docs/07-risks-and-pitfalls.md) ·
+  [helm-adoption/docs/08-references.md](./helm-adoption/docs/08-references.md) ·
+  [helm-adoption/docs/09-object-name-prefix-troubleshooting.md](./helm-adoption/docs/09-object-name-prefix-troubleshooting.md)
 - [distroless/README.md](./distroless/README.md) ·
   [distroless/00-concepts-prerequisites.md](./distroless/00-concepts-prerequisites.md) ·
   [distroless/01-what-is-distroless.md](./distroless/01-what-is-distroless.md) ·
