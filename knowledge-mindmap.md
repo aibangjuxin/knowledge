@@ -34,7 +34,7 @@ Analyze the `knowledge/` repository structure and content. Categorize the top-le
 | `flow/` | 27 | **流量链路与架构图集** |
 | `other/` | 18 | 杂项 + PPT + 已有 mindmap 范例 |
 | `concept/` | 15 | 方法论（模型驱动、RFC） |
-| `devops/` | 58 | Buildpacks / KubeOps / 应用生命周期与发布编排 |
+| `devops/` | 59 | Buildpacks / KubeOps / 应用生命周期与发布编排 |
 | `OpenAI/` | 11 | AI 工具用法与 mTLS 验证 |
 | `knowledge/docs/` | 8 | 系统设计权衡、pURL、Akamai 等横向笔记 |
 

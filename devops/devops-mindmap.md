@@ -2,17 +2,17 @@
 
 Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / image-packaging / hermes documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
-本文档覆盖 `devops/` 下的 **58 篇文档 / 10 个子域**。
+本文档覆盖 `devops/` 下的 **59 篇文档 / 10 个子域**。
 
 > **一句话结论**
-> ★ 这个目录只有 58 篇，但每篇都是**一个完整的范式**：
+> ★ 这个目录只有 59 篇，但每篇都是**一个完整的范式**：
 > `kubeops/`（6 篇）把 **Operator 范式**讲透，
 > `buildpacks/`（4 篇）把 **CNB 生态**讲透，
 > `distroless/`（9 篇）把 **极简运行时镜像 + 企业 CI 闭环**讲透，
 > `docker/`（4 篇）讲**镜像怎么搬、怎么改、怎么瘦身**，
 > `helm-render-options/` + `helm-sidecar/`（22 篇）讲**Helm 渲染该放在哪一层**，
 > `github-issue/`（3 篇）讲**Issue 怎么管、CVE 结论怎么被审计**，
-> `app-lifecycle/`（7 篇）讲**应用的生命周期与发布编排**——
+> `app-lifecycle/`（8 篇）讲**应用的生命周期与发布编排**——
 > **OLM 是什么、Argo Rollouts / Flagger 怎么做灰度、Operator 怎么打包发布、
 > 以及「GKE 上的服务到底该选哪条路」的决策手册**。
 
@@ -28,7 +28,7 @@ Analyze the `devops/` knowledge base. Categorize the buildpacks / kubeops / imag
 6. **`helm-sidecar/`（11 篇）** — Helm 渲染 + sidecar 注入的方案探索，含「不要把 helm 塞进 sidecar」的结论
 7. **`hermes-bot-team/`、`hermes-perf/`（3 篇）** — 4-Bot 团队与性能/Token 消耗治理
 8. **`github-issue/`（3 篇）** — GitHub Issue 管理最佳实践（元数据体系 / 状态机 / 回溯机制）+ **CVE 场景的 triage 判定与回溯**（"这个 CVE 不合理 / 修不了"怎么写、怎么被审计）
-9. **`app-lifecycle/`（7 篇）** — **应用生命周期与发布编排**：OLM（Operator Lifecycle Manager）是什么 / **Argo Rollouts 与 Flagger 的渐进式交付** / Operator 的打包与分发（CSV / Bundle / Catalog）/ **决策手册**——GKE 与自研服务各走哪条路
+9. **`app-lifecycle/`（8 篇）** — **应用生命周期与发布编排**：OLM（Operator Lifecycle Manager）是什么 / **Argo Rollouts 与 Flagger 的渐进式交付** / Operator 的打包与分发（CSV / Bundle / Catalog）/ **决策手册**——GKE 与自研服务各走哪条路 / **业务层灰度与 API 迁移**——流量切分、版本晋级、CRD 版本与 conversion webhook
 
 ---
 
@@ -239,7 +239,7 @@ mindmap
   标签与看板字段 → **Dependabot dismiss 映射**（**先有 Issue 结论，再 dismiss alert**）→
   GHSA / CVE 发布规范 → 证据链与四条审计要求。
 
-### 8. 应用生命周期与发布编排（`app-lifecycle/`，7 篇）
+### 8. 应用生命周期与发布编排（`app-lifecycle/`，8 篇）
 
 这一组回答的是「**一个应用从提交到上线，谁来决定它怎么发布、怎么灰度、怎么回滚**」。
 
@@ -268,9 +268,15 @@ mindmap
 - `docs/06-decision-playbook.md`:**决策手册**——30 秒决策树、
   三个剧本（GCP 原生 / 开源 GitOps / 扩展分发）、
   13 条反模式与四组落地检查清单。
+- `docs/07-business-rollout-and-api-migration.md`:**业务层灰度与 API 迁移**——
+  **k8s 原生滚动 ≠ 业务灰度**（原生按 pod 数分流，不是受控切流）、
+  **三种「晋级」的分工**（Cloud Deploy 晋级环境 / Rollouts 切流量 / Argo CD 同步期望状态）、
+  流量切流两种模式与**指标分析**、**多版本共存**的 API / 数据 / 事件兼容要求与 expand-contract 迁移；
+  infra 侧则是 **CRD 的 served / storage / storedVersions**、
+  **conversion webhook** 与官方七步版本升级流程。
 
-> 这七篇连起来是「**OLM 是什么 → 全景与选型 → GKE 上怎么做 → 自研服务怎么管 →
-> Operator 怎么发 → 怎么决策**」，正好补上 `kubeops/` 只讲 Operator 原理、
+> 这八篇连起来是「**OLM 是什么 → 全景与选型 → GKE 上怎么做 → 自研服务怎么管 →
+> Operator 怎么发 → 怎么决策 → 业务层灰度与 API 迁移怎么落地**」，正好补上 `kubeops/` 只讲 Operator 原理、
 > 却没讲「**谁来编排发布**」的那一段。
 
 ---
@@ -325,6 +331,7 @@ mindmap
   → app-lifecycle/docs/04-own-services.md（自研服务四种方案）
   → app-lifecycle/docs/05-operator-packaging.md（Operator 打包与分发）
   → app-lifecycle/docs/06-decision-playbook.md（决策树 + 反模式 + 检查清单）
+  → app-lifecycle/docs/07-business-rollout-and-api-migration.md（业务灰度 + CRD 版本迁移）
   → kubeops/docs/04-delivery-paradigms.md（同一问题的另一种切法）
 ```
 
@@ -388,7 +395,8 @@ mindmap
   [app-lifecycle/docs/03-gke-cloud-deploy.md](./app-lifecycle/docs/03-gke-cloud-deploy.md) ·
   [app-lifecycle/docs/04-own-services.md](./app-lifecycle/docs/04-own-services.md) ·
   [app-lifecycle/docs/05-operator-packaging.md](./app-lifecycle/docs/05-operator-packaging.md) ·
-  [app-lifecycle/docs/06-decision-playbook.md](./app-lifecycle/docs/06-decision-playbook.md)
+  [app-lifecycle/docs/06-decision-playbook.md](./app-lifecycle/docs/06-decision-playbook.md) ·
+  [app-lifecycle/docs/07-business-rollout-and-api-migration.md](./app-lifecycle/docs/07-business-rollout-and-api-migration.md)
 - [buildpacks/README.md](./buildpacks/README.md) ·
   [buildpacks/lifecycle.md](./buildpacks/lifecycle.md) ·
   [buildpacks/enterprise-image-build.md](./buildpacks/enterprise-image-build.md) ·

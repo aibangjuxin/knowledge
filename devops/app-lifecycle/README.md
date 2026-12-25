@@ -25,6 +25,7 @@
 | [04-own-services.md](docs/04-own-services.md) | **自研服务场景**:Argo CD + Argo Rollouts / Flagger 落地步骤 + 什么时候该写 Operator | 交付自己的服务 |
 | [05-operator-packaging.md](docs/05-operator-packaging.md) | 把自研服务包成 Operator 并用 OLM 分发:CSV/Bundle/FBC catalog/OLM v1 ClusterExtension | 要把能力"装进别人的集群" |
 | [06-decision-playbook.md](docs/06-decision-playbook.md) | 一页决策树 + 反模式清单 + 常见坑 + 落地检查清单 | 落地前最后过一遍 |
+| [07-business-rollout-and-api-migration.md](docs/07-business-rollout-and-api-migration.md) | **业务层灰度**:k8s 原生滚动 ≠ 业务灰度、三种"晋级"的分工(Cloud Deploy / Rollouts / Argo CD)、流量切流与指标分析、多版本共存的兼容要求;以及 **infra 侧**:CRD 的 served/storage/storedVersions、conversion webhook 与 API 迁移的七步流程 | 要给服务做金丝雀、或要给 CRD 升版本 |
 
 ---
 
