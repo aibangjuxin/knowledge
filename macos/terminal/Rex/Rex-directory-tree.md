@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | 目录树（只读浏览结构） | ❌ 无内置树 | ✅ `tree` | `treeview` 直接能做 |
 | 目录树**跟着 cd 走** | ❌ | ✅ OSC7 cwd 上报 + Rex API | `treeview` 面板（本文主角） |
-| 交互式文件树（折叠/跳转/预览） | ❌ | ⚠️ nvim+neo-tree（已装）、yazi（未装） | 见 §六 [rex-tree](./rex-tree/README.md) 浮层插件 |
+| 交互式文件树（折叠/跳转/预览） | ❌ | ✅ nvim+neo-tree（已装）、yazi（2026-12-25 已装） | 浮层树见 §六 [rex-tree](./rex-tree/README.md)；Yazi 是三栏文件管理器而非树，见 [Yazi-terminal-file-manager.md](./Yazi-terminal-file-manager.md) |
 | 模糊搜索文件 | ❌ | ✅ `fzf`（已装） | 自己写（`treeview -s` 未实现） |
 | 浮层（非分屏）目录树 | ⚠️ 有 API：`session.new_layer` / `session.resize_layer` / `session.set_layer_state` | — | rex-tree 插件已实现 |
 | 读目录内容的 API | ✅ `com.superlogical.terminal.list_dir`（block method） | — | 自建插件时用 |
