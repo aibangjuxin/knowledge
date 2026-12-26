@@ -117,14 +117,14 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 | 你看到的报错 | 真实原因 | 解法 |
 |---|---|---|
 | `Error: release: not found` | 第 1 层缺失：没有 release 记录 | `helm upgrade --install`（走首次安装路径） |
-| `Error: cannot re-use a name that is still in use` | 同名 release 记录还在（可能是别的环境的残留） | `helm list -a` 确认归属；确属残留则先 `helm uninstall` |
+| `Error: cannot re-use a name that is still in use`（Helm 3 文案）/ `Error: cannot reuse a name that is still in use`（Helm 4 去掉了连字符） | 同名 release 记录还在（可能是别的环境的残留） | 列 release 确认归属（Helm 4 直接 `helm list -n <ns>`；Helm 3 要加 `-a`）；确属残留则先 `helm uninstall` |
 | `Error: rendered manifests contain a resource that already exists. Unable to continue with install: <Kind> "<name>" already exists and cannot be imported into the current release: invalid ownership metadata; ...` | 第 2 层缺失：资源没有 Helm 归属标记 | `--take-ownership`（Helm 3.17+）；或手工打标 |
 | `invalid ownership metadata; label validation error: key "app.kubernetes.io/managed-by" must equal "Helm": current value is "kubectl-client"` | 资源被别的工具打过 managed-by | `--take-ownership`；或把 label 改成 `Helm` |
 | `invalid ownership metadata; annotation validation error: key "meta.helm.sh/release-name" must equal "<release>": current value is "<other-release>"` | 资源名义上属于**另一个** release | `--take-ownership`（先确认那个 release 是真的不存在 / 是残留） |
 | `Error: UPGRADE FAILED: ... `field is immutable`` | chart 改了不可变字段（selector / clusterIP / PVC spec ...） | chart 对齐线上原值，见 [04-chart-fidelity.md](04-chart-fidelity.md) |
-| `the server reported a conflict` / `Apply failed with 1 conflict` | SSA 字段归属冲突（`kubectl` vs `helm` 同时管一个字段） | `--force-conflicts`，或改用 `--server-side=false` 客户端模式 |
+| `Error: conflict occurred while applying object <ns>/<name> apps/v1, Kind=Deployment: Apply failed with 1 conflict: conflict with "kubectl-patch" using apps/v1: .spec.replicas`（Helm 4 实测原文） | **Helm 4 默认用 SSA 接管**；线上该字段由别的 field manager（kubectl apply / kubectl patch / 手工 scale …）以**不同值**持有 | 加 `--force-conflicts`（chart 值赢），或首次接管改用客户端模式 `--server-side=false`（docs/02 §6） |
 | `Error: pre-upgrade hooks failed` | 迁移时 hook 会被**执行**（它以为在升级） | 首次接管加 `--no-hooks`，之后再放开 |
-| `Error: timed out waiting for the condition` | `--wait` 下有资源没就绪 | 先 `--wait=false` 接管，再单独排障；别用超时掩盖问题 |
+| `Error: timed out waiting for the condition` | `--wait` 下有资源没就绪 | 先不 wait 地接管（Helm 4 默认 `hookOnly` 本来就不等资源；Helm 3 不加 `--wait`），再单独排障；别用超时掩盖问题 |
 
 ---
 

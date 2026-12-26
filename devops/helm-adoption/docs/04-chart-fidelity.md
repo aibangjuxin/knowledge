@@ -8,26 +8,34 @@
 
 ## 1. 为什么"接管"必然带来一次 diff
 
-Helm 的 upgrade 流程本质是：
+Helm 普通 upgrade 的三方合并是：
 
 ```
-原始 manifest (旧)  +  新 manifest (chart 渲染)  +  线上 live 对象
-        └────── 三方合并 (three-way merge) ──────┘
+旧 release 里的 manifest（base）  +  新 manifest（chart 渲染）  +  线上 live 对象
+                 └────────── 三方合并 / SSA ──────────┘
 ```
 
-**接管场景下，"原始 manifest"是不存在的**。此时 Helm 的基准退化成两种可能：
+**接管（首次接管走的是 install 路径）没有"旧 release manifest"**。此时 Helm 的做法是：
+把 **chart 渲染结果本身**同时当作 original 与 target，拿 **live** 当 current 去算 patch
+（源码 `pkg/action/install.go`：`requireAdoption` 返回的是渲染结果的副本 `toBeAdopted`，随后
+`KubeClient.Update(toBeAdopted, resources, ...)`；客户端模式下 `createPatch(original=渲染, target=渲染, current=live)`）。
 
-| 场景 | 基准 | 后果 |
+由此得到**实测结论**（Helm 3.19.5 与 4.3.2 一致，验证方法见 [08](08-references.md) §3）：
+
+| | 客户端三方合并（`--server-side=false`） | 服务端 SSA（`--server-side=true`） |
 |---|---|---|
-| 客户端模式（默认，`--server-side=false`） | 用 live 对象做 base，做 **strategic merge patch** | live 有、chart 没有的字段**会被删除**（prune） |
-| 服务端模式（`--server-side=true`） | 走 **Server-Side Apply** | SSA 按字段归属算 diff，不认识的字段**保留**（前提是没有字段冲突） |
+| chart 写了、线上也是这个值 | 不变 | 不变 |
+| **chart 写了、线上是别的值** | **静默改成 chart 的值**（例：chart `replicas: 1`、线上 2 → 接管后变 1） | **硬报错** `Apply failed with 1 conflict: conflict with "kubectl-patch" ...: .spec.replicas`；加 `--force-conflicts` 后以 chart 为准 |
+| **线上有、chart 没写** | **保留**（不删） | **保留** |
+| chart 写了、线上没有 | 加上 | 加上 |
+| 不可变字段不同（selector / clusterIP / PVC 规格…） | 升级失败（`field is immutable`） | 升级失败（同左） |
 
-**结论**：
+**所以**：
 
-1. **客户端模式下，chart 必须是"线上现状的完整描述"**，否则会掉字段。
-2. **服务端模式下，chart 可以只是"最小描述"**，但会撞上 SSA 字段归属冲突（见 §6）。
-3. **第一次接管建议客户端模式**（Helm 4 的 `--server-side=auto` 在没有历史 release 时默认就是它），
-   因为它的 diff 最透明：patch 里出现什么，就改什么。
+1. **接管不会"掉字段"**。网上流传的"chart 不完整就会把线上字段 prune 掉"在接管路径上**不成立**（那是普通 upgrade 的行为：把 chart 里某个字段**删掉**之后，下一次 upgrade 才会删线上的对应字段）。
+2. **真正的风险是"chart 写了不同的值"**：客户端模式下静默覆盖；SSA 模式下报 conflict（显性失败，跑一次就知道）。
+3. **首次接管推荐**：Helm 4 显式 `--server-side=false`（行为可预测、不会被 conflict 卡住）；想用 SSA（`--server-side=true`）就先准备好 `--force-conflicts`。
+   注意 **Helm 4 的 `helm upgrade --install` 默认是 SSA**（`auto` 在 install 路径被折算成 `true`）——不显式传 `--server-side=false` 就会走 SSA。
 
 ---
 
@@ -126,20 +134,37 @@ yq 'del(.metadata.creationTimestamp, .metadata.uid, .metadata.resourceVersion,
 diff live-clean.yaml rendered-clean.yaml
 ```
 
-**目标：这个 diff 为空。**
+**目标：没有 DIFF / ADD（KEEP-LIVE 不算问题）。** 线上独有的字段接管后会保留，所以原始 YAML diff 一般不会为空（Deployment 的 `strategy`、`terminationGracePeriodSeconds` 之类默认字段就会刷屏）。
 
 > **`helm template` 默认不会渲染 CRD**，也不会带 `hooks`（除非 `--include-crds`）。
 > 对比时要一并处理：`helm template --include-crds`。
+>
+> **省事做法**：上面这套"过滤集群字段 + 逐对象 diff + 分类"已封装成
+> `scripts/helm-adopt-render-diff.sh -r <release> -c <chart> -n <ns>`：
+> 它区分 `DIFF`（chart 会覆盖）/ `ADD`（chart 会新增）/ `KEEP-LIVE`（线上独有，保留）/ `IMMUTABLE`（不可变冲突），
+> 并把 server-default 噪声自动归到"已忽略"。
 
-### 步骤 4：用 server dry-run 看真实 patch
+### 步骤 4：用 server dry-run 校验 + 需要时用 kubectl diff 看"线上视角"
+
+**Helm 的 dry-run 不打印 patch 明细**（Helm 3.19.5 / 4.3.2 实测，输出只有 `COMPUTED VALUES` / `HOOKS` / `MANIFEST`），
+**也不做 SSA 冲突校验、不做不可变字段校验**（实测：dry-run exit 0，真 apply 才报 conflict / `field is immutable`）。
+它唯一的校验价值是"归属校验 + 模板渲染 / schema 校验"：
 
 ```bash
+# 好习惯：在 helm-adopt-render-diff 之后跑一次
+scripts/helm-adopt-take-ownership.sh -r <release> -c <chart-dir> -n <ns>    # 默认只做 dry-run
+
+# 或者手工：
 helm upgrade <release> <chart-dir> --install --take-ownership \
-  -n <ns> --dry-run=server --debug 2>&1 | grep -A200 "PATCH"
+  -n <ns> --no-hooks --server-side=false --dry-run=server --debug
+
+# 想看"服务端算出来的字段级 patch"：把渲染结果交给 kubectl diff（它做服务端 dry-run，输出统一 diff）
+helm template <release> <chart-dir> -n <ns> | kubectl diff -f - --server-side=false
 ```
 
-**看到 patch 里只有归属标记的变化 = 保真度达标。**
-看到 patch 里出现业务字段 = 回到步骤 3 修 chart。
+判据：`render-diff` 的 DIFF / ADD / IMMUTABLE 为 0；dry-run exit 0（只证明归属校验过了）。
+想用服务端校验抓 `field is immutable`：`helm template ... | kubectl diff -f -`（实测会以 exit 2 报 `The Deployment "app" is invalid: spec.selector: Invalid value: ...: field is immutable`）。
+更多配方（含"接管后怎么确认没改坏"）见 [10-verification-recipes.md](10-verification-recipes.md)。
 
 ---
 
@@ -163,8 +188,8 @@ Helm 生成的对象名 = `{{ .Release.Name }}-{{ .Chart.Name }}`（或模板自
 
 | 事项 | 说明 |
 |---|---|
-| CRD 装在哪 | `crds/` 目录（Helm 4）→ **只在 install 时创建，upgrade 不更新** |
-| upgrade 想更新 CRD | `--skip-crds`（默认跳过已有 CRD）→ 需要手工 `kubectl apply` 或 `kubectl replace` CRD |
+| CRD 装在哪 | `crds/` 目录（Helm 3 / 4 行为一致）→ **只在 install 时创建；集群里已存在则跳过（不报错、也不打归属标记）；upgrade 不更新；uninstall 不删除** |
+| upgrade 想更新 CRD | `--skip-crds` 是"整个不装 `crds/`"（不是"跳过已有"）；要更新已有 CRD 只能手工 `kubectl apply -f crds/<crd>.yaml`（Helm 不把它当 release 资源跟踪） |
 | CR 会不会被接管 | 会被，CR 属于普通对象，Helm 会按 chart 渲染的 CR 更新 |
 | CRD 版本升级 | `spec.versions` 变更是允许的，但 `storage: true` 的版本一旦被使用就不能删 |
 
@@ -177,29 +202,36 @@ kubectl apply -f crds/<crd>.yaml
 
 ## 6. 服务端模式（SSA） vs 客户端模式
 
-| 维度 | 客户端模式 `--server-side=false` | 服务端模式 `--server-side=true` |
-|---|---|---|
-| diff 语义 | 三方合并（strategic merge patch），会 **prune** 掉 chart 里没有的字段 | SSA 按**字段归属**算 diff，未知字段保留 |
-| 首次接管友好度 | ⚠️ chart 必须完整，否则掉字段 | ✅ chart 可以最小化 |
-| 冲突 | 无冲突概念（直接覆盖） | 有字段归属冲突，报 `the server reported a conflict` |
-| 解决冲突 | —— | `--force-conflicts`（Helm 4）/ 换客户端模式 |
-| 跨工具共存 | 与 kubectl apply 混用容易互相删字段 | 更安全（有归属管理） |
-| 推荐用于首次接管 | ✅ **是** | ⚠️ 需先清冲突 |
+> **版本前提**：`--server-side` 与 `--force-conflicts` 是 **Helm 4** 的标志；Helm 3（含 3.22）两者都没有，接管永远是客户端三方合并。
 
-**关于 SSA 冲突**：如果线上对象之前被 `kubectl apply`（客户端）管理过，
-它的字段归属于 `kubectl-client` 这个 field manager；
-Helm 用 SSA 时会声称同名字段的所有权 → 冲突。
+| 维度 | 客户端模式 `--server-side=false` | 服务端模式 SSA `--server-side=true` |
+|---|---|---|
+| 接管时"值与 chart 不同" | **静默覆盖** 为 chart 值 | **硬报错**（conflict），除非 `--force-conflicts` |
+| 接管时"线上有、chart 没写" | 保留 | 保留 |
+| 接管时"chart 有、线上没有" | 加上 | 加上 |
+| 不可变字段不同 | `field is immutable` 失败 | 失败（同左） |
+| 冲突报错长什么样（实测） | 不存在 | `Error: conflict occurred while applying object <ns>/<name> apps/v1, Kind=Deployment: Apply failed with 1 conflict: conflict with "kubectl-patch" using apps/v1: .spec.replicas` |
+| 失败后的集群状态（实测） | 命令失败前可能已改了一部分字段 | 已经处理的对象已带上 Helm 归属标记；release 记为 `failed`（revision 1）。**修好后重跑同一命令即可收敛**（实测：加 `--force-conflicts` 重跑 → revision 2 `deployed`） |
+| 后续日常 upgrade（release 已建立） | 三方合并：chart 删字段会 prune | SSA 按字段归属；Helm 是字段的 owner 之后更稳 |
+| 跨工具共存 | 容易和 `kubectl apply` 互相改 | 有归属管理，更安全（但前提是你不再 kubectl 直改） |
+| 推荐用于首次接管 | ✅ **是**（Helm 4 显式加 `--server-side=false`） | ⚠️ 需要准备好 `--force-conflicts` |
+
+**关于 SSA 冲突**：线上对象若被 `kubectl apply` / `kubectl patch` / `kubectl scale` 改过，
+那些字段归属于对应的 field manager（`kubectl-client-side-apply`、`kubectl-patch`、…）。
+Helm 用 SSA 声称同名字段的所有权且**值不同** → 冲突；值相同则不冲突。
 
 ```bash
-# 查看字段归属
-kubectl get deploy/<name> -n <ns> -o yaml | yq '.metadata.managedFields[] | {manager: .manager, operation: .operation}'
+# 查看字段归属（kubectl 默认不返回 managedFields，要加 --show-managed-fields）
+kubectl get deploy/<name> -n <ns> --show-managed-fields -o json \
+  | yq -r '.metadata.managedFields[] | .manager + "  " + .operation'
 ```
 
 **处理顺序**：
 
-1. 先试客户端模式接管（`--server-side=false`），最稳。
-2. 若必须用 SSA：接管前先清掉客户端标记，或直接用 `--force-conflicts`。
-3. 接管完成后再切换到 SSA 模式。
+1. 首次接管先用客户端模式（Helm 4：`--server-side=false`），行为最可预测。
+2. 确实想用 SSA：先 `scripts/helm-adopt-render-diff.sh` 把 DIFF 清零（DIFF 清了，SSA 通常就不会冲突），
+   再 `--server-side=true`；冲突时加 `--force-conflicts`（以 chart 为准）或回退到客户端模式重跑。
+3. 接管完成、日常升级时再考虑切 SSA（见 [11-post-adoption-operations.md](11-post-adoption-operations.md) §2）。
 
 ---
 
@@ -213,8 +245,8 @@ kubectl get deploy/<name> -n <ns> -o yaml | yq '.metadata.managedFields[] | {man
 - [ ] 所有 ConfigMap 的 `data` 与线上**逐字节**一致
 - [ ] 所有 Secret 的 `data` 与线上**逐字节**一致
 - [ ] `managed-by` 标签打在对象上，**不是** Pod 模板上
-- [ ] `helm template` 与线上 YAML 的 diff（过滤集群生成字段后）**为空**
-- [ ] `helm upgrade --dry-run=server --debug` 的 patch **只含归属标记**
+- [ ] `scripts/helm-adopt-render-diff.sh` 输出：`DIFF=0 ADD=0 不可变冲突=0`（`KEEP-LIVE` / server-default 不算问题）
+- [ ] `scripts/helm-adopt-take-ownership.sh` 的 server dry-run 通过（只代表归属校验过了）——**别拿 `--dry-run` 当字段级检查：它不打印 patch，也不查 SSA 冲突 / immutable**
 - [ ] CRD 单独处理（`--skip-crds` 或手工 apply）
 - [ ] 线上 `kubectl.kubernetes.io/last-applied-configuration` 的处理策略已确定
 
@@ -223,5 +255,7 @@ kubectl get deploy/<name> -n <ns> -o yaml | yq '.metadata.managedFields[] | {man
 ## 8. 下一步
 
 - 完整流程 → [05-migration-runbook.md](05-migration-runbook.md)
+- 验证配方（"怎么真看到接管会改什么"）→ [10-verification-recipes.md](10-verification-recipes.md)
 - 方案对比 → [06-alternatives-and-tradeoffs.md](06-alternatives-and-tradeoffs.md)
 - 风险清单 → [07-risks-and-pitfalls.md](07-risks-and-pitfalls.md)
+- 接管之后 → [11-post-adoption-operations.md](11-post-adoption-operations.md)

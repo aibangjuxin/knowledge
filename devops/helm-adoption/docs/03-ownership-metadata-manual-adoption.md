@@ -116,11 +116,11 @@ kubectl get deploy,sts,ds,svc,ingress,pvc,cm,secret -n <ns> -o yaml > backup-bef
 kubectl label ... --overwrite --dry-run=server
 kubectl annotate ... --overwrite --dry-run=server
 
-# 3) 确认没有 release 记录残留
-helm list -n <ns> -a
+# 3) 确认没有 release 记录残留（Helm 4 默认列出所有状态、没有 -a 标志；Helm 3 需要 -a）
+helm list -n <ns>
 
 # 4) 接管（此时 Helm 的归属校验会通过）
-helm upgrade <release> <chart-dir> --install -n <ns> --no-hooks --wait=false
+helm upgrade <release> <chart-dir> --install -n <ns> --no-hooks      # Helm 4 默认 --wait=hookOnly（不等资源）；Helm 3 默认不 wait
 
 # 5) 验证
 helm history <release> -n <ns>
@@ -128,7 +128,7 @@ kubectl get deploy/<name> -n <ns> -o jsonpath="{.metadata.annotations}"
 ```
 
 > **第 4 步与 [02](02-take-ownership.md) 的唯一区别**：没有 `--take-ownership`。
-> 其余（`--no-hooks`、`--wait=false`、验证方式、回退顺序）完全一致。
+> 其余（`--no-hooks`、不 wait、验证方式、回退顺序）完全一致。
 
 ---
 
@@ -138,7 +138,7 @@ kubectl get deploy/<name> -n <ns> -o jsonpath="{.metadata.annotations}"
 |---|---|---|
 | 谁写归属标记 | 你 | Helm |
 | 校验时机 | 打标**之前**就要想清楚 | 升级时才接管 |
-| 能否接管"属于别的 release"的对象 | 能（你说了算） | 能，但会先报错再强制 |
+| 能否接管"属于别的 release"的对象 | 能（你说了算） | 能：**直接跳过归属校验**，把注解静默改成当前 release（实测：不会先报错——所以抢之前一定先确认那个 release 是不是真的残留） |
 | 误操作影响面 | 打错了就**已经错了**（改回去也难） | 影响局限在 Helm 的 upgrade 流程内 |
 | 幂等 | ✅ 重复打标结果相同 | ✅ |
 | 批量效率 | 需要脚本 | 一条命令 |
@@ -164,7 +164,7 @@ key "meta.helm.sh/release-name" must equal "new-release": current value is "old-
 先判断那个 `old-release` 是不是真的存在：
 
 ```bash
-helm list -n <ns> -a | grep old-release
+helm list -n <ns> | grep old-release      # Helm 4 默认列出所有状态；Helm 3 要加 -a
 helm history old-release -n <ns>
 ```
 
@@ -197,6 +197,10 @@ helm upgrade <release> <chart-dir> --install -n <ns> \
 # 检查日志里是否还有 ownership 报错
 grep -i "ownership\|cannot be imported" dryrun.log && echo "❌ 归属标记还没对" || echo "✅ 归属校验通过"
 ```
+
+> **dry-run 只告诉你"归属校验 / 冲突校验过不过"，不告诉你"接管会改哪些字段"**（Helm 的 dry-run 输出只有
+> `COMPUTED VALUES` / `HOOKS` / `MANIFEST`，没有 patch 明细）。字段级对比用
+> `scripts/helm-adopt-render-diff.sh`，配方见 [10-verification-recipes.md](10-verification-recipes.md)。
 
 ---
 

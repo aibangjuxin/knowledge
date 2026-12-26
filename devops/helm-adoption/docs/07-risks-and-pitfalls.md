@@ -21,15 +21,27 @@
 kubectl get cm -n <ns> -o jsonpath="{range .items[*]}{.metadata.name}{"\t"}{.data}{"\n"}{end}" | md5
 ```
 
-### 1.2 字段被 prune（客户端模式下掉字段）
+### 1.2 chart 里写了不同的值 → 静默覆盖线上（接管时最真实的"配置漂移"）
 
 | 项 | 说明 |
 |---|---|
-| 现象 | 线上对象上有、chart 里没有的字段消失（例如手工加的 `nodeSelector`、sidecar） |
-| 原因 | 客户端 apply 以 live 为 base 做 strategic merge patch，chart 未声明的字段被删 |
-| 后果 | sidecar 容器消失 → 服务行为改变 |
-| 预防 | chart 完整描述线上现状；或用服务端模式（`--server-side=true`） |
-| 检测 | `--dry-run=server --debug` 的 PATCH 段落 |
+| 现象 | 接管命令返回 0，但线上某个字段变成了 chart 里的值（例：chart `replicas: 1`、线上被扩到 2 → 接管后回到 1；chart 的 image tag 比线上旧 → 触发滚动更新） |
+| 原因 | 接管时 Helm 把 **chart 渲染结果本身**同时当 base 与 target，对 live 做 patch：**chart 声明了的字段一律以 chart 为准**（实测 Helm 3.19.5 / 4.3.2 一致） |
+| 后果 | 手工调过的副本数 / 镜像 / env / 资源配置被覆盖；HPA 正在管的 `replicas` 被拉回静态值 |
+| 预防 | `scripts/helm-adopt-render-diff.sh` 把 `DIFF` 清零（DIFF 就是"会被覆盖"的字段逐条列出） |
+| 检测 | 同上；接管后 `scripts/helm-adopt-verify.sh --backup-dir` 的"与备份差异" |
+
+### 1.2b 关于"掉字段（prune）"的常见误解
+
+**接管（install 路径）不会 prune 线上独有字段** —— 实测：只存在于线上的 label / annotation / 容器 env 在客户端模式与 SSA 模式下都保留。
+"chart 里删掉一个字段 → 线上该字段被删"是**后续普通 upgrade**（那时才有上一版 manifest 当 base）的行为，不是接管时的行为。
+
+| 项 | 说明 |
+|---|---|
+| 现象 | 接管之后再改 chart（把某字段整段删掉）并 `helm upgrade`，线上该字段消失 |
+| 原因 | 那时有三方合并的 base（上一版 release manifest），chart 里没写的字段被算成"要删" |
+| 预防 | 改 chart 时对照线上跑 `scripts/helm-adopt-render-diff.sh`；删字段前确认线上不依赖它 |
+| 检测 | `render-diff` 的 `KEEP-LIVE` 清单会逐条列出"线上有、chart 没写"的字段 |
 
 ### 1.3 名字不一致导致重复资源
 
@@ -65,9 +77,9 @@ kubectl get cm -n <ns> -o jsonpath="{range .items[*]}{.metadata.name}{"\t"}{.dat
 | 报错 | 根因 | 正确处理 | 错误处理（不要做） |
 |---|---|---|---|
 | `field is immutable` | 改了 selector / clusterIP / storageClassName | 把 chart 改成与线上一致 | 加 `--force` 删了重建 |
-| `the server reported a conflict` | SSA 字段归属冲突 | 改客户端模式，或 `--force-conflicts` | 忽略冲突硬上 |
-| `cannot re-use a name that is still in use` | 同名 release 残留 | `helm list -a` 查；残留就 `--replace` 或先 uninstall | 随便换个 release 名 |
-| `timed out waiting for the condition` | 资源没就绪 | 先 `--wait=false` 接管，再排障 | 加长 timeout 硬等 |
+| `conflict occurred while applying object ...: Apply failed with 1 conflict: conflict with "kubectl-patch" ...: .spec.replicas`（Helm 4 实测原文） | Helm 4 默认 SSA；该字段由别的 field manager 以不同值持有 | 加 `--force-conflicts`（chart 赢），或改用 `--server-side=false` | 忽略冲突硬上；或以为"重跑几次就好了" |
+| `cannot re-use a name that is still in use`（Helm 3）/ `cannot reuse a name that is still in use`（Helm 4） | 同名 release 残留 | 列 release 查（Helm 4：`helm list -n <ns>`；Helm 3：加 `-a`）；`uninstalled` 时 Helm 4 的 `--install` 会自动 `--replace`，其余情况先 `helm uninstall` | 随便换个 release 名 |
+| `timed out waiting for the condition` | 资源没就绪（用了 `--wait`） | 先不 wait 地接管（Helm 4 默认就不等资源；Helm 3 去掉 `--wait`），再排障 | 加长 timeout 硬等 |
 | `pre-upgrade hooks failed` | hook 出错 | `--no-hooks` 先接管，单独修 hook | 反复重跑 |
 
 ---
@@ -79,7 +91,7 @@ kubectl get cm -n <ns> -o jsonpath="{range .items[*]}{.metadata.name}{"\t"}{.dat
 接管后，`helm uninstall <release>` = **删除整个应用**。
 在 kubectl 时代，"删掉一个资源"只是删一个资源；现在一次命令删一整套。
 
-**必须在接管前决定**：
+**必须在接管前决定**（回退方案也不要靠"删对象"——见 [11](11-post-adoption-operations.md) §4 的安全回退）：
 
 | 资源 | 建议 |
 |---|---|
@@ -98,7 +110,7 @@ metadata:
 ### 3.2 `helm rollback` 回不到迁移前
 
 接管后的 revision 1 = **接管后的状态**，不是迁移前的状态。
-想回到迁移前，只能用阶段 2 的备份手工恢复。
+想回到迁移前，只能用备份恢复：`scripts/helm-adopt-rollback.sh`（安全模式，不删对象，见 [11](11-post-adoption-operations.md) §4）。
 
 ### 3.3 有人还在用 kubectl 直改
 
@@ -151,7 +163,7 @@ helm status <release> -n <ns>
 ## 6. 一页速查
 
 ```
-静默风险：ConfigMap 覆盖 / 字段 prune / 重复资源 / 滚动更新 / hook 执行
+静默风险：ConfigMap 覆盖 / chart 值覆盖线上（DIFF） / 重复资源 / 滚动更新 / hook 执行
 显性失败：immutable / SSA 冲突 / release 名占用 / wait 超时 / hook 失败
 接管之后：uninstall 删全套 / rollback 回不到迁移前 / 旁路 kubectl 拉锯
 ```
@@ -163,3 +175,6 @@ helm status <release> -n <ns>
 - [04-chart-fidelity.md](04-chart-fidelity.md)（保真度检查）
 - [05-migration-runbook.md](05-migration-runbook.md)（流程）
 - [06-alternatives-and-tradeoffs.md](06-alternatives-and-tradeoffs.md)（方案取舍）
+- [10-verification-recipes.md](10-verification-recipes.md)（怎么真的验出来）
+- [11-post-adoption-operations.md](11-post-adoption-operations.md)（接管之后）
+- [scripts/README.md](../scripts/README.md)（这套清单的自动化版：`helm-adopt-preflight.sh` / `render-diff.sh` / `verify.sh`）

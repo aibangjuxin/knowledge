@@ -4,9 +4,12 @@
 > Helm 3.17 起（Helm 4 沿用）提供 `--take-ownership`：
 > `helm upgrade --install --take-ownership` 会把集群里**已存在**的资源接管进 release，
 > 同时补齐 Helm 的归属标记，让后续 `helm upgrade` / `helm rollback` / `helm uninstall` 正常工作。
-> 真正的难点不在命令，而在于 **chart 必须"高保真"复刻现有资源**——
-> 否则 Helm 的三方合并（Helm 3 客户端模式）或 SSA（Helm 4 `--server-side=true`）
-> 会把 chart 里没写的字段**裁掉**，造成静默的配置漂移。
+> 真正的难点不在命令，而在于 **chart 要与线上"高保真"对齐**：
+> 接管时 **chart 里写了的字段会覆盖线上值**（chart 写 `replicas: 1`、线上是 2 → 接管后变 1）；
+> **chart 没写的线上字段会保留**（接管不 prune —— 和普通 upgrade 行为不同）。
+> **Helm 4 的坑**：`helm upgrade --install` 默认走服务端 SSA（`--server-side=auto` 在 install 路径被折算成 `true`），
+> 线上值与 chart 不一致时会**硬报 conflict**；首次接管请显式加 `--server-side=false`。
+> 以上结论均在真实 API server 上实测过（[08](docs/08-references.md) §3）。
 
 ---
 
@@ -30,6 +33,10 @@
 
 > 第一类是"Helm 不知道有这批资源"，第二类是"Helm 看见了但不敢碰"。
 > **接管 = 同时解决这两类问题**，缺一不可。
+>
+> 实测补充：`helm install` 失败时的错误前缀是 `Error: INSTALLATION FAILED: `，会逐个点名第一个撞上的对象；
+> Helm 4 的文案是 `cannot reuse a name...`（Helm 3 是 `cannot re-use a name...`）；
+> Helm 4 的 `helm list` **没有 `-a`**（默认就列出所有状态），Helm 3 才需要 `-a`。
 
 ---
 
@@ -37,7 +44,7 @@
 
 | # | 路径 | 中断 | 适用条件 | 推荐度 |
 |---|---|---|---|---|
-| **A** | [`helm upgrade --install --take-ownership`](docs/02-take-ownership.md) | 无 | Helm ≥ 3.17；chart 已高保真 | ⭐⭐⭐⭐⭐ |
+| **A** | [`helm upgrade --install --take-ownership`](docs/02-take-ownership.md) | 无 | Helm ≥ 3.17；chart 已高保真；**Helm 4 显式加 `--server-side=false`** | ⭐⭐⭐⭐⭐ |
 | **B** | [手工打归属标记 + `helm upgrade --install`](docs/03-ownership-metadata-manual-adoption.md) | 无 | 老版本 Helm / 不允许加 flag | ⭐⭐⭐⭐ |
 | **C** | [先删后装（干净安装）](docs/06-alternatives-and-tradeoffs.md) | 有 | 无状态资源，允许短暂中断 | ⭐⭐ |
 | **D** | [GitOps 接管（Argo CD / Flux）](docs/06-alternatives-and-tradeoffs.md) | 无 | 目标形态本来就是 GitOps | ⭐⭐⭐⭐ |
@@ -80,6 +87,27 @@
 | [07-risks-and-pitfalls.md](docs/07-risks-and-pitfalls.md) | 风险清单（数据丢失 / 回滚失效 / hook 重跑 / SSA 冲突 / uninstall 误删…）+ 迁移前必答 10 问 | 评审与排雷 |
 | [08-references.md](docs/08-references.md) | 官方文档、源码位置、配套工具、本机验证记录 | 查原文 / 复核结论 |
 | [09-object-name-prefix-troubleshooting.md](docs/09-object-name-prefix-troubleshooting.md) | **实战排查**：ServiceAccount（KSA）名字被加了前缀 —— 根因（fullname helper）、分层 debug、两份 SA 并存、名字固定与身份迁移 | 名字对不上 / Pod 起不来 / 拉不到镜像 |
+| [10-verification-recipes.md](docs/10-verification-recipes.md) | **验证配方**：为什么 `--dry-run` 看不到 patch / 不查 conflict 与 immutable；怎么真看到"接管会改什么"（render-diff、kubectl diff、备份对比、field manager） | 想拿证据、别靠感觉 |
+| [11-post-adoption-operations.md](docs/11-post-adoption-operations.md) | **接管之后**：清 last-applied、切 SSA、补跑 hook、`helm rollback` 的边界与安全回退、`uninstall` 保护（keep）、漂移检测、failed 残留收敛 | 接管完成但不放心 |
+
+---
+
+## 配套脚本
+
+`scripts/` 里是这套文档的自动化版本（每个都有 `--help`；**默认只读**，写操作要 `--apply`）：
+
+| 脚本 | 作用 |
+|---|---|
+| [`scripts/helm-adopt-preflight.sh`](scripts/helm-adopt-preflight.sh) | 接管前置检查（helm 能力/版本差异、release 残留、归属三件套、第二方 field manager、chart 对象集合/hook/keep/CRD） |
+| [`scripts/helm-adopt-backup.sh`](scripts/helm-adopt-backup.sh) | 接管前备份（干净 manifests / raw / ConfigMap·Secret 内容 / 归属 inventory） |
+| [`scripts/helm-adopt-render-diff.sh`](scripts/helm-adopt-render-diff.sh) | **保真度对比**：chart 渲染 vs 线上 → `DIFF` / `ADD` / `KEEP-LIVE` / `IMMUTABLE` |
+| [`scripts/helm-adopt-take-ownership.sh`](scripts/helm-adopt-take-ownership.sh) | 方案 A 接管（版本自适应标志；默认 dry-run + kubectl diff，`--apply` 才写） |
+| [`scripts/helm-adopt-label.sh`](scripts/helm-adopt-label.sh) | 方案 B 手工打归属三件套（`--undo` / `--verify`） |
+| [`scripts/helm-adopt-verify.sh`](scripts/helm-adopt-verify.sh) | 接管后验收（release 记录 / 三件套 / manifest 一致性 / 与备份逐字段对比） |
+| [`scripts/helm-adopt-rollback.sh`](scripts/helm-adopt-rollback.sh) | 安全回退（不删对象、不动 PVC） |
+| [`scripts/helm-sa-debug.sh`](scripts/helm-sa-debug.sh) | ServiceAccount 名字分层排查（09 的脚本版） |
+
+用法与约定见 [scripts/README.md](scripts/README.md)。
 
 ---
 
@@ -89,3 +117,4 @@
 - [devops/helm-render-options](../helm-render-options/README.md) —— Helm 渲染的 6 条替代路径
 - [devops/kubeops](../kubeops/README.md) —— Operator 驱动 vs GitOps 驱动的交付范式对比
 - [devops/app-lifecycle](../app-lifecycle/README.md) —— 应用生命周期与发布编排
+- [scripts/README.md](scripts/README.md) —— 本文档配套脚本（preflight / backup / render-diff / take-ownership / label / verify / rollback / sa-debug）

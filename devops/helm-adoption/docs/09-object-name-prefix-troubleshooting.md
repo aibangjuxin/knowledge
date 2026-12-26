@@ -21,6 +21,8 @@ Helm 只是把 chart 模板渲染出来的 YAML 原样提交给 API Server；
 > 30 秒判定：
 > `helm template` **离线渲染**出来的 SA 名里已经带前缀 → 模板问题；
 > 离线渲染没有前缀、集群里却有 → 不是模板问题，是**集群里存在另一份 SA**（§2.4）。
+>
+> **一键排查**：`scripts/helm-sa-debug.sh -r <release> -c <chart> -n <ns>`（把下面的 §2 分层检查全跑一遍）。
 
 ### 0.1 为什么 SA（KSA）特别值得警惕
 
@@ -209,7 +211,7 @@ grep -rn "fullnameOverride\|nameOverride\|serviceAccount" ./mychart/values.yaml
 ### 2.3 第 3 步：记录层——Helm 记录里的名字是什么
 
 ```bash
-helm ls -a -n <ns>                       # 有几个 release、有没有同名残留
+helm list -n <ns>                        # 有几个 release、有没有同名残留（Helm 4 默认所有状态；Helm 3 加 -a）
 helm get manifest myapp -n <ns> | yq -r 'select(.kind == "ServiceAccount") | .metadata.name'
 helm get values myapp -n <ns> -a         # 生效的 values（含命令行覆盖）
 helm history myapp -n <ns>               # 几次 revision、每次改了什么
