@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-26
 
 ## Shell Scripts (`.sh`)
 
@@ -37,6 +37,15 @@
 
 | File Path | Description |
 | :--- | :--- |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/00-validate.sh` | 00-validate.sh —— G1 PR 闸的静态部分：实例化完整性与硬规范。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/10-fetch-source.sh` | 10-fetch-source.sh —— S1 取源码：按上游坐标取回并验明正身。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/20-apply-overrides.sh` | 20-apply-overrides.sh —— S2 依赖治理：依赖缝 + 源码缝 + 断言。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/30-build-artifact.sh` | 30-build-artifact.sh —— S3 构建产物：组装候选镜像（只产候选，不推正式标签）。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/40-scan-and-gate.sh` | 40-scan-and-gate.sh —— S4 扫描与门禁（G2 候选闸）。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/50-collect-evidence.sh` | 50-collect-evidence.sh —— S5 证据归档：全部绑定镜像 digest。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/60-promote.sh` | 60-promote.sh —— G3 晋级闸：候选 digest → 正式标签指针。 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/lib.sh` | lib.sh —— 流水线公共函数。被其他脚本 source，不要直接执行。 |
+| `cloud/docker/distroless-builds/template/component-image-build/tests/smoke/smoke.sh` | smoke.sh —— 候选镜像冒烟：能起来、核心命令能跑、非 root。 |
 | `cloud/docker/scripts/debug-java-pod.sh` | 自动创建带 Sidecar 的调试 Deployment 用于分析无法启动的 Java 应用镜像 |
 | `devops/docker/scripts/prepare-runtime.sh` | prepare-runtime.sh —— builder 阶段的「收尾清理站」 |
 
@@ -112,6 +121,20 @@
 | :--- | :--- |
 | `develop/pipeline/cd-pipeline/scripts/render-and-apply.sh` | Render And Apply |
 | `develop/pipeline/cd-pipeline/scripts/sync-image.sh` | Sync Image |
+
+### DevOps/Platform Scripts
+
+| File Path | Description |
+| :--- | :--- |
+| `devops/helm-adoption/scripts/helm-adopt-backup.sh` | helm-adopt-backup.sh —— 接管前备份（只读集群，写本地目录） |
+| `devops/helm-adoption/scripts/helm-adopt-label.sh` | helm-adopt-label.sh —— 方案 B：手工写归属三件套（Helm < 3.17 或需要批量/脚本化时） |
+| `devops/helm-adoption/scripts/helm-adopt-preflight.sh` | helm-adopt-preflight.sh —— 接管前置检查（只读，不改集群、不改 release） |
+| `devops/helm-adoption/scripts/helm-adopt-render-diff.sh` | helm-adopt-render-diff.sh —— Chart 保真度对比（接管前最重要的一步） |
+| `devops/helm-adoption/scripts/helm-adopt-rollback.sh` | helm-adopt-rollback.sh —— 接管后"回到 kubectl 时代"的回退（默认安全模式：不删对象、不碰 PVC） |
+| `devops/helm-adoption/scripts/helm-adopt-take-ownership.sh` | helm-adopt-take-ownership.sh —— 方案 A：helm upgrade --install --take-ownership |
+| `devops/helm-adoption/scripts/helm-adopt-verify.sh` | helm-adopt-verify.sh —— 接管后验收（只读） |
+| `devops/helm-adoption/scripts/helm-sa-debug.sh` | helm-sa-debug.sh —— ServiceAccount（KSA）名字"被加前缀"的分层排查（对应 docs/09） |
+| `devops/helm-adoption/scripts/lib/common.sh` | common.sh —— helm-adoption 脚本共用函数库（被同目录上级的脚本 source） |
 
 ### Java/Debug Scripts
 
@@ -509,6 +532,7 @@
 | `bin/git-ios.sh` | Git Ios |
 | `bin/git-mac.sh` | 获取操作系统类型 |
 | `bin/git_detail_stats.sh` | 配置参数 |
+| `bin/kb-search.sh` | kb-search.sh — 个人知识库的统一检索入口（关键词 → 语义 → 索引 三级降级） |
 | `bin/push-c.sh` | !/usr/bin/env bash |
 | `bin/push-call-local-ai.sh` | Push Call Local Ai |
 | `bin/push-claude.sh` | !/usr/bin/env bash |
@@ -590,7 +614,9 @@
 | `macos/scripts/monitor_background_shortcut_runner.sh` | Monitor Background Shortcut Runner |
 | `macos/scripts/resouce_usage.sh` | Enhanced macOS Resource Usage Monitor |
 | `macos/scripts/resource.sh` | 获取CPU使用率最高的进程 |
-| `macos/terminal/Rex/fix-pi-tools.sh` | fix-pi-tools.sh —— 把 Rex Markdown 运行时从 Pi 已废弃的 ~/.pi/tools/ 迁到 ~/.local/share/rex-markdown/ |
+| `macos/terminal/Rex/scripts/fix-pi-tools.sh` | fix-pi-tools.sh —— 把 Rex Markdown 运行时从 Pi 已废弃的 ~/.pi/tools/ 迁到 ~/.local/share/rex-markdown/ |
+| `macos/terminal/Rex/scripts/patch-pi-link-scheme.sh` | 让 Pi 把 rex-md:// 链接渲染成可点击的 OSC 8 超链接。 |
+| `macos/terminal/Rex/scripts/pi-selfupdate.sh` | pi 自更新的包装脚本：先按 pi 默认方式安装新版本，再把 rex-md scheme 补丁重新打上。 |
 
 ### Other Scripts
 
@@ -702,6 +728,18 @@
 | `cloud/docker/byoc/best-practices.md` | BYOC Best Practices |
 | `cloud/docker/byoc/dockerfile-templates.md` | Dockerfile Templates |
 | `cloud/docker/byoc/platforms.md` | BYOC 平台特例 (Platform-specific Notes) |
+| `cloud/docker/distroless-builds/01-upstream-respin-pattern.md` | 上游组件的"内部再分发"模式 —— 通用骨架、场景差异与 Go 专属机制 |
+| `cloud/docker/distroless-builds/02-cve-violation-remediation-best-practices.md` | 用 Distroless Build 逻辑处理 CVE / Violation —— 最佳实践方案 |
+| `cloud/docker/distroless-builds/README.md` | distroless-builds/ · 上游组件的内部再分发（定制镜像构建） |
+| `cloud/docker/distroless-builds/template/component-image-build/README.md` | __COMPONENT__-image-build |
+| `cloud/docker/distroless-builds/template/component-image-build/ci/README.md` | ci/ —— 触发器与定时重建 |
+| `cloud/docker/distroless-builds/template/component-image-build/docs/decisions/0001-runtime-variant.md` | ADR-0001：运行时基础镜像 variant 选择 |
+| `cloud/docker/distroless-builds/template/component-image-build/docs/runbooks/cve-response.md` | Runbook：收到一条 CVE / Violation 告警怎么办 |
+| `cloud/docker/distroless-builds/template/component-image-build/evidence/README.md` | evidence/ —— 证据轴 |
+| `cloud/docker/distroless-builds/template/component-image-build/patches/README.md` | patches/ —— 源码缝（最后手段之一） |
+| `cloud/docker/distroless-builds/template/component-image-build/policy/vex/README.md` | policy/vex/ —— VEX 声明 |
+| `cloud/docker/distroless-builds/template/component-image-build/scripts/hooks/README.md` | scripts/hooks/ —— 本组件特有钩子 |
+| `cloud/docker/distroless-builds/template/component-image-build/tests/contract/README.md` | tests/contract/ —— 契约测试 |
 | `cloud/docker/docs/Dockeffile-user-pass-violation.md` | title: Dockerfile中存在以下几个问题，可能涉及安全性和最佳实践违规 |
 | `cloud/docker/docs/Docker-annotations.md` | **1. Problem Analysis** |
 | `cloud/docker/docs/Docker-prune.md` | 步骤一：检查磁盘使用情况 |
@@ -723,7 +761,7 @@
 | `cloud/docker/multistage-builds/multi-stage-summary.md` | 多阶段构建 (Multistage Builds) 总结 —— 以 cluster-proxy Dockerfile 为例 |
 | `cloud/docker/multistage-builds/multi-stage.md` | ================================ |
 | `cloud/docker/multistage-builds/multistage-build-analysis.md` | Multistage Builds 深度分析与实施方案 (Java 应用) |
-| `cloud/docker/multistage-builds/multistage-build-concepts.md` | set env |
+| `cloud/docker/multistage-builds/multistage-build-concepts.md` | 多阶段构建 (Multistage Builds) 与 Distroless 概念笔记 |
 | `devops/docker/README.md` | Docker 镜像离线打包与压缩 |
 | `devops/docker/docs/01-offline-image-packaging.md` | Docker 镜像离线打包与压缩（dexidp/dex 实测） |
 | `devops/docker/docs/02-crane-cli.md` | crane：无 Docker daemon 的镜像操作 CLI |
@@ -1031,6 +1069,14 @@
 
 | File Path | Title |
 | :--- | :--- |
+| `devops/app-lifecycle/README.md` | App Lifecycle — 应用的交付、发布与生命周期管理 |
+| `devops/app-lifecycle/docs/01-what-is-olm.md` | 01 — OLM 是什么:Operator Lifecycle Manager |
+| `devops/app-lifecycle/docs/02-lifecycle-landscape.md` | 02 — 全景地图:期望状态 × 执行者 × 放量策略 |
+| `devops/app-lifecycle/docs/03-gke-cloud-deploy.md` | 03 — GCP 场景:GKE 上的 Cloud Deploy 全套 |
+| `devops/app-lifecycle/docs/04-own-services.md` | 04 — 场景 B:我们自己写的服务怎么管 rolling / lifecycle |
+| `devops/app-lifecycle/docs/05-operator-packaging.md` | 05 — Operator 的打包与分发(CSV / Bundle / Catalog) |
+| `devops/app-lifecycle/docs/06-decision-playbook.md` | 06 — 决策手册与落地剧本 |
+| `devops/app-lifecycle/docs/07-business-rollout-and-api-migration.md` | 07 — 业务层面的灰度:流量切分、版本晋级与 API 迁移 |
 | `devops/buildpacks/README.md` | Buildpacks / CNB 生态 |
 | `devops/buildpacks/enterprise-image-build.md` | 企业内部构建镜像 —— 把 CNB / lifecycle 的逻辑搬进内部流水线 |
 | `devops/buildpacks/imgutil.md` | buildpacks/imgutil —— CNB 生态的镜像操作库 |
@@ -1045,6 +1091,23 @@
 | `devops/distroless/06-operations-without-shell.md` | 没有 shell 怎么运维 —— distroless 镜像的运行期操作手册 |
 | `devops/distroless/07-scratch-vs-distroless.md` | `scratch` 与 distroless —— 概念对比、组合模型与选型规则 |
 | `devops/distroless/README.md` | Distroless —— 极简运行时镜像体系与企业落地 |
+| `devops/github-issue/00-issue-management-best-practice.md` | GitHub Issue 管理最佳实践 |
+| `devops/github-issue/01-cve-triage-with-github-issues.md` | 用 GitHub Issue 管理 CVE：Distroless 场景的 Triage 判定与回溯 |
+| `devops/github-issue/README.md` | GitHub Issue —— 管理最佳实践与 CVE 场景落地 |
+| `devops/helm-adoption/README.md` | Helm 接管迁移 —— 把 `kubectl apply` 创建的资源平滑交给 Helm 管理 |
+| `devops/helm-adoption/docs/01-scenario-and-error-model.md` | 01 —— 场景拆解与 Helm 的状态模型 |
+| `devops/helm-adoption/docs/02-take-ownership.md` | 02 —— 主方案：`--take-ownership` 接管既有资源 |
+| `devops/helm-adoption/docs/03-ownership-metadata-manual-adoption.md` | 03 —— 兼容方案：手工写入归属元数据（Helm < 3.17） |
+| `devops/helm-adoption/docs/04-chart-fidelity.md` | 04 —— Chart 保真度：接管能否"平滑"的真正决定因素 |
+| `devops/helm-adoption/docs/05-migration-runbook.md` | 05 —— 迁移 Runbook：从 kubectl apply 到 Helm |
+| `devops/helm-adoption/docs/06-alternatives-and-tradeoffs.md` | 06 —— 备选方案与取舍 |
+| `devops/helm-adoption/docs/07-risks-and-pitfalls.md` | 07 —— 风险清单与避坑指南 |
+| `devops/helm-adoption/docs/08-references.md` | 08 —— 参考资料与本机验证记录 |
+| `devops/helm-adoption/docs/09-object-name-prefix-troubleshooting.md` | 09 —— ServiceAccount（KSA）名字被加了前缀：定位、debug 与处置 |
+| `devops/helm-adoption/docs/10-verification-recipes.md` | 10 —— 验证配方：怎么真看到"接管会改什么" |
+| `devops/helm-adoption/docs/11-post-adoption-operations.md` | 11 —— 接管之后：清理、漂移、hook、回退与 uninstall 保护 |
+| `devops/helm-adoption/docs/12-release-and-release-name.md` | 12 —— Release 与 Release.Name 是干什么的 |
+| `devops/helm-adoption/scripts/README.md` | scripts —— helm-adoption 配套脚本 |
 | `devops/helm-render-options/README.md` | Helm 渲染的其他实现方式 —— 方案探索（GKE / API 形态） |
 | `devops/helm-render-options/docs/01-requirements-and-constraints.md` | 01 —— 需求拆解与硬约束 |
 | `devops/helm-render-options/docs/02-option-matrix.md` | 02 —— 全量方案对比矩阵 |
@@ -1208,7 +1271,7 @@
 | `gcp/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
+| `gcp/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
 | `gcp/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -1368,6 +1431,7 @@
 | `gcp/gce/filter-firewall.md` | firewall-filter |
 | `gcp/gce/firewall-hit.md` | How to list firewall-rules |
 | `gcp/gce/flow-fr-lb-mig.md` | 全局 HTTPS 负载均衡完整数据流与控制流图 |
+| `gcp/gce/gce-instance-build-stages.md` | GCE 实例构建三阶段模型 —— 第三方包引入时机的决策框架 |
 | `gcp/gce/gce-instance-log.md` | 实现 Nginx 日志映射到 Google Cloud Log Explorer 的步骤 |
 | `gcp/gce/gce-nic-route-image.md` | GCE 多网卡：与网卡名解耦的最佳实践 |
 | `gcp/gce/gcloud-sheet.md` | get-iam-policy |
@@ -1651,6 +1715,11 @@
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/12-quick-start-two-paths.md` | 12 · 两条路径速查（Add-on 挂载 vs Secret Sync） |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/13-cve-and-bulletin-mapping.md` | 13 · CVE 与 Violation 的双轴映射（为什么"迁到 Secret Manager"不等于"漏洞已修"） |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/15-migration-assessment-framework.md` | K8S Secret → GCP Secret Manager 迁移评估框架（需求侧） |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/16-two-proposal-review-and-merged-plan.md` | 16 · 两份方案评审（A vs B）与合并方案 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/17-gateway-listenerset-cert-source-and-secret-manager.md` | 17 · Gateway API / ListenerSet 的证书来源：能否改走 Google Secret Manager |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/18-gateway-listenerset-cert-source-and-secret-manager.md` | 18 · Gateway API / ListenerSet 证书来源复核：Secret Manager 能不能直达 ListenerSet |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/19-gateway-listenserset-gsm-switchover-guide.md` | 19 · Gateway / ListenerSet 的 TLS 证书切换到 GSM：Secret Sync 落地手册 |
+| `gcp/secret-manage/migrate-k8s-secret-to-sm/20-secret-only-key-semantics-and-violation-poc.md` | 20 · "Secret 只是一个 key / 只是 mapping" 吗？—— 官方迁移配置（provider: gke + SecretSync）下的 violation 重估 |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/README.md` | GKE Kubernetes Secret → Google Secret Manager 迁移方案 |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-001-secret-backend-and-injection-pattern.md` | ADR-001 · 密钥存储后端与注入模式 |
 | `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-002-identity-model.md` | ADR-002 · 运行时身份模型（WI Federation principal vs GSA） |
@@ -1747,12 +1816,15 @@
 | File Path | Title |
 | :--- | :--- |
 | `gcp/network/cross-project-mig.md` | Cross-Project MIG / Backend Service 跨项目调用 |
+| `gcp/network/firewall/README.md` | GCP Network / Firewall 专题 |
+| `gcp/network/firewall/network-tag-and-firewall-rules.md` | GCP VPC Firewall：多条规则共用同一个 network tag 时的行为解析 |
 | `gcp/network/flow-api-timeout.md` | 请求分析 |
 | `gcp/network/gcp-vpc-connectivity/gcp-vpc-connectivity.md` | 一张图看懂 GCP VPC 与连接方式：Shared VPC、PSC、VPC Peering、NCC |
 | `gcp/network/gcp-vpc-connectivity/gke-cross-region-subnet-communication.md` | 跨 Region 的 Subnet 天然互通：多个 GKE 分布在不同 Subnet 的连通性 |
 | `gcp/network/gcp-vpc-connectivity/todo.md` | - I need to verify our project different subnet can directly connected. |
 | `gcp/network/google-cross-project-service.md` | GCP Cross-Project Service Referencing 深度解析 |
 | `gcp/network/latest-status.md` | Latest Status |
+| `gcp/network/nat-egress-allowlist.md` | GCP Cloud NAT 出口白名单（Egress Allow-list） |
 | `gcp/network/nat-timeout-gemini.md` | Cloud NAT TCP TIME_WAIT Timeout 变更架构评估 (Gemini) |
 | `gcp/network/nat-timeout.md` | Cloud NAT TCP TIME_WAIT 从 120s 到 30s 的影响评估 |
 | `gcp/network/nat.md` | case |
@@ -2943,6 +3015,7 @@
 | `linux/network/forward-reverse/squid-proxy-nginx.md` | Nginx与Squid代理配置分析 |
 | `linux/network/gce-dual-nic-nat-gateway-requirements.md` | GCE 双网卡 NAT Gateway 节点池需求说明 |
 | `linux/network/mail-apply.md` | Exchange Application Integration 申请方案（GKE API → Squid → NAT → On-prem Exchange） |
+| `linux/network/mail-integration-terminology.md` | 邮件系统接入术语澄清：Server Name / Service Name / EHLO Name |
 | `linux/network/nhf-egress-ip.md` | NHF 出网源 IP 定位:给 on-prem 邮件服务器授权白名单该填什么 |
 | `linux/network/nhf-static-egress-ip.md` | NHF 出口 IP 固定化:预留静态 IP 并绑定到 MIG 实例 |
 | `linux/network/smtp-egress-nhf-squid-analysis.md` | GKE 公网出网发邮件：NHF 三层路由与 Squid 代理可行性分析 |
@@ -3034,6 +3107,7 @@
 | `safe/docs/auths-method.md` | GCP 平台应用认证授权方法详解 (auths-method) |
 | `safe/docs/compare-sls-local-and-user.md` | 函数: 提取证书信息 |
 | `safe/docs/crl2pkcs7.md` | 1. `-certfile` |
+| `safe/docs/crowdstrike-falcon-sensor-on-gce.md` | CrowdStrike Falcon Sensor 在 GCE 上的部署 —— 启动脚本、Metadata 注入与 Egress 白名单 |
 | `safe/docs/curl-pem-request.md` | 获取服务器证书链并保存到文件 |
 | `safe/docs/cve.md` | 修复系统漏洞是一个非常重要的安全工作,需要采取全面的措施。我总结了一些常用的修复办法供您参考: |
 | `safe/docs/cyber-with-cloud-armor.md` | AI Studio |
@@ -3271,14 +3345,22 @@
 | `macos/macos-mindmap.md` | macOS 知识点分析 |
 | `macos/native-tools/README.md` | native-tools |
 | `macos/native-tools/macos-tools.md` | Personal portable CLI tools |
-| `macos/terminal/Rex/How-to-view-markdown.md` | How to view Markdown（在终端里直接 Review Markdown） |
 | `macos/terminal/Rex/README.md` | Rex |
-| `macos/terminal/Rex/Rex-Kitty-Graphics.md` | Rex × Kitty 图形协议：在窗格里画图 |
-| `macos/terminal/Rex/Rex-Markdown-for-pi.md` | Rex Markdown for Pi |
-| `macos/terminal/Rex/Rex-Markdown-html-preview.md` | Rex Markdown 支持 HTML 预览（本地改动记录） |
-| `macos/terminal/Rex/Rex-Markdown-tools-migration.md` | Rex Markdown 运行时目录迁移（~/.pi/tools/ → ~/.local/share/rex-markdown/） |
-| `macos/terminal/Rex/mdview-setup-and-dependencies.md` | mdview 依赖清单与跨机安装指南 |
-| `macos/terminal/Rex/mdview.md` | mdview 是什么（技术说明） |
+| `macos/terminal/Rex/articles/Yazi-wechat-article.md` | 微信公众号稿：Yazi |
+| `macos/terminal/Rex/articles/yazi-wechat/publish-pack.md` | 发布包：《我把 Finder 搬进了终端：Yazi 初体验》 |
+| `macos/terminal/Rex/docs/features/Rex-Kitty-Graphics.md` | Rex × Kitty 图形协议：在窗格里画图 |
+| `macos/terminal/Rex/docs/features/Rex-directory-tree.md` | Rex 里预览目录结构（treeview） |
+| `macos/terminal/Rex/docs/features/Rex-smart-splits.md` | Rex × Neovim：smart-splits 打通窗口网格（安装 + 使用） |
+| `macos/terminal/Rex/docs/markdown/How-to-view-markdown.md` | How to view Markdown（在终端里直接 Review Markdown） |
+| `macos/terminal/Rex/docs/markdown/Rex-Markdown-for-pi.md` | Rex Markdown for Pi |
+| `macos/terminal/Rex/docs/markdown/Rex-Markdown-html-preview.md` | Rex Markdown 支持 HTML 预览（本地改动记录） |
+| `macos/terminal/Rex/docs/markdown/Rex-Markdown-pi-upgrade-link-fix.md` | Rex Markdown：Pi 升级后链接又不可点了 —— 自动修复方案（2026-12-26） |
+| `macos/terminal/Rex/docs/markdown/Rex-Markdown-tools-migration.md` | Rex Markdown 运行时目录迁移（~/.pi/tools/ → ~/.local/share/rex-markdown/） |
+| `macos/terminal/Rex/docs/markdown/mdview-setup-and-dependencies.md` | mdview 依赖清单与跨机安装指南 |
+| `macos/terminal/Rex/docs/markdown/mdview-zoom-control.md` | mdview 的放大率：默认值、来源与调整方法 |
+| `macos/terminal/Rex/docs/markdown/mdview.md` | mdview 是什么（技术说明） |
+| `macos/terminal/Rex/docs/tools/Yazi-terminal-file-manager.md` | Yazi：终端里的文件管理器（不是目录树） |
+| `macos/terminal/Rex/plugins/rex-tree/README.md` | rex-tree —— Rex 原生浮层目录树 |
 | `macos/trans/README.md` | Translation App |
 | `macos/zhifubao/README.md` | 支付宝 |
 

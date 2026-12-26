@@ -122,9 +122,9 @@ mindmap
 
 ```
 路线 A · 终端里读 Markdown（1 小时）
-  terminal/Rex/Rex-Markdown-for-pi.md → terminal/Rex/mdview.md
-  → terminal/Rex/mdview-setup-and-dependencies.md
-  → terminal/Rex/How-to-view-markdown.md
+  terminal/Rex/docs/markdown/Rex-Markdown-for-pi.md → terminal/Rex/docs/markdown/mdview.md
+  → terminal/Rex/docs/markdown/mdview-setup-and-dependencies.md
+  → terminal/Rex/docs/markdown/How-to-view-markdown.md
 
 路线 B · 把 macOS 当开发机（2 小时）
   docs/launchd-101.md → docs/apple-container-101.md
@@ -153,7 +153,7 @@ mindmap
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
   [../linux/linux-mindmap.md](../linux/linux-mindmap.md)
 - [README.md](./README.md) ·
-  [terminal/Rex/Rex-Markdown-for-pi.md](./terminal/Rex/Rex-Markdown-for-pi.md) ·
-  [terminal/Rex/mdview-setup-and-dependencies.md](./terminal/Rex/mdview-setup-and-dependencies.md) ·
+  [terminal/Rex/docs/markdown/Rex-Markdown-for-pi.md](./terminal/Rex/docs/markdown/Rex-Markdown-for-pi.md) ·
+  [terminal/Rex/docs/markdown/mdview-setup-and-dependencies.md](./terminal/Rex/docs/markdown/mdview-setup-and-dependencies.md) ·
   [docs/launchd-101.md](./docs/launchd-101.md) ·
   [capture/numbered-annotation.md](./capture/numbered-annotation.md)

@@ -4,7 +4,7 @@
 > 它本身**不做渲染**，只是把「Rex 的分屏能力」和「terminal-browser 的渲染能力」缝在一起，
 > 再加上 `glow` / `fzf` 两个现成工具做「当前 pane 速读」和「目录浏览」。
 >
-> 脚本本体：[mdview](./mdview)（178 行 bash，随本目录一起进 git）
+> 脚本本体：[mdview](../../scripts/mdview)（178 行 bash，随本目录一起进 git）
 > 软链：`~/.local/bin/mdview` → `/Users/lex/git/knowledge/macos/terminal/Rex/mdview`
 > 关联文档：[mdview-setup-and-dependencies.md](./mdview-setup-and-dependencies.md)（依赖清单与跨机安装）· [How-to-view-markdown.md](./How-to-view-markdown.md)（怎么用）· [Rex-Markdown-for-pi.md](./Rex-Markdown-for-pi.md)（Pi 侧方案）
 
@@ -63,7 +63,7 @@
 > `mdview` 已改为：`REX_SESSION` 缺失时自动回退到 `rex whoami --json` 取 `session_id` / `block_id`，分屏模式照常工作。
 
 > 完整依赖清单、跨机安装步骤与排错表见 **[mdview-setup-and-dependencies.md](./mdview-setup-and-dependencies.md)**；
-> 一键自检：`./mdview-doctor`。
+> 一键自检：`scripts/mdview-doctor`。
 
 ---
 
@@ -299,7 +299,7 @@ rex run --session "$REX_SESSION" --block "$REX_BLOCK" \
 
 ```bash
 # 0) 一键依赖自检（新增）
-./mdview-doctor            # 加 -v 打印版本号
+scripts/mdview-doctor            # 加 -v 打印版本号
 
 # 1) 脚本自检
 mdview --help

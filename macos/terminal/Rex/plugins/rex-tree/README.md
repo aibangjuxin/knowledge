@@ -6,7 +6,7 @@ Rex 没有内置文件树。这份 Lua 插件用 Rex 自己的 API 画了一棵*
 - 插件把树用 ANSI 转义序列**写进那个 terminal**，所以它长得就像普通 Rex 窗格；
 - 键盘操作走 Rex 的 **key mode**（模式名 `tree`），模式是 *exclusive* 的，你敲的键不会漏到树底下那个终端。
 
-对比 [treeview](../Rex-directory-tree.md)：treeview 是**只读的静态树**（`tree` 命令输出，开在右侧分屏）；
+对比 [treeview](../../docs/features/Rex-directory-tree.md)：treeview 是**只读的静态树**（`tree` 命令输出，开在右侧分屏）；
 rex-tree 是**可交互**的（上下移动、展开折叠、过滤、打开文件、cd 回原窗格），但只管目录树本身，不管文件编辑。
 
 ---
@@ -89,8 +89,8 @@ rex capture -s treedemo --trim
 ☾ Rex
   ☸ bash
   ☸ rex-tree
-      README.md
-      rex-tree.lua
+      ./README.md
+      ./rex-tree.lua
     fix-pi-tools.sh
     How-to-view-markdown.md
 ctrl+space close — type to filter — enter open — space fold
@@ -252,5 +252,5 @@ rex config reload
 
 ## 八、相关文档
 
-- [Rex-directory-tree.md](../Rex-directory-tree.md) —— 四种"在 Rex 里看目录"的方案取舍（静态 tree / neo-tree / fzf / yazi），以及本插件诞生的那段背景（§六）。
-- [Rex-smart-splits.md](../Rex-smart-splits.md) —— 把 Neovim window 和 Rex pane 合成同一张网格（**当前已停用**，见该文档开头）。
+- [Rex-directory-tree.md](../../docs/features/Rex-directory-tree.md) —— 四种"在 Rex 里看目录"的方案取舍（静态 tree / neo-tree / fzf / yazi），以及本插件诞生的那段背景（§六）。
+- [Rex-smart-splits.md](../../docs/features/Rex-smart-splits.md) —— 把 Neovim window 和 Rex pane 合成同一张网格（**当前已停用**，见该文档开头）。

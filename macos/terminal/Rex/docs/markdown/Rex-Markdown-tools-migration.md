@@ -91,7 +91,7 @@ migrateExtensionSystem(cwd) {
 | B | 维持现状 | 只是 warning，但 `~/.pi/tools/` 是废弃位置，Pi 后续版本行为不可预期 |
 | C | 放弃 Rex Markdown 功能 | 警告消失，但失去「点 md 链接开预览」 |
 
-> 方案 A 原本就有一份迁移脚本 `fix-pi-tools.sh`，但它被**终端 TUI 快照污染**了
+> 方案 A 原本就有一份迁移脚本 `scripts/fix-pi-tools.sh`，但它被**终端 TUI 快照污染**了
 > （文件里混进了 `Code Mode enabled` / `tool: read on` / `Enter/Space to change` 等 UI 文本，
 > 尾部还有野 `FIXEOF`），跑到一半夭折 → 目录被删了、目标目录是空的、路径没改。
 > 本次已把它重写成干净、幂等、可复现的版本（见第五节）。
@@ -222,8 +222,8 @@ const { createJiti } = createRequire(pathToFileURL(join(homedir(), ".pi/node_mod
 | 6 | `node ~/.local/share/rex-markdown/install.mjs` | ✅ Swift handler 重编译 + 重签名 + 协议重注册 |
 | 7 | 修 `bridge.test.mjs` 两处相对路径 | ✅ |
 | 8 | 同步知识库文档 26 处路径（3 个 .md） | ✅ |
-| 9 | 重写 `fix-pi-tools.sh` 为干净幂等版本 | ✅ |
-| 10 | 跑 `bash fix-pi-tools.sh --dry-run` + 实跑一次 | ✅ 幂等性验证通过 |
+| 9 | 重写 `scripts/fix-pi-tools.sh` 为干净幂等版本 | ✅ |
+| 10 | 跑 `bash scripts/fix-pi-tools.sh --dry-run` + 实跑一次 | ✅ 幂等性验证通过 |
 
 ### 验证清单
 
@@ -268,13 +268,13 @@ cp -a ~/.pi-tools-backup-20261127T112854/rex-markdown ~/.pi/tools/ 2>/dev/null |
 
 ---
 
-## 📎 七、脚本：`fix-pi-tools.sh`
+## 📎 七、脚本：`scripts/fix-pi-tools.sh`
 
 幂等的迁移脚本，可反复执行；`--dry-run` 只打印不改动。
 
 ```bash
-bash fix-pi-tools.sh --dry-run   # 预演
-bash fix-pi-tools.sh              # 实跑
+bash scripts/fix-pi-tools.sh --dry-run   # 预演
+bash scripts/fix-pi-tools.sh              # 实跑
 ```
 
 7 个阶段：前置检查 → 备份 → 搬运 → 改扩展 → 改 skill → 重装 handler → 清理 → 校验。

@@ -1,6 +1,6 @@
 # 微信公众号稿：Yazi
 
-> 状态：初稿，未发布。基于同目录 [Yazi-terminal-file-manager.md](./Yazi-terminal-file-manager.md) 改写，2026-12-25。
+> 状态：初稿，未发布。基于同目录 [Yazi-terminal-file-manager.md](../docs/tools/Yazi-terminal-file-manager.md) 改写，2026-12-25。
 >
 > **主标题**：《我把 Finder 搬进了终端：Yazi 初体验》
 >

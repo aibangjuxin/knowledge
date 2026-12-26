@@ -4,7 +4,7 @@
 >
 > `treeview -l` 则是不开分屏、直接在当前 pane 打印一棵树。
 >
-> 脚本本体：[treeview](./treeview)（bash，零依赖）· 软链：`~/.local/bin/treeview`
+> 脚本本体：[treeview](../../scripts/treeview)（bash，零依赖）· 软链：`~/.local/bin/treeview`
 
 ---
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | 目录树（只读浏览结构） | ❌ 无内置树 | ✅ `tree` | `treeview` 直接能做 |
 | 目录树**跟着 cd 走** | ❌ | ✅ OSC7 cwd 上报 + Rex API | `treeview` 面板（本文主角） |
-| 交互式文件树（折叠/跳转/预览） | ❌ | ✅ nvim+neo-tree（已装）、yazi（2026-12-25 已装） | 浮层树见 §六 [rex-tree](./rex-tree/README.md)；Yazi 是三栏文件管理器而非树，见 [Yazi-terminal-file-manager.md](./Yazi-terminal-file-manager.md) |
+| 交互式文件树（折叠/跳转/预览） | ❌ | ✅ nvim+neo-tree（已装）、yazi（2026-12-25 已装） | 浮层树见 §六 [rex-tree](../../plugins/rex-tree/README.md)；Yazi 是三栏文件管理器而非树，见 [Yazi-terminal-file-manager.md](../tools/Yazi-terminal-file-manager.md) |
 | 模糊搜索文件 | ❌ | ✅ `fzf`（已装） | 自己写（`treeview -s` 未实现） |
 | 浮层（非分屏）目录树 | ⚠️ 有 API：`session.new_layer` / `session.resize_layer` / `session.set_layer_state` | — | rex-tree 插件已实现 |
 | 读目录内容的 API | ✅ `com.superlogical.terminal.list_dir`（block method） | — | 自建插件时用 |
@@ -72,7 +72,7 @@ treeview --help
 ├── rex-tree
 │   ├── README.md
 │   └── rex-tree.lua
-├── fix-pi-tools.sh
+├── scripts/fix-pi-tools.sh
 ├── mdview
 └── ...
 
@@ -158,7 +158,7 @@ treeview --close
 
 ## 六、"Rex 原生"浮层树：rex-tree 插件（已实现）
 
-另一条路也走通了，做成了一个插件：[rex-tree](./rex-tree/README.md)。
+另一条路也走通了，做成了一个插件：[rex-tree](../../plugins/rex-tree/README.md)。
 
 Rex 服务端 API 够用：
 
@@ -173,7 +173,7 @@ rex api call block.method '{"session_id":"...","block_id":"...","method":"list_d
 rex api describe METHOD    # 查 schema
 ```
 
-**已实现的方案**（`rex-tree/rex-tree.lua`，约 660 行 Lua）：
+**已实现的方案**（`../../plugins/rex-tree/rex-tree.lua`，约 660 行 Lua）：
 
 1. `session.new_layer` 开一个浮层，里面放一个 program 是 `cat` 的 terminal block；
 2. 用 `terminal.list_dir` 递归读目录，自己排版出缩进树；
@@ -181,7 +181,7 @@ rex api describe METHOD    # 查 schema
 4. 键盘全部交给 Rex 的 **key mode** `tree`（exclusive），每个键背后是一个 `rex.action`（Rex 不允许在模式里绑 Lua 函数）。
 
 用法一句话：`Ctrl+Space` 开关，方向键移动，`Enter` 展开/折叠或打开文件，直接打字即过滤。
-完整键位表、旋钮、原理和排错见 [rex-tree/README.md](./rex-tree/README.md)。
+完整键位表、旋钮、原理和排错见 [rex-tree/README.md](../../plugins/rex-tree/README.md)。
 
 > 对比：`treeview` = 轻量、跟随 cd、纯展示；`rex-tree` = 浮层、可交互、有过滤。两者可以同时用。
 

@@ -294,7 +294,7 @@ grep -ci "kitty\|graphics" "$(rex whoami --json | jq -r .log_path)"
 
 - Kitty 图形协议官方文档：<https://sw.kovidgoyal.net/kitty/graphics-protocol/>
 - Rex 官方文档：<https://www.superlogical.com/rex/docs>
-- 本机相关笔记：[Rex-Markdown-for-pi.md](./Rex-Markdown-for-pi.md)（同一套 Rex + Kitty graphics 生态的另一个用法）
+- 本机相关笔记：[Rex-Markdown-for-pi.md](../markdown/Rex-Markdown-for-pi.md)（同一套 Rex + Kitty graphics 生态的另一个用法）
 - 脚本源码：`/Users/lex/git/go/tools/kitty-draw/`，仓库 README 里有配套说明
 
 ---

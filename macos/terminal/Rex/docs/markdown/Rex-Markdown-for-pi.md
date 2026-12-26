@@ -8,6 +8,8 @@
 >
 > **2026-12-22 追加**：[第十五节](#十五-pi-111-升级后链接不再可点2026-12-22-补充) —— Pi 升到 1.11.0 后链接变成「纯文本 + URL」、不再弹分屏预览的根因（一行 scheme 白名单）+ 一键补丁脚本。
 >
+> **2026-12-26 追加**：[Rex-Markdown-pi-upgrade-link-fix.md](./Rex-Markdown-pi-upgrade-link-fix.md) —— 第十五节的手工补丁**每次升级都会被重装冲掉**，本篇把它做成**三层自动恢复**（`selfUpdateCommand` 升级钩子 + 扩展启动自检 + 手工入口），并修掉补丁脚本的两个 bug。
+>
 > **延伸**：不想在 Pi 里看文档、想直接在终端里 Review Markdown（glow / fzf / Rex 分屏预览） → [How-to-view-markdown.md](./How-to-view-markdown.md)。
 
 ---
@@ -957,10 +959,15 @@ bash ~/.local/share/rex-markdown/patch-pi-link-scheme.sh
 
 ### 15.5 升级 Pi 之后的 checklist
 
+> **2026-12-26 起已自动化**：只要设了 `~/.pi/agent/settings.json` 的 `selfUpdateCommand`，`pi update` 会自动重打补丁；
+> 扩展还会在 `session_start` 自检兜底。下面的手工步骤仍然保留（其它升级路径 / 排查用），详见
+> [Rex-Markdown-pi-upgrade-link-fix.md](./Rex-Markdown-pi-upgrade-link-fix.md)。
+
 ```bash
 pi --version                                  # 1.11+ 需要打补丁
+bash ~/.local/share/rex-markdown/patch-pi-link-scheme.sh --check   # 0=已打 1=未打 2=不认识
 bash ~/.local/share/rex-markdown/patch-pi-link-scheme.sh
-# 期望输出：patched: .../chunk-PU26E4N6.js 等 3-4 个文件
+# 期望输出：patched: .../chunk-PU26E4N6.js 等 3 个文件
 ```
 
 然后：
@@ -987,5 +994,6 @@ cp dist/utils/paths.js.bak-rexmd dist/utils/paths.js
 ### 15.7 与本仓库的关系
 
 - 本节描述的补丁**作用在本机 `~/.local/lib/node_modules/@earendil-works/pi-coding-agent`**，不在本仓库里，也**不随 git 分发**。
-- 仓库里只保留**脚本本体**：[patch-pi-link-scheme.sh](./patch-pi-link-scheme.sh)（含通用逻辑，不含任何本机路径、不含任何内部代号）。
+- 仓库里只保留**脚本本体**：[patch-pi-link-scheme.sh](../../scripts/patch-pi-link-scheme.sh)、[pi-selfupdate.sh](../../scripts/pi-selfupdate.sh)（含通用逻辑，不含任何本机路径、不含任何内部代号）。
+- **2026-12-26 补充**：自动恢复方案（升级钩子 + 启动自检）见 [Rex-Markdown-pi-upgrade-link-fix.md](./Rex-Markdown-pi-upgrade-link-fix.md)。
 - 其它机器照抄：把脚本放到该机、跑一次、重启 Pi 即可。

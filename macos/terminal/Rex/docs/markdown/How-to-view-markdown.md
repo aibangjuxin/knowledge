@@ -92,7 +92,7 @@ mdview FILE.md
 
 ### 4.2 安装（本机已装）
 
-脚本源文件就放在本目录：[mdview](./mdview)（跟本文一起进 git，方便改和升级）。
+脚本源文件就放在本目录：[mdview](../../scripts/mdview)（跟本文一起进 git，方便改和升级）。
 
 ```bash
 # 1) 仓库里已经有脚本：macos/terminal/Rex/mdview
@@ -110,7 +110,7 @@ mdview --help
 > **换一台 Mac 时**：必需依赖是 `node` + `terminal-browser`（cask）+ Rex Beta.app，
 > 可选是 `glow` / `fzf` / `bat`。完整清单、安装步骤和排错表见
 > **[mdview-setup-and-dependencies.md](./mdview-setup-and-dependencies.md)**；
-> 一键自检：`./mdview-doctor`。
+> 一键自检：`scripts/mdview-doctor`。
 
 ### 4.3 用法
 
@@ -140,7 +140,7 @@ alias mdl='mdview -l'
 
 ### 4.5 脚本全文
 
-> 仓库里的实际文件：[mdview](./mdview)（下面是它的内容，方便直接看/复制）
+> 仓库里的实际文件：[mdview](../../scripts/mdview)（下面是它的内容，方便直接看/复制）
 
 ```bash
 #!/usr/bin/env bash
@@ -153,7 +153,7 @@ alias mdl='mdview -l'
 #
 # 必需：bash、node(路径转 file:// URL)、terminal-browser(渲染器)
 # 可选：rex(分屏模式)、glow(-c 模式/预览)、bat(-c 后备)、fzf(目录浏览)
-# 详见 mdview-setup-and-dependencies.md
+# 详见 ./mdview-setup-and-dependencies.md
 set -uo pipefail
 
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
@@ -375,7 +375,7 @@ mdview -l ~/git/knowledge/macos/terminal/Rex
 | `mdview: 没找到 terminal-browser` | 重装 cask，或重跑 `node ~/.local/share/rex-markdown/install.mjs` 刷新 `programs.json` |
 | fzf 预览空白 | 管道里 glow 需要 ANSI 输出：`glow -s dark --width 120 {}` |
 | 链接/相对路径找不到 | `mdview` 内部会把路径转成绝对路径；跨项目直接给绝对路径最稳 |
-| 不知道缺什么 | 跑 `./mdview-doctor`（一键列出缺失依赖） |
+| 不知道缺什么 | 跑 `scripts/mdview-doctor`（一键列出缺失依赖） |
 
 ---
 
@@ -403,6 +403,6 @@ mdview -l ~/git/knowledge/macos/terminal/Rex
 | terminal-browser | https://terminal-browser.com |
 | Pi 侧方案 | [Rex-Markdown-for-pi.md](./Rex-Markdown-for-pi.md) |
 | 依赖与跨机安装 | [mdview-setup-and-dependencies.md](./mdview-setup-and-dependencies.md) |
-| 目录总览 | [README.md](./README.md) |
-| 脚本本体 | [mdview](./mdview)（`~/.local/bin/mdview` 是它的软链） |
-| 依赖自检 | [mdview-doctor](./mdview-doctor)（`./mdview-doctor`） |
+| 目录总览 | [../../README.md](../../README.md) |
+| 脚本本体 | [mdview](../../scripts/mdview)（`~/.local/bin/mdview` 是它的软链） |
+| 依赖自检 | [mdview-doctor](../../scripts/mdview-doctor)（`scripts/mdview-doctor`） |

@@ -265,4 +265,4 @@ show_hidden = true
 - 官方文档（安装）：<https://yazi-rs.github.io/docs/installation/>
 - 官方文档（快速开始 / 键位）：<https://yazi-rs.github.io/docs/quick-start/>
 - 官方文档（配置）：<https://yazi-rs.github.io/docs/configuration/overview/>
-- 本目录相关：[Rex-directory-tree.md](./Rex-directory-tree.md)（treeview / rex-tree）、[rex-tree/README.md](./rex-tree/README.md)
+- 本目录相关：[Rex-directory-tree.md](../features/Rex-directory-tree.md)（treeview / rex-tree）、[rex-tree/README.md](../../plugins/rex-tree/README.md)

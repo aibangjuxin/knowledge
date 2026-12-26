@@ -10,7 +10,7 @@
 > 结论先给：装上 **smart-splits.nvim v3 + smart-splits-backend-rex**，Neovim 的 window 和 Rex 的 pane 就被当成**同一个网格**——
 > 在 Neovim 里按 `<C-h>` 到了左边界，会自动跳到左边相邻的 Rex pane；反过来在 Rex 里按 `<C-h>` 也能进 Neovim 的左边 window。
 >
-> 关联文档：[README.md](./README.md)（Rex 笔记索引）· [Rex-Kitty-Graphics.md](./Rex-Kitty-Graphics.md)（Rex 图形能力）
+> 关联文档：[../../README.md](../../README.md)（Rex 笔记索引）· [Rex-Kitty-Graphics.md](./Rex-Kitty-Graphics.md)（Rex 图形能力）
 
 ---
 

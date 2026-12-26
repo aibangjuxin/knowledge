@@ -6,7 +6,7 @@
 > 可选项只影响降级路径，不会报错。
 >
 > 关联文档：[mdview.md](./mdview.md)（脚本逐段执行流程）· [How-to-view-markdown.md](./How-to-view-markdown.md)（怎么用）· [Rex-Markdown-for-pi.md](./Rex-Markdown-for-pi.md)（Pi 侧方案）
-> 自检脚本：[mdview-doctor](./mdview-doctor)（一条命令核对本机全部依赖）
+> 自检脚本：[mdview-doctor](../../scripts/mdview-doctor)（一条命令核对本机全部依赖）
 
 ---
 
@@ -23,7 +23,7 @@ brew install glow fzf bat
 
 # 装完软链 + 自检
 ln -sfn ~/git/knowledge/macos/terminal/Rex/mdview ~/.local/bin/mdview
-./mdview-doctor
+scripts/mdview-doctor
 ```
 
 ---
@@ -83,7 +83,7 @@ terminal-browser 不是文本浏览器，它把 **Chromium 的真实像素**用 
 > 出现画面就是支持。terminal-browser 自己的报错信息最准。
 >
 > **好消息**：在 **Rex 窗格内**永远是安全的 —— Rex 服务端链接了 `libghostty`，本身就说 kitty 图形协议
-> （验证过程见 [Rex-Kitty-Graphics.md](./Rex-Kitty-Graphics.md)）。
+> （验证过程见 [Rex-Kitty-Graphics.md](../features/Rex-Kitty-Graphics.md)）。
 > 只有「不在 Rex 里、直接在 Terminal.app / iTerm2 里跑 `mdview` 的降级分支」才会踩这个坑。
 
 ---

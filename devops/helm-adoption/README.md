@@ -89,6 +89,7 @@
 | [09-object-name-prefix-troubleshooting.md](docs/09-object-name-prefix-troubleshooting.md) | **实战排查**：ServiceAccount（KSA）名字被加了前缀 —— 根因（fullname helper）、分层 debug、两份 SA 并存、名字固定与身份迁移 | 名字对不上 / Pod 起不来 / 拉不到镜像 |
 | [10-verification-recipes.md](docs/10-verification-recipes.md) | **验证配方**：为什么 `--dry-run` 看不到 patch / 不查 conflict 与 immutable；怎么真看到"接管会改什么"（render-diff、kubectl diff、备份对比、field manager） | 想拿证据、别靠感觉 |
 | [11-post-adoption-operations.md](docs/11-post-adoption-operations.md) | **接管之后**：清 last-applied、切 SSA、补跑 hook、`helm rollback` 的边界与安全回退、`uninstall` 保护（keep）、漂移检测、failed 残留收敛 | 接管完成但不放心 |
+| [12-release-and-release-name.md](docs/12-release-and-release-name.md) | **概念澄清**：Release 对象是什么、`Release.Name` 作为发布"主键"的三个用途、与资源名的区别 | 刚开始理解 Helm 状态模型 |
 
 ---
 
