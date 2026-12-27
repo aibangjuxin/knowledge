@@ -42,25 +42,25 @@
 
 | # | 路径 | 主题 |
 |---|---|---|
-| 1 | [`gcp/asm/node-pool-manage-claude.md`](../gcp/asm/node-pool-manage-claude.md) | GKE Node Pool Management：生产级最佳实践 |
-| 2 | [`gcp/asm/istio-context.md`](../gcp/asm/istio-context.md) | Istio Context Path 与 Request Path 一致性最佳实践 |
-| 3 | [`gcp/asm/debug-istio.md`](../gcp/asm/debug-istio.md) | Istio 疑难问题 Debug 最佳实践指南 |
-| 4 | [`gcp/asm/ServiceEntry.md`](../gcp/asm/ServiceEntry.md) | Istio ServiceEntry 深度探索与最佳实践指南 |
-| 5 | [`gcp/asm/asm-last-config.md`](../gcp/asm/asm-last-config.md) | 在已有 Istio Gateway 中引入 Kong Gateway / GKE Gateway 的最佳实践 |
-| 6 | [`gcp/cloud-armor/cloud-group.md`](../gcp/cloud-armor/cloud-group.md) | 用 Cloud Armor 地址组管理大规模 IP 列表的最佳实践 |
-| 7 | [`gcp/gce/gce-nic-route-image.md`](../gcp/gce/gce-nic-route-image.md) | GCE 多网卡：与网卡名解耦的最佳实践 |
-| 8 | [`gcp/logs/cross-project-sharing-logs.md`](../gcp/logs/cross-project-sharing-logs.md) | GCP Cross-Project Log Sharing 最佳实践（Log Scopes vs Sinks） |
-| 9 | [`gcp/logs/log-limition.md`](../gcp/logs/log-limition.md) | GCP 日志监控和限制最佳实践 |
-| 10 | [`gcp/misc/big-memroy-cpu-analysis.md`](../gcp/misc/big-memroy-cpu-analysis.md) | 大规格 API 在既有 n1-standard-8 节点池上的可行性与最佳实践 |
-| 11 | [`gcp/sa/gcp-sa-housekeep.md`](../gcp/sa/gcp-sa-housekeep.md) | Service Account Key Housekeeping：最佳实践与自动化 |
-| 12 | [`gcp/terraform/README.md`](../gcp/terraform/README.md) | Terraform GCP 仓库结构 — 最佳实践（目录索引即规范） |
-| 13 | [`gcp/terraform/references/2025-best-practices-validation.md`](../gcp/terraform/references/2025-best-practices-validation.md) | GCP Terraform Monorepo Best Practices — 2025/2026 权威校验 |
-| 14 | [`gcp/migrate-gcp/crossplane-gcp-family-best-practices.md`](../gcp/migrate-gcp/crossplane-gcp-family-best-practices.md) | Crossplane + GCP Family 最佳实践（仓库 v2 方向文件） |
-| 15 | [`gcp/psa-psc/psc-sql-flow-demo/k8s/sql-3307-template.md`](../gcp/psa-psc/psc-sql-flow-demo/k8s/sql-3307-template.md) | Cloud SQL Auth Proxy 平台级 Deploy 模板最佳实践 |
-| 16 | [`gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md`](../gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) | GitHub Rulesets × GitHub App：合并门禁落地（零基础 → 最佳实践） |
-| 17 | [`gcp/gke/docs/multi-tenant-cluster.md`](../gcp/gke/docs/multi-tenant-cluster.md) | 大规模 GKE 管理最佳实践（Meeting Preparation） |
-| 18 | [`gcp/gke/docs/Multi-tenant.md`](../gcp/gke/docs/Multi-tenant.md) | 同上（另一份副本） |
-| 19 | [`gcp/cloud-run/cloud-run-debug.md`](../gcp/cloud-run/cloud-run-debug.md) | Cloud Run Job 日志缺失问题分析与最佳实践 |
+| 1 | [`gcp/mesh/asm/node-pool-manage-claude.md`](../gcp/mesh/asm/node-pool-manage-claude.md) | GKE Node Pool Management：生产级最佳实践 |
+| 2 | [`gcp/mesh/asm/istio-context.md`](../gcp/mesh/asm/istio-context.md) | Istio Context Path 与 Request Path 一致性最佳实践 |
+| 3 | [`gcp/mesh/asm/debug-istio.md`](../gcp/mesh/asm/debug-istio.md) | Istio 疑难问题 Debug 最佳实践指南 |
+| 4 | [`gcp/mesh/asm/ServiceEntry.md`](../gcp/mesh/asm/ServiceEntry.md) | Istio ServiceEntry 深度探索与最佳实践指南 |
+| 5 | [`gcp/mesh/asm/asm-last-config.md`](../gcp/mesh/asm/asm-last-config.md) | 在已有 Istio Gateway 中引入 Kong Gateway / GKE Gateway 的最佳实践 |
+| 6 | [`gcp/network/cloud-armor/cloud-group.md`](../gcp/network/cloud-armor/cloud-group.md) | 用 Cloud Armor 地址组管理大规模 IP 列表的最佳实践 |
+| 7 | [`gcp/compute/gce/gce-nic-route-image.md`](../gcp/compute/gce/gce-nic-route-image.md) | GCE 多网卡：与网卡名解耦的最佳实践 |
+| 8 | [`gcp/observability/logs/cross-project-sharing-logs.md`](../gcp/observability/logs/cross-project-sharing-logs.md) | GCP Cross-Project Log Sharing 最佳实践（Log Scopes vs Sinks） |
+| 9 | [`gcp/observability/logs/log-limition.md`](../gcp/observability/logs/log-limition.md) | GCP 日志监控和限制最佳实践 |
+| 10 | [`gcp/ops/misc/big-memroy-cpu-analysis.md`](../gcp/ops/misc/big-memroy-cpu-analysis.md) | 大规格 API 在既有 n1-standard-8 节点池上的可行性与最佳实践 |
+| 11 | [`gcp/security/service-account/gcp-sa-housekeep.md`](../gcp/security/service-account/gcp-sa-housekeep.md) | Service Account Key Housekeeping：最佳实践与自动化 |
+| 12 | [`gcp/platform/terraform/README.md`](../gcp/platform/terraform/README.md) | Terraform GCP 仓库结构 — 最佳实践（目录索引即规范） |
+| 13 | [`gcp/platform/terraform/references/2025-best-practices-validation.md`](../gcp/platform/terraform/references/2025-best-practices-validation.md) | GCP Terraform Monorepo Best Practices — 2025/2026 权威校验 |
+| 14 | [`gcp/migration/crossplane-gcp-family-best-practices.md`](../gcp/migration/crossplane-gcp-family-best-practices.md) | Crossplane + GCP Family 最佳实践（仓库 v2 方向文件） |
+| 15 | [`gcp/network/psc/psc-sql-flow-demo/k8s/sql-3307-template.md`](../gcp/network/psc/psc-sql-flow-demo/k8s/sql-3307-template.md) | Cloud SQL Auth Proxy 平台级 Deploy 模板最佳实践 |
+| 16 | [`gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md`](../gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) | GitHub Rulesets × GitHub App：合并门禁落地（零基础 → 最佳实践） |
+| 17 | [`gcp/compute/gke/docs/multi-tenant-cluster.md`](../gcp/compute/gke/docs/multi-tenant-cluster.md) | 大规模 GKE 管理最佳实践（Meeting Preparation） |
+| 18 | [`gcp/compute/gke/docs/Multi-tenant.md`](../gcp/compute/gke/docs/Multi-tenant.md) | 同上（另一份副本） |
+| 19 | [`gcp/compute/cloud-run/cloud-run-debug.md`](../gcp/compute/cloud-run/cloud-run-debug.md) | Cloud Run Job 日志缺失问题分析与最佳实践 |
 
 ### 2. Kubernetes / 策略治理（7）
 
@@ -145,12 +145,12 @@
 
 | 路径 | 最佳实践所在章节 |
 |---|---|
-| [`gcp/gce/gcp-network.md`](../gcp/gce/gcp-network.md) | 注意事项与最佳实践 |
-| [`gcp/glb/glb-retry-timeout.md`](../gcp/glb/glb-retry-timeout.md) | 七、最佳实践（生产级） |
-| [`gcp/pub-sub/pub-sub-queue-command.md`](../gcp/pub-sub/pub-sub-queue-command.md) | 创建具有最佳实践配置的 Subscription |
-| [`gcp/pub-sub/StreamingPull.md`](../gcp/pub-sub/StreamingPull.md) | 5. 最佳实践建议 |
-| [`gcp/cloud-run/schedule-job-trigger-cloud-run.md`](../gcp/cloud-run/schedule-job-trigger-cloud-run.md) | 2. 创建仅含运行作业权限的自定义角色 |
-| [`gcp/dashboard/report/docs/special-case-data.md`](../gcp/dashboard/report/docs/special-case-data.md) | 为什么「直接在 Python 里绕过」不是最佳实践 |
+| [`gcp/compute/gce/gcp-network.md`](../gcp/compute/gce/gcp-network.md) | 注意事项与最佳实践 |
+| [`gcp/network/glb/glb-retry-timeout.md`](../gcp/network/glb/glb-retry-timeout.md) | 七、最佳实践（生产级） |
+| [`gcp/data/pub-sub/pub-sub-queue-command.md`](../gcp/data/pub-sub/pub-sub-queue-command.md) | 创建具有最佳实践配置的 Subscription |
+| [`gcp/data/pub-sub/StreamingPull.md`](../gcp/data/pub-sub/StreamingPull.md) | 5. 最佳实践建议 |
+| [`gcp/compute/cloud-run/schedule-job-trigger-cloud-run.md`](../gcp/compute/cloud-run/schedule-job-trigger-cloud-run.md) | 2. 创建仅含运行作业权限的自定义角色 |
+| [`gcp/observability/dashboard/report/docs/special-case-data.md`](../gcp/observability/dashboard/report/docs/special-case-data.md) | 为什么「直接在 Python 里绕过」不是最佳实践 |
 
 ### 安全 / SRE / 开发
 

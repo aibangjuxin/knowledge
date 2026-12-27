@@ -203,8 +203,8 @@ mindmap
 ## 关联文档
 
 - [../cloud-mindmap.md](../cloud-mindmap.md) ·
-  [../../gcp/gke/gke-mindmap.md](../../gcp/gke/gke-mindmap.md) ·
-  [../../gcp/asm/asm-mindmap.md](../../gcp/asm/asm-mindmap.md) ·
+  [../../gcp/compute/gke/gke-mindmap.md](../../gcp/compute/gke/gke-mindmap.md) ·
+  [../../gcp/mesh/asm/asm-mindmap.md](../../gcp/mesh/asm/asm-mindmap.md) ·
   [../../safe/safe-mindmap.md](../../safe/safe-mindmap.md)
 - [README.md](./README.md) ·
   [hpa/hpa-core.md](./hpa/hpa-core.md) ·

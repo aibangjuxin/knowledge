@@ -125,4 +125,4 @@
 
 - [devops/helm-sidecar](../helm-sidecar/README.md) —— 前置探索：为什么 sidecar 形态适合做**运行时数据面**，不适合做**渲染器**
 - [devops/kubeops](../kubeops/README.md) —— Operator 驱动 vs GitOps 驱动的交付范式对比
-- [gcp/gke/docs](../../gcp/gke/docs/) —— GKE 侧具体操作（Workload Identity、命名空间排查）
+- [gcp/compute/gke/docs](../../gcp/compute/gke/docs/) —— GKE 侧具体操作（Workload Identity、命名空间排查）

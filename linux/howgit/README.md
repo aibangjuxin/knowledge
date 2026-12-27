@@ -71,7 +71,7 @@ howgit/
 - `gh-user-guide.md` §3.1 (创建 PR) ↔ `How-to-get-commitid.md` (rebase 后拿 commit id) —— PR 流程的上下游
 - `why-to-using-githubapps.md` (App 权限,bot) ↔ `github-repo-role-permissions.md` (collaborator 权限,人) — 互补,两个一起看
 - `why-to-using-githubapps.md` §3.4 / §4.1 (webhook) ↔ `docs/webhook.md` (裸 webhook 的 chatgpt 风格教程) — 前者讲 App 自带 webhook 带身份,后者只讲裸 webhook
-- `codeowners-guide.md` §6.2 (ruleset API 写法) ↔ `gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` —— 后者把 `require_code_owner_review` 当成独立 rule type,实际它是 `pull_request` 规则的参数
+- `codeowners-guide.md` §6.2 (ruleset API 写法) ↔ `gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` —— 后者把 `require_code_owner_review` 当成独立 rule type,实际它是 `pull_request` 规则的参数
 - `codeowners-guide.md` §2.3 (平台对照) ↔ `github-repo-role-permissions.md` —— 前者管"谁审",后者管"谁能做什么"
 - `How-to-understand-git-tag-branch-and-cicd-trigger.md` (tag/release 流水线语义) ↔ `codeowners-guide.md` (ruleset / protected tag) —— 后者提供"怎么强制 tag 不可变"的落地方案
 - `How-to-understand-git-tag-branch-and-cicd-trigger.md` §4.6 / §8.2 (tag 不可变与 push 规则) ↔ `How-to-understand-tree-id-and-commit-id.md` (commit id 为何会变) —— tag 指向的是 commit id,commit id 变了 tag 的含义就变了

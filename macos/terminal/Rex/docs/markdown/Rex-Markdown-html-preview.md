@@ -65,7 +65,7 @@ if (path) replacement = `[${token.text}](${tickets.link(path)})`;
 实测（本次验证过）：
 
 ```bash
-mdview --pane /Users/lex/git/knowledge/gcp/secret-manage/ob/docker/release-ob-flow.html
+mdview --pane /Users/lex/git/knowledge/gcp/security/secret-manager/ob/docker/release-ob-flow.html
 # → {"anchor_id": "block:...", "split_ids": ["split:..."], "revision": ...}
 ```
 

@@ -387,4 +387,4 @@ Planned but not yet written (the user's `public-ingress-external-https-lb.md` al
 
 - `references/cross-project-psc-architecture.md` — the **cross-project** pattern this same-project pattern is a special-case variant of. The 5 critical gotchas (proxy-only subnet, region flags, Shared VPC IAM, restricted-environment bypass) all apply identically.
 - The user's local `public-ingress-external-https-lb.md` — concrete application of the cross-project pattern to `aibang-12345678-ajbx-dev`. For same-project testing in this environment, the same chain applies but with the 2-VPC variant (Workaround #1) and the same-project + same-VPC limitation is the first thing to know about.
-- `knowledge/gcp/psa-psc/service-attachment-region.md` — when the SA's region differs from the consumer's region, the Global Access flags apply (separate concept, not the same-project limitation).
+- `knowledge/gcp/network/psc/service-attachment-region.md` — when the SA's region differs from the consumer's region, the Global Access flags apply (separate concept, not the same-project limitation).

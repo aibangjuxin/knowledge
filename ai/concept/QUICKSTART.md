@@ -76,10 +76,10 @@ $ kbq "GKE ingress" --max 10
 $ kbq "cloud armor"
 
 # 第二步：查看推荐文件
-# 比如: gcp/cloud-armor/docs/setup.md
+# 比如: gcp/network/cloud-armor/docs/setup.md
 
 # 第三步：打开文件阅读
-$ cat /Users/lex/git/knowledge/gcp/cloud-armor/docs/setup.md
+$ cat /Users/lex/git/knowledge/gcp/network/cloud-armor/docs/setup.md
 ```
 
 ## 常用选项

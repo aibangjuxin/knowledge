@@ -1,6 +1,6 @@
 ---
 name: dark-architecture
-description: Create professional dark-themed architecture diagrams (dark background, SVG inline) for GCP/GKE/infrastructure topics. Use when you need dark-themed system architecture, network topology, cloud infra, or Kubernetes flow diagrams as standalone HTML files. The diagrams generated here go into knowledge/gcp/asm/diagram/.
+description: Create professional dark-themed architecture diagrams (dark background, SVG inline) for GCP/GKE/infrastructure topics. Use when you need dark-themed system architecture, network topology, cloud infra, or Kubernetes flow diagrams as standalone HTML files. The diagrams generated here go into knowledge/gcp/mesh/asm/diagram/.
 license: MIT
 metadata:
   version: "1.0"

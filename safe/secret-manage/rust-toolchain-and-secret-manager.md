@@ -230,10 +230,10 @@ cargo build --release --target x86_64-unknown-linux-gnu
 
 | 你的目标 | 需要 Rust 吗？ | 建议 |
 |:---|:---|:---|
-| 在 Java 应用里读 GCP Secret Manager | **不需要** | 现有 `gcp/secret-manage/` 的 Java 方案够用；Rust 只增加构建复杂度 |
+| 在 Java 应用里读 GCP Secret Manager | **不需要** | 现有 `gcp/security/secret-manager/` 的 Java 方案够用；Rust 只增加构建复杂度 |
 | **用自建 Vault，且要自研注入逻辑（init container）** | **需要 —— 这就是主线** | Rust 写 init container/sidecar；见 [POC 设计](vault-rust-init-container-poc.md) |
 | 用自建 Vault，但**不打算自研** | **不需要** | 直接用官方 Vault Agent（Go）+ template，零 Rust 代码 |
-| 给 GCP Secret Manager 加 `secretVersionAdder` 做自动轮换 | **不需要** | 这是权限 + CI/CD 问题，不是语言问题（见 `gcp/secret-manage/secret-todo.md`） |
+| 给 GCP Secret Manager 加 `secretVersionAdder` 做自动轮换 | **不需要** | 这是权限 + CI/CD 问题，不是语言问题（见 `gcp/security/secret-manager/secret-todo.md`） |
 | 写一个跨云 secret CLI（多 provider 统一封装） | **值得考虑** | Rust 单二进制 + 跨平台 + 冷启动快；现成参考 `fnox`/`novops` |
 | 写 K8s secret 注入 sidecar | **值得考虑** | 对比 Go 的取舍点在镜像体积/内存/冷启动；**团队熟悉度 > 语言优劣** |
 | 给 Vault 写客户端 | **可以，但用社区 crate** | `hashicorp_vault` v2.1.1（非官方），生产前先评估直接用 Vault 官方 Go SDK + sidecar 是否更稳 |
@@ -284,4 +284,4 @@ cargo build --release --target x86_64-unknown-linux-gnu
 - **主线 POC 设计**：[vault-rust-init-container-poc.md](vault-rust-init-container-poc.md)
 - Rust 工具链本地参考：[develop/rust/README.md](../../develop/rust/README.md)
 - Rust 生态 Secret 清单：[rust-secret-ecosystem.md](rust-secret-ecosystem.md)
-- GCP Secret Manager 现有笔记：[gcp/secret-manage/](../../gcp/secret-manage/)
+- GCP Secret Manager 现有笔记：[gcp/security/secret-manager/](../../gcp/security/secret-manager/)

@@ -225,7 +225,7 @@ mindmap
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
   [../safe/safe-mindmap.md](../safe/safe-mindmap.md) ·
   [../cloud/k8s/k8s-mindmap.md](../cloud/k8s/k8s-mindmap.md) ·
-  [../gcp/gke/gke-mindmap.md](../gcp/gke/gke-mindmap.md)
+  [../gcp/compute/gke/gke-mindmap.md](../gcp/compute/gke/gke-mindmap.md)
 - [README.md](./README.md) ·
   [shell-review/README.md](./shell-review/README.md) ·
   [shell-review/checklist.md](./shell-review/checklist.md) ·

@@ -117,6 +117,6 @@
 ## 关联笔记
 
 - [devops/kubeops](../kubeops/README.md) —— Operator 驱动 vs GitOps 驱动的交付范式对比（本方案的"运行期 helm"一节引它）
-- [gcp/gke/docs](../../gcp/gke/docs/) —— GKE 侧的具体操作（Workload Identity、蓝绿、命名空间排查）
+- [gcp/compute/gke/docs](../../gcp/compute/gke/docs/) —— GKE 侧的具体操作（Workload Identity、蓝绿、命名空间排查）
 - [OPA-Gatekeeper](../../OPA-Gatekeeper/README.md) —— 准入控制：Gatekeeper 只做校验（validate），**做不了注入（mutate）**
 

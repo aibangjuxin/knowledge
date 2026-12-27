@@ -1,8 +1,8 @@
 # How to Write a Makefile —— 从零到能维护
 
 > 这篇文档基于你本机 7 个真实 Makefile 提炼：
-> `knowledge/develop/java/java-scan`、`knowledge/gcp/ucp/argocd-topics/git-apps/cr-check`、
-> `knowledge/gcp/ucp/argocd-topics/examples/gitops-layout`、
+> `knowledge/develop/java/java-scan`、`knowledge/gcp/platform/gitops/argocd-topics/git-apps/cr-check`、
+> `knowledge/gcp/platform/gitops/argocd-topics/examples/gitops-layout`、
 > `go/daydayup`、`go/cr-check`、`go/ci-simulation`、`go/ci-simulation/trigger`。
 >
 > 读完你应该能：**看懂任何 Makefile**、**自己从零写一个**、**知道每一行为什么这么写**。

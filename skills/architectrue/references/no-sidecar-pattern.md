@@ -66,4 +66,4 @@ tenant-a-ns/           →  HTTPRoute (需要 RefGrant)
 ## 参考资料
 
 - `/Users/lex/git/gcp/istio/no-sidecar/` — deploy.yaml, deploy-shared.yaml, v4.html
-- `/Users/lex/git/knowledge/docs/gcp/asm/diagram/v4.html`
+- `/Users/lex/git/knowledge/docs/gcp/mesh/asm/diagram/v4.html`

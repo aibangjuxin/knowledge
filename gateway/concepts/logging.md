@@ -169,7 +169,7 @@ Kong 日志插件对照（名字均为 Kong Plugin Hub 官方插件）：
 | **保留期过长** | 按日志类型分级设定保留期，过期自动删除 |
 | **跨项目 / 跨账号共享** | GCP 有独立的日志共享策略与配额限制，需单独评估 |
 
-> 参考本仓库 [../../gcp/logs/](../../gcp/logs/) 下的 Cloud Logging 实践（配额、过滤、跨项目共享、Splunk 对接）。
+> 参考本仓库 [../../gcp/observability/logs/](../../gcp/observability/logs/) 下的 Cloud Logging 实践（配额、过滤、跨项目共享、Splunk 对接）。
 
 ---
 
@@ -218,7 +218,7 @@ flowchart TD
 - [../kong/docs/capture-kong-log.md](../kong/docs/capture-kong-log.md) —— Kong 日志采集实战
 - [../kong/docs/kong-opentelemetry.md](../kong/docs/kong-opentelemetry.md) —— Kong 与 OpenTelemetry（metrics / traces）
 - [../kong/docs/kong-log-vault-lua.md](../kong/docs/kong-log-vault-lua.md) —— Kong 日志相关 Lua 脚本
-- [../../gcp/logs/](../../gcp/logs/) —— GCP Cloud Logging 实践（配额、过滤、共享）
+- [../../gcp/observability/logs/](../../gcp/observability/logs/) —— GCP Cloud Logging 实践（配额、过滤、共享）
 
 ## 11. 参考资料
 

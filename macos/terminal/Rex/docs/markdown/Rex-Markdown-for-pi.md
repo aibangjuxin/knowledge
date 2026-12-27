@@ -433,7 +433,7 @@ rm -rf ~/.pi/node_modules/@earendil-works
 内联 SVG 的架构图（Archify 产出那种单文件 HTML）可以直接在 Rex 分屏里看。
 
 ```
-[架构图](file:///Users/lex/git/knowledge/gcp/secret-manage/ob/docker/release-ob-flow.html)
+[架构图](file:///Users/lex/git/knowledge/gcp/security/secret-manager/ob/docker/release-ob-flow.html)
 ```
 
 分屏标题会显示 `HTML`（Markdown 仍显示 `Markdown`）。

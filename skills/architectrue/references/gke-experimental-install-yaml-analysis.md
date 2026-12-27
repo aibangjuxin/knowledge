@@ -114,6 +114,6 @@ apply 动作本身不影响 GKE 升级：CRD 和 CR 实例存在 etcd 中，GKE 
 
 ## 参考文档
 
-- `gcp/gke/docs/experimental-install.md` — 分析报告完整版
-- `gcp/gke/docs/gke-type.md` — CRD 清单原始记录
-- `gcp/gke/docs/explorer-gke-type.md` — GKE CRD 升级保留行为探索
+- `gcp/compute/gke/docs/experimental-install.md` — 分析报告完整版
+- `gcp/compute/gke/docs/gke-type.md` — CRD 清单原始记录
+- `gcp/compute/gke/docs/explorer-gke-type.md` — GKE CRD 升级保留行为探索

@@ -18,7 +18,7 @@ Analyze the `knowledge/` repository structure and content. Categorize the top-le
 | 顶层目录 | md 数 | 定位 |
 |---|---:|---|
 | `skills/` | 6643 | AI Agent Skill 定义（跨 10+ 个 AI 客户端目录分发） |
-| `gcp/` | 938 | **绝对主线**：GCP 架构实战，40+ 子域 |
+| `gcp/` | 1016 | **绝对主线**：GCP 架构实战，按 10 大技术域分类 |
 | `cloud/` | 343 | 多云（Ali / AWS）+ Docker + Kubernetes 平台 |
 | `linux/` | 240 | DNS / 网络 / Shell / Git / Terraform / NAS |
 | `develop/` | 232 | Java / Go / Node / Python / Pipeline / 测试 |
@@ -47,33 +47,55 @@ mindmap
   root((Knowledge\n知识库总览))
     基础设施与云
       gcp
-        负载均衡与入口
-          glb 与 lb
+        network 网络
+          glb
+          lb
           ingress
-          gateway
-        网络与连接
-          network
-          psa-psc
+          psc
           cross-project
-        安全与身份
-          mtls
           cloud-armor
-          secret-manage
-          sa
-        运行时
+          vpc
+        compute 计算
           gke
           cloud-run
           gce
-        数据与集成
+          cloud-build
+          vertex-ai
+        security 安全
+          mtls
+          secret-manager
+          service-account
+          iam
+        data 数据
           bigquery
           pub-sub
           firestore
+          gcs
           storage
-        交付与成本
-          ucp
-          migrate-gcp
-          cost
+        mesh 服务网格
+          asm
+            gloo
+            istio-egress
+            k8s-gateway-ambient
+            no-mtls
+            solo
+        platform 平台
+          gitops
           terraform
+          release
+        observability 可观测
+          logs
+          cost
+          dashboard
+        migration 迁移
+          migrate-dns
+          migrate-secret-manage
+          pop-migrate
+        ops 运维
+          misc
+          tools
+          housekeep
+        adr 架构决策
       cloud
         阿里云
         AWS
@@ -185,22 +207,22 @@ mindmap
 
 ### 1. 基础设施与云（主线，占仓库一半以上）
 
-#### `gcp/` —— 绝对主线，40+ 子域
-按"资源类型"而非"产品名"组织，每个子域都有 `README.md` 说明定位：
+#### `gcp/` —— 绝对主线，10 大技术域 / 40+ 子域
+按**技术域**而非"资源类型"组织，一级目录即 10 个分类（`adr/ compute/ data/ mesh/ migration/ network/ observability/ ops/ platform/ security/`），
+其中 `network/`、`compute/`、`security/`、`platform/` 是体量最大的四个域：
 
-| 子域 | 定位 | 是否有独立 mindmap |
-|---|---|---|
-| `glb/` `lb/` `ingress/` | 负载均衡：GLB 类型选择、Backend Service、URL Map、Ingress Controller | `ingress/ingress-control-mindmap.md` |
-| `mtls/` | 客户端证书、Trust Config、CA Onboarding | ✅ 本次生成 |
-| `cloud-armor/` | WAF 策略、API 级隔离、优先级规划 | ✅ 本次生成 |
-| `cross-project/` | 跨项目 PSC NEG、SNI/域名语义、Firewall 决策树 | ✅ 本次生成 |
-| `psa-psc/` `network/` | PSA vs PSC、NEG、PSC Subnet 容量规划 | — |
-| `asm/` | ASM / Istio / Ambient Mesh / Gloo | ✅ 本次生成 |
-| `gke/` | 集群、节点池、升级、Gateway、蓝绿 | ✅ 本次生成 |
-| `cloud-run/` `gce/` | Serverless、实例、MIG、静态 IP | — |
-| `pub-sub/` `bigquery/` `firestore/` `storage/` | 数据与集成 | — |
-| `ucp/` | Argo CD × GitHub Enterprise 统一控制面 | `ucp/argocd-mindmap.md` |
-| `migrate-gcp/` `cost/` `terraform/` | 迁移、成本治理、IaC | — |
+| 分类 | 定位 | 主要子目录 | 是否有独立 mindmap |
+|---|---|---|---|
+| `network/` | 网络与入口：负载均衡、Ingress、PSC、跨项目、Cloud Armor、VPC | `glb/ lb/ ingress/ psc/ cross-project/ cloud-armor/ vpc/` | ✅ `network/ingress/ingress-control-mindmap.md` `network/cross-project/cross-project-mindmap.md` `network/cloud-armor/cloud-armor-mindmap.md` |
+| `compute/` | 运行时：GKE 集群、Cloud Run、GCE 实例、构建与制品 | `gke/ cloud-run/ gce/ cloud-build/ artifact-registry/ vertex-ai/` | ✅ `compute/gke/gke-mindmap.md` |
+| `security/` | 身份与数据保护：mTLS、Secret Manager、Service Account、IAM | `mtls/ secret-manager/ service-account/ iam/ recaptcha/` | ✅ `security/mtls/mtls-mindmap.md` |
+| `platform/` | 交付平台：GitOps（Argo CD）、Terraform、发布流程 | `gitops/ terraform/ release/` | ✅ `platform/gitops/argocd-mindmap.md` |
+| `mesh/` | 服务网格：ASM / Istio / Ambient Mesh / Gloo | `asm/`（`gloo/ istio-egress/ k8s-gateway-ambient/ no-mtls/ solo/`） | ✅ `mesh/asm/asm-mindmap.md` |
+| `data/` | 数据与集成：BigQuery、Pub/Sub、Firestore、GCS、存储 | `bigquery/ pub-sub/ firestore/ gcs/ storage/ sql/` | — |
+| `observability/` | 可观测与成本：日志、看板、成本治理 | `logs/ dashboard/ cost/` | — |
+| `migration/` | 迁移专题：DNS 迁移、Secret 迁移、Pop 迁移 | `migrate-dns/ migrate-secret-manage/ pop-migrate/ migration-info/` | — |
+| `ops/` | 运维杂项：脚本、工具、清理、信息汇总 | `misc/ tools/ housekeep/ gcp-infor/` | — |
+| `adr/` | 架构决策记录（ADR） | — | — |
 
 #### `cloud/` —— 多云对照 + 平台侧 K8s
 - `ali/`：阿里云 K8s 集群迁移（POC、灰度、DNS 切换、ExternalName 代理方案）、MaxCompute、Logstore 加密。
@@ -215,7 +237,7 @@ Git 工作流（rebase / CODEOWNERS / BFG）、Terraform 状态与轮询、QNAP 
 
 ### 2. 安全与合规
 
-#### `safe/` —— 与 `gcp/mtls`、`gcp/cloud-armor` 高度互补
+#### `safe/` —— 与 `gcp/security/mtls`、`gcp/network/cloud-armor` 高度互补
 - **TLS 纵深**：`ssl/`（握手流程、truststore、SAN/SNI、Cipher Suites、GLB 证书管理）、
   `cert/`（DigiCert EKU 影响评估与迁移）。
 - **CVE 闭环**：`cwe/`（CWE-16/287/319/326/798 等逐条 + Nginx 安全头）、
@@ -258,7 +280,7 @@ Git 工作流（rebase / CODEOWNERS / BFG）、Terraform 状态与轮询、QNAP 
 ### 6. 数据与存储
 
 - `database/`：Redis 多租户（不同 DB index）、GKE 跨工程连 Redis、SQL/BigQuery 查询技巧与成本、DuckDB。
-- `gcp/storage/`：ADR-009（Pod 挂 NAS）、ADR-011（Pod 跨项目访问 Bucket）、SMB/NFS/Bucket 三协议对照、PV/PVC 与 StorageClass。
+- `gcp/data/storage/`：ADR-009（Pod 挂 NAS）、ADR-011（Pod 跨项目访问 Bucket）、SMB/NFS/Bucket 三协议对照、PV/PVC 与 StorageClass。
 
 ### 7. 方法论与约定
 
@@ -298,12 +320,12 @@ Concept → Resource Model → Dependencies → Command
   → 本文档
 
 路线 2 · 想搞懂 GCP 平台主线（1 天）
-  gcp/gcp-mindmap.md → gcp/ingress/ingress-control-mindmap.md
-  → gcp/ucp/argocd-mindmap.md → gcp/cross-project/cross-project-mindmap.md
+  gcp/gcp-mindmap.md → gcp/network/ingress/ingress-control-mindmap.md
+  → gcp/platform/gitops/argocd-mindmap.md → gcp/network/cross-project/cross-project-mindmap.md
 
 路线 3 · 想接一个 API 平台需求（半天）
   concept/docs/model-driven-thinking.md（方法论）
-  → gcp/gke/gke-mindmap.md → gateway/gateway-mindmap.md
+  → gcp/compute/gke/gke-mindmap.md → gateway/gateway-mindmap.md
   → webservice/webservice-mindmap.md → sre/sre-mindmap.md
 
 路线 4 · 只想找"某个命令/报错怎么解"（5 分钟）
@@ -334,14 +356,14 @@ Concept → Resource Model → Dependencies → Command
 | 目录 | 思维导图 | 覆盖 |
 |---|---|---|
 | 全库 | [knowledge-mindmap.md](./knowledge-mindmap.md) | 顶层目录地图 + 方法论 |
-| GCP | [gcp/gcp-mindmap.md](./gcp/gcp-mindmap.md) | 40+ 子域总览 |
-| GCP · ASM/Istio | [gcp/asm/asm-mindmap.md](./gcp/asm/asm-mindmap.md) | Ambient Mesh 主线 |
-| GCP · mTLS | [gcp/mtls/mtls-mindmap.md](./gcp/mtls/mtls-mindmap.md) | Trust Config / Onboarding |
-| GCP · 跨项目 | [gcp/cross-project/cross-project-mindmap.md](./gcp/cross-project/cross-project-mindmap.md) | PSC NEG / SNI / Firewall |
-| GCP · Cloud Armor | [gcp/cloud-armor/cloud-armor-mindmap.md](./gcp/cloud-armor/cloud-armor-mindmap.md) | 规则模型 / API 级隔离 |
-| GCP · GKE | [gcp/gke/gke-mindmap.md](./gcp/gke/gke-mindmap.md) | 集群 / 升级 / 多租户 |
-| GCP · Ingress | [gcp/ingress/ingress-control-mindmap.md](./gcp/ingress/ingress-control-mindmap.md) | Ingress Controller（既有） |
-| GCP · UCP | [gcp/ucp/argocd-mindmap.md](./gcp/ucp/argocd-mindmap.md) | Argo CD（既有） |
+| GCP | [gcp/gcp-mindmap.md](./gcp/gcp-mindmap.md) | 10 大技术域总览 |
+| GCP · ASM/Istio | [gcp/mesh/asm/asm-mindmap.md](./gcp/mesh/asm/asm-mindmap.md) | Ambient Mesh 主线 |
+| GCP · mTLS | [gcp/security/mtls/mtls-mindmap.md](./gcp/security/mtls/mtls-mindmap.md) | Trust Config / Onboarding |
+| GCP · 跨项目 | [gcp/network/cross-project/cross-project-mindmap.md](./gcp/network/cross-project/cross-project-mindmap.md) | PSC NEG / SNI / Firewall |
+| GCP · Cloud Armor | [gcp/network/cloud-armor/cloud-armor-mindmap.md](./gcp/network/cloud-armor/cloud-armor-mindmap.md) | 规则模型 / API 级隔离 |
+| GCP · GKE | [gcp/compute/gke/gke-mindmap.md](./gcp/compute/gke/gke-mindmap.md) | 集群 / 升级 / 多租户 |
+| GCP · Ingress | [gcp/network/ingress/ingress-control-mindmap.md](./gcp/network/ingress/ingress-control-mindmap.md) | Ingress Controller（既有） |
+| GCP · UCP | [gcp/platform/gitops/argocd-mindmap.md](./gcp/platform/gitops/argocd-mindmap.md) | Argo CD（既有） |
 | Cloud | [cloud/cloud-mindmap.md](./cloud/cloud-mindmap.md) | 阿里云 / AWS / Docker |
 | Cloud · K8s | [cloud/k8s/k8s-mindmap.md](./cloud/k8s/k8s-mindmap.md) | HPA / PDB / NetworkPolicy / 探针 |
 | Linux | [linux/linux-mindmap.md](./linux/linux-mindmap.md) | DNS / 网络 / Shell / Git |

@@ -31,7 +31,7 @@
 | `nhf-egress-ip.md`(同目录) | **出局 IP 是什么**、白名单填什么、回程路由 | **本文的前置结论**,不重复 |
 | `~/git/gcp/linux/networking/nhf.md` | NHF 权威实现:路由表、防火墙三段、`/opt/abj-nat.sh` | **本文的脚本依据** |
 | `nhf-flow-enhance.html` / `nhf-flow.html` | NHF 出网链路全景可视化 | 链路图来源 |
-| `gcp/gce/stateful-mig-and-autoscaling.md` | **stateful MIG 与 autoscaling 的概念、互斥原因、命令速查** | 本文 §5/§6 的平台能力依据 |
+| `gcp/compute/gce/stateful-mig-and-autoscaling.md` | **stateful MIG 与 autoscaling 的概念、互斥原因、命令速查** | 本文 §5/§6 的平台能力依据 |
 | `snat-Masquerade.md` | Pod / Node / Service 三类 IP 的出站特性与围栏 | 补充背景 |
 | `smtp-egress-nhf-squid-analysis.md` | GKE 公网发邮件(Squid 边界) | 场景不同,结论相反 |
 
@@ -535,8 +535,8 @@ kubectl exec -it <POD> -n <NS> -- \
 ## 相关文档
 
 - [`nhf-egress-ip.md`](./nhf-egress-ip.md) —— NHF 出网源 IP 定位:白名单填什么(本文的前置结论)
-- [`gcp/gce/stateful-mig-and-autoscaling.md`](../../gcp/gce/stateful-mig-and-autoscaling.md) —— **stateful 与 autoscaling 两个概念的详解**,以及"为什么 stateful 正好能解决静态 IP 问题"的因果链;本文 §5/§6 的取舍依据在此
-- [`gcp/gce/mig-static-ip-options.md`](../../gcp/gce/mig-static-ip-options.md) —— **让 MIG/Instance 获得静态 IP 的全路径评估**(双网卡 MIG 按网卡固定、7 条路径对比、UIG 评估);本文 §6.5.1 的 redistribution 要求出自此
+- [`gcp/compute/gce/stateful-mig-and-autoscaling.md`](../../gcp/compute/gce/stateful-mig-and-autoscaling.md) —— **stateful 与 autoscaling 两个概念的详解**,以及"为什么 stateful 正好能解决静态 IP 问题"的因果链;本文 §5/§6 的取舍依据在此
+- [`gcp/compute/gce/mig-static-ip-options.md`](../../gcp/compute/gce/mig-static-ip-options.md) —— **让 MIG/Instance 获得静态 IP 的全路径评估**(双网卡 MIG 按网卡固定、7 条路径对比、UIG 评估);本文 §6.5.1 的 redistribution 要求出自此
 - [`nhf-flow-enhance.html`](./nhf-flow-enhance.html) —— NHF 出网机制与流量链路全景(架构图)
 - [`nhf-flow.html`](./nhf-flow.html) —— NHF 链路图(基础版)
 - [`snat-Masquerade.md`](./snat-Masquerade.md) —— Pod / Node / Service 出站特性与 VPC 路由围栏

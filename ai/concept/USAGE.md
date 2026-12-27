@@ -95,8 +95,8 @@ kbq "SSL certificate"
 kbq "cloud armor"
 
 # 第二步：根据推荐的文件，深入阅读
-# 比如输出推荐了 gcp/cloud-armor/docs/setup.md
-cat /Users/lex/git/knowledge/gcp/cloud-armor/docs/setup.md
+# 比如输出推荐了 gcp/network/cloud-armor/docs/setup.md
+cat /Users/lex/git/knowledge/gcp/network/cloud-armor/docs/setup.md
 
 # 第三步：如果需要概念性总结
 kbs "cloud armor" --model qwen3.5:0.8b

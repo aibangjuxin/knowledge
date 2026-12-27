@@ -230,7 +230,7 @@
         <text x="65" y="587" fill="#64748b" font-size="8">  # 任何输出 = 必须修复再升级，否则 kubelet 启动失败</text>
         <text x="55" y="612" fill="#cbd5e1" font-size="9">或使用审计脚本（带 CSV 报告 + exit code）：</text>
         <rect x="55" y="620" width="570" height="32" rx="4" fill="#0f172a" stroke="#1e293b"/>
-        <text x="65" y="638" fill="#e2e8f0" font-size="9" font-weight="600">$ bash gcp/gke/script/audit-static-pod-refs.sh</text>
+        <text x="65" y="638" fill="#e2e8f0" font-size="9" font-weight="600">$ bash gcp/compute/gke/script/audit-static-pod-refs.sh</text>
         <text x="65" y="648" fill="#64748b" font-size="8">  # exit 0 = clean, 1 = violations, 2 = script error</text>
 
         <!-- =================================================================
@@ -331,7 +331,7 @@
         <text x="860" y="630" fill="#94a3b8" font-size="9">跑审计脚本，修复 [HIT] 再升级</text>
 
         <rect x="860" y="637" width="395" height="22" rx="3" fill="#0f172a" stroke="#1e293b"/>
-        <text x="868" y="652" fill="#e2e8f0" font-size="8">$ bash gcp/gke/script/audit-static-pod-refs.sh</text>
+        <text x="868" y="652" fill="#e2e8f0" font-size="8">$ bash gcp/compute/gke/script/audit-static-pod-refs.sh</text>
         <text x="868" y="652" fill="#64748b" font-size="8"></text>
 
         <!-- Legend -->
@@ -393,8 +393,8 @@
         </div>
         <ul>
           <li>• ADR: <code>gcp/adr/008-*.md</code></li>
-          <li>• 审计脚本: <code>gcp/gke/script/audit-static-pod-refs.sh</code></li>
-          <li>• Runbook 更新: <code>gcp/gke/GKE-upgrade-*.md</code></li>
+          <li>• 审计脚本: <code>gcp/compute/gke/script/audit-static-pod-refs.sh</code></li>
+          <li>• Runbook 更新: <code>gcp/compute/gke/GKE-upgrade-*.md</code></li>
           <li>• 本文图: 同目录 HTML</li>
         </ul>
       </div>

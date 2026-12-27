@@ -8,7 +8,7 @@ matches and copy its panel order, not its wording.
 
 | File | Topic class | Notes |
 |------|-------------|-------|
-| `psc-eli5.html` (in `~/git/knowledge/gcp/psa-psc/`) | Multi-party system with forward + reverse + ownership | Canonical example of all 6 panels in use |
+| `psc-eli5.html` (in `~/git/knowledge/gcp/network/psc/`) | Multi-party system with forward + reverse + ownership | Canonical example of all 6 panels in use |
 
 ## Why PSC is the canonical example
 

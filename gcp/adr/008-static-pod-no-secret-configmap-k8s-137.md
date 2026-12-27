@@ -305,10 +305,10 @@ kubectl -n kube-system logs -l component=kube-apiserver --tail=200 | grep -i "pr
 | 步骤 | 谁做 | 交付物 |
 |---|---|---|
 | 1. 评估影响、写本文 ADR | **architect-gcp（已完成）** | `gcp/adr/008-...md` |
-| 2. 写一个 audit 脚本（grep static pod manifests，输出 CSV 报告） | infra-gcp | `gcp/gke/script/audit-static-pod-refs.sh` |
+| 2. 写一个 audit 脚本（grep static pod manifests，输出 CSV 报告） | infra-gcp | `gcp/compute/gke/script/audit-static-pod-refs.sh` |
 | 3. 改 GKE Terraform / gcloud 模块，支持新版本 channel 选择 | infra-gcp | PR to `gcp-terraform` 仓库 |
 | 4. CI/CD 里加一个 gate：新集群起来后立刻跑 audit 脚本 | devops-gcp | `.github/workflows/gke-cluster-audit.yml` |
-| 5. 在 dev cluster 跑 chaos test（模拟 v1.37 拒绝行为） | qa-gcp | `gcp/gke/qa/verify-static-pod-rejection.md` |
+| 5. 在 dev cluster 跑 chaos test（模拟 v1.37 拒绝行为） | qa-gcp | `gcp/compute/gke/qa/verify-static-pod-rejection.md` |
 | 6. 在 1.37 升级 runbook 里挂上 §5.4 smoke test | devops-gcp | runbook 更新 |
 
 ---

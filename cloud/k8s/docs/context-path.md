@@ -179,7 +179,7 @@ livenessProbe:
 |---|---|
 | `gateway/docs/Design.md` "要求 1/2/3" | ✅ 完全对齐 — 8443 端口 + SSL + context-path 三件套 |
 | `gateway/docs/Design.md` "健康检查统一使用 TCP" | ⚠️ **需要升级** — TCP 是兜底；引入 context-path 后必须叠加 httpGet probe |
-| `gcp/asm/istio-context.md` §1 "Context Path 与 Request Path 一致性" | ✅ 完全对齐 — K8s probe path 与 Istio VS prefix 取同一个值 |
+| `gcp/mesh/asm/istio-context.md` §1 "Context Path 与 Request Path 一致性" | ✅ 完全对齐 — K8s probe path 与 Istio VS prefix 取同一个值 |
 | `cloud/k8s/docs/mini-change.md` §3.2 ConfigMap 模板 | ✅ 已对齐 |
 
 ---
@@ -355,6 +355,6 @@ billing_rules:
 
 - `cloud/k8s/docs/mini-change.md` — 平台最小化适配策略（端口 + SSL + context-path + 双层探针）
 - `gateway/docs/Design.md` §3 — 平台最小化适配策略（probe + context-path 要求）
-- `gcp/asm/istio-context.md` §1, §2, §7 — Context Path = Version Tag / 多租户场景
+- `gcp/mesh/asm/istio-context.md` §1, §2, §7 — Context Path = Version Tag / 多租户场景
 - RFC 8615 — *Well-Known Uniform Resource Identifiers (URIs)* (IETF, 2019-05) — 定义了 `/.well-known/` 路径前缀的保留机制；**未注册 `health` 端点**，所以 `.well-known/health` 不是标准
 - Spring Boot 3.x Reference — `server.servlet.context-path` (Servlet 栈) / `spring.webflux.base-path` (WebFlux 栈)

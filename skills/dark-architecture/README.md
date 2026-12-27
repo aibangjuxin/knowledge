@@ -39,7 +39,7 @@ skill_view(name='dark-architecture')
 
 Diagrams generated with this skill are saved to:
 ```
-knowledge/gcp/asm/diagram/
+knowledge/gcp/mesh/asm/diagram/
 ```
 
 ## See Also

@@ -666,7 +666,7 @@ knowledge/
 |:---|:---|
 | `ai/prompt/jira-pm.md` | 生成 description 的模板来源 → `references/examples.md` |
 | `develop/dev-tools/jira-update.md` | 手工 API 调用流程 → 校验 contract 是否覆盖了同样的能力 |
-| `gcp/dashboard/report/docs/jira-*.md` | JQL 查询模式 → `search` 操作的 JQL 片段库 |
+| `gcp/observability/dashboard/report/docs/jira-*.md` | JQL 查询模式 → `search` 操作的 JQL 片段库 |
 | `skills/README.md` | skill 目录约定 |
 
 ---

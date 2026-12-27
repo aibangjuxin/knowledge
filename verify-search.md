@@ -172,236 +172,236 @@
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/ucp/argocd-topics/examples/appset-helm/render-check.sh` | 本地验证「Helm 渲染 ApplicationSet」这条链路的转义有没有写对。 |
-| `gcp/ucp/argocd-topics/examples/argocd-health.sh` | Argo CD 一键体检脚本 |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/ci-check.sh` | ci-check.sh —— 一键跑完全部静态检查（提交前 / CI 入口） |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/demo.sh` | demo.sh · Argo CD GitOps 全流程 Demo |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/enable-component.sh` | enable-component.sh —— 给已有集群开关组件 |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/new-cluster.sh` | new-cluster.sh —— 新增一个集群的脚手架 |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/apply-rulesets.sh` | apply-rulesets.sh（企业版）—— 把 rulesets-enterprise/ 里的规则下发到 GitHub |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/branch-name-hook.sh` | branch-name-hook.sh（企业版）—— L1：本地 pre-push 分支名检查 |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/commit-msg-hook.sh` | commit-msg-hook.sh（企业版）—— L1：本地 commit-msg hook（秒级反馈） |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/install-ci-check.sh` | install-ci-check.sh（企业版）—— 把可选的 CI 兜底装进**多个**仓库 |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/probe-enterprise-capabilities.sh` | probe-enterprise-capabilities.sh —— ★ 实测你们的 org 到底支持哪些 rule type |
-| `gcp/ucp/argocd-topics/examples/rulesets/apply-rulesets.sh` | apply-rulesets.sh —— 把 examples/rulesets/ 里的规则集真正装到 GitHub 上 |
-| `gcp/ucp/argocd-topics/examples/rulesets/commit-msg-hook.sh` | commit-msg-hook.sh —— L1：本地 commit-msg hook（秒级反馈） |
-| `gcp/ucp/argocd-topics/examples/rulesets/install-ci-check.sh` | install-ci-check.sh —— 把 commit message 校验的 GitHub Actions 装进仓库 |
-| `gcp/ucp/argocd-topics/git-apps/cr-check/scripts/send-test-event.sh` | 发送测试 webhook 请求，验证 CR Check 的判定逻辑。 |
-| `gcp/ucp/argocd-topics/verify-cr-prefix.sh` | verify-cr-prefix.sh —— 验证「GitHub Ruleset × GitHub Actions」的咬合关系 |
-| `gcp/ucp/scripts/ci-validate.sh` | ci-validate.sh - UCP 仓库 PR 门禁 |
-| `gcp/ucp/scripts/verify-poc.sh` | verify-poc.sh - UCP PoC 端到端验收脚本 |
+| `gcp/platform/gitops/argocd-topics/examples/appset-helm/render-check.sh` | 本地验证「Helm 渲染 ApplicationSet」这条链路的转义有没有写对。 |
+| `gcp/platform/gitops/argocd-topics/examples/argocd-health.sh` | Argo CD 一键体检脚本 |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/ci-check.sh` | ci-check.sh —— 一键跑完全部静态检查（提交前 / CI 入口） |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/demo.sh` | demo.sh · Argo CD GitOps 全流程 Demo |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/enable-component.sh` | enable-component.sh —— 给已有集群开关组件 |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/new-cluster.sh` | new-cluster.sh —— 新增一个集群的脚手架 |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/apply-rulesets.sh` | apply-rulesets.sh（企业版）—— 把 rulesets-enterprise/ 里的规则下发到 GitHub |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/branch-name-hook.sh` | branch-name-hook.sh（企业版）—— L1：本地 pre-push 分支名检查 |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/commit-msg-hook.sh` | commit-msg-hook.sh（企业版）—— L1：本地 commit-msg hook（秒级反馈） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/install-ci-check.sh` | install-ci-check.sh（企业版）—— 把可选的 CI 兜底装进**多个**仓库 |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/probe-enterprise-capabilities.sh` | probe-enterprise-capabilities.sh —— ★ 实测你们的 org 到底支持哪些 rule type |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/apply-rulesets.sh` | apply-rulesets.sh —— 把 examples/rulesets/ 里的规则集真正装到 GitHub 上 |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/commit-msg-hook.sh` | commit-msg-hook.sh —— L1：本地 commit-msg hook（秒级反馈） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/install-ci-check.sh` | install-ci-check.sh —— 把 commit message 校验的 GitHub Actions 装进仓库 |
+| `gcp/platform/gitops/argocd-topics/git-apps/cr-check/scripts/send-test-event.sh` | 发送测试 webhook 请求，验证 CR Check 的判定逻辑。 |
+| `gcp/platform/gitops/argocd-topics/verify-cr-prefix.sh` | verify-cr-prefix.sh —— 验证「GitHub Ruleset × GitHub Actions」的咬合关系 |
+| `gcp/platform/gitops/scripts/ci-validate.sh` | ci-validate.sh - UCP 仓库 PR 门禁 |
+| `gcp/platform/gitops/scripts/verify-poc.sh` | verify-poc.sh - UCP PoC 端到端验收脚本 |
 
 ### GCP ASM/Istio Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/asm/gloo/yamls/e2e-validation.sh` | e2e-validation.sh - End-to-End Validation Script for Gloo Mesh Enterprise |
-| `gcp/asm/gloo/yamls/minimax/e2e-validation.sh` | e2e-validation.sh - Complete E2E validation script for Gloo Gateway |
-| `gcp/asm/k8s-gateway-ambient/case-lex-intra-call/09-verify.sh` | 09-verify.sh |
-| `gcp/asm/k8s-gateway-ambient/case-lex-intra-call/90-teardown.sh` | 90-teardown.sh |
-| `gcp/asm/trace-istio-and-export.sh` | Reverse-trace URL -> Gateway -> VirtualService -> DestinationRule |
-| `gcp/asm/trace-istio.sh` | trace-istio.sh — Istio 全链路资产追踪脚本 |
+| `gcp/mesh/asm/gloo/yamls/e2e-validation.sh` | e2e-validation.sh - End-to-End Validation Script for Gloo Mesh Enterprise |
+| `gcp/mesh/asm/gloo/yamls/minimax/e2e-validation.sh` | e2e-validation.sh - Complete E2E validation script for Gloo Gateway |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex-intra-call/09-verify.sh` | 09-verify.sh |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex-intra-call/90-teardown.sh` | 90-teardown.sh |
+| `gcp/mesh/asm/trace-istio-and-export.sh` | Reverse-trace URL -> Gateway -> VirtualService -> DestinationRule |
+| `gcp/mesh/asm/trace-istio.sh` | trace-istio.sh — Istio 全链路资产追踪脚本 |
 
 ### GCP Cloud Run Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/cloud-run/cloud-run-automation/cloud-run-housekeep.sh` | Cloud Run Job Housekeeping Script (Enhanced Version) |
-| `gcp/cloud-run/cloud-run-job-housekeep.sh` | Cloud Run Job Housekeeping Script (Enhanced Version) |
-| `gcp/cloud-run/cloud-run-job-migration-jq-fixed.sh` | Cloud Run Job 配置迁移脚本 (使用 jq 版本 - 修复版) |
-| `gcp/cloud-run/cloud-run-job-migration-jq.sh` | Cloud Run Job 配置迁移脚本 (使用 jq 版本) |
-| `gcp/cloud-run/cloud-run-job-migration-script.sh` | Cloud Run Job 配置迁移脚本 |
-| `gcp/cloud-run/container-validation/app-entrypoint.sh` | 应用入口点脚本 |
-| `gcp/cloud-run/container-validation/build-with-validation.sh` | 带校验功能的Docker构建脚本 |
-| `gcp/cloud-run/container-validation/startup-validator-v2.sh` | 容器启动时的环境校验脚本 - 通用版本 |
-| `gcp/cloud-run/container-validation/startup-validator-v3.sh` | 容器启动时的环境校验脚本 - JSON配置版本 |
-| `gcp/cloud-run/container-validation/startup-validator.sh` | 容器启动时的环境校验脚本 |
-| `gcp/cloud-run/extract-env-vars.sh` | Extract Env Vars |
-| `gcp/cloud-run/verify/image-branch-validation.sh` | Cloud Run镜像分支校验脚本 |
-| `gcp/cloud-run/verify/secure-cloud-run-deploy.sh` | 安全的Cloud Run部署脚本 |
+| `gcp/compute/cloud-run/cloud-run-automation/cloud-run-housekeep.sh` | Cloud Run Job Housekeeping Script (Enhanced Version) |
+| `gcp/compute/cloud-run/cloud-run-job-housekeep.sh` | Cloud Run Job Housekeeping Script (Enhanced Version) |
+| `gcp/compute/cloud-run/cloud-run-job-migration-jq-fixed.sh` | Cloud Run Job 配置迁移脚本 (使用 jq 版本 - 修复版) |
+| `gcp/compute/cloud-run/cloud-run-job-migration-jq.sh` | Cloud Run Job 配置迁移脚本 (使用 jq 版本) |
+| `gcp/compute/cloud-run/cloud-run-job-migration-script.sh` | Cloud Run Job 配置迁移脚本 |
+| `gcp/compute/cloud-run/container-validation/app-entrypoint.sh` | 应用入口点脚本 |
+| `gcp/compute/cloud-run/container-validation/build-with-validation.sh` | 带校验功能的Docker构建脚本 |
+| `gcp/compute/cloud-run/container-validation/startup-validator-v2.sh` | 容器启动时的环境校验脚本 - 通用版本 |
+| `gcp/compute/cloud-run/container-validation/startup-validator-v3.sh` | 容器启动时的环境校验脚本 - JSON配置版本 |
+| `gcp/compute/cloud-run/container-validation/startup-validator.sh` | 容器启动时的环境校验脚本 |
+| `gcp/compute/cloud-run/extract-env-vars.sh` | Extract Env Vars |
+| `gcp/compute/cloud-run/verify/image-branch-validation.sh` | Cloud Run镜像分支校验脚本 |
+| `gcp/compute/cloud-run/verify/secure-cloud-run-deploy.sh` | 安全的Cloud Run部署脚本 |
 
 ### GCP GCE/MIG Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/gce/get_instance_timestamps.sh` | 设置输出文件路径（您可以根据需要修改路径，确保在允许的目录内） |
-| `gcp/gce/get_instance_uptime.sh` | Get Instance Uptime |
-| `gcp/gce/instance-uptime-gemini.sh` | 脚本: instance-uptime-gemini.sh |
-| `gcp/gce/rolling/rolling-mig-and-verify-status-warp.sh` | rolling-mig-and-verify-status-warp.sh |
-| `gcp/gce/rolling/rolling-mig-and-verify-status.sh` | rooling-mig-and-verify-status.sh |
-| `gcp/gce/rolling/rolling-replace-instance-groups-eng.sh` | rolling-replace-instance-groups.sh |
-| `gcp/gce/rolling/rolling-replace-instance-groups.sh` | rolling-replace-instance-groups.sh |
-| `gcp/gce/rolling/rolling-replace-mig-enhance-minimax.sh` | rolling-replace-mig-enhance-minimax.sh |
-| `gcp/gce/rolling/rolling-replace-mig-enhance.sh` | rolling-replace-mig-enhance.sh |
-| `gcp/gce/rolling/verify-mig-status.sh` | verify-mig-status.sh - Verify MIG instances status after refresh/replace |
-| `gcp/gce/verify-gcp-and-gke-status.sh` | Colors for better readability |
+| `gcp/compute/gce/get_instance_timestamps.sh` | 设置输出文件路径（您可以根据需要修改路径，确保在允许的目录内） |
+| `gcp/compute/gce/get_instance_uptime.sh` | Get Instance Uptime |
+| `gcp/compute/gce/instance-uptime-gemini.sh` | 脚本: instance-uptime-gemini.sh |
+| `gcp/compute/gce/rolling/rolling-mig-and-verify-status-warp.sh` | rolling-mig-and-verify-status-warp.sh |
+| `gcp/compute/gce/rolling/rolling-mig-and-verify-status.sh` | rooling-mig-and-verify-status.sh |
+| `gcp/compute/gce/rolling/rolling-replace-instance-groups-eng.sh` | rolling-replace-instance-groups.sh |
+| `gcp/compute/gce/rolling/rolling-replace-instance-groups.sh` | rolling-replace-instance-groups.sh |
+| `gcp/compute/gce/rolling/rolling-replace-mig-enhance-minimax.sh` | rolling-replace-mig-enhance-minimax.sh |
+| `gcp/compute/gce/rolling/rolling-replace-mig-enhance.sh` | rolling-replace-mig-enhance.sh |
+| `gcp/compute/gce/rolling/verify-mig-status.sh` | verify-mig-status.sh - Verify MIG instances status after refresh/replace |
+| `gcp/compute/gce/verify-gcp-and-gke-status.sh` | Colors for better readability |
 
 ### GCP LB/GLB/Ingress Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/glb/emergency-cutoff.sh` | emergency-cutoff.sh - 临时切断 GCP 公网入口（GLB + Cloud Armor）用户流量。 |
-| `gcp/lb/lb-get-ssl-infor.sh` | get-forwarding-rule.sh (v2 — bash + jq only) |
-| `gcp/lb/lb-poc-from-mig.sh` | Lb Poc From Mig |
-| `gcp/lb/lb-poc-gen.sh` | lb-poc-gen.sh — 从已有 MIG 探索 LB 依赖链，并生成 POC 创建命令 |
-| `gcp/lb/refer-lb-create.sh` | refer-lb-create.sh — 从现有 MIG 关联的 LB 链路中提取配置，生成 POC 创建命令 |
+| `gcp/network/glb/emergency-cutoff.sh` | emergency-cutoff.sh - 临时切断 GCP 公网入口（GLB + Cloud Armor）用户流量。 |
+| `gcp/network/lb/lb-get-ssl-infor.sh` | get-forwarding-rule.sh (v2 — bash + jq only) |
+| `gcp/network/lb/lb-poc-from-mig.sh` | Lb Poc From Mig |
+| `gcp/network/lb/lb-poc-gen.sh` | lb-poc-gen.sh — 从已有 MIG 探索 LB 依赖链，并生成 POC 创建命令 |
+| `gcp/network/lb/refer-lb-create.sh` | refer-lb-create.sh — 从现有 MIG 关联的 LB 链路中提取配置，生成 POC 创建命令 |
 
 ### GCP Cloud Armor Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/cloud-armor/ip_filter.sh` | 脚本功能: 优化IP地址列表 |
-| `gcp/cloud-armor/ip_filter_maxos_error.sh` | IP地址处理调试脚本 |
+| `gcp/network/cloud-armor/ip_filter.sh` | 脚本功能: 优化IP地址列表 |
+| `gcp/network/cloud-armor/ip_filter_maxos_error.sh` | IP地址处理调试脚本 |
 
 ### GCP DNS Migration Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/migrate-gcp/get-ns-info-fast.sh` | Fast GKE Namespace Information Extraction Script using JSON parsing |
-| `gcp/migrate-gcp/get-ns-information.sh` | GKE Namespace Information Extraction Script |
-| `gcp/migrate-gcp/get-ns-stats-gemini.sh` | Gemini Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
-| `gcp/migrate-gcp/get-ns-stats-kiro-enhance.sh` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
-| `gcp/migrate-gcp/get-ns-stats-optimized.sh` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
-| `gcp/migrate-gcp/get-ns-stats.sh` | GKE Namespace Statistics Script - Focus on counts and unique values |
-| `gcp/migrate-gcp/migrate-dns/01-discovery.sh` | DNS 迁移 - 第一步：服务发现和映射关系建立 |
-| `gcp/migrate-gcp/migrate-dns/02-prepare-target.sh` | DNS 迁移 - 第二步：准备目标项目DNS记录 |
-| `gcp/migrate-gcp/migrate-dns/03-execute-migration.sh` | DNS 迁移 - 第三步：执行DNS切换 |
-| `gcp/migrate-gcp/migrate-dns/04-rollback.sh` | DNS 迁移 - 第四步：回滚操作 |
-| `gcp/migrate-gcp/migrate-dns/05-cleanup.sh` | DNS 迁移 - 第五步：清理操作 |
-| `gcp/migrate-gcp/migrate-dns/config.sh` | GCP DNS 迁移配置文件 |
-| `gcp/migrate-gcp/migrate-dns/examples/example-config.sh` | GCP DNS 迁移配置示例文件 |
-| `gcp/migrate-gcp/migrate-dns/migrate-dns.sh` | DNS 迁移主控制脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/01-setup.sh` | Secret Manager 迁移 - 环境准备脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/02-discover.sh` | Secret Manager 迁移 - 密钥发现脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/03-export.sh` | Secret Manager 迁移 - 密钥导出脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/04-import.sh` | Secret Manager 迁移 - 密钥导入脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/05-verify.sh` | Secret Manager 迁移 - 验证脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/06-update-apps.sh` | Secret Manager 迁移 - 应用配置更新脚本 |
-| `gcp/migrate-gcp/migrate-secret-manage/config.sh` | GCP Secret Manager 迁移配置文件 |
-| `gcp/migrate-gcp/migrate-secret-manage/migrate-secrets.sh` | Secret Manager 迁移主控制脚本 |
-| `gcp/migrate-gcp/pop-migrate/migrate.sh` | GKE 跨项目 Namespace 迁移工具 |
-| `gcp/migrate-gcp/pop-migrate/scripts/cleanup.sh` | 清理脚本 - 清理导出文件、备份和临时文件 |
-| `gcp/migrate-gcp/pop-migrate/scripts/export.sh` | 导出脚本 - 从源集群导出指定 namespace 的资源 |
-| `gcp/migrate-gcp/pop-migrate/scripts/import.sh` | 导入脚本 - 将导出的资源导入到目标集群 |
-| `gcp/migrate-gcp/pop-migrate/scripts/validate.sh` | 验证脚本 - 验证迁移结果和资源状态 |
-| `gcp/migrate-gcp/pop-migrate/test-no-yq.sh` | 测试脚本：验证在没有 yq 的情况下工具是否正常工作 |
+| `gcp/migration/get-ns-info-fast.sh` | Fast GKE Namespace Information Extraction Script using JSON parsing |
+| `gcp/migration/get-ns-information.sh` | GKE Namespace Information Extraction Script |
+| `gcp/migration/get-ns-stats-gemini.sh` | Gemini Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
+| `gcp/migration/get-ns-stats-kiro-enhance.sh` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
+| `gcp/migration/get-ns-stats-optimized.sh` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
+| `gcp/migration/get-ns-stats.sh` | GKE Namespace Statistics Script - Focus on counts and unique values |
+| `gcp/migration/migrate-dns/01-discovery.sh` | DNS 迁移 - 第一步：服务发现和映射关系建立 |
+| `gcp/migration/migrate-dns/02-prepare-target.sh` | DNS 迁移 - 第二步：准备目标项目DNS记录 |
+| `gcp/migration/migrate-dns/03-execute-migration.sh` | DNS 迁移 - 第三步：执行DNS切换 |
+| `gcp/migration/migrate-dns/04-rollback.sh` | DNS 迁移 - 第四步：回滚操作 |
+| `gcp/migration/migrate-dns/05-cleanup.sh` | DNS 迁移 - 第五步：清理操作 |
+| `gcp/migration/migrate-dns/config.sh` | GCP DNS 迁移配置文件 |
+| `gcp/migration/migrate-dns/examples/example-config.sh` | GCP DNS 迁移配置示例文件 |
+| `gcp/migration/migrate-dns/migrate-dns.sh` | DNS 迁移主控制脚本 |
+| `gcp/migration/migrate-secret-manage/01-setup.sh` | Secret Manager 迁移 - 环境准备脚本 |
+| `gcp/migration/migrate-secret-manage/02-discover.sh` | Secret Manager 迁移 - 密钥发现脚本 |
+| `gcp/migration/migrate-secret-manage/03-export.sh` | Secret Manager 迁移 - 密钥导出脚本 |
+| `gcp/migration/migrate-secret-manage/04-import.sh` | Secret Manager 迁移 - 密钥导入脚本 |
+| `gcp/migration/migrate-secret-manage/05-verify.sh` | Secret Manager 迁移 - 验证脚本 |
+| `gcp/migration/migrate-secret-manage/06-update-apps.sh` | Secret Manager 迁移 - 应用配置更新脚本 |
+| `gcp/migration/migrate-secret-manage/config.sh` | GCP Secret Manager 迁移配置文件 |
+| `gcp/migration/migrate-secret-manage/migrate-secrets.sh` | Secret Manager 迁移主控制脚本 |
+| `gcp/migration/pop-migrate/migrate.sh` | GKE 跨项目 Namespace 迁移工具 |
+| `gcp/migration/pop-migrate/scripts/cleanup.sh` | 清理脚本 - 清理导出文件、备份和临时文件 |
+| `gcp/migration/pop-migrate/scripts/export.sh` | 导出脚本 - 从源集群导出指定 namespace 的资源 |
+| `gcp/migration/pop-migrate/scripts/import.sh` | 导入脚本 - 将导出的资源导入到目标集群 |
+| `gcp/migration/pop-migrate/scripts/validate.sh` | 验证脚本 - 验证迁移结果和资源状态 |
+| `gcp/migration/pop-migrate/test-no-yq.sh` | 测试脚本：验证在没有 yq 的情况下工具是否正常工作 |
 
 ### GCP Secret Manager Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/secret-manage/java-examples/k8s/secret-setup.sh` | GCP Secret Manager Setup Script |
-| `gcp/secret-manage/java-examples/setup-gcp.sh` | Complete GCP setup script for Secret Manager Demo |
-| `gcp/secret-manage/java-examples/verify-gcp-sa.sh` | Enhanced GCP Secret Manager Service Account Verification Script |
-| `gcp/secret-manage/list-secret/auto-select-version.sh` | 智能版本选择脚本 |
-| `gcp/secret-manage/list-secret/benchmark-comparison.sh` | 性能对比测试脚本 |
-| `gcp/secret-manage/list-secret/filter-secrets.sh` | Filter Secrets |
-| `gcp/secret-manage/list-secret/list-all-secrets-optimized.sh` | GCP Secret Manager 权限审计脚本 - 最优化版本 |
-| `gcp/secret-manage/list-secret/list-all-secrets-permissions-parallel.sh` | GCP Secret Manager 权限审计脚本 - 并行版本 |
-| `gcp/secret-manage/list-secret/list-all-secrets-permissions.sh` | GCP Secret Manager 权限审计脚本 |
-| `gcp/secret-manage/list-secret/list-all-secrets-simple-optimized.sh` | GCP Secret Manager 权限审计脚本 - 简化最优版本 |
-| `gcp/secret-manage/list-secret/list-secrets-groups-sa.sh` | GCP Secret Manager - Groups 和 ServiceAccounts 快速查询 |
-| `gcp/secret-manage/list-secret/test-increment-fix.sh` | 测试脚本：验证计数器修复 |
-| `gcp/secret-manage/list-secret/verify-gcp-secretmanage.sh` | 设置颜色输出 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/00-inventory-k8s-secrets.sh` | 00-inventory-k8s-secrets.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/01-create-sm-secrets.sh` | 01-create-sm-secrets.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/02-gen-secretproviderclass.sh` | 02-gen-secretproviderclass.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/03-verify-migration.sh` | 03-verify-migration.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/04-batch-inject-csi.sh` | 04-batch-inject-csi.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/06-preflight-check.sh` | 06-preflight-check.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/07-shadow-verify.sh` | 07-shadow-verify.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/08-safe-rollout.sh` | 08-safe-rollout.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/09-violation-triage.sh` | 09-violation-triage.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/scripts/10-cve-exposure-check.sh` | 10-cve-exposure-check.sh |
-| `gcp/secret-manage/ob/docker/auth.sh` | auth.sh —— 在 jumpbox 容器里完成授权，产出 Python SDK 可用的 ADC |
-| `gcp/secret-manage/ob/docker/build.sh` | build.sh —— 构建不可变（immutable）发布镜像 |
-| `gcp/secret-manage/ob/docker/entrypoint.sh` | entrypoint.sh —— 容器入口 |
-| `gcp/secret-manage/ob/docker/run.sh` | run.sh —— 统一的 docker run 封装 |
-| `gcp/secret-manage/secret-manager-admin.sh` | - #!/bin/bash |
+| `gcp/security/secret-manager/java-examples/k8s/secret-setup.sh` | GCP Secret Manager Setup Script |
+| `gcp/security/secret-manager/java-examples/setup-gcp.sh` | Complete GCP setup script for Secret Manager Demo |
+| `gcp/security/secret-manager/java-examples/verify-gcp-sa.sh` | Enhanced GCP Secret Manager Service Account Verification Script |
+| `gcp/security/secret-manager/list-secret/auto-select-version.sh` | 智能版本选择脚本 |
+| `gcp/security/secret-manager/list-secret/benchmark-comparison.sh` | 性能对比测试脚本 |
+| `gcp/security/secret-manager/list-secret/filter-secrets.sh` | Filter Secrets |
+| `gcp/security/secret-manager/list-secret/list-all-secrets-optimized.sh` | GCP Secret Manager 权限审计脚本 - 最优化版本 |
+| `gcp/security/secret-manager/list-secret/list-all-secrets-permissions-parallel.sh` | GCP Secret Manager 权限审计脚本 - 并行版本 |
+| `gcp/security/secret-manager/list-secret/list-all-secrets-permissions.sh` | GCP Secret Manager 权限审计脚本 |
+| `gcp/security/secret-manager/list-secret/list-all-secrets-simple-optimized.sh` | GCP Secret Manager 权限审计脚本 - 简化最优版本 |
+| `gcp/security/secret-manager/list-secret/list-secrets-groups-sa.sh` | GCP Secret Manager - Groups 和 ServiceAccounts 快速查询 |
+| `gcp/security/secret-manager/list-secret/test-increment-fix.sh` | 测试脚本：验证计数器修复 |
+| `gcp/security/secret-manager/list-secret/verify-gcp-secretmanage.sh` | 设置颜色输出 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/00-inventory-k8s-secrets.sh` | 00-inventory-k8s-secrets.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/01-create-sm-secrets.sh` | 01-create-sm-secrets.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/02-gen-secretproviderclass.sh` | 02-gen-secretproviderclass.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/03-verify-migration.sh` | 03-verify-migration.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/04-batch-inject-csi.sh` | 04-batch-inject-csi.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/06-preflight-check.sh` | 06-preflight-check.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/07-shadow-verify.sh` | 07-shadow-verify.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/08-safe-rollout.sh` | 08-safe-rollout.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/09-violation-triage.sh` | 09-violation-triage.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/scripts/10-cve-exposure-check.sh` | 10-cve-exposure-check.sh |
+| `gcp/security/secret-manager/ob/docker/auth.sh` | auth.sh —— 在 jumpbox 容器里完成授权，产出 Python SDK 可用的 ADC |
+| `gcp/security/secret-manager/ob/docker/build.sh` | build.sh —— 构建不可变（immutable）发布镜像 |
+| `gcp/security/secret-manager/ob/docker/entrypoint.sh` | entrypoint.sh —— 容器入口 |
+| `gcp/security/secret-manager/ob/docker/run.sh` | run.sh —— 统一的 docker run 封装 |
+| `gcp/security/secret-manager/secret-manager-admin.sh` | - #!/bin/bash |
 
 ### GCP Service Account / IAM Check Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/sa/verify-another-proj-sa.sh` | Verifies what roles/permissions a Service Account from another |
-| `gcp/sa/verify-cross-project-pub-sub-sa.sh` | Queries a GCP Service Account (from KSA binding in deploy project) |
-| `gcp/sa/verify-gce-sa.sh` | Verifies the existence, keys, and IAM roles of a GCP Service Account. |
-| `gcp/sa/verify-gke-ksa-iam-authentication.sh` | 设置颜色输出 |
-| `gcp/sa/verify-iam-based-authentication-enhance.sh` | 设置颜色输出 |
+| `gcp/security/service-account/verify-another-proj-sa.sh` | Verifies what roles/permissions a Service Account from another |
+| `gcp/security/service-account/verify-cross-project-pub-sub-sa.sh` | Queries a GCP Service Account (from KSA binding in deploy project) |
+| `gcp/security/service-account/verify-gce-sa.sh` | Verifies the existence, keys, and IAM roles of a GCP Service Account. |
+| `gcp/security/service-account/verify-gke-ksa-iam-authentication.sh` | 设置颜色输出 |
+| `gcp/security/service-account/verify-iam-based-authentication-enhance.sh` | 设置颜色输出 |
 
 ### GCS Bucket Check Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/buckets/add-bucket-binding.sh` | GCS Bucket IAM 绑定添加脚本 |
-| `gcp/buckets/create-buckets.sh` | GCS Bucket 批量创建脚本 |
-| `gcp/buckets/verify-buckets-iam-grok.sh` | GCS Bucket IAM 绑定验证脚本 (Grok 优化版 v2.0) |
-| `gcp/buckets/verify-buckets-iam.sh` | GCS Bucket IAM 绑定验证脚本 (纯 Shell + jq 版本) |
-| `gcp/buckets/verify-buckets.sh` | GCS Bucket 验证脚本 |
+| `gcp/data/gcs/add-bucket-binding.sh` | GCS Bucket IAM 绑定添加脚本 |
+| `gcp/data/gcs/create-buckets.sh` | GCS Bucket 批量创建脚本 |
+| `gcp/data/gcs/verify-buckets-iam-grok.sh` | GCS Bucket IAM 绑定验证脚本 (Grok 优化版 v2.0) |
+| `gcp/data/gcs/verify-buckets-iam.sh` | GCS Bucket IAM 绑定验证脚本 (纯 Shell + jq 版本) |
+| `gcp/data/gcs/verify-buckets.sh` | GCS Bucket 验证脚本 |
 
 ### GCP Network/PSC Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/psa-psc/psc-dr/scripts/setup-dr-psc.sh` | 一键创建 Cloud SQL PSC 的跨 Region DR 链路 |
-| `gcp/psa-psc/psc-dr/scripts/verify-dr-psc.sh` | 校验 PSC 跨 Region DR 链路是否就绪 |
-| `gcp/psa-psc/psc-sql-flow-demo/scripts/cleanup.sh` | 清理脚本 - 删除所有创建的资源 |
-| `gcp/psa-psc/psc-sql-flow-demo/scripts/deploy-app.sh` | 应用部署脚本 |
-| `gcp/psa-psc/psc-sql-flow-demo/scripts/monitor.sh` | 监控脚本 - 实时监控应用状态 |
-| `gcp/psa-psc/psc-sql-flow-demo/scripts/test-connection.sh` | 连接测试脚本 |
-| `gcp/psa-psc/psc-sql-flow-demo/setup/env-vars.sh` | 环境变量配置文件 |
-| `gcp/psa-psc/psc-sql-flow-demo/setup/setup-consumer.sh` | Consumer 项目设置脚本 - 创建 GKE 集群和 PSC 端点 |
-| `gcp/psa-psc/psc-sql-flow-demo/setup/setup-producer.sh` | Producer 项目设置脚本 - 创建 Cloud SQL 并启用 PSC |
+| `gcp/network/psc/psc-dr/scripts/setup-dr-psc.sh` | 一键创建 Cloud SQL PSC 的跨 Region DR 链路 |
+| `gcp/network/psc/psc-dr/scripts/verify-dr-psc.sh` | 校验 PSC 跨 Region DR 链路是否就绪 |
+| `gcp/network/psc/psc-sql-flow-demo/scripts/cleanup.sh` | 清理脚本 - 删除所有创建的资源 |
+| `gcp/network/psc/psc-sql-flow-demo/scripts/deploy-app.sh` | 应用部署脚本 |
+| `gcp/network/psc/psc-sql-flow-demo/scripts/monitor.sh` | 监控脚本 - 实时监控应用状态 |
+| `gcp/network/psc/psc-sql-flow-demo/scripts/test-connection.sh` | 连接测试脚本 |
+| `gcp/network/psc/psc-sql-flow-demo/setup/env-vars.sh` | 环境变量配置文件 |
+| `gcp/network/psc/psc-sql-flow-demo/setup/setup-consumer.sh` | Consumer 项目设置脚本 - 创建 GKE 集群和 PSC 端点 |
+| `gcp/network/psc/psc-sql-flow-demo/setup/setup-producer.sh` | Producer 项目设置脚本 - 创建 Cloud SQL 并启用 PSC |
 
 ### GCP Logging/Pub/Sub Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/firestore/scripts/firestore-get-collection-chatgpt.sh` | Firestore Get Collection Chatgpt |
-| `gcp/firestore/scripts/firestore-get-collection-claude.sh` | Firestore Get Collection Claude |
-| `gcp/firestore/scripts/firestore-get-collection-grok.sh` | Firestore Get Collection Grok |
-| `gcp/firestore/scripts/firestore-get-collection.sh` | Firestore Get Collection |
-| `gcp/firestore/scripts/firestore-get-specific-fields.sh` | Firestore Get Specific Fields |
-| `gcp/firestore/scripts/get_value.sh` | Get Value |
-| `gcp/logs/splunk/scripts/git.sh` | Define the directory |
-| `gcp/pub-sub/pub-sub-cmek/pubsub-cmek-manager.sh` | Manage Pub/Sub topics with CMEK encryption and Cloud Scheduler jobs |
+| `gcp/data/firestore/scripts/firestore-get-collection-chatgpt.sh` | Firestore Get Collection Chatgpt |
+| `gcp/data/firestore/scripts/firestore-get-collection-claude.sh` | Firestore Get Collection Claude |
+| `gcp/data/firestore/scripts/firestore-get-collection-grok.sh` | Firestore Get Collection Grok |
+| `gcp/data/firestore/scripts/firestore-get-collection.sh` | Firestore Get Collection |
+| `gcp/data/firestore/scripts/firestore-get-specific-fields.sh` | Firestore Get Specific Fields |
+| `gcp/data/firestore/scripts/get_value.sh` | Get Value |
+| `gcp/data/pub-sub/pub-sub-cmek/pubsub-cmek-manager.sh` | Manage Pub/Sub topics with CMEK encryption and Cloud Scheduler jobs |
+| `gcp/observability/logs/splunk/scripts/git.sh` | Define the directory |
 
 ### GCP BigQuery/SQL Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/sql/process_data.sh` | 设置错误处理 |
+| `gcp/data/sql/process_data.sh` | 设置错误处理 |
 
 ### GCP General/Info Scripts
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/artifact-registry/scripts/cleanup-policy-audit.sh` | cleanup-policy-audit.sh |
-| `gcp/cost/fetch-gcp-pricing.sh` | fetch-gcp-pricing.sh — Pull current GCP SKU pricing from Cloud Billing Catalog |
-| `gcp/cost/gcp-cost/gcp-logging-audit-script.sh` | gcp-logging-audit-script.sh - GCP 项目日志配置审计脚本 |
-| `gcp/cost/gcp-cost/gcp-logging-quick-setup.sh` | gcp-logging-quick-setup.sh - GCP 日志成本优化快速设置脚本 |
-| `gcp/cross-project/approve-tenant-project.sh` | approve-tenant-project.sh - Producer 侧审批 Tenant PSC Service Attachment 连接 |
-| `gcp/cross-project/public-tls-basingpath-cross/verify-backend-service-type.sh` | verify-backend-service-type.sh — 零参数验证当前 GCP 工程里所有 Backend Service |
-| `gcp/cross-project/public-tls-basingpath-cross/verify-glb-type.sh` | verify-glb-type.sh — 零参数验证当前 GCP 工程里 GLB 的类型,判断能否做 PSC NEG |
-| `gcp/gcp-infor/assistant/gcp-preflight.sh` | Gcp Preflight |
-| `gcp/gcp-infor/assistant/run-verify.sh` | Run Verify |
-| `gcp/gcp-infor/gcp-explore.sh` | GCP Platform Exploration Script |
-| `gcp/gcp-infor/gcp-functions.sh` | GCP Functions Library |
-| `gcp/gcp-infor/linux-scripts/gcp-linux-env.sh` | gcp-linux-env.sh - Linux-specific GCP environment checker |
-| `gcp/gcp-infor/linux-scripts/gcp-validate.sh` | gcp-validate.sh - Validate GCP scripts for Linux environment |
-| `gcp/gke/script/audit-static-pod-refs.sh` | audit-static-pod-refs.sh — Static Pod Manifest Auditor for Kubernetes v1.37 |
-| `gcp/gke/script/update-node-pools-firewall.sh` | update-node-pools-firewall.sh — Manage GKE Standard node-pool network tags |
-| `gcp/gke/script/upgrade-gke-cluster.sh` | upgrade-gke-cluster.sh — GKE 集群升级脚本 |
-| `gcp/gke/script/upgrade-gke-node.sh` | upgrade-gke-node.sh — GKE Node Pool 升级脚本 |
-| `gcp/gke/script/verify-gke-cluster-upgrade.sh` | verify-gke-cluster-upgrade.sh — GKE 集群升级记录验证脚本 |
-| `gcp/iam/scripts/iam-audit.sh` | GCP 项目级 IAM 权限审计（只读）。对应 gcp/iam/project-iam-tighten-design*.md |
-| `gcp/iam/scripts/iam-bindings.sh` | 查询 / 验证项目 IAM 绑定（只读）。 |
-| `gcp/iam/scripts/iam-identity-graph.sh` | 画"身份图"并算「提权路径长度 N1」（只看 actAs/委派边，只读）。 |
-| `gcp/iam/scripts/iam-keys-audit.sh` | 盘点项目内 Service Account 的 user-managed key（只读）。 |
-| `gcp/iam/scripts/iam-who-can.sh` | 有效权限反查（只读）——回答"谁真的能做这件事"，而不是"policy 里写了什么"。 |
-| `gcp/terraform/scripts/apply-from-resourceset.sh` | apply-from-resourceset.sh — provision a new GCP project from a resourceset YAML. |
-| `gcp/terraform/scripts/introspect-project.sh` | introspect-project.sh — dump an existing GCP project's infra into resourceset YAML. |
-| `gcp/tools/git.sh` | Git |
+| `gcp/compute/artifact-registry/scripts/cleanup-policy-audit.sh` | cleanup-policy-audit.sh |
+| `gcp/compute/gke/script/audit-static-pod-refs.sh` | audit-static-pod-refs.sh — Static Pod Manifest Auditor for Kubernetes v1.37 |
+| `gcp/compute/gke/script/update-node-pools-firewall.sh` | update-node-pools-firewall.sh — Manage GKE Standard node-pool network tags |
+| `gcp/compute/gke/script/upgrade-gke-cluster.sh` | upgrade-gke-cluster.sh — GKE 集群升级脚本 |
+| `gcp/compute/gke/script/upgrade-gke-node.sh` | upgrade-gke-node.sh — GKE Node Pool 升级脚本 |
+| `gcp/compute/gke/script/verify-gke-cluster-upgrade.sh` | verify-gke-cluster-upgrade.sh — GKE 集群升级记录验证脚本 |
+| `gcp/network/cross-project/approve-tenant-project.sh` | approve-tenant-project.sh - Producer 侧审批 Tenant PSC Service Attachment 连接 |
+| `gcp/network/cross-project/public-tls-basingpath-cross/verify-backend-service-type.sh` | verify-backend-service-type.sh — 零参数验证当前 GCP 工程里所有 Backend Service |
+| `gcp/network/cross-project/public-tls-basingpath-cross/verify-glb-type.sh` | verify-glb-type.sh — 零参数验证当前 GCP 工程里 GLB 的类型,判断能否做 PSC NEG |
+| `gcp/observability/cost/fetch-gcp-pricing.sh` | fetch-gcp-pricing.sh — Pull current GCP SKU pricing from Cloud Billing Catalog |
+| `gcp/observability/cost/gcp-cost/gcp-logging-audit-script.sh` | gcp-logging-audit-script.sh - GCP 项目日志配置审计脚本 |
+| `gcp/observability/cost/gcp-cost/gcp-logging-quick-setup.sh` | gcp-logging-quick-setup.sh - GCP 日志成本优化快速设置脚本 |
+| `gcp/ops/gcp-infor/assistant/gcp-preflight.sh` | Gcp Preflight |
+| `gcp/ops/gcp-infor/assistant/run-verify.sh` | Run Verify |
+| `gcp/ops/gcp-infor/gcp-explore.sh` | GCP Platform Exploration Script |
+| `gcp/ops/gcp-infor/gcp-functions.sh` | GCP Functions Library |
+| `gcp/ops/gcp-infor/linux-scripts/gcp-linux-env.sh` | gcp-linux-env.sh - Linux-specific GCP environment checker |
+| `gcp/ops/gcp-infor/linux-scripts/gcp-validate.sh` | gcp-validate.sh - Validate GCP scripts for Linux environment |
+| `gcp/ops/tools/git.sh` | Git |
+| `gcp/platform/terraform/scripts/apply-from-resourceset.sh` | apply-from-resourceset.sh — provision a new GCP project from a resourceset YAML. |
+| `gcp/platform/terraform/scripts/introspect-project.sh` | introspect-project.sh — dump an existing GCP project's infra into resourceset YAML. |
+| `gcp/security/iam/scripts/iam-audit.sh` | GCP 项目级 IAM 权限审计（只读）。对应 gcp/security/iam/project-iam-tighten-design*.md |
+| `gcp/security/iam/scripts/iam-bindings.sh` | 查询 / 验证项目 IAM 绑定（只读）。 |
+| `gcp/security/iam/scripts/iam-identity-graph.sh` | 画"身份图"并算「提权路径长度 N1」（只看 actAs/委派边，只读）。 |
+| `gcp/security/iam/scripts/iam-keys-audit.sh` | 盘点项目内 Service Account 的 user-managed key（只读）。 |
+| `gcp/security/iam/scripts/iam-who-can.sh` | 有效权限反查（只读）——回答"谁真的能做这件事"，而不是"policy 里写了什么"。 |
 
 ### Gateway/Kong Check Scripts
 
@@ -423,15 +423,15 @@
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/mtls/mtls-test/gemini.sh` | 检查输入参数 |
-| `gcp/mtls/mtls-test/generate-self-signed-cert_lmstudio.sh` | Generate Self Signed Cert Lmstudio |
-| `gcp/mtls/mtls-test/generate-self-singned-cert.sh` | Generate Self Singned Cert |
-| `gcp/mtls/mtls-test/get_cert_fingerprint.sh` | Function: Display usage instructions for the script |
-| `gcp/mtls/mtls-test/get_cert_fingerprint_chatgpt.sh` | Function: Display usage instructions for the script |
-| `gcp/mtls/mtls-test/get_cert_fingerprint_claude.sh` | Function: Display usage instructions for the script |
-| `gcp/mtls/mtls-test/get_cert_fingerprint_no_type.sh` | Function: Display usage instructions for the script |
-| `gcp/mtls/trust-config/debug-trust-configs.sh` | Debug version to test trust config access |
-| `gcp/mtls/trust-config/verify-trust-configs.sh` | Verify GCP Certificate Manager Trust Configs and extract |
+| `gcp/security/mtls/mtls-test/gemini.sh` | 检查输入参数 |
+| `gcp/security/mtls/mtls-test/generate-self-signed-cert_lmstudio.sh` | Generate Self Signed Cert Lmstudio |
+| `gcp/security/mtls/mtls-test/generate-self-singned-cert.sh` | Generate Self Singned Cert |
+| `gcp/security/mtls/mtls-test/get_cert_fingerprint.sh` | Function: Display usage instructions for the script |
+| `gcp/security/mtls/mtls-test/get_cert_fingerprint_chatgpt.sh` | Function: Display usage instructions for the script |
+| `gcp/security/mtls/mtls-test/get_cert_fingerprint_claude.sh` | Function: Display usage instructions for the script |
+| `gcp/security/mtls/mtls-test/get_cert_fingerprint_no_type.sh` | Function: Display usage instructions for the script |
+| `gcp/security/mtls/trust-config/debug-trust-configs.sh` | Debug version to test trust config access |
+| `gcp/security/mtls/trust-config/verify-trust-configs.sh` | Verify GCP Certificate Manager Trust Configs and extract |
 | `safe/cert/check_eku.sh` | check_eku.sh - Check Extended Key Usage (EKU) in certificates |
 | `safe/cert/digicert_impact_assessment.sh` | digicert_impact_assessment.sh - Comprehensive DigiCert EKU Impact Assessment |
 | `safe/ssl/docs/claude/routeaction/maps-format-and-verify/apply-urlmap-json.sh` | Apply Urlmap Json |
@@ -1144,911 +1144,913 @@
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/ucp/Kustomize.md` | Kustomize × Argo CD |
-| `gcp/ucp/README.md` | UCP · 统一控制平面（Argo CD × Crossplane） |
-| `gcp/ucp/SUMMARY.md` | UCP 文档总览（SUMMARY） |
-| `gcp/ucp/Tekoncd.md` | Tekton（tektoncd）是什么 |
-| `gcp/ucp/argo-api-claude.md` | Argo CD v3.5.6 API 接口清单 |
-| `gcp/ucp/argocd-admin-guide.md` | Argo CD 进阶用法与管理员手册 |
-| `gcp/ucp/argocd-api.md` | Argo CD v3.5.6 API 接口参考 |
-| `gcp/ucp/argocd-application-guide.md` | Argo CD `Application` 资源详解（v3.5.6） |
-| `gcp/ucp/argocd-applicationset-vs-application.md` | Argo CD：`ApplicationSet` vs `Application` 对比 |
-| `gcp/ucp/argocd-cli-guide.md` | Argo CD CLI 实战手册（v3.5.6） |
-| `gcp/ucp/argocd-mindmap.md` | Argo CD 知识点分析 |
-| `gcp/ucp/argocd-topics/00-architecture-no-crossplane.md` | 00 · 总体架构与决策记录 |
-| `gcp/ucp/argocd-topics/01-redis-persistence.md` | 01 · Redis 与持久化 |
-| `gcp/ucp/argocd-topics/02-ha.md` | 02 · 高可用架构 |
-| `gcp/ucp/argocd-topics/03-dex-ldap-sso.md` | 03 · SSO 身份打通：OIDC 直连 / Dex + OIDC / Dex + LDAP |
-| `gcp/ucp/argocd-topics/04-appproject-rbac.md` | 04 · AppProject 与权限模型 |
-| `gcp/ucp/argocd-topics/05-appset.md` | 05 · ApplicationSet 批量分发 |
-| `gcp/ucp/argocd-topics/06-opa-gatekeeper-impact.md` | 06 · OPA 与 Gatekeeper 对 Argo CD 的影响面 |
-| `gcp/ucp/argocd-topics/07-repository-githubapp.md` | 07 · Repository 凭据、GitHub App 与目标分支 |
-| `gcp/ucp/argocd-topics/08-implementation-playbook.md` | 08 · 实施顺序与验收手册 |
-| `gcp/ucp/argocd-topics/09-troubleshooting.md` | 09 · 排障手册 |
-| `gcp/ucp/argocd-topics/10-argo-workflows-evaluation.md` | 10 · Argo Workflows：概念梳理与引入评估 |
-| `gcp/ucp/argocd-topics/11-github-app-concepts.md` | 11 · GitHub App 概念梳理（Public Link / Home URL / Webhook URL / 源码在哪）＋ 生产变更加闸 |
-| `gcp/ucp/argocd-topics/Develop-git-apps.md` | Develop-git-apps · 自研 GitHub App：可行性评估、运行原理与实现路径 |
-| `gcp/ucp/argocd-topics/README.md` | Argo CD 专题文档 |
-| `gcp/ucp/argocd-topics/app-appset-any-namespace.md` | app-appset-any-namespace · Application / ApplicationSet 任意命名空间 |
-| `gcp/ucp/argocd-topics/app-of-apps.md` | App of Apps（应用套应用）· Argo CD 的「批量下发」模式 |
-| `gcp/ucp/argocd-topics/appset-helm-Rendering.md` | 06 · ApplicationSet 的 Helm 渲染（CP 仓库 → Tenant 仓库） |
-| `gcp/ucp/argocd-topics/argo-concept-sheet.md` | Argo CD 概念速查表（Concept Sheet） |
-| `gcp/ucp/argocd-topics/argo-event.md` | Argo Events 是什么 · 事件驱动自动化的最小认知 |
-| `gcp/ucp/argocd-topics/argocd-gke-cross-project-multicluster-wi.md` | Argo CD 3.5.5 跨项目多集群 GKE Workload Identity 授权实施方案 |
-| `gcp/ucp/argocd-topics/examples/README.md` | examples/ · 可复制示例 ＋ 静态检查工具箱 |
-| `gcp/ucp/argocd-topics/examples/access-mapping/README.md` | examples/access-mapping/ · 声明式权限映射的可落地工件 |
-| `gcp/ucp/argocd-topics/examples/appset-any-namespace/README.md` | appset-any-namespace · Application / ApplicationSet 放在 GCP Project 命名空间 |
-| `gcp/ucp/argocd-topics/examples/appset-helm/README.md` | 示例：ApplicationSet 由 Helm 渲染（CP 仓库 → Tenant 仓库） |
-| `gcp/ucp/argocd-topics/examples/deploy-control/README.md` | examples/deploy-control/ · Deploy Control 的策略样例 ＋ 静态校验 |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/README.md` | Argo CD · GitOps 仓库骨架示例（bootstrap + 组件 + 集群清单） |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/bootstrap-flow.md` | Argo CD · Bootstrap 完整流程图（从 PR 到集群） |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/bootstrap/README.md` | bootstrap/ · 引导层（Bootstrap Layer） |
-| `gcp/ucp/argocd-topics/examples/gitops-layout/bootstrap/clusters/README.md` | bootstrap/clusters/ · 集群清单（Cluster Manifest） |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/00-enterprise-capabilities.md` | 00 · 企业版能力矩阵（哪些 rule type 要什么条件） |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/README.md` | examples/rulesets-enterprise/ · GitHub Enterprise 版的规则集（组织级治理） |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/enterprise-rollout.md` | 企业版落地 Runbook（从"什么都没有"到"全组织生效"） |
-| `gcp/ucp/argocd-topics/examples/rulesets-enterprise/personal-vs-enterprise.md` | 个人版 ↔ 企业版 · 差异对照（差距是什么 / 值不值 / 怎么部署） |
-| `gcp/ucp/argocd-topics/examples/rulesets/06-dev-branch-guard-x-cr-prefix-action.md` | 06 Ruleset × `cr-prefix` Action 联合工作详解 |
-| `gcp/ucp/argocd-topics/examples/rulesets/08-main-ruleset.md` | 08-main-ruleset.json · 逐字段解读 + 安装（UI 导入 JSON） |
-| `gcp/ucp/argocd-topics/examples/rulesets/README.md` | examples/rulesets/ · GitHub Rulesets 可落地配置 ＋ 契约静态检查 |
-| `gcp/ucp/argocd-topics/examples/rulesets/ruleset-action-sample.md` | Ruleset × Action 全套实验手册（`ruleset-action-sample`） |
-| `gcp/ucp/argocd-topics/gh-enterprise/18-framework-github-first-gitops.md` | 18 · 总体框架：GitHub-first 的 GitOps 控制面 |
-| `gcp/ucp/argocd-topics/gh-enterprise/19-no-actions-alternative-matrix.md` | 19 · 不用 GitHub Actions 的替代方案 |
-| `gcp/ucp/argocd-topics/gh-enterprise/20-argocd-webhook-and-notifications.md` | 20 · Argo CD 内置 Webhook 与 Notifications |
-| `gcp/ucp/argocd-topics/gh-enterprise/21-sync-windows-and-auto-sync.md` | 21 · 同步窗口与自动同步开关 |
-| `gcp/ucp/argocd-topics/gh-enterprise/22-resource-hooks-and-sync-phases.md` | 22 · Resource Hooks 与同步阶段 |
-| `gcp/ucp/argocd-topics/gh-enterprise/23-cd-driver-and-argocd-api-sync.md` | 23 · CD Driver：用 Argo CD API 驱动同步 |
-| `gcp/ucp/argocd-topics/gh-enterprise/24-gke-fleet-and-gcp-project-governance.md` | 24 · GKE 集群纳管与 GCP Project 治理 |
-| `gcp/ucp/argocd-topics/gh-enterprise/25-github-environments-and-deployment-protection.md` | 25 · GitHub Environments 与部署保护 |
-| `gcp/ucp/argocd-topics/gh-enterprise/26-makefile-in-gitops.md` | 26 · Makefile × Argo CD：在 GitOps 里能做什么、不能做什么 |
-| `gcp/ucp/argocd-topics/gh-enterprise/27-cluster-onboarding-and-fleet-templates.md` | 27 · 集群纳管的模板生成：Makefile 能简化什么 |
-| `gcp/ucp/argocd-topics/gh-enterprise/28-declarative-access-mapping.md` | 28 · 声明式权限映射：把「AD 组 → GitHub Team → 仓库权限」变成可评审的声明 |
-| `gcp/ucp/argocd-topics/gh-enterprise/29-concepts-managed-sync-iac-executor.md` | 29 · 三个概念澄清：受管同步服务 / IaC / 执行器 |
-| `gcp/ucp/argocd-topics/gh-enterprise/30-deploy-control-design.md` | 30 · Deploy Control 设计：CD 阶段的 CR 门禁 × 维护窗口 × Argo CD × 状态回写 |
-| `gcp/ucp/argocd-topics/gh-enterprise/README.md` | gh-enterprise/ · Argo CD × GitHub Enterprise 深度定制专题 |
-| `gcp/ucp/argocd-topics/git-apps/11-github-app-concepts.md` | 11 · GitHub App 概念梳理（Public Link / Home URL / Webhook URL / 源码在哪）＋ 生产变更加闸 |
-| `gcp/ucp/argocd-topics/git-apps/12-webhook-push-vs-pull.md` | 12 · 外部接口交互模型的变化：从「拉（pull）」到「推（push）」 |
-| `gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md` | 13 · CR Check（Go）的设计与实现评估 |
-| `gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` | 14 · GitHub Rulesets × GitHub App：合并门禁怎么落地（零基础 → 最佳实践） |
-| `gcp/ucp/argocd-topics/git-apps/15-commit-message-cr-prefix.md` | 15 · 最小示例：commit message 必须以 `CR123456` 开头（Ruleset 怎么配） |
-| `gcp/ucp/argocd-topics/git-apps/16-ruleset-install-runbook.md` | 16 · Ruleset 安装与生效 Runbook（从 JSON 到"真的拦住 merge"） |
-| `gcp/ucp/argocd-topics/git-apps/17-probot-apps.md` | 11 · Probot 是什么 |
-| `gcp/ucp/argocd-topics/git-apps/Develop-git-apps.md` | Develop-git-apps · 自研 GitHub App：可行性评估、运行原理与实现路径 |
-| `gcp/ucp/argocd-topics/git-apps/README.md` | git-apps/ · 自研 GitHub App（CR Check）专题 |
-| `gcp/ucp/argocd-topics/git-apps/cr-check/README.md` | CR Check · Go 实现 |
-| `gcp/ucp/argocd-topics/git-apps/webhook-and-backend-service.md` | Webhook 与后端服务 · CR Check 这个 GitHub App 到底怎么工作 |
-| `gcp/ucp/argocd-topics/helm-cross-repository.md` | 07 · 跨仓库渲染的原理 |
-| `gcp/ucp/argocd-topics/how-to-atomic-idempotency.md` | how-to-atomic-idempotency · 开发 GitHub App（如 CR Check）时的原子性与幂等性 |
-| `gcp/ucp/argocd-topics/how-to-using-git-apps.md` | how-to-using-git-apps · 装好 GitHub App 之后，我的仓库到底怎么用它 |
-| `gcp/ucp/argocd-topics/install-git-apps.md` | install-git-apps · 在 Org / 仓库上安装 GitHub App 的操作指引 |
-| `gcp/ucp/argocd-topics/pre-commit.md` | pre-commit — 多语言 Git Hook 管理框架(探索文档) |
-| `gcp/ucp/argocd-topics/prow-pulls.md` | 从 kubernetes-sigs/prow 的 PR 管理机制，看 GitHub 门禁该怎么设计 |
-| `gcp/ucp/argocd-topics/session-token-usage.md` | 会话 Token 用量报告 |
-| `gcp/ucp/argocd-topics/sigs.md` | sigs · Kubernetes SIGs 生态地图，以及我们能借鉴什么 |
-| `gcp/ucp/argocd-topics/webhook-and-backend-service.md` | Webhook 与后端服务 · CR Check 这个 GitHub App 到底怎么工作 |
-| `gcp/ucp/examples/argocd-application/README.md` | Application 示例集 |
-| `gcp/ucp/flux.md` | Argo CD vs Flux：选型对比（面向 UCP 场景） |
-| `gcp/ucp/how-to-manual-build-argocd-windows.md` | 在 Windows 上安装 Argo CD CLI（`go install` 不可用时的完整方案） |
-| `gcp/ucp/kustomize-concept.md` | Kustomize 入门手册（面向 ArgoCD 使用者） |
-| `gcp/ucp/next-steps-roadmap.md` | UCP · 下一步知识探索路线图 |
-| `gcp/ucp/org-best-practices.md` | Org 最佳实践 · GitHub Enterprise 组织（google-cloud-project）与 AD Group 权限治理 & 多仓隔离 |
-| `gcp/ucp/poc-argocd-git-to-apply-trigger.md` | ArgoCD Git → Apply 触发链路详解 |
-| `gcp/ucp/poc-argocd-integration.md` | ArgoCD × Crossplane 集成链路详解 |
-| `gcp/ucp/poc-minimax.md` | UCP 统一云平台 (Unified Cloud Platform) — Crossplane PoC 方案 |
-| `gcp/ucp/poc.md` | 执行前请确认当前 gcloud 项目和账号，替换所有大写变量 |
-| `gcp/ucp/probot.md` | Probot 是什么 |
-| `gcp/ucp/requirement.md` | requirement |
-| `gcp/ucp/ucp-mindmap.md` | ucp · 统一控制平面（GitOps 交付）· Mind Map |
+| `gcp/platform/gitops/Kustomize.md` | Kustomize × Argo CD |
+| `gcp/platform/gitops/README.md` | UCP · 统一控制平面（Argo CD × Crossplane） |
+| `gcp/platform/gitops/SUMMARY.md` | UCP 文档总览（SUMMARY） |
+| `gcp/platform/gitops/Tekoncd.md` | Tekton（tektoncd）是什么 |
+| `gcp/platform/gitops/argo-api-claude.md` | Argo CD v3.5.6 API 接口清单 |
+| `gcp/platform/gitops/argocd-admin-guide.md` | Argo CD 进阶用法与管理员手册 |
+| `gcp/platform/gitops/argocd-api.md` | Argo CD v3.5.6 API 接口参考 |
+| `gcp/platform/gitops/argocd-application-guide.md` | Argo CD `Application` 资源详解（v3.5.6） |
+| `gcp/platform/gitops/argocd-applicationset-vs-application.md` | Argo CD：`ApplicationSet` vs `Application` 对比 |
+| `gcp/platform/gitops/argocd-cli-guide.md` | Argo CD CLI 实战手册（v3.5.6） |
+| `gcp/platform/gitops/argocd-mindmap.md` | Argo CD 知识点分析 |
+| `gcp/platform/gitops/argocd-topics/00-architecture-no-crossplane.md` | 00 · 总体架构与决策记录 |
+| `gcp/platform/gitops/argocd-topics/01-redis-persistence.md` | 01 · Redis 与持久化 |
+| `gcp/platform/gitops/argocd-topics/02-ha.md` | 02 · 高可用架构 |
+| `gcp/platform/gitops/argocd-topics/03-dex-ldap-sso.md` | 03 · SSO 身份打通：OIDC 直连 / Dex + OIDC / Dex + LDAP |
+| `gcp/platform/gitops/argocd-topics/04-appproject-rbac.md` | 04 · AppProject 与权限模型 |
+| `gcp/platform/gitops/argocd-topics/05-appset.md` | 05 · ApplicationSet 批量分发 |
+| `gcp/platform/gitops/argocd-topics/06-opa-gatekeeper-impact.md` | 06 · OPA 与 Gatekeeper 对 Argo CD 的影响面 |
+| `gcp/platform/gitops/argocd-topics/07-repository-githubapp.md` | 07 · Repository 凭据、GitHub App 与目标分支 |
+| `gcp/platform/gitops/argocd-topics/08-implementation-playbook.md` | 08 · 实施顺序与验收手册 |
+| `gcp/platform/gitops/argocd-topics/09-troubleshooting.md` | 09 · 排障手册 |
+| `gcp/platform/gitops/argocd-topics/10-argo-workflows-evaluation.md` | 10 · Argo Workflows：概念梳理与引入评估 |
+| `gcp/platform/gitops/argocd-topics/11-github-app-concepts.md` | 11 · GitHub App 概念梳理（Public Link / Home URL / Webhook URL / 源码在哪）＋ 生产变更加闸 |
+| `gcp/platform/gitops/argocd-topics/Develop-git-apps.md` | Develop-git-apps · 自研 GitHub App：可行性评估、运行原理与实现路径 |
+| `gcp/platform/gitops/argocd-topics/README.md` | Argo CD 专题文档 |
+| `gcp/platform/gitops/argocd-topics/app-appset-any-namespace.md` | app-appset-any-namespace · Application / ApplicationSet 任意命名空间 |
+| `gcp/platform/gitops/argocd-topics/app-of-apps.md` | App of Apps（应用套应用）· Argo CD 的「批量下发」模式 |
+| `gcp/platform/gitops/argocd-topics/appset-helm-Rendering.md` | 06 · ApplicationSet 的 Helm 渲染（CP 仓库 → Tenant 仓库） |
+| `gcp/platform/gitops/argocd-topics/argo-concept-sheet.md` | Argo CD 概念速查表（Concept Sheet） |
+| `gcp/platform/gitops/argocd-topics/argo-event.md` | Argo Events 是什么 · 事件驱动自动化的最小认知 |
+| `gcp/platform/gitops/argocd-topics/argocd-gke-cross-project-multicluster-wi.md` | Argo CD 3.5.5 跨项目多集群 GKE Workload Identity 授权实施方案 |
+| `gcp/platform/gitops/argocd-topics/examples/README.md` | examples/ · 可复制示例 ＋ 静态检查工具箱 |
+| `gcp/platform/gitops/argocd-topics/examples/access-mapping/README.md` | examples/access-mapping/ · 声明式权限映射的可落地工件 |
+| `gcp/platform/gitops/argocd-topics/examples/appset-any-namespace/README.md` | appset-any-namespace · Application / ApplicationSet 放在 GCP Project 命名空间 |
+| `gcp/platform/gitops/argocd-topics/examples/appset-helm/README.md` | 示例：ApplicationSet 由 Helm 渲染（CP 仓库 → Tenant 仓库） |
+| `gcp/platform/gitops/argocd-topics/examples/deploy-control/README.md` | examples/deploy-control/ · Deploy Control 的策略样例 ＋ 静态校验 |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/README.md` | Argo CD · GitOps 仓库骨架示例（bootstrap + 组件 + 集群清单） |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/bootstrap-flow.md` | Argo CD · Bootstrap 完整流程图（从 PR 到集群） |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/bootstrap/README.md` | bootstrap/ · 引导层（Bootstrap Layer） |
+| `gcp/platform/gitops/argocd-topics/examples/gitops-layout/bootstrap/clusters/README.md` | bootstrap/clusters/ · 集群清单（Cluster Manifest） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/00-enterprise-capabilities.md` | 00 · 企业版能力矩阵（哪些 rule type 要什么条件） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/README.md` | examples/rulesets-enterprise/ · GitHub Enterprise 版的规则集（组织级治理） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/enterprise-rollout.md` | 企业版落地 Runbook（从"什么都没有"到"全组织生效"） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets-enterprise/personal-vs-enterprise.md` | 个人版 ↔ 企业版 · 差异对照（差距是什么 / 值不值 / 怎么部署） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/06-dev-branch-guard-x-cr-prefix-action.md` | 06 Ruleset × `cr-prefix` Action 联合工作详解 |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/08-main-ruleset.md` | 08-main-ruleset.json · 逐字段解读 + 安装（UI 导入 JSON） |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/README.md` | examples/rulesets/ · GitHub Rulesets 可落地配置 ＋ 契约静态检查 |
+| `gcp/platform/gitops/argocd-topics/examples/rulesets/ruleset-action-sample.md` | Ruleset × Action 全套实验手册（`ruleset-action-sample`） |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/18-framework-github-first-gitops.md` | 18 · 总体框架：GitHub-first 的 GitOps 控制面 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/19-no-actions-alternative-matrix.md` | 19 · 不用 GitHub Actions 的替代方案 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/20-argocd-webhook-and-notifications.md` | 20 · Argo CD 内置 Webhook 与 Notifications |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/21-sync-windows-and-auto-sync.md` | 21 · 同步窗口与自动同步开关 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/22-resource-hooks-and-sync-phases.md` | 22 · Resource Hooks 与同步阶段 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/23-cd-driver-and-argocd-api-sync.md` | 23 · CD Driver：用 Argo CD API 驱动同步 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/24-gke-fleet-and-gcp-project-governance.md` | 24 · GKE 集群纳管与 GCP Project 治理 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/25-github-environments-and-deployment-protection.md` | 25 · GitHub Environments 与部署保护 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/26-makefile-in-gitops.md` | 26 · Makefile × Argo CD：在 GitOps 里能做什么、不能做什么 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/27-cluster-onboarding-and-fleet-templates.md` | 27 · 集群纳管的模板生成：Makefile 能简化什么 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/28-declarative-access-mapping.md` | 28 · 声明式权限映射：把「AD 组 → GitHub Team → 仓库权限」变成可评审的声明 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/29-concepts-managed-sync-iac-executor.md` | 29 · 三个概念澄清：受管同步服务 / IaC / 执行器 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/30-deploy-control-design.md` | 30 · Deploy Control 设计：CD 阶段的 CR 门禁 × 维护窗口 × Argo CD × 状态回写 |
+| `gcp/platform/gitops/argocd-topics/gh-enterprise/README.md` | gh-enterprise/ · Argo CD × GitHub Enterprise 深度定制专题 |
+| `gcp/platform/gitops/argocd-topics/git-apps/11-github-app-concepts.md` | 11 · GitHub App 概念梳理（Public Link / Home URL / Webhook URL / 源码在哪）＋ 生产变更加闸 |
+| `gcp/platform/gitops/argocd-topics/git-apps/12-webhook-push-vs-pull.md` | 12 · 外部接口交互模型的变化：从「拉（pull）」到「推（push）」 |
+| `gcp/platform/gitops/argocd-topics/git-apps/13-cr-check-go-design.md` | 13 · CR Check（Go）的设计与实现评估 |
+| `gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` | 14 · GitHub Rulesets × GitHub App：合并门禁怎么落地（零基础 → 最佳实践） |
+| `gcp/platform/gitops/argocd-topics/git-apps/15-commit-message-cr-prefix.md` | 15 · 最小示例：commit message 必须以 `CR123456` 开头（Ruleset 怎么配） |
+| `gcp/platform/gitops/argocd-topics/git-apps/16-ruleset-install-runbook.md` | 16 · Ruleset 安装与生效 Runbook（从 JSON 到"真的拦住 merge"） |
+| `gcp/platform/gitops/argocd-topics/git-apps/17-probot-apps.md` | 11 · Probot 是什么 |
+| `gcp/platform/gitops/argocd-topics/git-apps/Develop-git-apps.md` | Develop-git-apps · 自研 GitHub App：可行性评估、运行原理与实现路径 |
+| `gcp/platform/gitops/argocd-topics/git-apps/README.md` | git-apps/ · 自研 GitHub App（CR Check）专题 |
+| `gcp/platform/gitops/argocd-topics/git-apps/cr-check/README.md` | CR Check · Go 实现 |
+| `gcp/platform/gitops/argocd-topics/git-apps/webhook-and-backend-service.md` | Webhook 与后端服务 · CR Check 这个 GitHub App 到底怎么工作 |
+| `gcp/platform/gitops/argocd-topics/helm-cross-repository.md` | 07 · 跨仓库渲染的原理 |
+| `gcp/platform/gitops/argocd-topics/how-to-atomic-idempotency.md` | how-to-atomic-idempotency · 开发 GitHub App（如 CR Check）时的原子性与幂等性 |
+| `gcp/platform/gitops/argocd-topics/how-to-using-git-apps.md` | how-to-using-git-apps · 装好 GitHub App 之后，我的仓库到底怎么用它 |
+| `gcp/platform/gitops/argocd-topics/install-git-apps.md` | install-git-apps · 在 Org / 仓库上安装 GitHub App 的操作指引 |
+| `gcp/platform/gitops/argocd-topics/pre-commit.md` | pre-commit — 多语言 Git Hook 管理框架(探索文档) |
+| `gcp/platform/gitops/argocd-topics/prow-pulls.md` | 从 kubernetes-sigs/prow 的 PR 管理机制，看 GitHub 门禁该怎么设计 |
+| `gcp/platform/gitops/argocd-topics/session-token-usage.md` | 会话 Token 用量报告 |
+| `gcp/platform/gitops/argocd-topics/sigs.md` | sigs · Kubernetes SIGs 生态地图，以及我们能借鉴什么 |
+| `gcp/platform/gitops/argocd-topics/webhook-and-backend-service.md` | Webhook 与后端服务 · CR Check 这个 GitHub App 到底怎么工作 |
+| `gcp/platform/gitops/examples/argocd-application/README.md` | Application 示例集 |
+| `gcp/platform/gitops/flux.md` | Argo CD vs Flux：选型对比（面向 UCP 场景） |
+| `gcp/platform/gitops/how-to-manual-build-argocd-windows.md` | 在 Windows 上安装 Argo CD CLI（`go install` 不可用时的完整方案） |
+| `gcp/platform/gitops/kustomize-concept.md` | Kustomize 入门手册（面向 ArgoCD 使用者） |
+| `gcp/platform/gitops/next-steps-roadmap.md` | UCP · 下一步知识探索路线图 |
+| `gcp/platform/gitops/org-best-practices.md` | Org 最佳实践 · GitHub Enterprise 组织（google-cloud-project）与 AD Group 权限治理 & 多仓隔离 |
+| `gcp/platform/gitops/poc-argocd-git-to-apply-trigger.md` | ArgoCD Git → Apply 触发链路详解 |
+| `gcp/platform/gitops/poc-argocd-integration.md` | ArgoCD × Crossplane 集成链路详解 |
+| `gcp/platform/gitops/poc-minimax.md` | UCP 统一云平台 (Unified Cloud Platform) — Crossplane PoC 方案 |
+| `gcp/platform/gitops/poc.md` | 执行前请确认当前 gcloud 项目和账号，替换所有大写变量 |
+| `gcp/platform/gitops/probot.md` | Probot 是什么 |
+| `gcp/platform/gitops/requirement.md` | requirement |
+| `gcp/platform/gitops/ucp-mindmap.md` | ucp · 统一控制平面（GitOps 交付）· Mind Map |
 
 ### GCP ASM/Istio Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/asm/3-add-mesh.md` | 在现有 PSC NEG 架构上引入 Cloud Service Mesh（Master Project） |
-| `gcp/asm/3-tenant-project.md` | 跨项目 PSC NEG — Tenant Project (Project A) 完整资源创建指南 |
-| `gcp/asm/3-thinking.md` | 1. 中文翻译 |
-| `gcp/asm/3.md` | 跨项目 PSC NEG 实现方案 |
-| `gcp/asm/Evaluation-istio-http.md` | Istio 架构下应用端口自定义评估报告 (Evaluation-istio-http) |
-| `gcp/asm/ServiceEntry.md` | summary |
-| `gcp/asm/asm-2.md` | Todo: |
-| `gcp/asm/asm-explorer.md` | 下面基于你当前的平台规模与诉求（ASM + Fleet + 多 GCP Project + 大规模 API 管理），给你一个可落地、可扩展、可治理的整体方案视角，而不是只停留在“怎么开 ASM”。 |
-| `gcp/asm/asm-flow.md` | 架构全景图 |
-| `gcp/asm/asm-last-config.md` | Current 架构 |
-| `gcp/asm/asm-last.md` | Istio mTLS + Gateway TLS Termination 深度解析 |
-| `gcp/asm/asm-mindmap.md` | ASM / Istio / Ambient Mesh 知识点分析 |
-| `gcp/asm/asm-mtls-explorer.md` | ASM mTLS 在 Pod 间通信的深度探索与实践 |
-| `gcp/asm/asm-no-mtls-sidecar.md` | ASM 仅作为内部网关、后端使用自管 HTTPS 的配置方案 |
-| `gcp/asm/asm.md` | Compare ASM in cluster control plane and google-managed control plane |
-| `gcp/asm/authori-and-peer-eng.md` | AuthorizationPolicy And PeerAuthentication In Google Managed Service Mesh |
-| `gcp/asm/authorizationPolicy-and-Peerauthentication.md` | - [summary](#summary) |
-| `gcp/asm/authorizationPolicy-capabilities-and-use-cases.md` | Istio AuthorizationPolicy 能力矩阵与实战场景 |
-| `gcp/asm/cdr.md` | CDR (Client Data Repository) 详解 |
-| `gcp/asm/cloud-service-mesh-control-gpt.md` | Google Cloud Service Mesh 控制面设计 |
-| `gcp/asm/cloud-service-mesh-control.md` | Cloud Service Mesh (ASM) 精细化流量与权限控制指南 |
-| `gcp/asm/cloud-service-mesh-eng.md` | 多租户 GKE 平台 Google Cloud Service Mesh 配置指南 |
-| `gcp/asm/cloud-service-mesh.md` | Google Cloud Service Mesh Setup Guide for Multi-Tenant GKE Platform |
-| `gcp/asm/crd.md` | CRD (Custom Resource Definition) 详解 |
-| `gcp/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
-| `gcp/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
-| `gcp/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
-| `gcp/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
-| `gcp/asm/diagram/README.md` | Istio No-Sidecar Architecture |
-| `gcp/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
-| `gcp/asm/git-log-analysis-2026-W10-W11.md` | Git Log Analysis Report (Last Week) |
-| `gcp/asm/git-log-analysis-2026-W12-W13.md` | Git Log Analysis Report (2026-W12 ~ W13) |
-| `gcp/asm/gloo/Ambient.md` | 💡 核心概念理解：Ambient 意味着“隐形化”和“分离化” |
-| `gcp/asm/gloo/Gloo-setup.md` | q |
-| `gcp/asm/gloo/cross-project-gloo-mesh.md` | Cross-Project 架构下 Gloo Mesh 替换 ASM 方案探索 |
-| `gcp/asm/gloo/cross-project-gloo.md` | Cross-Project Gloo 方案 |
-| `gcp/asm/gloo/gke-ambient-waypoint-multip.md` | GKE Ambient + Waypoint 多集群企业版实施版 |
-| `gcp/asm/gloo/gke-ambient-waypoint-single.md` | GKE Ambient + Waypoint 单集群生产安装版 |
-| `gcp/asm/gloo/gke-ambient-waypoint.md` | GKE Ambient + Waypoint 安装与校正文档（企业版可用） |
-| `gcp/asm/gloo/gloo-ambient-mesh-minimax.md` | Gloo Mesh Enterprise Ambient Mode Installation Guide on GKE |
-| `gcp/asm/gloo/gloo-concepts.md` | Gloo Mesh Enterprise 核心概念与选型指南 (2026版) |
-| `gcp/asm/gloo/gloo-flow.md` | Istio vs Gloo Enterprise：GKE 流量 & 加密 Flow 对比 |
-| `gcp/asm/gloo/gloo-sidecar.md` | 查看某个业务命名空间下的 Pod 容器数量 |
-| `gcp/asm/gloo/step-by-step-gloo-gateway-minimax.md` | End-to-End Gloo Gateway Installation on GKE |
-| `gcp/asm/gloo/step-by-step-gloo-setup-gke.md` | End-to-End Gloo Mesh Enterprise Installation on GKE |
-| `gcp/asm/gloo/step-by-step-gloo.md` | End-to-End Guide: Installing Gloo Mesh Enterprise on GKE |
-| `gcp/asm/gloo/waypoint.md` | Waypoint 详解：Ambient 模式下的 L7 策略执行器 |
-| `gcp/asm/istio-context.md` | Istio Context Path 与 Request Path 一致性最佳实践 |
-| `gcp/asm/istio-egress/README.md` | istioyaml |
-| `gcp/asm/istio-egress/istio-egress-squid.md` | GKE Private Cluster 中基于 Istio Egress Gateway + Squid 的 SaaS 出站方案 |
-| `gcp/asm/istio-egress/istio-egress.md` | GKE Private Cluster 中基于 Istio Egress Gateway 的 SaaS 出站控制方案 |
-| `gcp/asm/k8s-gateway-ambient/01-ambient-vs-sidecar.md` | Ambient vs Sidecar — 本场景下的本质差异与选型 |
-| `gcp/asm/k8s-gateway-ambient/02-install-ambient-helm.md` | Ambient 安装方案 — Helm 拆分安装 istio-base / istiod / istio-cni / ztunnel |
-| `gcp/asm/k8s-gateway-ambient/03-waypoint-design.md` | Waypoint 设计决策 — per-namespace vs per-service 与 HA |
-| `gcp/asm/k8s-gateway-ambient/04-runtime-migration.md` | 业务命名空间从 Sidecar 迁移到 Ambient — 步骤与回滚 |
-| `gcp/asm/k8s-gateway-ambient/05-upgrade-strategies.md` | Istio 升级策略 — 单 revision vs 双 revision canary,Helm vs istioctl |
-| `gcp/asm/k8s-gateway-ambient/06-policy-capabilities.md` | Ambient 模式下 AuthorizationPolicy / PeerAuthentication 能力矩阵(场景化) |
-| `gcp/asm/k8s-gateway-ambient/07-feature-status-1.30.3.md` | Istio 1.30 Ambient Feature 状态矩阵 — GA / Beta / Alpha 完整清单 |
-| `gcp/asm/k8s-gateway-ambient/08-ambient-networkpolicy.md` | Ambient 与 K8s NetworkPolicy 协同 — 15008 必须显式放行 |
-| `gcp/asm/k8s-gateway-ambient/09-ztunnel-redirection-app-compat.md` | Ambient 下 ztunnel 拦截机制 — 应用代码兼容性全表 |
-| `gcp/asm/k8s-gateway-ambient/10-waypoint-gateway-coexistence.md` | Ambient Waypoint 与 K8s Gateway API 共存 — 入口 / 出口 / 东西向路由分层 |
-| `gcp/asm/k8s-gateway-ambient/11-l7-zero-downtime-constraint.md` | Sidecar → Ambient 迁移硬约束 — L7 策略 Zero-Downtime 不支持 |
-| `gcp/asm/k8s-gateway-ambient/12-revision-canary-mtls-compat.md` | 双 Revision Canary 升级 — mTLS 证书兼容性与证书轮换细节 |
-| `gcp/asm/k8s-gateway-ambient/13-multicluster-ambient-status.md` | Multicluster Ambient Mesh — 1.30 现状与生产可用性评估 |
-| `gcp/asm/k8s-gateway-ambient/14-parametersRef-vs-targetRefs-concept-clarity.md` | `parametersRef` vs `targetRefs` — 概念澄清(都是 "Refs" 但完全不同的东西) |
-| `gcp/asm/k8s-gateway-ambient/15-istio-revision-mechanism-explained.md` | Istio Revision 机制详解 — K8s 资源管理视角的完整图谱 |
-| `gcp/asm/k8s-gateway-ambient/16-revision-like-patterns-cloud-native.md` | K8s 资源管理中的 Revision 类机制 — 云原生生态横向对比 |
-| `gcp/asm/k8s-gateway-ambient/17-istio-image-tag-automation-sre-workflow.md` | Istio Image Tag 自动化升级方案 — SRE 常规任务设计 |
-| `gcp/asm/k8s-gateway-ambient/18-solo-distribution-vs-upstream-istio-comparison.md` | Solo 分发 vs 上游 Istio — 版本选型评估(社区方案) |
-| `gcp/asm/k8s-gateway-ambient/19-solo-agentgateway-ambient-install.md` | q |
-| `gcp/asm/k8s-gateway-ambient/20-solo-ambient-kong.md` | summary |
-| `gcp/asm/k8s-gateway-ambient/21-solo-ambient-egress.md` | Ambient 模式下 GKE Pod Egress 实现 — Internal + Public(含 Namespace-level 公共出网白名单) |
-| `gcp/asm/k8s-gateway-ambient/22-ztunnel-mtls-and-cert-rotation.md` | ztunnel L4 mTLS 工作机制与证书轮转深度探索 |
-| `gcp/asm/k8s-gateway-ambient/23-intra-namespace-call-versioning-and-mtls.md` | Intra-Namespace Call:版本解耦 + svc DNS + HTTPS/TLS(GKE + Ambient) |
-| `gcp/asm/k8s-gateway-ambient/ADR-LOCAL-001-migrate-minimal-to-ambient.md` | ADR-LOCAL-001: 从 Istio minimal profile 迁移到 ambient 模式的架构决策 |
-| `gcp/asm/k8s-gateway-ambient/Jev-explorer-solo-ambient.md` | Jev-explorer-solo-ambient — Ambient 网关接管后的实施细节与风险清单 |
-| `gcp/asm/k8s-gateway-ambient/PERSONAL-FOCUS-LIST.md` | 个人关注清单 — Ambient / Revision / Policy 探索中的核心问题 |
-| `gcp/asm/k8s-gateway-ambient/README.md` | K8s Gateway + Ambient Mesh 探索(独立目录) |
-| `gcp/asm/k8s-gateway-ambient/case-lex-intra-call/README.md` | case-lex-intra-call —— Intra-Namespace Call 可运行 PoC |
-| `gcp/asm/k8s-gateway-ambient/case-lex-intra-call/optional/README.md` | optional/ — 应用层 HTTPS(可选,默认不 apply) |
-| `gcp/asm/k8s-gateway-ambient/case-lex/README.md` | case-lex — Lex 个人 ambient waypoint + ListenerSet 配置样本 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/analyze-httproute.md` | 09-01-app-httproute.yaml — 两段式 HTTPRoute 详解 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/analyze-waypoint.md` | analyze-waypoint.md — per-namespace Waypoint 深度解析 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/assessment-ingress.md` | assessment-ingress.md — Ingress 流量到业务 Pod 的所有可行路径 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/base-lex-ServiceEntry.md` | base-lex-ServiceEntry.md — case-lex 场景下的 ServiceEntry + 双轨 Egress 治理 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/jev-egress-explorer.md` | jev-egress-explorer.md — 用 Jev (TypeSafe System One) 做 Public Egress 策略判定 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/summary-size-waypoint.md` | summary-size-waypoint.md — Waypoint Sizing 知识点总结 |
-| `gcp/asm/k8s-gateway-ambient/case-lex/yaml-assessment.md` | YAML 评估报告 v5 — case-lex 4 文件最终态 (纯审计) |
-| `gcp/asm/k8s-gateway-ambient/lextodo.md` | version |
-| `gcp/asm/k8s-gateway-ambient/mesh-solo-port-parse.md` | mesh-solo-port-parse.md — Istio Ambient / Solo Mesh 全端口对照表 |
-| `gcp/asm/k8s-gateway-ambient/solo-ambient.md` | q |
-| `gcp/asm/k8s-gateway-ambient/upgrade/solo-istio-ambient-upgrade-strategy-exploration.md` | Solo Istio Ambient 长期维护与零停机升级 —— 策略探索 |
-| `gcp/asm/k8s-gateway-ambient/upgrade/solo-istio-ambient-zero-downtime-upgrade.md` | Solo Istio Ambient（1.30.3-distroless）长期维护与零停机升级方案 |
-| `gcp/asm/k8s-gateway-ambient/ztunnel-l4-mtls.md` | ztunnel 的 L4 mTLS 与证书生命周期详解 |
-| `gcp/asm/kilo-minimax-cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 实现方案 |
-| `gcp/asm/master-project-setup-mesh.md` | Master Project Setup: Cloud Service Mesh (CSM) for Cross-Project Tenant Connectivity |
-| `gcp/asm/mcs.md` | summary |
-| `gcp/asm/mesh-entity.md` | summary |
-| `gcp/asm/no-mtls/How-to-setup-istio-nosidecar.md` | How to Setup Istio Ingress Gateway (No Sidecar) on GKE with ASM Managed Control Plane |
-| `gcp/asm/no-mtls/asm-version.md` | API Versioning and Gateway Comparison: GKE, Istio, and Cloud Service Mesh |
-| `gcp/asm/no-mtls/gateways-type.md` | Gateway Types Comparison: GKE Gateway vs ASM Gateway vs Istio Classic |
-| `gcp/asm/node-pool-manage-claude.md` | GKE Node Pool Management：生产级最佳实践 |
-| `gcp/asm/node-pool-management.md` | Master Project: GKE Node Pool Management（架构视角） |
-| `gcp/asm/peerAuthentication-capabilities-and-use-cases.md` | Istio PeerAuthentication 能力矩阵与实战场景 |
-| `gcp/asm/qwen-cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 实现方案 |
-| `gcp/asm/serviceEntry-capabilities-and-use-cases.md` | Istio ServiceEntry 能力矩阵与实战场景 |
-| `gcp/asm/solo/background.md` | ASM Solo Gateway 流量转发链路(BG/收工状态总结) |
-| `gcp/asm/solo/install/install.md` | ASM Solo Ambient Mesh 安装与验证 |
-| `gcp/asm/solo/solo-version.md` | 分析结论：切换到 Solo agentgateway + Ambient Mesh 能否解决这个问题 |
-| `gcp/asm/solo/solo.md` | ASM Solo Ambient Mesh — 新网格架构下 TLS/mTLS 根本改变 |
-| `gcp/asm/solo/upgrade/image-upgrade.md` | Solo Mesh 镜像替换与版本升级手册（Ambient） |
-| `gcp/asm/trace-istio-and-export.md` | ============================================================================= |
-| `gcp/asm/trace-istio.md` | 仅追踪（不导出 YAML） |
-| `gcp/asm/verify-istio-setup.md` | GKE Custom Istio Internal Gateway Verification Script |
+| `gcp/mesh/asm/3-add-mesh.md` | 在现有 PSC NEG 架构上引入 Cloud Service Mesh（Master Project） |
+| `gcp/mesh/asm/3-tenant-project.md` | 跨项目 PSC NEG — Tenant Project (Project A) 完整资源创建指南 |
+| `gcp/mesh/asm/3-thinking.md` | 1. 中文翻译 |
+| `gcp/mesh/asm/3.md` | 跨项目 PSC NEG 实现方案 |
+| `gcp/mesh/asm/Evaluation-istio-http.md` | Istio 架构下应用端口自定义评估报告 (Evaluation-istio-http) |
+| `gcp/mesh/asm/ServiceEntry.md` | summary |
+| `gcp/mesh/asm/asm-2.md` | Todo: |
+| `gcp/mesh/asm/asm-explorer.md` | 下面基于你当前的平台规模与诉求（ASM + Fleet + 多 GCP Project + 大规模 API 管理），给你一个可落地、可扩展、可治理的整体方案视角，而不是只停留在“怎么开 ASM”。 |
+| `gcp/mesh/asm/asm-flow.md` | 架构全景图 |
+| `gcp/mesh/asm/asm-last-config.md` | Current 架构 |
+| `gcp/mesh/asm/asm-last.md` | Istio mTLS + Gateway TLS Termination 深度解析 |
+| `gcp/mesh/asm/asm-mindmap.md` | ASM / Istio / Ambient Mesh 知识点分析 |
+| `gcp/mesh/asm/asm-mtls-explorer.md` | ASM mTLS 在 Pod 间通信的深度探索与实践 |
+| `gcp/mesh/asm/asm-no-mtls-sidecar.md` | ASM 仅作为内部网关、后端使用自管 HTTPS 的配置方案 |
+| `gcp/mesh/asm/asm.md` | Compare ASM in cluster control plane and google-managed control plane |
+| `gcp/mesh/asm/authori-and-peer-eng.md` | AuthorizationPolicy And PeerAuthentication In Google Managed Service Mesh |
+| `gcp/mesh/asm/authorizationPolicy-and-Peerauthentication.md` | - [summary](#summary) |
+| `gcp/mesh/asm/authorizationPolicy-capabilities-and-use-cases.md` | Istio AuthorizationPolicy 能力矩阵与实战场景 |
+| `gcp/mesh/asm/cdr.md` | CDR (Client Data Repository) 详解 |
+| `gcp/mesh/asm/cloud-service-mesh-control-gpt.md` | Google Cloud Service Mesh 控制面设计 |
+| `gcp/mesh/asm/cloud-service-mesh-control.md` | Cloud Service Mesh (ASM) 精细化流量与权限控制指南 |
+| `gcp/mesh/asm/cloud-service-mesh-eng.md` | 多租户 GKE 平台 Google Cloud Service Mesh 配置指南 |
+| `gcp/mesh/asm/cloud-service-mesh.md` | Google Cloud Service Mesh Setup Guide for Multi-Tenant GKE Platform |
+| `gcp/mesh/asm/crd.md` | CRD (Custom Resource Definition) 详解 |
+| `gcp/mesh/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
+| `gcp/mesh/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
+| `gcp/mesh/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
+| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
+| `gcp/mesh/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
+| `gcp/mesh/asm/diagram/README.md` | Istio No-Sidecar Architecture |
+| `gcp/mesh/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
+| `gcp/mesh/asm/git-log-analysis-2026-W10-W11.md` | Git Log Analysis Report (Last Week) |
+| `gcp/mesh/asm/git-log-analysis-2026-W12-W13.md` | Git Log Analysis Report (2026-W12 ~ W13) |
+| `gcp/mesh/asm/gloo/Ambient.md` | 💡 核心概念理解：Ambient 意味着“隐形化”和“分离化” |
+| `gcp/mesh/asm/gloo/Gloo-setup.md` | q |
+| `gcp/mesh/asm/gloo/cross-project-gloo-mesh.md` | Cross-Project 架构下 Gloo Mesh 替换 ASM 方案探索 |
+| `gcp/mesh/asm/gloo/cross-project-gloo.md` | Cross-Project Gloo 方案 |
+| `gcp/mesh/asm/gloo/gke-ambient-waypoint-multip.md` | GKE Ambient + Waypoint 多集群企业版实施版 |
+| `gcp/mesh/asm/gloo/gke-ambient-waypoint-single.md` | GKE Ambient + Waypoint 单集群生产安装版 |
+| `gcp/mesh/asm/gloo/gke-ambient-waypoint.md` | GKE Ambient + Waypoint 安装与校正文档（企业版可用） |
+| `gcp/mesh/asm/gloo/gloo-ambient-mesh-minimax.md` | Gloo Mesh Enterprise Ambient Mode Installation Guide on GKE |
+| `gcp/mesh/asm/gloo/gloo-concepts.md` | Gloo Mesh Enterprise 核心概念与选型指南 (2026版) |
+| `gcp/mesh/asm/gloo/gloo-flow.md` | Istio vs Gloo Enterprise：GKE 流量 & 加密 Flow 对比 |
+| `gcp/mesh/asm/gloo/gloo-sidecar.md` | 查看某个业务命名空间下的 Pod 容器数量 |
+| `gcp/mesh/asm/gloo/step-by-step-gloo-gateway-minimax.md` | End-to-End Gloo Gateway Installation on GKE |
+| `gcp/mesh/asm/gloo/step-by-step-gloo-setup-gke.md` | End-to-End Gloo Mesh Enterprise Installation on GKE |
+| `gcp/mesh/asm/gloo/step-by-step-gloo.md` | End-to-End Guide: Installing Gloo Mesh Enterprise on GKE |
+| `gcp/mesh/asm/gloo/waypoint.md` | Waypoint 详解：Ambient 模式下的 L7 策略执行器 |
+| `gcp/mesh/asm/istio-context.md` | Istio Context Path 与 Request Path 一致性最佳实践 |
+| `gcp/mesh/asm/istio-egress/README.md` | istioyaml |
+| `gcp/mesh/asm/istio-egress/istio-egress-squid.md` | GKE Private Cluster 中基于 Istio Egress Gateway + Squid 的 SaaS 出站方案 |
+| `gcp/mesh/asm/istio-egress/istio-egress.md` | GKE Private Cluster 中基于 Istio Egress Gateway 的 SaaS 出站控制方案 |
+| `gcp/mesh/asm/k8s-gateway-ambient/01-ambient-vs-sidecar.md` | Ambient vs Sidecar — 本场景下的本质差异与选型 |
+| `gcp/mesh/asm/k8s-gateway-ambient/02-install-ambient-helm.md` | Ambient 安装方案 — Helm 拆分安装 istio-base / istiod / istio-cni / ztunnel |
+| `gcp/mesh/asm/k8s-gateway-ambient/03-waypoint-design.md` | Waypoint 设计决策 — per-namespace vs per-service 与 HA |
+| `gcp/mesh/asm/k8s-gateway-ambient/04-runtime-migration.md` | 业务命名空间从 Sidecar 迁移到 Ambient — 步骤与回滚 |
+| `gcp/mesh/asm/k8s-gateway-ambient/05-upgrade-strategies.md` | Istio 升级策略 — 单 revision vs 双 revision canary,Helm vs istioctl |
+| `gcp/mesh/asm/k8s-gateway-ambient/06-policy-capabilities.md` | Ambient 模式下 AuthorizationPolicy / PeerAuthentication 能力矩阵(场景化) |
+| `gcp/mesh/asm/k8s-gateway-ambient/07-feature-status-1.30.3.md` | Istio 1.30 Ambient Feature 状态矩阵 — GA / Beta / Alpha 完整清单 |
+| `gcp/mesh/asm/k8s-gateway-ambient/08-ambient-networkpolicy.md` | Ambient 与 K8s NetworkPolicy 协同 — 15008 必须显式放行 |
+| `gcp/mesh/asm/k8s-gateway-ambient/09-ztunnel-redirection-app-compat.md` | Ambient 下 ztunnel 拦截机制 — 应用代码兼容性全表 |
+| `gcp/mesh/asm/k8s-gateway-ambient/10-waypoint-gateway-coexistence.md` | Ambient Waypoint 与 K8s Gateway API 共存 — 入口 / 出口 / 东西向路由分层 |
+| `gcp/mesh/asm/k8s-gateway-ambient/11-l7-zero-downtime-constraint.md` | Sidecar → Ambient 迁移硬约束 — L7 策略 Zero-Downtime 不支持 |
+| `gcp/mesh/asm/k8s-gateway-ambient/12-revision-canary-mtls-compat.md` | 双 Revision Canary 升级 — mTLS 证书兼容性与证书轮换细节 |
+| `gcp/mesh/asm/k8s-gateway-ambient/13-multicluster-ambient-status.md` | Multicluster Ambient Mesh — 1.30 现状与生产可用性评估 |
+| `gcp/mesh/asm/k8s-gateway-ambient/14-parametersRef-vs-targetRefs-concept-clarity.md` | `parametersRef` vs `targetRefs` — 概念澄清(都是 "Refs" 但完全不同的东西) |
+| `gcp/mesh/asm/k8s-gateway-ambient/15-istio-revision-mechanism-explained.md` | Istio Revision 机制详解 — K8s 资源管理视角的完整图谱 |
+| `gcp/mesh/asm/k8s-gateway-ambient/16-revision-like-patterns-cloud-native.md` | K8s 资源管理中的 Revision 类机制 — 云原生生态横向对比 |
+| `gcp/mesh/asm/k8s-gateway-ambient/17-istio-image-tag-automation-sre-workflow.md` | Istio Image Tag 自动化升级方案 — SRE 常规任务设计 |
+| `gcp/mesh/asm/k8s-gateway-ambient/18-solo-distribution-vs-upstream-istio-comparison.md` | Solo 分发 vs 上游 Istio — 版本选型评估(社区方案) |
+| `gcp/mesh/asm/k8s-gateway-ambient/19-solo-agentgateway-ambient-install.md` | q |
+| `gcp/mesh/asm/k8s-gateway-ambient/20-solo-ambient-kong.md` | summary |
+| `gcp/mesh/asm/k8s-gateway-ambient/21-solo-ambient-egress.md` | Ambient 模式下 GKE Pod Egress 实现 — Internal + Public(含 Namespace-level 公共出网白名单) |
+| `gcp/mesh/asm/k8s-gateway-ambient/22-ztunnel-mtls-and-cert-rotation.md` | ztunnel L4 mTLS 工作机制与证书轮转深度探索 |
+| `gcp/mesh/asm/k8s-gateway-ambient/23-intra-namespace-call-versioning-and-mtls.md` | Intra-Namespace Call:版本解耦 + svc DNS + HTTPS/TLS(GKE + Ambient) |
+| `gcp/mesh/asm/k8s-gateway-ambient/ADR-LOCAL-001-migrate-minimal-to-ambient.md` | ADR-LOCAL-001: 从 Istio minimal profile 迁移到 ambient 模式的架构决策 |
+| `gcp/mesh/asm/k8s-gateway-ambient/Jev-explorer-solo-ambient.md` | Jev-explorer-solo-ambient — Ambient 网关接管后的实施细节与风险清单 |
+| `gcp/mesh/asm/k8s-gateway-ambient/PERSONAL-FOCUS-LIST.md` | 个人关注清单 — Ambient / Revision / Policy 探索中的核心问题 |
+| `gcp/mesh/asm/k8s-gateway-ambient/README.md` | K8s Gateway + Ambient Mesh 探索(独立目录) |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex-intra-call/README.md` | case-lex-intra-call —— Intra-Namespace Call 可运行 PoC |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex-intra-call/optional/README.md` | optional/ — 应用层 HTTPS(可选,默认不 apply) |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/README.md` | case-lex — Lex 个人 ambient waypoint + ListenerSet 配置样本 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/analyze-httproute.md` | 09-01-app-httproute.yaml — 两段式 HTTPRoute 详解 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/analyze-waypoint.md` | analyze-waypoint.md — per-namespace Waypoint 深度解析 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/assessment-ingress.md` | assessment-ingress.md — Ingress 流量到业务 Pod 的所有可行路径 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/base-lex-ServiceEntry.md` | base-lex-ServiceEntry.md — case-lex 场景下的 ServiceEntry + 双轨 Egress 治理 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/jev-egress-explorer.md` | jev-egress-explorer.md — 用 Jev (TypeSafe System One) 做 Public Egress 策略判定 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/summary-size-waypoint.md` | summary-size-waypoint.md — Waypoint Sizing 知识点总结 |
+| `gcp/mesh/asm/k8s-gateway-ambient/case-lex/yaml-assessment.md` | YAML 评估报告 v5 — case-lex 4 文件最终态 (纯审计) |
+| `gcp/mesh/asm/k8s-gateway-ambient/lextodo.md` | version |
+| `gcp/mesh/asm/k8s-gateway-ambient/mesh-solo-port-parse.md` | mesh-solo-port-parse.md — Istio Ambient / Solo Mesh 全端口对照表 |
+| `gcp/mesh/asm/k8s-gateway-ambient/solo-ambient.md` | q |
+| `gcp/mesh/asm/k8s-gateway-ambient/upgrade/solo-istio-ambient-upgrade-strategy-exploration.md` | Solo Istio Ambient 长期维护与零停机升级 —— 策略探索 |
+| `gcp/mesh/asm/k8s-gateway-ambient/upgrade/solo-istio-ambient-zero-downtime-upgrade.md` | Solo Istio Ambient（1.30.3-distroless）长期维护与零停机升级方案 |
+| `gcp/mesh/asm/k8s-gateway-ambient/ztunnel-l4-mtls.md` | ztunnel 的 L4 mTLS 与证书生命周期详解 |
+| `gcp/mesh/asm/kilo-minimax-cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 实现方案 |
+| `gcp/mesh/asm/master-project-setup-mesh.md` | Master Project Setup: Cloud Service Mesh (CSM) for Cross-Project Tenant Connectivity |
+| `gcp/mesh/asm/mcs.md` | summary |
+| `gcp/mesh/asm/mesh-entity.md` | summary |
+| `gcp/mesh/asm/no-mtls/How-to-setup-istio-nosidecar.md` | How to Setup Istio Ingress Gateway (No Sidecar) on GKE with ASM Managed Control Plane |
+| `gcp/mesh/asm/no-mtls/asm-version.md` | API Versioning and Gateway Comparison: GKE, Istio, and Cloud Service Mesh |
+| `gcp/mesh/asm/no-mtls/gateways-type.md` | Gateway Types Comparison: GKE Gateway vs ASM Gateway vs Istio Classic |
+| `gcp/mesh/asm/node-pool-manage-claude.md` | GKE Node Pool Management：生产级最佳实践 |
+| `gcp/mesh/asm/node-pool-management.md` | Master Project: GKE Node Pool Management（架构视角） |
+| `gcp/mesh/asm/peerAuthentication-capabilities-and-use-cases.md` | Istio PeerAuthentication 能力矩阵与实战场景 |
+| `gcp/mesh/asm/qwen-cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 实现方案 |
+| `gcp/mesh/asm/serviceEntry-capabilities-and-use-cases.md` | Istio ServiceEntry 能力矩阵与实战场景 |
+| `gcp/mesh/asm/solo/background.md` | ASM Solo Gateway 流量转发链路(BG/收工状态总结) |
+| `gcp/mesh/asm/solo/install/install.md` | ASM Solo Ambient Mesh 安装与验证 |
+| `gcp/mesh/asm/solo/solo-version.md` | 分析结论：切换到 Solo agentgateway + Ambient Mesh 能否解决这个问题 |
+| `gcp/mesh/asm/solo/solo.md` | ASM Solo Ambient Mesh — 新网格架构下 TLS/mTLS 根本改变 |
+| `gcp/mesh/asm/solo/upgrade/image-upgrade.md` | Solo Mesh 镜像替换与版本升级手册（Ambient） |
+| `gcp/mesh/asm/trace-istio-and-export.md` | ============================================================================= |
+| `gcp/mesh/asm/trace-istio.md` | 仅追踪（不导出 YAML） |
+| `gcp/mesh/asm/verify-istio-setup.md` | GKE Custom Istio Internal Gateway Verification Script |
 
 ### GCP Cloud Run Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/cloud-run/Cloud-Run-Stream-Events-API.md` | Summary |
-| `gcp/cloud-run/Cloud-run-metadata.md` | Summary |
-| `gcp/cloud-run/Export-Cloud-Run-Service.md` | summary |
-| `gcp/cloud-run/adc.md` | **🔑 什么是 ADC（Application Default Credentials）** |
-| `gcp/cloud-run/cloud-run-automation/cloud-run-flow.md` | summary |
-| `gcp/cloud-run/cloud-run-automation/cloud-run-gemini-summary.md` | Cloud Run 自动化平台建设摘要 |
-| `gcp/cloud-run/cloud-run-automation/cloud-run-monitor.md` | Cloud Run 监控完整方案 |
-| `gcp/cloud-run/cloud-run-automation/design.md` | Design Document |
-| `gcp/cloud-run/cloud-run-automation/requirements.md` | Requirements Document |
-| `gcp/cloud-run/cloud-run-automation/tasks.md` | Implementation Plan |
-| `gcp/cloud-run/cloud-run-buckets.md` | Cloud Run 访问 Cloud Storage Buckets |
-| `gcp/cloud-run/cloud-run-container-cmd.md` | Cloud Run 容器命令 (Container Command) 与参数 (Arguments) 详解 |
-| `gcp/cloud-run/cloud-run-debug.md` | Cloud Run Job 日志缺失问题分析与最佳实践 |
-| `gcp/cloud-run/cloud-run-debug/cloud-run-debug-500.md` | 诊断 GKE 调用 Cloud Run 时的 AsyncRequestTimeoutException (500) |
-| `gcp/cloud-run/cloud-run-debug/cloud-run-debug-log.md` | Claude |
-| `gcp/cloud-run/cloud-run-debug/cloud-run-java-debug.md` | GCP Cloud Run Java 超时问题调试指南 |
-| `gcp/cloud-run/cloud-run-deploy.md` | Cloud Run Jobs 部署方法深度解析 |
-| `gcp/cloud-run/cloud-run-job-housekeep-sh.md` | ============================================================================= |
-| `gcp/cloud-run/cloud-run-job-housekeep.md` | Cloud Run Job Housekeeping |
-| `gcp/cloud-run/cloud-run-job-migration-jq.md` | Cloud Run Job 配置迁移脚本 (使用 jq 版本) |
-| `gcp/cloud-run/cloud-run-job-with-services.md` | 🧠 总结建议 |
-| `gcp/cloud-run/cloud-run-limit-permission.md` | 创建执行专用的 Service Account |
-| `gcp/cloud-run/cloud-run-network.md` | summary |
-| `gcp/cloud-run/cloud-run-sa-active.md` | 在你的 Dockerfile 或启动脚本中，确保 metadata.google.internal 被排除 |
-| `gcp/cloud-run/cloud-run-sa.md` | ChatGPT |
-| `gcp/cloud-run/cloud-run-violation/Cloud-run-verify-images-using-OpenPGP.md` | Summary |
-| `gcp/cloud-run/cloud-run-violation/a.md` | First, I sought help from GCS to see if there is a standard mode to encrypt our Images. Currently, they haven't provided us with the corr... |
-| `gcp/cloud-run/cloud-run-violation/binary-authorization-default.md` | summary |
-| `gcp/cloud-run/cloud-run-violation/binary-authorization.md` | 检查当前策略 |
-| `gcp/cloud-run/cloud-run-violation/cloud-run-verify-images-OpenPGP.md` | Claude |
-| `gcp/cloud-run/cloud-run-violation/cloud-run-verify-images-claude.md` | GCP Cloud Run Binary Authorization 镜像签名验证完整指南 |
-| `gcp/cloud-run/cloud-run-violation/cloud-run-verify-images.md` | Summay |
-| `gcp/cloud-run/cloud-run-violation/setup-binauthz-shared-kms.md` | Binary Authorization 配置脚本 - 使用 Shared 工程 KMS 密钥 |
-| `gcp/cloud-run/cmd.md` | env_list=$(echo "$job_config" | jq -r ' |
-| `gcp/cloud-run/container-validation/CONFIGURATION.md` | 容器启动校验器配置指南 |
-| `gcp/cloud-run/container-validation/README.md` | 容器内部校验解决方案 |
-| `gcp/cloud-run/execute.md` | Q |
-| `gcp/cloud-run/fixed.md` | Cloud Run Job 配置迁移脚本 (使用 jq 版本 - 修复版) |
-| `gcp/cloud-run/gcp-cloud-run-deploy.md` | Grok |
-| `gcp/cloud-run/gcp-cloud-run-network.md` | Cloud Run 网络与安全精细化配置 |
-| `gcp/cloud-run/gcp-project-server-level-sa.md` | 查询项目级别的SA权限 |
-| `gcp/cloud-run/monitor-cloud-run.md` | Claude |
-| `gcp/cloud-run/network-explorer.md` | Q |
-| `gcp/cloud-run/network-requirement.md` | summary |
-| `gcp/cloud-run/new.md` | New |
-| `gcp/cloud-run/onboarding/cloud-run-onboarding-design.md` | 1. 获取用户 ID 或 tenant 信息 |
-| `gcp/cloud-run/onboarding/onboarding-certrenew.md` | 基础权限 |
-| `gcp/cloud-run/onboarding/onboarding-desing.md` | Cloud Run Onboarding 自动化设计方案：mTLS 证书续期 |
-| `gcp/cloud-run/run-flow.md` | **1. 问题分析** |
-| `gcp/cloud-run/schedule-job-trigger-cloud-run.md` | 直接执行逻辑 |
-| `gcp/cloud-run/serverless-vpc-access.md` | **📌 什么是 Serverless VPC Access？** |
-| `gcp/cloud-run/serverless.md` | Google Cloud Serverless VPC Access 详解 |
-| `gcp/cloud-run/verify/branch-validation-guide.md` | Cloud Run 镜像分支校验指南 |
-| `gcp/cloud-run/vpcaccess-viewer.md` | GCP IAM 角色详解：roles/vpcaccess.viewer |
+| `gcp/compute/cloud-run/Cloud-Run-Stream-Events-API.md` | Summary |
+| `gcp/compute/cloud-run/Cloud-run-metadata.md` | Summary |
+| `gcp/compute/cloud-run/Export-Cloud-Run-Service.md` | summary |
+| `gcp/compute/cloud-run/adc.md` | **🔑 什么是 ADC（Application Default Credentials）** |
+| `gcp/compute/cloud-run/cloud-run-automation/cloud-run-flow.md` | summary |
+| `gcp/compute/cloud-run/cloud-run-automation/cloud-run-gemini-summary.md` | Cloud Run 自动化平台建设摘要 |
+| `gcp/compute/cloud-run/cloud-run-automation/cloud-run-monitor.md` | Cloud Run 监控完整方案 |
+| `gcp/compute/cloud-run/cloud-run-automation/design.md` | Design Document |
+| `gcp/compute/cloud-run/cloud-run-automation/requirements.md` | Requirements Document |
+| `gcp/compute/cloud-run/cloud-run-automation/tasks.md` | Implementation Plan |
+| `gcp/compute/cloud-run/cloud-run-buckets.md` | Cloud Run 访问 Cloud Storage Buckets |
+| `gcp/compute/cloud-run/cloud-run-container-cmd.md` | Cloud Run 容器命令 (Container Command) 与参数 (Arguments) 详解 |
+| `gcp/compute/cloud-run/cloud-run-debug.md` | Cloud Run Job 日志缺失问题分析与最佳实践 |
+| `gcp/compute/cloud-run/cloud-run-debug/cloud-run-debug-500.md` | 诊断 GKE 调用 Cloud Run 时的 AsyncRequestTimeoutException (500) |
+| `gcp/compute/cloud-run/cloud-run-debug/cloud-run-debug-log.md` | Claude |
+| `gcp/compute/cloud-run/cloud-run-debug/cloud-run-java-debug.md` | GCP Cloud Run Java 超时问题调试指南 |
+| `gcp/compute/cloud-run/cloud-run-deploy.md` | Cloud Run Jobs 部署方法深度解析 |
+| `gcp/compute/cloud-run/cloud-run-job-housekeep-sh.md` | ============================================================================= |
+| `gcp/compute/cloud-run/cloud-run-job-housekeep.md` | Cloud Run Job Housekeeping |
+| `gcp/compute/cloud-run/cloud-run-job-migration-jq.md` | Cloud Run Job 配置迁移脚本 (使用 jq 版本) |
+| `gcp/compute/cloud-run/cloud-run-job-with-services.md` | 🧠 总结建议 |
+| `gcp/compute/cloud-run/cloud-run-limit-permission.md` | 创建执行专用的 Service Account |
+| `gcp/compute/cloud-run/cloud-run-network.md` | summary |
+| `gcp/compute/cloud-run/cloud-run-sa-active.md` | 在你的 Dockerfile 或启动脚本中，确保 metadata.google.internal 被排除 |
+| `gcp/compute/cloud-run/cloud-run-sa.md` | ChatGPT |
+| `gcp/compute/cloud-run/cloud-run-violation/Cloud-run-verify-images-using-OpenPGP.md` | Summary |
+| `gcp/compute/cloud-run/cloud-run-violation/a.md` | First, I sought help from GCS to see if there is a standard mode to encrypt our Images. Currently, they haven't provided us with the corr... |
+| `gcp/compute/cloud-run/cloud-run-violation/binary-authorization-default.md` | summary |
+| `gcp/compute/cloud-run/cloud-run-violation/binary-authorization.md` | 检查当前策略 |
+| `gcp/compute/cloud-run/cloud-run-violation/cloud-run-verify-images-OpenPGP.md` | Claude |
+| `gcp/compute/cloud-run/cloud-run-violation/cloud-run-verify-images-claude.md` | GCP Cloud Run Binary Authorization 镜像签名验证完整指南 |
+| `gcp/compute/cloud-run/cloud-run-violation/cloud-run-verify-images.md` | Summay |
+| `gcp/compute/cloud-run/cloud-run-violation/setup-binauthz-shared-kms.md` | Binary Authorization 配置脚本 - 使用 Shared 工程 KMS 密钥 |
+| `gcp/compute/cloud-run/cmd.md` | env_list=$(echo "$job_config" | jq -r ' |
+| `gcp/compute/cloud-run/container-validation/CONFIGURATION.md` | 容器启动校验器配置指南 |
+| `gcp/compute/cloud-run/container-validation/README.md` | 容器内部校验解决方案 |
+| `gcp/compute/cloud-run/execute.md` | Q |
+| `gcp/compute/cloud-run/fixed.md` | Cloud Run Job 配置迁移脚本 (使用 jq 版本 - 修复版) |
+| `gcp/compute/cloud-run/gcp-cloud-run-deploy.md` | Grok |
+| `gcp/compute/cloud-run/gcp-cloud-run-network.md` | Cloud Run 网络与安全精细化配置 |
+| `gcp/compute/cloud-run/gcp-project-server-level-sa.md` | 查询项目级别的SA权限 |
+| `gcp/compute/cloud-run/monitor-cloud-run.md` | Claude |
+| `gcp/compute/cloud-run/network-explorer.md` | Q |
+| `gcp/compute/cloud-run/network-requirement.md` | summary |
+| `gcp/compute/cloud-run/new.md` | New |
+| `gcp/compute/cloud-run/onboarding/cloud-run-onboarding-design.md` | 1. 获取用户 ID 或 tenant 信息 |
+| `gcp/compute/cloud-run/onboarding/onboarding-certrenew.md` | 基础权限 |
+| `gcp/compute/cloud-run/onboarding/onboarding-desing.md` | Cloud Run Onboarding 自动化设计方案：mTLS 证书续期 |
+| `gcp/compute/cloud-run/run-flow.md` | **1. 问题分析** |
+| `gcp/compute/cloud-run/schedule-job-trigger-cloud-run.md` | 直接执行逻辑 |
+| `gcp/compute/cloud-run/serverless-vpc-access.md` | **📌 什么是 Serverless VPC Access？** |
+| `gcp/compute/cloud-run/serverless.md` | Google Cloud Serverless VPC Access 详解 |
+| `gcp/compute/cloud-run/verify/branch-validation-guide.md` | Cloud Run 镜像分支校验指南 |
+| `gcp/compute/cloud-run/vpcaccess-viewer.md` | GCP IAM 角色详解：roles/vpcaccess.viewer |
 
 ### GCP GCE/MIG Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/gce/How-to-get-project-number.md` | **一、如何获取一个 GCP 项目的** |
-| `gcp/gce/MIG-target-distribution-shape-even-to-balanced.md` | MIG `target-distribution-shape` EVEN → BALANCED — 架构影响与概念澄清 |
-| `gcp/gce/application-credentials-error.md` | 步骤一：创建服务账号和下载密钥文件 |
-| `gcp/gce/cross-vpc-instance.md` | Claude |
-| `gcp/gce/debug-gce-proxy.md` | 问题排查过程总结 |
-| `gcp/gce/filter-firewall.md` | firewall-filter |
-| `gcp/gce/firewall-hit.md` | How to list firewall-rules |
-| `gcp/gce/flow-fr-lb-mig.md` | 全局 HTTPS 负载均衡完整数据流与控制流图 |
-| `gcp/gce/gce-instance-build-stages.md` | GCE 实例构建三阶段模型 —— 第三方包引入时机的决策框架 |
-| `gcp/gce/gce-instance-log.md` | 实现 Nginx 日志映射到 Google Cloud Log Explorer 的步骤 |
-| `gcp/gce/gce-nic-route-image.md` | GCE 多网卡：与网卡名解耦的最佳实践 |
-| `gcp/gce/gcloud-sheet.md` | get-iam-policy |
-| `gcp/gce/gcp-balance.md` | Balanced |
-| `gcp/gce/gcp-cloud-five-tuple.md` | 五元组的组成 |
-| `gcp/gce/gcp-cloud-run.md` | Google Cloud Run 快速入门 |
-| `gcp/gce/gcp-encrypt.md` | Gemini |
-| `gcp/gce/gcp-glb.md` | 你可以通过使用Google Cloud Global Load Balancer (GLB) 实现跨多个GCP项目共享一个负载均衡器，并基于用户的区域或来源IP进行流量转发。具体实现方法如下： |
-| `gcp/gce/gcp-hight-avaliablity-terminology.md` | Understanding 'PZS'/'PSZ' in Google Cloud Platform High Availability |
-| `gcp/gce/gcp-instance-satisfilesPzs.md` | 在Google Cloud中，satisfiesPzs（满足PZS）是一个布尔值属性，表示实例是否满足Sole-Tenant节点的放置要求（Placement Zone Selection）。当为true时，表示实例被成功放置在符合PZS（Placement Zone Se... |
-| `gcp/gce/gcp-machine-type.md` | summary |
-| `gcp/gce/gcp-master-cluster-nodepool.md` | Summary |
-| `gcp/gce/gcp-nat-route.md` | how to verify cloud nat ip address |
-| `gcp/gce/gcp-network.md` | Q |
-| `gcp/gce/gcp-scope.md` | Google Cloud Compute Engine (GCE) Access Scopes (访问范围) 详解 |
-| `gcp/gce/gcp-sink.md` | 谷歌云 Firestore 中的 Sink 概念 |
-| `gcp/gce/gcp-uig-with-mig.md` | GCP UIG vs MIG 深度对比指南 |
-| `gcp/gce/gcp-upgrade-and-high-availablility.md` | summary |
-| `gcp/gce/gcr.md` | migrate gcr to ar |
-| `gcp/gce/google-api.md` | 第一部分：理解 `private.googleapis.com` 和 `restricted.googleapis.com` |
-| `gcp/gce/group.md` | 使用服务账号认证 |
-| `gcp/gce/healthcheck-calude.md` | 我来帮你分析 Google Cloud 负载均衡相关资源的创建顺序和健康检查更新的问题。 |
-| `gcp/gce/healthcheck-delete.md` | 删除 backend service |
-| `gcp/gce/healthcheck.md` | 创建资源顺序及命令 |
-| `gcp/gce/install-gcloud-mac.md` | Install Gcloud Mac |
-| `gcp/gce/instance-groups.md` | 自动化脚本 |
-| `gcp/gce/instance-metadata-and-custom-attributes.md` | GCE Instance Metadata — 自定义属性、动态入参与 Pod 侧验证 |
-| `gcp/gce/instance-uptime.md` | 检查参数数量 |
-| `gcp/gce/ip-range.md` | - Node number: 1022 |
-| `gcp/gce/lb-health-mig.md` | flow diagram |
-| `gcp/gce/mcg.md` | Reference |
-| `gcp/gce/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/gce/mig-static-ip-options.md` | 让 MIG / Instance 拥有静态 IP:GCP 全路径评估(含双网卡 MIG) |
-| `gcp/gce/namedports.md` | How to edit port |
-| `gcp/gce/rolling/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/gce/route-gw.md` | GCP 路由基础概念及与 VPC、实例关系 |
-| `gcp/gce/scopes.md` | 将一个Service Account加入到我的一个GROUP里面 我这个对应的GROUP有对应下的Secret的权限 |
-| `gcp/gce/stateful-mig-and-autoscaling.md` | Stateful MIG 与 Autoscaling:两个概念、为什么互斥、以及 stateful 如何解决静态 IP 问题 |
-| `gcp/gce/static-ip.md` | 1. 创建静态外部IP地址 |
-| `gcp/gce/streaming.md` | 1. **基础知识点** |
-| `gcp/gce/tls-public-lb-flow.md` | GCP TLS 公共负载均衡流程图 |
-| `gcp/gce/troubleshoot-google-api.md` | 在与来源服务关联的子网上启用专用 Google 访问通道，并配置 DNS 以将 <host> 网址解析为 private.googleapis.com (199.36.153.8/30) 或 restricted.googleapis.com (199.36.153.4/3... |
-| `gcp/gce/understand-network.md` | a |
-| `gcp/gce/use-service-account-impersonation.md` | Google服务账户模拟 |
-| `gcp/gce/verify-mig-status.md` | verify-mig-status.sh |
+| `gcp/compute/gce/How-to-get-project-number.md` | **一、如何获取一个 GCP 项目的** |
+| `gcp/compute/gce/MIG-target-distribution-shape-even-to-balanced.md` | MIG `target-distribution-shape` EVEN → BALANCED — 架构影响与概念澄清 |
+| `gcp/compute/gce/application-credentials-error.md` | 步骤一：创建服务账号和下载密钥文件 |
+| `gcp/compute/gce/cross-vpc-instance.md` | Claude |
+| `gcp/compute/gce/debug-gce-proxy.md` | 问题排查过程总结 |
+| `gcp/compute/gce/filter-firewall.md` | firewall-filter |
+| `gcp/compute/gce/firewall-hit.md` | How to list firewall-rules |
+| `gcp/compute/gce/flow-fr-lb-mig.md` | 全局 HTTPS 负载均衡完整数据流与控制流图 |
+| `gcp/compute/gce/gce-instance-build-stages.md` | GCE 实例构建三阶段模型 —— 第三方包引入时机的决策框架 |
+| `gcp/compute/gce/gce-instance-log.md` | 实现 Nginx 日志映射到 Google Cloud Log Explorer 的步骤 |
+| `gcp/compute/gce/gce-nic-route-image.md` | GCE 多网卡：与网卡名解耦的最佳实践 |
+| `gcp/compute/gce/gcloud-sheet.md` | get-iam-policy |
+| `gcp/compute/gce/gcp-balance.md` | Balanced |
+| `gcp/compute/gce/gcp-cloud-five-tuple.md` | 五元组的组成 |
+| `gcp/compute/gce/gcp-cloud-run.md` | Google Cloud Run 快速入门 |
+| `gcp/compute/gce/gcp-encrypt.md` | Gemini |
+| `gcp/compute/gce/gcp-glb.md` | 你可以通过使用Google Cloud Global Load Balancer (GLB) 实现跨多个GCP项目共享一个负载均衡器，并基于用户的区域或来源IP进行流量转发。具体实现方法如下： |
+| `gcp/compute/gce/gcp-hight-avaliablity-terminology.md` | Understanding 'PZS'/'PSZ' in Google Cloud Platform High Availability |
+| `gcp/compute/gce/gcp-instance-satisfilesPzs.md` | 在Google Cloud中，satisfiesPzs（满足PZS）是一个布尔值属性，表示实例是否满足Sole-Tenant节点的放置要求（Placement Zone Selection）。当为true时，表示实例被成功放置在符合PZS（Placement Zone Se... |
+| `gcp/compute/gce/gcp-machine-type.md` | summary |
+| `gcp/compute/gce/gcp-master-cluster-nodepool.md` | Summary |
+| `gcp/compute/gce/gcp-nat-route.md` | how to verify cloud nat ip address |
+| `gcp/compute/gce/gcp-network.md` | Q |
+| `gcp/compute/gce/gcp-scope.md` | Google Cloud Compute Engine (GCE) Access Scopes (访问范围) 详解 |
+| `gcp/compute/gce/gcp-sink.md` | 谷歌云 Firestore 中的 Sink 概念 |
+| `gcp/compute/gce/gcp-uig-with-mig.md` | GCP UIG vs MIG 深度对比指南 |
+| `gcp/compute/gce/gcp-upgrade-and-high-availablility.md` | summary |
+| `gcp/compute/gce/gcr.md` | migrate gcr to ar |
+| `gcp/compute/gce/google-api.md` | 第一部分：理解 `private.googleapis.com` 和 `restricted.googleapis.com` |
+| `gcp/compute/gce/group.md` | 使用服务账号认证 |
+| `gcp/compute/gce/healthcheck-calude.md` | 我来帮你分析 Google Cloud 负载均衡相关资源的创建顺序和健康检查更新的问题。 |
+| `gcp/compute/gce/healthcheck-delete.md` | 删除 backend service |
+| `gcp/compute/gce/healthcheck.md` | 创建资源顺序及命令 |
+| `gcp/compute/gce/install-gcloud-mac.md` | Install Gcloud Mac |
+| `gcp/compute/gce/instance-groups.md` | 自动化脚本 |
+| `gcp/compute/gce/instance-metadata-and-custom-attributes.md` | GCE Instance Metadata — 自定义属性、动态入参与 Pod 侧验证 |
+| `gcp/compute/gce/instance-uptime.md` | 检查参数数量 |
+| `gcp/compute/gce/ip-range.md` | - Node number: 1022 |
+| `gcp/compute/gce/lb-health-mig.md` | flow diagram |
+| `gcp/compute/gce/mcg.md` | Reference |
+| `gcp/compute/gce/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/compute/gce/mig-static-ip-options.md` | 让 MIG / Instance 拥有静态 IP:GCP 全路径评估(含双网卡 MIG) |
+| `gcp/compute/gce/namedports.md` | How to edit port |
+| `gcp/compute/gce/rolling/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/compute/gce/route-gw.md` | GCP 路由基础概念及与 VPC、实例关系 |
+| `gcp/compute/gce/scopes.md` | 将一个Service Account加入到我的一个GROUP里面 我这个对应的GROUP有对应下的Secret的权限 |
+| `gcp/compute/gce/stateful-mig-and-autoscaling.md` | Stateful MIG 与 Autoscaling:两个概念、为什么互斥、以及 stateful 如何解决静态 IP 问题 |
+| `gcp/compute/gce/static-ip.md` | 1. 创建静态外部IP地址 |
+| `gcp/compute/gce/streaming.md` | 1. **基础知识点** |
+| `gcp/compute/gce/tls-public-lb-flow.md` | GCP TLS 公共负载均衡流程图 |
+| `gcp/compute/gce/troubleshoot-google-api.md` | 在与来源服务关联的子网上启用专用 Google 访问通道，并配置 DNS 以将 <host> 网址解析为 private.googleapis.com (199.36.153.8/30) 或 restricted.googleapis.com (199.36.153.4/3... |
+| `gcp/compute/gce/understand-network.md` | a |
+| `gcp/compute/gce/use-service-account-impersonation.md` | Google服务账户模拟 |
+| `gcp/compute/gce/verify-mig-status.md` | verify-mig-status.sh |
 
 ### GCP LB/GLB/Ingress Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/glb/glb+psc.md` | 对 Master Project 的 ILB Forwarding Rule 开启 Global Access |
-| `gcp/glb/glb-emergency-cutoff.md` | GCP 公网入口「临时下线」方案手册（GLB / Cloud Armor / MIG backend） |
-| `gcp/glb/glb-gtm.md` | glb-gtm — GCP Cloud Load Balancing 的跨 Region 流量分配机制 |
-| `gcp/glb/glb-retry-timeout.md` | GCP GLB 多层架构超时与重试机制设计指南 |
-| `gcp/glb/glb.md` | current status |
-| `gcp/glb/target-https-proxies.md` | GCP Target HTTPS Proxies 证书追加操作指南 |
-| `gcp/ingress/backend-servie.md` | Backend Servie |
-| `gcp/ingress/control.md` | K8s Ingress Controller 工作流深度解析 |
-| `gcp/ingress/gateway-httproute.md` | claude |
-| `gcp/ingress/gateway-lex.md` | GKE Gateway: HTTPRoute 流量分配与健康检查核心解析 |
-| `gcp/ingress/gke-ingress-stephen.md` | mermaid |
-| `gcp/ingress/ingress-control-400-claude.md` | Ingress Controller 配置体系深度解析 |
-| `gcp/ingress/ingress-control-400-qwen.md` | Deep Dive into Ingress Controller Configuration System |
-| `gcp/ingress/ingress-control-400.md` | ChatGPT |
-| `gcp/ingress/ingress-control-log.md` | 是的,有一些推荐的日志配置可以帮助您获取Ingress Nginx Controller的详细信息: |
-| `gcp/ingress/ingress-control-mindmap.md` | 根据您提供的YAML文件内容，我为您创建了一个Mermaid思维导图，展示了Ingress Nginx Controller的主要部署资源及其关系。这个图表概括了部署中的关键组件和它们的层次结构。 |
-| `gcp/ingress/ingress-control-networkpolicy.md` | summary question |
-| `gcp/ingress/ingress-control-performance.md` | To optimize the performance of Ingress Nginx Controller in a GKE environment, consider the following. |
-| `gcp/ingress/ingress-control-resouce-ingress.md` | for kong gw |
-| `gcp/ingress/ingress-control-resouce-sort.md` | How to Using ingress export https |
-| `gcp/ingress/ingress-control.md` | Internal |
-| `gcp/ingress/ingress-log-debug.md` | summary my question |
-| `gcp/ingress/ingress-reference.md` | - https://kubernetes.github.io/ingress-nginx/deploy/#gce-gke |
-| `gcp/ingress/ingress-snippet.md` | Ingress Annotations 完整配置解析 |
-| `gcp/ingress/ingress-with-gateway.md` | Verify step |
-| `gcp/ingress/lex-presentation.md` | GKE Gateway 演示文稿 |
-| `gcp/lb/backend-service.md` | 创建Cloud Armor安全策略 |
-| `gcp/lb/backend-timeout.md` | **应用负载均衡器** |
-| `gcp/lb/compare-forward-peering.md` | 概念阐述 |
-| `gcp/lb/forwardingrule-monitor.md` | 创建 Compute Engine 客户端 |
-| `gcp/lb/global-https.md` | summary |
-| `gcp/lb/lb-created.md` | GCP 中创建一个类型为网络代理(network proxy)、访问类型为外部(external)、协议为 TCP 的负载均衡器,可以使用的详细命令 |
-| `gcp/lb/lb-get-ssl-information.md` | get-forwarding-rule.sh |
-| `gcp/lb/lb-lb.md` | 你的流量路径如下： |
-| `gcp/lb/lb-parameter.md` | 1. 为什么 Backend Service 会出现 oauth2ClientId |
-| `gcp/lb/lb-poc-from-mig.md` | lb-poc-from-mig.sh |
-| `gcp/lb/lb.md` | other |
-| `gcp/lb/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/lb/multi-ilb-bs.md` | Multiple Internal Load Balancers Binding to Single Backend Service |
+| `gcp/network/glb/glb+psc.md` | 对 Master Project 的 ILB Forwarding Rule 开启 Global Access |
+| `gcp/network/glb/glb-emergency-cutoff.md` | GCP 公网入口「临时下线」方案手册（GLB / Cloud Armor / MIG backend） |
+| `gcp/network/glb/glb-gtm.md` | glb-gtm — GCP Cloud Load Balancing 的跨 Region 流量分配机制 |
+| `gcp/network/glb/glb-retry-timeout.md` | GCP GLB 多层架构超时与重试机制设计指南 |
+| `gcp/network/glb/glb.md` | current status |
+| `gcp/network/glb/target-https-proxies.md` | GCP Target HTTPS Proxies 证书追加操作指南 |
+| `gcp/network/ingress/backend-servie.md` | Backend Servie |
+| `gcp/network/ingress/control.md` | K8s Ingress Controller 工作流深度解析 |
+| `gcp/network/ingress/gateway-httproute.md` | claude |
+| `gcp/network/ingress/gateway-lex.md` | GKE Gateway: HTTPRoute 流量分配与健康检查核心解析 |
+| `gcp/network/ingress/gke-ingress-stephen.md` | mermaid |
+| `gcp/network/ingress/ingress-control-400-claude.md` | Ingress Controller 配置体系深度解析 |
+| `gcp/network/ingress/ingress-control-400-qwen.md` | Deep Dive into Ingress Controller Configuration System |
+| `gcp/network/ingress/ingress-control-400.md` | ChatGPT |
+| `gcp/network/ingress/ingress-control-log.md` | 是的,有一些推荐的日志配置可以帮助您获取Ingress Nginx Controller的详细信息: |
+| `gcp/network/ingress/ingress-control-mindmap.md` | 根据您提供的YAML文件内容，我为您创建了一个Mermaid思维导图，展示了Ingress Nginx Controller的主要部署资源及其关系。这个图表概括了部署中的关键组件和它们的层次结构。 |
+| `gcp/network/ingress/ingress-control-networkpolicy.md` | summary question |
+| `gcp/network/ingress/ingress-control-performance.md` | To optimize the performance of Ingress Nginx Controller in a GKE environment, consider the following. |
+| `gcp/network/ingress/ingress-control-resouce-ingress.md` | for kong gw |
+| `gcp/network/ingress/ingress-control-resouce-sort.md` | How to Using ingress export https |
+| `gcp/network/ingress/ingress-control.md` | Internal |
+| `gcp/network/ingress/ingress-log-debug.md` | summary my question |
+| `gcp/network/ingress/ingress-reference.md` | - https://kubernetes.github.io/ingress-nginx/deploy/#gce-gke |
+| `gcp/network/ingress/ingress-snippet.md` | Ingress Annotations 完整配置解析 |
+| `gcp/network/ingress/ingress-with-gateway.md` | Verify step |
+| `gcp/network/ingress/lex-presentation.md` | GKE Gateway 演示文稿 |
+| `gcp/network/lb/backend-service.md` | 创建Cloud Armor安全策略 |
+| `gcp/network/lb/backend-timeout.md` | **应用负载均衡器** |
+| `gcp/network/lb/compare-forward-peering.md` | 概念阐述 |
+| `gcp/network/lb/forwardingrule-monitor.md` | 创建 Compute Engine 客户端 |
+| `gcp/network/lb/global-https.md` | summary |
+| `gcp/network/lb/lb-created.md` | GCP 中创建一个类型为网络代理(network proxy)、访问类型为外部(external)、协议为 TCP 的负载均衡器,可以使用的详细命令 |
+| `gcp/network/lb/lb-get-ssl-information.md` | get-forwarding-rule.sh |
+| `gcp/network/lb/lb-lb.md` | 你的流量路径如下： |
+| `gcp/network/lb/lb-parameter.md` | 1. 为什么 Backend Service 会出现 oauth2ClientId |
+| `gcp/network/lb/lb-poc-from-mig.md` | lb-poc-from-mig.sh |
+| `gcp/network/lb/lb.md` | other |
+| `gcp/network/lb/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/network/lb/multi-ilb-bs.md` | Multiple Internal Load Balancers Binding to Single Backend Service |
 
 ### GCP Cloud Armor Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/cloud-armor/Cloud-armor-for-api-design.md` | 流程分析与验证 |
-| `gcp/cloud-armor/armor-python/ip_validator.md` | import argparse |
-| `gcp/cloud-armor/cloud-armor-address-group.md` | 使用地址组实现 GCP Cloud Armor 的可扩展 IP 管理 |
-| `gcp/cloud-armor/cloud-armor-change.md` | summary |
-| `gcp/cloud-armor/cloud-armor-header.md` | 这个文档的一些命令是错误的 |
-| `gcp/cloud-armor/cloud-armor-ip-limition.md` | 优化 GCP Cloud Armor 中基于路径的 IP 限制策略 |
-| `gcp/cloud-armor/cloud-armor-mindmap.md` | Cloud Armor 知识点分析 |
-| `gcp/cloud-armor/cloud-armor-path-priority.md` | summary |
-| `gcp/cloud-armor/cloud-armor-path.md` | Q |
-| `gcp/cloud-armor/cloud-armor-priority.md` | Q Cloude |
-| `gcp/cloud-armor/cloud-armor-range.md` | python |
-| `gcp/cloud-armor/cloud-armor-targets.md` | 列出所有 Cloud Armor 安全策略 |
-| `gcp/cloud-armor/cloud-aromor-priority-setting.md` | 1. Create Whitelist Access Based on API Location Path |
-| `gcp/cloud-armor/cloud-group.md` | 利用 Cloud Armor 地址组管理大规模 IP 地址列表的最佳实践 |
-| `gcp/cloud-armor/content-length.md` | 1. 定义的意义 |
-| `gcp/cloud-armor/dedicated-armor/URLmapMatch.md` | GCP URL Map 高级匹配与路径重写指南 (URLmapMatch.md) |
-| `gcp/cloud-armor/dedicated-armor/create-backendservice.md` | 验证通过：可以在一条命令中完成绝大部分配置 |
-| `gcp/cloud-armor/dedicated-armor/explorer.md` | GCP API 平台中实现「按 API 维度」Cloud Armor 策略的可行方案分析 |
-| `gcp/cloud-armor/dedicated-armor/gcloud-compute-url-maps.md` | Quota |
-| `gcp/cloud-armor/dedicated-armor/glb-api-cloudarmor-qwen-eng.md` | GCP GLB API-Level Cloud Armor Isolation Solution Analysis and Implementation Guide |
-| `gcp/cloud-armor/dedicated-armor/glb-api-cloudarmor-qwen.md` | GCP GLB API 级 Cloud Armor 隔离方案分析与实施指南 |
-| `gcp/cloud-armor/dedicated-armor/glb-api-cloudarmor.md` | 基于 GCP GLB 的 API 级 Cloud Armor 隔离实施方案（可直接落地） |
-| `gcp/cloud-armor/dedicated-armor/glb-claude.md` | requirement |
-| `gcp/cloud-armor/dedicated-armor/how-to-manage-url-map.md` | GCP URL Map 管理：大规模 API 与频繁变更的实战方案 |
-| `gcp/cloud-armor/dedicated-armor/how-to-switch-zerodowntime.md` | GCP URL Map 零停机生产切换与全验证指南 |
-| `gcp/cloud-armor/dedicated-armor/requirement.md` | Cloud Armor Granular Policy Design |
-| `gcp/cloud-armor/dedicated-armor/url-map.md` | GCP HTTPS Load Balancer —— URL Map 深度解析与可实施配置指南 |
-| `gcp/cloud-armor/define-header.md` | summary |
-| `gcp/cloud-armor/import-armor.md` | claude |
-| `gcp/cloud-armor/ip-py.md` | --- 配置 --- |
-| `gcp/cloud-armor/mtls-armor-cel-research/REPORT.md` | GCP Cloud Armor + Global External HTTPS LB + mTLS: 客户端证书 / SPIFFE 变量处理机制 |
-| `gcp/cloud-armor/path-priority.md` | Summary |
-| `gcp/cloud-armor/rate_based_ban.md` | Rate-based ban |
-| `gcp/cloud-armor/summary-ban.md` | Q |
+| `gcp/network/cloud-armor/Cloud-armor-for-api-design.md` | 流程分析与验证 |
+| `gcp/network/cloud-armor/armor-python/ip_validator.md` | import argparse |
+| `gcp/network/cloud-armor/cloud-armor-address-group.md` | 使用地址组实现 GCP Cloud Armor 的可扩展 IP 管理 |
+| `gcp/network/cloud-armor/cloud-armor-change.md` | summary |
+| `gcp/network/cloud-armor/cloud-armor-header.md` | 这个文档的一些命令是错误的 |
+| `gcp/network/cloud-armor/cloud-armor-ip-limition.md` | 优化 GCP Cloud Armor 中基于路径的 IP 限制策略 |
+| `gcp/network/cloud-armor/cloud-armor-mindmap.md` | Cloud Armor 知识点分析 |
+| `gcp/network/cloud-armor/cloud-armor-path-priority.md` | summary |
+| `gcp/network/cloud-armor/cloud-armor-path.md` | Q |
+| `gcp/network/cloud-armor/cloud-armor-priority.md` | Q Cloude |
+| `gcp/network/cloud-armor/cloud-armor-range.md` | python |
+| `gcp/network/cloud-armor/cloud-armor-targets.md` | 列出所有 Cloud Armor 安全策略 |
+| `gcp/network/cloud-armor/cloud-aromor-priority-setting.md` | 1. Create Whitelist Access Based on API Location Path |
+| `gcp/network/cloud-armor/cloud-group.md` | 利用 Cloud Armor 地址组管理大规模 IP 地址列表的最佳实践 |
+| `gcp/network/cloud-armor/content-length.md` | 1. 定义的意义 |
+| `gcp/network/cloud-armor/dedicated-armor/URLmapMatch.md` | GCP URL Map 高级匹配与路径重写指南 (URLmapMatch.md) |
+| `gcp/network/cloud-armor/dedicated-armor/create-backendservice.md` | 验证通过：可以在一条命令中完成绝大部分配置 |
+| `gcp/network/cloud-armor/dedicated-armor/explorer.md` | GCP API 平台中实现「按 API 维度」Cloud Armor 策略的可行方案分析 |
+| `gcp/network/cloud-armor/dedicated-armor/gcloud-compute-url-maps.md` | Quota |
+| `gcp/network/cloud-armor/dedicated-armor/glb-api-cloudarmor-qwen-eng.md` | GCP GLB API-Level Cloud Armor Isolation Solution Analysis and Implementation Guide |
+| `gcp/network/cloud-armor/dedicated-armor/glb-api-cloudarmor-qwen.md` | GCP GLB API 级 Cloud Armor 隔离方案分析与实施指南 |
+| `gcp/network/cloud-armor/dedicated-armor/glb-api-cloudarmor.md` | 基于 GCP GLB 的 API 级 Cloud Armor 隔离实施方案（可直接落地） |
+| `gcp/network/cloud-armor/dedicated-armor/glb-claude.md` | requirement |
+| `gcp/network/cloud-armor/dedicated-armor/how-to-manage-url-map.md` | GCP URL Map 管理：大规模 API 与频繁变更的实战方案 |
+| `gcp/network/cloud-armor/dedicated-armor/how-to-switch-zerodowntime.md` | GCP URL Map 零停机生产切换与全验证指南 |
+| `gcp/network/cloud-armor/dedicated-armor/requirement.md` | Cloud Armor Granular Policy Design |
+| `gcp/network/cloud-armor/dedicated-armor/url-map.md` | GCP HTTPS Load Balancer —— URL Map 深度解析与可实施配置指南 |
+| `gcp/network/cloud-armor/define-header.md` | summary |
+| `gcp/network/cloud-armor/import-armor.md` | claude |
+| `gcp/network/cloud-armor/ip-py.md` | --- 配置 --- |
+| `gcp/network/cloud-armor/mtls-armor-cel-research/REPORT.md` | GCP Cloud Armor + Global External HTTPS LB + mTLS: 客户端证书 / SPIFFE 变量处理机制 |
+| `gcp/network/cloud-armor/path-priority.md` | Summary |
+| `gcp/network/cloud-armor/rate_based_ban.md` | Rate-based ban |
+| `gcp/network/cloud-armor/summary-ban.md` | Q |
 
 ### GCP Cross-Project Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/cross-project/3-enhance.md` | Cross-Project PSC NEG 生产环境评估与增强方案 |
-| `gcp/cross-project/3-figma.md` | 跨项目 PSC NEG 方案 Figma / FigJam 视觉化脚本 |
-| `gcp/cross-project/3.md` | 跨项目 PSC NEG 实现方案 |
-| `gcp/cross-project/4.md` | Cross Project External Entry in Tenant Project 方案 |
-| `gcp/cross-project/about-wildcard-depth.md` | 泛域名证书（Wildcard Certificate）匹配深度解析 |
-| `gcp/cross-project/cross-domain-fqdn.md` | 伪代码示例 |
-| `gcp/cross-project/cross-mig.md` | gcloud 操作及错误信息 |
-| `gcp/cross-project/cross-process-zonal-neg.md` | Shared VPC 跨项目 Internal HTTPS LB 绑定 Backend 可行性分析 |
-| `gcp/cross-project/cross-project-bigquery-master-to-tenant.md` | 跨项目 BigQuery 联邦:Master 项目 GKE → Tenant 项目 BigQuery |
-| `gcp/cross-project/cross-project-bigquery.md` | 跨项目 BigQuery 访问:Master 项目 GKE → Tenant 项目 BigQuery(Private Google Access / PGA 路线) |
-| `gcp/cross-project/cross-project-binding-backend.md` | cross success |
-| `gcp/cross-project/cross-project-cloud-armor.md` | Cross-Project Cloud Armor Policy — 绑定规则与跨 Project 限制 |
-| `gcp/cross-project/cross-project-exploration-tenant-master-isolation-gemini.md` | 跨项目架构探索：Tenant Ingress + Master Backend 隔离方案深度评估 |
-| `gcp/cross-project/cross-project-firewall-netpol/README.md` | Cross-Project Firewall & NetworkPolicy 路线图 |
-| `gcp/cross-project/cross-project-firewall-netpol/references/firewall-by-instance-path.md` | PSC Service Attachment firewall 决策（按实例视角） |
-| `gcp/cross-project/cross-project-firewall-netpol/references/log-capture-by-3-step-method.md` | PSC 跨项目日志抓取 SOP — 按"3 步法"组织 |
-| `gcp/cross-project/cross-project-firewall-netpol/references/psc-firewall-cheatsheet.md` | PSC Firewall Cheat Sheet — 横向决策工具 |
-| `gcp/cross-project/cross-project-firewall-netpol/references/psc-nat-vs-proxy-only-subnet-index.md` | PSC NAT Subnet vs Proxy-Only Subnet（精简索引） |
-| `gcp/cross-project/cross-project-firewall-netpol/references/scenario-a-via-mig-jumphost.md` | Scenario A — Tenant → MIG (nginx jump host) → Master GKE Gateway |
-| `gcp/cross-project/cross-project-firewall-netpol/references/scenario-b-via-gke-gateway.md` | Scenario B — Tenant → Master GKE Gateway (直接) |
-| `gcp/cross-project/cross-project-gateway/Rt-psc-connect-master-project-gateway.md` | Project A Kong Runtime 通过 PSC Endpoint 访问 Project B Master GKE Gateway |
-| `gcp/cross-project/cross-project-gateway/cross-project-san.md` | Cross-Project PSC FQDN with SAN |
-| `gcp/cross-project/cross-project-gateway/rt-cross-project-fqdn.md` | 在 Consumer Project 的 VPC 绑定 Response Policy |
-| `gcp/cross-project/cross-project-gateway/rt-psc-gateway.md` | 先拿 Gateway 分配的 IP |
-| `gcp/cross-project/cross-project-mindmap.md` | Cross-Project 跨项目架构 知识点分析 |
-| `gcp/cross-project/cross-project-psc-sni-domain-model.md` | 跨 Project PSC：域名 / SNI 语义模型澄清 |
-| `gcp/cross-project/cross-project-requirement.md` | 用户硬性前提: |
-| `gcp/cross-project/cross-project-sre-enhance.md` | Cross-Project PSC NEG 最终方案 SRE 监控需求增强版 |
-| `gcp/cross-project/cross-project-sre-summary.md` | Cross-Project PSC NEG 架构 — SRE 对接与监控需求总结 |
-| `gcp/cross-project/cross-project-sre.md` | Cross-Project PSC NEG 架构 - SRE 监控需求 |
-| `gcp/cross-project/cross-project-success-one.md` | 你的架构现状与需求梳理报告 |
-| `gcp/cross-project/cross-project-success-three.md` | 跨项目 PSC NEG 实现方案 |
-| `gcp/cross-project/cross-project-success-two.md` | 切换项目（可选） |
-| `gcp/cross-project/cross-project-three-add.md` | ↑ 必须带完整路径，指向 Host Project 的 subnet |
-| `gcp/cross-project/explorer-2-0-fqdn.md` | Explorer 2.0: FQDN, SAN, URLMap, and Nginx Simplification |
-| `gcp/cross-project/psc-firewall-qwen.md` | Cross Project PSC Firewall 完整指南（增强版） |
-| `gcp/cross-project/psc-firewall-summary.md` | PSC Firewall Summary |
-| `gcp/cross-project/psc-firewall.md` | Cross Project PSC Firewall 分析 |
-| `gcp/cross-project/psc-ingres-gw.md` | Cross Project PSC + Ingress Gateway / Nginx / Service Mesh 探索 |
-| `gcp/cross-project/public-mtls-ingress/Why-missing-sni.md` | Why missing sni |
-| `gcp/cross-project/public-mtls-ingress/compare-allowlisted-with-truststores.md` | compare-allowlisted-with-truststores — `allowlistedCertificates` 与 `trustStores` 对比 |
-| `gcp/cross-project/public-mtls-ingress/explorer-cloud-armor-spiffe.md` | explorer-cloud-armor-spiffe.md — Cloud Armor + mTLS 边缘 SPIFFE 校验:深度调研 |
-| `gcp/cross-project/public-mtls-ingress/flow/README-flow.md` | mTLS 全局入口架构文件描述 |
-| `gcp/cross-project/public-mtls-ingress/flow/multip-tls-mtls-flow.md` | 双入口 GLB (mTLS + TLS) 架构设计与流量拓扑文档 |
-| `gcp/cross-project/public-mtls-ingress/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/cross-project/public-mtls-ingress/shared-glb-cn-a-sni.md` | 共享 GLB → PSC NEG → Master Gateway — SNI 传递性分析 — shared-glb-cn-a-sni |
-| `gcp/cross-project/public-tls-basingpath-cross/baseing-path-cross-project.md` | baseing-path-cross-project.md — 同域名按 path 分流到不同 cross-project BS 的可行性方案 |
-| `gcp/cross-project/public-tls-basingpath-cross/bs-type.md` | GCP Backend Service 类型支持报告 |
-| `gcp/cross-project/public-tls-basingpath-cross/class-application-loadbalancer-cross-project.md` | class-application-loadbalancer-cross-project.md — Classic ALB 跨 project 跨到 B 工程方案探索 |
-| `gcp/cross-project/public-tls-basingpath-cross/in-situ-migration-gemini.md` | im |
-| `gcp/cross-project/public-tls-basingpath-cross/in-situ-migration.md` | 导出现有 URL Map / target proxy / SSL policy / backend service 全量配置留档 |
-| `gcp/cross-project/public-tls-basingpath-cross/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/cross-project/public-tls-basingpath-cross/migration-classic-lb-to-glb-external-managed-lb.md` | To explorer |
-| `gcp/cross-project/public-tls-basingpath-cross/to.md` | summary |
-| `gcp/cross-project/public-tls-ingress/certificate-manager-api.md` | `certificatemanager.googleapis.com` API 依赖关系 |
-| `gcp/cross-project/public-tls-ingress/class-application-loadbalancer-cross-project.md` | class-application-loadbalancer-cross-project.md — Classic ALB 跨 project 跨到 B 工程方案探索 |
-| `gcp/cross-project/public-tls-ingress/facing-issue.md` | Facing Issue: 跨项目 Public TLS Ingress 改造 + 3 隐患 + 用户核心构想 |
-| `gcp/cross-project/public-tls-ingress/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/cross-project/public-tls-ingress/psc-neg-requirements.md` | PSC NEG 完整需求清单 — 跨 project + L7 managed LB 必备条件 |
-| `gcp/cross-project/public-tls-ingress/sni-nginx-solution.md` | SNI 注入解决方案:Nginx 主机 + 动态注册 |
-| `gcp/cross-project/public-tls-ingress/tenant-tls-setup-https.md` | tenant-tls-setup-https.md — Producer ILB 二次终结 TLS(全链路 HTTPS 实现) |
-| `gcp/cross-project/public-tls-ingress/why-using-global-external-managed-http-https.md` | 为什么用 GLOBAL_EXTERNAL_MANAGED_HTTP_HTTPS — 跨 project + 公网 Ingress 场景的核心原因 |
+| `gcp/network/cross-project/3-enhance.md` | Cross-Project PSC NEG 生产环境评估与增强方案 |
+| `gcp/network/cross-project/3-figma.md` | 跨项目 PSC NEG 方案 Figma / FigJam 视觉化脚本 |
+| `gcp/network/cross-project/3.md` | 跨项目 PSC NEG 实现方案 |
+| `gcp/network/cross-project/4.md` | Cross Project External Entry in Tenant Project 方案 |
+| `gcp/network/cross-project/about-wildcard-depth.md` | 泛域名证书（Wildcard Certificate）匹配深度解析 |
+| `gcp/network/cross-project/cross-domain-fqdn.md` | 伪代码示例 |
+| `gcp/network/cross-project/cross-mig.md` | gcloud 操作及错误信息 |
+| `gcp/network/cross-project/cross-process-zonal-neg.md` | Shared VPC 跨项目 Internal HTTPS LB 绑定 Backend 可行性分析 |
+| `gcp/network/cross-project/cross-project-bigquery-master-to-tenant.md` | 跨项目 BigQuery 联邦:Master 项目 GKE → Tenant 项目 BigQuery |
+| `gcp/network/cross-project/cross-project-bigquery.md` | 跨项目 BigQuery 访问:Master 项目 GKE → Tenant 项目 BigQuery(Private Google Access / PGA 路线) |
+| `gcp/network/cross-project/cross-project-binding-backend.md` | cross success |
+| `gcp/network/cross-project/cross-project-cloud-armor.md` | Cross-Project Cloud Armor Policy — 绑定规则与跨 Project 限制 |
+| `gcp/network/cross-project/cross-project-exploration-tenant-master-isolation-gemini.md` | 跨项目架构探索：Tenant Ingress + Master Backend 隔离方案深度评估 |
+| `gcp/network/cross-project/cross-project-firewall-netpol/README.md` | Cross-Project Firewall & NetworkPolicy 路线图 |
+| `gcp/network/cross-project/cross-project-firewall-netpol/references/firewall-by-instance-path.md` | PSC Service Attachment firewall 决策（按实例视角） |
+| `gcp/network/cross-project/cross-project-firewall-netpol/references/log-capture-by-3-step-method.md` | PSC 跨项目日志抓取 SOP — 按"3 步法"组织 |
+| `gcp/network/cross-project/cross-project-firewall-netpol/references/psc-firewall-cheatsheet.md` | PSC Firewall Cheat Sheet — 横向决策工具 |
+| `gcp/network/cross-project/cross-project-firewall-netpol/references/psc-nat-vs-proxy-only-subnet-index.md` | PSC NAT Subnet vs Proxy-Only Subnet（精简索引） |
+| `gcp/network/cross-project/cross-project-firewall-netpol/references/scenario-a-via-mig-jumphost.md` | Scenario A — Tenant → MIG (nginx jump host) → Master GKE Gateway |
+| `gcp/network/cross-project/cross-project-firewall-netpol/references/scenario-b-via-gke-gateway.md` | Scenario B — Tenant → Master GKE Gateway (直接) |
+| `gcp/network/cross-project/cross-project-gateway/Rt-psc-connect-master-project-gateway.md` | Project A Kong Runtime 通过 PSC Endpoint 访问 Project B Master GKE Gateway |
+| `gcp/network/cross-project/cross-project-gateway/cross-project-san.md` | Cross-Project PSC FQDN with SAN |
+| `gcp/network/cross-project/cross-project-gateway/rt-cross-project-fqdn.md` | 在 Consumer Project 的 VPC 绑定 Response Policy |
+| `gcp/network/cross-project/cross-project-gateway/rt-psc-gateway.md` | 先拿 Gateway 分配的 IP |
+| `gcp/network/cross-project/cross-project-mindmap.md` | Cross-Project 跨项目架构 知识点分析 |
+| `gcp/network/cross-project/cross-project-psc-sni-domain-model.md` | 跨 Project PSC：域名 / SNI 语义模型澄清 |
+| `gcp/network/cross-project/cross-project-requirement.md` | 用户硬性前提: |
+| `gcp/network/cross-project/cross-project-sre-enhance.md` | Cross-Project PSC NEG 最终方案 SRE 监控需求增强版 |
+| `gcp/network/cross-project/cross-project-sre-summary.md` | Cross-Project PSC NEG 架构 — SRE 对接与监控需求总结 |
+| `gcp/network/cross-project/cross-project-sre.md` | Cross-Project PSC NEG 架构 - SRE 监控需求 |
+| `gcp/network/cross-project/cross-project-success-one.md` | 你的架构现状与需求梳理报告 |
+| `gcp/network/cross-project/cross-project-success-three.md` | 跨项目 PSC NEG 实现方案 |
+| `gcp/network/cross-project/cross-project-success-two.md` | 切换项目（可选） |
+| `gcp/network/cross-project/cross-project-three-add.md` | ↑ 必须带完整路径，指向 Host Project 的 subnet |
+| `gcp/network/cross-project/explorer-2-0-fqdn.md` | Explorer 2.0: FQDN, SAN, URLMap, and Nginx Simplification |
+| `gcp/network/cross-project/psc-firewall-qwen.md` | Cross Project PSC Firewall 完整指南（增强版） |
+| `gcp/network/cross-project/psc-firewall-summary.md` | PSC Firewall Summary |
+| `gcp/network/cross-project/psc-firewall.md` | Cross Project PSC Firewall 分析 |
+| `gcp/network/cross-project/psc-ingres-gw.md` | Cross Project PSC + Ingress Gateway / Nginx / Service Mesh 探索 |
+| `gcp/network/cross-project/public-mtls-ingress/Why-missing-sni.md` | Why missing sni |
+| `gcp/network/cross-project/public-mtls-ingress/compare-allowlisted-with-truststores.md` | compare-allowlisted-with-truststores — `allowlistedCertificates` 与 `trustStores` 对比 |
+| `gcp/network/cross-project/public-mtls-ingress/explorer-cloud-armor-spiffe.md` | explorer-cloud-armor-spiffe.md — Cloud Armor + mTLS 边缘 SPIFFE 校验:深度调研 |
+| `gcp/network/cross-project/public-mtls-ingress/flow/README-flow.md` | mTLS 全局入口架构文件描述 |
+| `gcp/network/cross-project/public-mtls-ingress/flow/multip-tls-mtls-flow.md` | 双入口 GLB (mTLS + TLS) 架构设计与流量拓扑文档 |
+| `gcp/network/cross-project/public-mtls-ingress/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/network/cross-project/public-mtls-ingress/shared-glb-cn-a-sni.md` | 共享 GLB → PSC NEG → Master Gateway — SNI 传递性分析 — shared-glb-cn-a-sni |
+| `gcp/network/cross-project/public-tls-basingpath-cross/baseing-path-cross-project.md` | baseing-path-cross-project.md — 同域名按 path 分流到不同 cross-project BS 的可行性方案 |
+| `gcp/network/cross-project/public-tls-basingpath-cross/bs-type.md` | GCP Backend Service 类型支持报告 |
+| `gcp/network/cross-project/public-tls-basingpath-cross/class-application-loadbalancer-cross-project.md` | class-application-loadbalancer-cross-project.md — Classic ALB 跨 project 跨到 B 工程方案探索 |
+| `gcp/network/cross-project/public-tls-basingpath-cross/in-situ-migration-gemini.md` | im |
+| `gcp/network/cross-project/public-tls-basingpath-cross/in-situ-migration.md` | 导出现有 URL Map / target proxy / SSL policy / backend service 全量配置留档 |
+| `gcp/network/cross-project/public-tls-basingpath-cross/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/network/cross-project/public-tls-basingpath-cross/migration-classic-lb-to-glb-external-managed-lb.md` | To explorer |
+| `gcp/network/cross-project/public-tls-basingpath-cross/to.md` | summary |
+| `gcp/network/cross-project/public-tls-ingress/certificate-manager-api.md` | `certificatemanager.googleapis.com` API 依赖关系 |
+| `gcp/network/cross-project/public-tls-ingress/class-application-loadbalancer-cross-project.md` | class-application-loadbalancer-cross-project.md — Classic ALB 跨 project 跨到 B 工程方案探索 |
+| `gcp/network/cross-project/public-tls-ingress/facing-issue.md` | Facing Issue: 跨项目 Public TLS Ingress 改造 + 3 隐患 + 用户核心构想 |
+| `gcp/network/cross-project/public-tls-ingress/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/network/cross-project/public-tls-ingress/psc-neg-requirements.md` | PSC NEG 完整需求清单 — 跨 project + L7 managed LB 必备条件 |
+| `gcp/network/cross-project/public-tls-ingress/sni-nginx-solution.md` | SNI 注入解决方案:Nginx 主机 + 动态注册 |
+| `gcp/network/cross-project/public-tls-ingress/tenant-tls-setup-https.md` | tenant-tls-setup-https.md — Producer ILB 二次终结 TLS(全链路 HTTPS 实现) |
+| `gcp/network/cross-project/public-tls-ingress/why-using-global-external-managed-http-https.md` | 为什么用 GLOBAL_EXTERNAL_MANAGED_HTTP_HTTPS — 跨 project + 公网 Ingress 场景的核心原因 |
 
 ### GCP DNS Migration Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/migrate-gcp/Kiro-pop-plan.md` | **POP Platform Migration to Federated GCP - Comprehensive Plan** |
-| `gcp/migrate-gcp/argo-cd-release.md` | argo-cd-release.md — 基于 Argo CD 的 GCP Release 推送探索 |
-| `gcp/migrate-gcp/argocd.md` | 目标部署位置 |
-| `gcp/migrate-gcp/crossplane-gcp-family-best-practices.md` | crossplane-gcp-family-best-practices.md — Crossplane + GCP Family 最佳实践 |
-| `gcp/migrate-gcp/gar-container.md` | 每个 Pod 都需要 pause 容器 |
-| `gcp/migrate-gcp/gemini-pop-plan.md` | Design |
-| `gcp/migrate-gcp/get-ns-info-fast.md` | Fast GKE Namespace Information Extraction Script using JSON parsing |
-| `gcp/migrate-gcp/get-ns-information.md` | This is a loop program, so the efficiency is a little low. |
-| `gcp/migrate-gcp/get-ns-stats-qwen.md` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
-| `gcp/migrate-gcp/get-ns-stats.md` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
-| `gcp/migrate-gcp/migrate-concepts.md` | POP平台迁移核心概念脑图 |
-| `gcp/migrate-gcp/migrate-dns/How-to-switch-dns.md` | DNS 迁移自动化方案（GKE 多项目 / 多集群） |
-| `gcp/migrate-gcp/migrate-dns/Kiro-dns.md` | GCP 跨项目 DNS 迁移解决方案 |
-| `gcp/migrate-gcp/migrate-dns/Qwen-anayliz-dns.md` | GCP DNS 跨项目迁移分析与方案设计 (Qwen-anayliz-dns.md) |
-| `gcp/migrate-gcp/migrate-dns/README.md` | GCP DNS 迁移工具 |
-| `gcp/migrate-gcp/migrate-dns/chatgpt-migrate-dns.md` | DNS 迁移自动化方案（GKE 多项目 / 多集群） |
-| `gcp/migrate-gcp/migrate-dns/examples/migration-checklist.md` | DNS 迁移检查清单 |
-| `gcp/migrate-gcp/migrate-dns/gemini-analyiz-dns.md` | GCP DNS 迁移策略与自动化脚本分析 |
-| `gcp/migrate-gcp/migrate-dns/merged-script-dns.md` | Shell Scripts Collection |
-| `gcp/migrate-gcp/migrate-dns/pop-dns.md` | Q |
-| `gcp/migrate-gcp/migrate-gcp-redis.md` | GCP Redis 实例跨项目迁移方案 |
-| `gcp/migrate-gcp/migrate-secret-manage/README.md` | GCP Secret Manager 跨项目迁移工具 |
-| `gcp/migrate-gcp/migrate-secret-manage/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/migrate-gcp/migrate-secret-manage/migrate-gcp-secret-manager.md` | Migrate Gcp Secret Manager |
-| `gcp/migrate-gcp/migrate-secret-manage/secret-manage-chatgpt.md` | 以下是一个 GCP Secret Manager 从项目 A 迁移到项目 B 的迁移计划，特别考虑了 GKE 中的依赖关系。 |
-| `gcp/migrate-gcp/migration-info/namespace-lex-enhanced-stats-20250830_192844.md` | Enhanced Kubernetes Namespace Statistics Report |
-| `gcp/migrate-gcp/migration-info/namespace-lex-enhanced-stats-20250830_200322.md` | Enhanced Kubernetes Namespace Statistics Report |
-| `gcp/migrate-gcp/migration-info/namespace-lex-gemini-stats-20250830_192818.md` | Gemini Kubernetes Namespace Report |
-| `gcp/migrate-gcp/plan.md` | POP迁移方案 |
-| `gcp/migrate-gcp/pop-migrate/COMPATIBILITY.md` | 工具兼容性说明 |
-| `gcp/migrate-gcp/pop-migrate/README.md` | GKE 跨项目 Namespace 迁移工具 |
-| `gcp/migrate-gcp/pop-migrate/docs/EXAMPLES.md` | 使用示例 |
-| `gcp/migrate-gcp/pop-migrate/docs/TROUBLESHOOTING.md` | 故障排除指南 |
-| `gcp/migrate-gcp/pop-migrate/docs/USAGE.md` | 使用指南 |
+| `gcp/migration/Kiro-pop-plan.md` | **POP Platform Migration to Federated GCP - Comprehensive Plan** |
+| `gcp/migration/README.md` | 迁移（Migration） |
+| `gcp/migration/argo-cd-release.md` | argo-cd-release.md — 基于 Argo CD 的 GCP Release 推送探索 |
+| `gcp/migration/argocd.md` | 目标部署位置 |
+| `gcp/migration/crossplane-gcp-family-best-practices.md` | crossplane-gcp-family-best-practices.md — Crossplane + GCP Family 最佳实践 |
+| `gcp/migration/gar-container.md` | 每个 Pod 都需要 pause 容器 |
+| `gcp/migration/gemini-pop-plan.md` | Design |
+| `gcp/migration/get-ns-info-fast.md` | Fast GKE Namespace Information Extraction Script using JSON parsing |
+| `gcp/migration/get-ns-information.md` | This is a loop program, so the efficiency is a little low. |
+| `gcp/migration/get-ns-stats-qwen.md` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
+| `gcp/migration/get-ns-stats.md` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
+| `gcp/migration/migrate-concepts.md` | POP平台迁移核心概念脑图 |
+| `gcp/migration/migrate-dns/How-to-switch-dns.md` | DNS 迁移自动化方案（GKE 多项目 / 多集群） |
+| `gcp/migration/migrate-dns/Kiro-dns.md` | GCP 跨项目 DNS 迁移解决方案 |
+| `gcp/migration/migrate-dns/Qwen-anayliz-dns.md` | GCP DNS 跨项目迁移分析与方案设计 (Qwen-anayliz-dns.md) |
+| `gcp/migration/migrate-dns/README.md` | GCP DNS 迁移工具 |
+| `gcp/migration/migrate-dns/chatgpt-migrate-dns.md` | DNS 迁移自动化方案（GKE 多项目 / 多集群） |
+| `gcp/migration/migrate-dns/examples/migration-checklist.md` | DNS 迁移检查清单 |
+| `gcp/migration/migrate-dns/gemini-analyiz-dns.md` | GCP DNS 迁移策略与自动化脚本分析 |
+| `gcp/migration/migrate-dns/merged-script-dns.md` | Shell Scripts Collection |
+| `gcp/migration/migrate-dns/pop-dns.md` | Q |
+| `gcp/migration/migrate-gcp-redis.md` | GCP Redis 实例跨项目迁移方案 |
+| `gcp/migration/migrate-secret-manage/README.md` | GCP Secret Manager 跨项目迁移工具 |
+| `gcp/migration/migrate-secret-manage/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/migration/migrate-secret-manage/migrate-gcp-secret-manager.md` | Migrate Gcp Secret Manager |
+| `gcp/migration/migrate-secret-manage/secret-manage-chatgpt.md` | 以下是一个 GCP Secret Manager 从项目 A 迁移到项目 B 的迁移计划，特别考虑了 GKE 中的依赖关系。 |
+| `gcp/migration/migration-info/namespace-lex-enhanced-stats-20250830_192844.md` | Enhanced Kubernetes Namespace Statistics Report |
+| `gcp/migration/migration-info/namespace-lex-enhanced-stats-20250830_200322.md` | Enhanced Kubernetes Namespace Statistics Report |
+| `gcp/migration/migration-info/namespace-lex-gemini-stats-20250830_192818.md` | Gemini Kubernetes Namespace Report |
+| `gcp/migration/plan.md` | POP迁移方案 |
+| `gcp/migration/pop-migrate/COMPATIBILITY.md` | 工具兼容性说明 |
+| `gcp/migration/pop-migrate/README.md` | GKE 跨项目 Namespace 迁移工具 |
+| `gcp/migration/pop-migrate/docs/EXAMPLES.md` | 使用示例 |
+| `gcp/migration/pop-migrate/docs/TROUBLESHOOTING.md` | 故障排除指南 |
+| `gcp/migration/pop-migrate/docs/USAGE.md` | 使用指南 |
 
 ### GCP Secret Manager Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/secret-manage/Java-SMS.md` | **📌 背景说明** |
-| `gcp/secret-manage/about-deleted-sa-secret-manage.md` | 你的理解是正确的。当你删除一个 Service Account (SA) 后，虽然该 SA 的实体已经被移除，但它曾经被授予的 IAM 角色绑定可能不会立即从 Secret 的 IAM Policy 中移除。 这就导致了你观察到的现象：系统提示该 SA 已经拥有了该角色，但... |
-| `gcp/secret-manage/add-sa-to-manager.md` | secret get-iam-policy ${secret} \ |
-| `gcp/secret-manage/add-secret-binging.md` | 前提条件 |
-| `gcp/secret-manage/add-secret-manage-private.md` | 交互式使用 |
-| `gcp/secret-manage/echo-n.md` | 获取 secret 内容（latest 版本） |
-| `gcp/secret-manage/flow-secret-java.md` | Java Spring 应用结合 GCP Secret Manager 的工作流 |
-| `gcp/secret-manage/gcp-secret-base64.md` | 是的，在创建 Secret 之前对数据进行加密（如使用 Base64 编码或其他加密方法）确实可以提供额外的安全保护。但需要注意以下几点： |
-| `gcp/secret-manage/gcp-secret-manage-rotate.md` | GCP Secret Manager 密钥轮换与 GKE Pod 生效机制 |
-| `gcp/secret-manage/gcp-secret-manage-version.md` | GCP Secret Manager 版本化与幂等性管理方案 |
-| `gcp/secret-manage/gcp-secret.md` | secret get-iam-policy ${secret} \ |
-| `gcp/secret-manage/housekeep-secret.md` | Usage: ./google_secrets_scanner.sh -e <environment> |
-| `gcp/secret-manage/java-examples/README.md` | GCP Secret Manager Java Examples |
-| `gcp/secret-manage/java-examples/USAGE.md` | Usage Guide - GCP Secret Manager Java Demo |
-| `gcp/secret-manage/java-examples/VERIFICATION.md` | GCP Secret Manager Verification Guide |
-| `gcp/secret-manage/java-examples/gcp-secret-manager-flow.md` | GCP Secret Manager Complete Flow Guide |
-| `gcp/secret-manage/list-secret/BUGFIX-NOTES.md` | Bug 修复说明 |
-| `gcp/secret-manage/list-secret/CHANGELOG.md` | 更新日志 |
-| `gcp/secret-manage/list-secret/IMPLEMENTATION-COMPARISON.md` | 实现方案对比分析 |
-| `gcp/secret-manage/list-secret/PERFORMANCE-OPTIMIZATION.md` | 性能优化指南 |
-| `gcp/secret-manage/list-secret/QUICK-REFERENCE.md` | GCP Secret Manager 审计脚本 - 快速参考 |
-| `gcp/secret-manage/list-secret/README-PARALLEL.md` | 并行版本使用指南 |
-| `gcp/secret-manage/list-secret/README-audit-scripts.md` | GCP Secret Manager 权限审计脚本 |
-| `gcp/secret-manage/list-secret/README.md` | GCP Secret Manager 审计脚本集合 |
-| `gcp/secret-manage/list-secret/VERSION-COMPARISON.md` | 版本对比指南 |
-| `gcp/secret-manage/list-secret/chatgpt-list.md` | 1. 获取所有 Secret 名称（仅一次 API 调用） |
-| `gcp/secret-manage/list-secret/merge-secret-data.md` | jq script to merge secret info and IAM policy |
-| `gcp/secret-manage/list-secret/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/secret-manage/list-secret/summary.md` | list-all-secrets-simple-optimized.sh |
-| `gcp/secret-manage/migrate-k8s-secret-to-gcp-secret-manged.md` | 后续文档（2026-12-13 补充） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/01-context-and-scope.md` | 01 · 背景、范围与边界 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/02-architecture-options.md` | 02 · 目标架构选项与选型 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/03-assessment-checklist.md` | 03 · 评估清单：迁移前必须盘清与决策的 14 类事项 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/04-implementation-plan.md` | 04 · 实施计划（Wave 0 → Wave 5） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/05-runbook-commands.md` | 05 · Runbook 命令手册（端到端） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/06-security-compliance.md` | 06 · 安全与合规控制设计 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/07-risk-register.md` | 07 · 风险登记册 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/08-references.md` | 08 · 参考文档（全部已核对可访问） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/09-smooth-migration-playbook.md` | 09 · 平滑迁移手册（上百条 API 场景） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/10-discovery-and-triage.md` | 10 · 现状盘点与 Violation 命中定位（Discovery 深化） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/11-cicd-and-secret-sync-pipeline.md` | 11 · CI/CD 集成与密钥同步流水线 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/12-quick-start-two-paths.md` | 12 · 两条路径速查（Add-on 挂载 vs Secret Sync） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/13-cve-and-bulletin-mapping.md` | 13 · CVE 与 Violation 的双轴映射（为什么"迁到 Secret Manager"不等于"漏洞已修"） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/15-migration-assessment-framework.md` | K8S Secret → GCP Secret Manager 迁移评估框架（需求侧） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/16-two-proposal-review-and-merged-plan.md` | 16 · 两份方案评审（A vs B）与合并方案 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/17-gateway-listenerset-cert-source-and-secret-manager.md` | 17 · Gateway API / ListenerSet 的证书来源：能否改走 Google Secret Manager |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/18-gateway-listenerset-cert-source-and-secret-manager.md` | 18 · Gateway API / ListenerSet 证书来源复核：Secret Manager 能不能直达 ListenerSet |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/19-gateway-listenserset-gsm-switchover-guide.md` | 19 · Gateway / ListenerSet 的 TLS 证书切换到 GSM：Secret Sync 落地手册 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/20-secret-only-key-semantics-and-violation-poc.md` | 20 · "Secret 只是一个 key / 只是 mapping" 吗？—— 官方迁移配置（provider: gke + SecretSync）下的 violation 重估 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/README.md` | GKE Kubernetes Secret → Google Secret Manager 迁移方案 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-001-secret-backend-and-injection-pattern.md` | ADR-001 · 密钥存储后端与注入模式 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-002-identity-model.md` | ADR-002 · 运行时身份模型（WI Federation principal vs GSA） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-003-secret-granularity-and-versioning.md` | ADR-003 · 密钥粒度与版本引用策略 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-004-secret-sync-transitional-bridge.md` | ADR-004 · Secret Sync 的定位（过渡桥梁，不可作为关闭依据） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-005-admission-control-and-prevention.md` | ADR-005 · 防回流准入控制 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/ADR-006-rotation-and-application-readiness.md` | ADR-006 · 轮换模型与应用就绪度 |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/README.md` | ADR 索引（本目录） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/adr/REVIEW-PACKAGE.md` | 评审包（提交安全 / 合规 / 架构评审用） |
-| `gcp/secret-manage/migrate-k8s-secret-to-sm/assets/sample-manifests.md` | 示例清单（可直接复制修改后使用） |
-| `gcp/secret-manage/ob/ARCHITECTURE.md` | obflow —— 架构说明 |
-| `gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md` | Python 模块加载与日志流转 —— 完整机制说明 |
-| `gcp/secret-manage/ob/README.md` | ob/ —— SMS Secret Manager Onboarding |
-| `gcp/secret-manage/ob/docker/README.md` | Docker 化：SMS Secret Onboarding 镜像 |
-| `gcp/secret-manage/onboarding.md` | Create SM GCP group |
-| `gcp/secret-manage/pod-start.md` | 流程说明 |
-| `gcp/secret-manage/sa-secret-manage.md` | summmary |
-| `gcp/secret-manage/secert-manage-python-debug.md` | secret manage logs |
-| `gcp/secret-manage/secret-manage-file.md` | q |
-| `gcp/secret-manage/secret-manage-grpc-netty-shaded.md` | ChatGPT |
-| `gcp/secret-manage/secret-manage-ssl.md` | size > 64KB |
-| `gcp/secret-manage/secret-mongo.md` | simple flow |
-| `gcp/secret-manage/secret-todo.md` | 问题描述 |
-| `gcp/secret-manage/verify-sa.md` | summary and flow |
+| `gcp/security/secret-manager/Java-SMS.md` | **📌 背景说明** |
+| `gcp/security/secret-manager/about-deleted-sa-secret-manage.md` | 你的理解是正确的。当你删除一个 Service Account (SA) 后，虽然该 SA 的实体已经被移除，但它曾经被授予的 IAM 角色绑定可能不会立即从 Secret 的 IAM Policy 中移除。 这就导致了你观察到的现象：系统提示该 SA 已经拥有了该角色，但... |
+| `gcp/security/secret-manager/add-sa-to-manager.md` | secret get-iam-policy ${secret} \ |
+| `gcp/security/secret-manager/add-secret-binging.md` | 前提条件 |
+| `gcp/security/secret-manager/add-secret-manage-private.md` | 交互式使用 |
+| `gcp/security/secret-manager/echo-n.md` | 获取 secret 内容（latest 版本） |
+| `gcp/security/secret-manager/flow-secret-java.md` | Java Spring 应用结合 GCP Secret Manager 的工作流 |
+| `gcp/security/secret-manager/gcp-secret-base64.md` | 是的，在创建 Secret 之前对数据进行加密（如使用 Base64 编码或其他加密方法）确实可以提供额外的安全保护。但需要注意以下几点： |
+| `gcp/security/secret-manager/gcp-secret-manage-rotate.md` | GCP Secret Manager 密钥轮换与 GKE Pod 生效机制 |
+| `gcp/security/secret-manager/gcp-secret-manage-version.md` | GCP Secret Manager 版本化与幂等性管理方案 |
+| `gcp/security/secret-manager/gcp-secret.md` | secret get-iam-policy ${secret} \ |
+| `gcp/security/secret-manager/housekeep-secret.md` | Usage: ./google_secrets_scanner.sh -e <environment> |
+| `gcp/security/secret-manager/java-examples/README.md` | GCP Secret Manager Java Examples |
+| `gcp/security/secret-manager/java-examples/USAGE.md` | Usage Guide - GCP Secret Manager Java Demo |
+| `gcp/security/secret-manager/java-examples/VERIFICATION.md` | GCP Secret Manager Verification Guide |
+| `gcp/security/secret-manager/java-examples/gcp-secret-manager-flow.md` | GCP Secret Manager Complete Flow Guide |
+| `gcp/security/secret-manager/list-secret/BUGFIX-NOTES.md` | Bug 修复说明 |
+| `gcp/security/secret-manager/list-secret/CHANGELOG.md` | 更新日志 |
+| `gcp/security/secret-manager/list-secret/IMPLEMENTATION-COMPARISON.md` | 实现方案对比分析 |
+| `gcp/security/secret-manager/list-secret/PERFORMANCE-OPTIMIZATION.md` | 性能优化指南 |
+| `gcp/security/secret-manager/list-secret/QUICK-REFERENCE.md` | GCP Secret Manager 审计脚本 - 快速参考 |
+| `gcp/security/secret-manager/list-secret/README-PARALLEL.md` | 并行版本使用指南 |
+| `gcp/security/secret-manager/list-secret/README-audit-scripts.md` | GCP Secret Manager 权限审计脚本 |
+| `gcp/security/secret-manager/list-secret/README.md` | GCP Secret Manager 审计脚本集合 |
+| `gcp/security/secret-manager/list-secret/VERSION-COMPARISON.md` | 版本对比指南 |
+| `gcp/security/secret-manager/list-secret/chatgpt-list.md` | 1. 获取所有 Secret 名称（仅一次 API 调用） |
+| `gcp/security/secret-manager/list-secret/merge-secret-data.md` | jq script to merge secret info and IAM policy |
+| `gcp/security/secret-manager/list-secret/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/security/secret-manager/list-secret/summary.md` | list-all-secrets-simple-optimized.sh |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-gcp-secret-manged.md` | 后续文档（2026-12-13 补充） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/01-context-and-scope.md` | 01 · 背景、范围与边界 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/02-architecture-options.md` | 02 · 目标架构选项与选型 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/03-assessment-checklist.md` | 03 · 评估清单：迁移前必须盘清与决策的 14 类事项 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/04-implementation-plan.md` | 04 · 实施计划（Wave 0 → Wave 5） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/05-runbook-commands.md` | 05 · Runbook 命令手册（端到端） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/06-security-compliance.md` | 06 · 安全与合规控制设计 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/07-risk-register.md` | 07 · 风险登记册 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/08-references.md` | 08 · 参考文档（全部已核对可访问） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/09-smooth-migration-playbook.md` | 09 · 平滑迁移手册（上百条 API 场景） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/10-discovery-and-triage.md` | 10 · 现状盘点与 Violation 命中定位（Discovery 深化） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/11-cicd-and-secret-sync-pipeline.md` | 11 · CI/CD 集成与密钥同步流水线 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/12-quick-start-two-paths.md` | 12 · 两条路径速查（Add-on 挂载 vs Secret Sync） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/13-cve-and-bulletin-mapping.md` | 13 · CVE 与 Violation 的双轴映射（为什么"迁到 Secret Manager"不等于"漏洞已修"） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/15-migration-assessment-framework.md` | K8S Secret → GCP Secret Manager 迁移评估框架（需求侧） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/16-two-proposal-review-and-merged-plan.md` | 16 · 两份方案评审（A vs B）与合并方案 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/17-gateway-listenerset-cert-source-and-secret-manager.md` | 17 · Gateway API / ListenerSet 的证书来源：能否改走 Google Secret Manager |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/18-gateway-listenerset-cert-source-and-secret-manager.md` | 18 · Gateway API / ListenerSet 证书来源复核：Secret Manager 能不能直达 ListenerSet |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/19-gateway-listenserset-gsm-switchover-guide.md` | 19 · Gateway / ListenerSet 的 TLS 证书切换到 GSM：Secret Sync 落地手册 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/20-secret-only-key-semantics-and-violation-poc.md` | 20 · "Secret 只是一个 key / 只是 mapping" 吗？—— 官方迁移配置（provider: gke + SecretSync）下的 violation 重估 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/README.md` | GKE Kubernetes Secret → Google Secret Manager 迁移方案 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/ADR-001-secret-backend-and-injection-pattern.md` | ADR-001 · 密钥存储后端与注入模式 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/ADR-002-identity-model.md` | ADR-002 · 运行时身份模型（WI Federation principal vs GSA） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/ADR-003-secret-granularity-and-versioning.md` | ADR-003 · 密钥粒度与版本引用策略 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/ADR-004-secret-sync-transitional-bridge.md` | ADR-004 · Secret Sync 的定位（过渡桥梁，不可作为关闭依据） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/ADR-005-admission-control-and-prevention.md` | ADR-005 · 防回流准入控制 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/ADR-006-rotation-and-application-readiness.md` | ADR-006 · 轮换模型与应用就绪度 |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/README.md` | ADR 索引（本目录） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/adr/REVIEW-PACKAGE.md` | 评审包（提交安全 / 合规 / 架构评审用） |
+| `gcp/security/secret-manager/migrate-k8s-secret-to-sm/assets/sample-manifests.md` | 示例清单（可直接复制修改后使用） |
+| `gcp/security/secret-manager/ob/ARCHITECTURE.md` | obflow —— 架构说明 |
+| `gcp/security/secret-manager/ob/PYTHON-LOGGING-FLOW.md` | Python 模块加载与日志流转 —— 完整机制说明 |
+| `gcp/security/secret-manager/ob/README.md` | ob/ —— SMS Secret Manager Onboarding |
+| `gcp/security/secret-manager/ob/docker/README.md` | Docker 化：SMS Secret Onboarding 镜像 |
+| `gcp/security/secret-manager/onboarding.md` | Create SM GCP group |
+| `gcp/security/secret-manager/pod-start.md` | 流程说明 |
+| `gcp/security/secret-manager/sa-secret-manage.md` | summmary |
+| `gcp/security/secret-manager/secert-manage-python-debug.md` | secret manage logs |
+| `gcp/security/secret-manager/secret-manage-file.md` | q |
+| `gcp/security/secret-manager/secret-manage-grpc-netty-shaded.md` | ChatGPT |
+| `gcp/security/secret-manager/secret-manage-ssl.md` | size > 64KB |
+| `gcp/security/secret-manager/secret-mongo.md` | simple flow |
+| `gcp/security/secret-manager/secret-todo.md` | 问题描述 |
+| `gcp/security/secret-manager/verify-sa.md` | summary and flow |
 
 ### GCP Service Account / IAM Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/sa/SA-Control-and-Compliance.md` | TODO |
-| `gcp/sa/active-serviceaccount.md` | 颜色定义 |
-| `gcp/sa/gcp-sa-housekeep.md` | GCP Service Account Key Housekeeping: Best Practices and Automation |
-| `gcp/sa/gcp-sa-json-quota.md` | Handling GCP Service Account Key Quota Errors |
-| `gcp/sa/gke-ksa-iam-authentication-flow.md` | GKE KSA IAM Based Authentication Flow |
-| `gcp/sa/iam-based-authentication.md` | IAM Based Authentication 详解 |
-| `gcp/sa/iam-service-account.md` | 3. 检查 SA 自身的 IAM 策略（用于 Workload Identity） |
-| `gcp/sa/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/sa/service-agent.md` | GCP 中的 Service Agent（服务代理）理解指南 |
-| `gcp/sa/serviceaccountuser-securityreviewer.md` | GCP Roles: roles/iam.serviceAccountUser and roles/iam.securityReviewer |
-| `gcp/sa/verify-another-proj-sa.md` | ============================================================================== |
-| `gcp/sa/verify-cross-project-pub-sub-sa.md` | verify-cross-project-pub-sub-sa.sh |
-| `gcp/sa/verify-gcp-sa.md` | 设置颜色输出 |
-| `gcp/sa/verify-iam-based-authentication-enhance.md` | 设置颜色输出 |
-| `gcp/sa/verify-sa-iam-based-authentication.md` | summary |
+| `gcp/security/service-account/SA-Control-and-Compliance.md` | TODO |
+| `gcp/security/service-account/active-serviceaccount.md` | 颜色定义 |
+| `gcp/security/service-account/gcp-sa-housekeep.md` | GCP Service Account Key Housekeeping: Best Practices and Automation |
+| `gcp/security/service-account/gcp-sa-json-quota.md` | Handling GCP Service Account Key Quota Errors |
+| `gcp/security/service-account/gke-ksa-iam-authentication-flow.md` | GKE KSA IAM Based Authentication Flow |
+| `gcp/security/service-account/iam-based-authentication.md` | IAM Based Authentication 详解 |
+| `gcp/security/service-account/iam-service-account.md` | 3. 检查 SA 自身的 IAM 策略（用于 Workload Identity） |
+| `gcp/security/service-account/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/security/service-account/service-agent.md` | GCP 中的 Service Agent（服务代理）理解指南 |
+| `gcp/security/service-account/serviceaccountuser-securityreviewer.md` | GCP Roles: roles/iam.serviceAccountUser and roles/iam.securityReviewer |
+| `gcp/security/service-account/verify-another-proj-sa.md` | ============================================================================== |
+| `gcp/security/service-account/verify-cross-project-pub-sub-sa.md` | verify-cross-project-pub-sub-sa.sh |
+| `gcp/security/service-account/verify-gcp-sa.md` | 设置颜色输出 |
+| `gcp/security/service-account/verify-iam-based-authentication-enhance.md` | 设置颜色输出 |
+| `gcp/security/service-account/verify-sa-iam-based-authentication.md` | summary |
 
 ### GCS Bucket Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/buckets/QUICKREF.md` | GCS Bucket 批量创建 - 快速参考 |
-| `gcp/buckets/README.md` | GCS Bucket 批量创建脚本使用说明 |
-| `gcp/buckets/VERIFY-README.md` | GCS Bucket 验证脚本使用说明 |
-| `gcp/buckets/buckets-add-binging-sa.md` | Chatgpt |
-| `gcp/buckets/buckets-des.md` | `gcloud storage buckets describe pre-env-region-gkeconfigs --project=<project-id> --format=json` |
-| `gcp/buckets/buckets-migrate.md` | Google Cloud Storage Buckets 配置迁移方案 |
-| `gcp/buckets/buckets-role.md` | GKE Service Account and Bucket Access Configuration Guide |
-| `gcp/buckets/buckets-version-lifecycle.md` | 1. 启用版本控制 |
-| `gcp/buckets/compare-lifecycle-file.md` | 下载文件的两个不同版本 |
-| `gcp/buckets/mer.md` | Shell Scripts Collection |
-| `gcp/buckets/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/buckets/verify-buckets-iam.md` | GCS Bucket IAM 绑定验证脚本 |
-| `gcp/storage/STORAGE-3-PROTOCOLS-COMPARISON.md` | GKE 存储挂载 3 协议对照总表(SMB / NFS / Bucket) |
-| `gcp/storage/buckets/ADR-011-decision-tree.md` | ADR-011 · 决策树清单(GKE 跨 project 访问 Bucket) |
-| `gcp/storage/buckets/ADR-011-gke-pod-cross-project-bucket-security-review.md` | ADR-011: GKE Pod 跨项目访问 Cloud Storage Bucket 安全与架构影响评估 |
-| `gcp/storage/buckets/ADR-011-pod-bucket-flow.md` | ADR-011 · Pod 跨 project 访问 Bucket 完整链路与顺序概念澄清 |
-| `gcp/storage/buckets/gke/01-deployment-yaml-template.md` | 01 · Deployment YAML 完整模板(跨 project 访问 Bucket) |
-| `gcp/storage/buckets/gke/02-bucket-policy-guide.md` | 02 · 跨 project Bucket IAM Policy 设置指南(infra-gcp 视角) |
-| `gcp/storage/buckets/gke/03-full-flow-process.md` | 03 · 端到端流程 —— 业务方到生产的完整链路 |
-| `gcp/storage/buckets/gke/04-quick-start-sh.md` | 04 · Quick Start —— infra-gcp 5 分钟跑通 |
-| `gcp/storage/buckets/gke/README.md` | ADR-011 · Bucket 跨项目访问部署参考集 |
-| `gcp/storage/cloud-bak.md` | Using products in GCP to back up resources |
-| `gcp/storage/cloud-storage-transfer-service.md` | 何时使用 Storage Transfer Service |
-| `gcp/storage/gke-pv-creation-through-pod-mount.md` | GKE PV 资源创建 → Pod 挂载 |
-| `gcp/storage/gke-pv-multi-tenant-design.md` | GKE PV 多租户平台设计 |
-| `gcp/storage/gke-pv-provisioning-flow.md` | GKE PV 资源创建 → Pod 挂载全链路过程详解 |
-| `gcp/storage/gke-pv-storageclass-choice.md` | GKE PV 存储方案:默认 StorageClass vs 自定义 StorageClass 的架构选型 |
-| `gcp/storage/nas/ADR-009-decision-tree.md` | ADR-009 · 决策树清单(GKE 挂 NAS) |
-| `gcp/storage/nas/ADR-009-english-status-update.md` | NAS Mount on GKE — Current Status & Process |
-| `gcp/storage/nas/ADR-009-gke-pod-mount-internal-nas-security-review.md` | ADR-009: GKE Pod 挂载公司内部 NAS 的安全与架构影响评估 |
-| `gcp/storage/nas/ADR-009-pod-nas-mount-flow.md` | ADR-009 · Pod 挂 NAS 完整链路与顺序概念澄清 |
-| `gcp/storage/nas/ADR-009-q6a-path-decision.md` | ADR-009 · Q6-a 验证路径决策对比 |
-| `gcp/storage/nas/gke/01-deployment-yaml-template.md` | 01 · Deployment YAML 完整模板 + 字段注释 + 安全要点 |
-| `gcp/storage/nas/gke/02-pv-creation-guide.md` | 02 · PV 创建指南 + 与 PVC 的关系 + 绑 PVC 流程 |
-| `gcp/storage/nas/gke/03-full-flow-process.md` | 03 · 端到端流程 —— 业务方到生产的完整链路 |
-| `gcp/storage/nas/gke/04-quick-start-sh.md` | 04 · Quick Start —— infra-gcp 5 分钟跑通 |
-| `gcp/storage/nas/gke/README.md` | ADR-009 · NAS 挂载部署参考集(GKE 平台) |
-| `gcp/storage/nfs/NFS-deployment-guide.md` | NFS 挂载实施指南(精简版) |
-| `gcp/storage/nfs/NFS-vs-SMB-decision.md` | SMB vs NFS 决策表(精简版) |
-| `gcp/storage/nfs/README.md` | NFS 挂载参考集(GKE 平台) |
-| `gcp/storage/pv-with-pvc.md` | PV vs PVC —— 集群范围 vs namespace 范围 · 概念澄清 |
+| `gcp/data/gcs/QUICKREF.md` | GCS Bucket 批量创建 - 快速参考 |
+| `gcp/data/gcs/README.md` | GCS Bucket 批量创建脚本使用说明 |
+| `gcp/data/gcs/VERIFY-README.md` | GCS Bucket 验证脚本使用说明 |
+| `gcp/data/gcs/buckets-add-binging-sa.md` | Chatgpt |
+| `gcp/data/gcs/buckets-des.md` | `gcloud storage buckets describe pre-env-region-gkeconfigs --project=<project-id> --format=json` |
+| `gcp/data/gcs/buckets-migrate.md` | Google Cloud Storage Buckets 配置迁移方案 |
+| `gcp/data/gcs/buckets-role.md` | GKE Service Account and Bucket Access Configuration Guide |
+| `gcp/data/gcs/buckets-version-lifecycle.md` | 1. 启用版本控制 |
+| `gcp/data/gcs/compare-lifecycle-file.md` | 下载文件的两个不同版本 |
+| `gcp/data/gcs/gsutil.md` | 以下提供一种快速删除 GCP buckets 中文件的方式，建议使用 gsutil 命令，该工具支持并行处理，从而大大加快删除速度。下面是步骤和示例： |
+| `gcp/data/gcs/mer.md` | Shell Scripts Collection |
+| `gcp/data/gcs/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/data/gcs/verify-buckets-iam.md` | GCS Bucket IAM 绑定验证脚本 |
+| `gcp/data/storage/STORAGE-3-PROTOCOLS-COMPARISON.md` | GKE 存储挂载 3 协议对照总表(SMB / NFS / Bucket) |
+| `gcp/data/storage/buckets/ADR-011-decision-tree.md` | ADR-011 · 决策树清单(GKE 跨 project 访问 Bucket) |
+| `gcp/data/storage/buckets/ADR-011-gke-pod-cross-project-bucket-security-review.md` | ADR-011: GKE Pod 跨项目访问 Cloud Storage Bucket 安全与架构影响评估 |
+| `gcp/data/storage/buckets/ADR-011-pod-bucket-flow.md` | ADR-011 · Pod 跨 project 访问 Bucket 完整链路与顺序概念澄清 |
+| `gcp/data/storage/buckets/gke/01-deployment-yaml-template.md` | 01 · Deployment YAML 完整模板(跨 project 访问 Bucket) |
+| `gcp/data/storage/buckets/gke/02-bucket-policy-guide.md` | 02 · 跨 project Bucket IAM Policy 设置指南(infra-gcp 视角) |
+| `gcp/data/storage/buckets/gke/03-full-flow-process.md` | 03 · 端到端流程 —— 业务方到生产的完整链路 |
+| `gcp/data/storage/buckets/gke/04-quick-start-sh.md` | 04 · Quick Start —— infra-gcp 5 分钟跑通 |
+| `gcp/data/storage/buckets/gke/README.md` | ADR-011 · Bucket 跨项目访问部署参考集 |
+| `gcp/data/storage/cloud-bak.md` | Using products in GCP to back up resources |
+| `gcp/data/storage/cloud-storage-transfer-service.md` | 何时使用 Storage Transfer Service |
+| `gcp/data/storage/gke-pv-creation-through-pod-mount.md` | GKE PV 资源创建 → Pod 挂载 |
+| `gcp/data/storage/gke-pv-multi-tenant-design.md` | GKE PV 多租户平台设计 |
+| `gcp/data/storage/gke-pv-provisioning-flow.md` | GKE PV 资源创建 → Pod 挂载全链路过程详解 |
+| `gcp/data/storage/gke-pv-storageclass-choice.md` | GKE PV 存储方案:默认 StorageClass vs 自定义 StorageClass 的架构选型 |
+| `gcp/data/storage/nas/ADR-009-decision-tree.md` | ADR-009 · 决策树清单(GKE 挂 NAS) |
+| `gcp/data/storage/nas/ADR-009-english-status-update.md` | NAS Mount on GKE — Current Status & Process |
+| `gcp/data/storage/nas/ADR-009-gke-pod-mount-internal-nas-security-review.md` | ADR-009: GKE Pod 挂载公司内部 NAS 的安全与架构影响评估 |
+| `gcp/data/storage/nas/ADR-009-pod-nas-mount-flow.md` | ADR-009 · Pod 挂 NAS 完整链路与顺序概念澄清 |
+| `gcp/data/storage/nas/ADR-009-q6a-path-decision.md` | ADR-009 · Q6-a 验证路径决策对比 |
+| `gcp/data/storage/nas/gke/01-deployment-yaml-template.md` | 01 · Deployment YAML 完整模板 + 字段注释 + 安全要点 |
+| `gcp/data/storage/nas/gke/02-pv-creation-guide.md` | 02 · PV 创建指南 + 与 PVC 的关系 + 绑 PVC 流程 |
+| `gcp/data/storage/nas/gke/03-full-flow-process.md` | 03 · 端到端流程 —— 业务方到生产的完整链路 |
+| `gcp/data/storage/nas/gke/04-quick-start-sh.md` | 04 · Quick Start —— infra-gcp 5 分钟跑通 |
+| `gcp/data/storage/nas/gke/README.md` | ADR-009 · NAS 挂载部署参考集(GKE 平台) |
+| `gcp/data/storage/nfs/NFS-deployment-guide.md` | NFS 挂载实施指南(精简版) |
+| `gcp/data/storage/nfs/NFS-vs-SMB-decision.md` | SMB vs NFS 决策表(精简版) |
+| `gcp/data/storage/nfs/README.md` | NFS 挂载参考集(GKE 平台) |
+| `gcp/data/storage/pv-with-pvc.md` | PV vs PVC —— 集群范围 vs namespace 范围 · 概念澄清 |
 
 ### GCP Network/PSC Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/network/cross-project-mig.md` | Cross-Project MIG / Backend Service 跨项目调用 |
-| `gcp/network/firewall/README.md` | GCP Network / Firewall 专题 |
-| `gcp/network/firewall/network-tag-and-firewall-rules.md` | GCP VPC Firewall：多条规则共用同一个 network tag 时的行为解析 |
-| `gcp/network/flow-api-timeout.md` | 请求分析 |
-| `gcp/network/gcp-vpc-connectivity/gcp-vpc-connectivity.md` | 一张图看懂 GCP VPC 与连接方式：Shared VPC、PSC、VPC Peering、NCC |
-| `gcp/network/gcp-vpc-connectivity/gke-cross-region-subnet-communication.md` | 跨 Region 的 Subnet 天然互通：多个 GKE 分布在不同 Subnet 的连通性 |
-| `gcp/network/gcp-vpc-connectivity/todo.md` | - I need to verify our project different subnet can directly connected. |
-| `gcp/network/google-cross-project-service.md` | GCP Cross-Project Service Referencing 深度解析 |
-| `gcp/network/latest-status.md` | Latest Status |
-| `gcp/network/nat-egress-allowlist.md` | GCP Cloud NAT 出口白名单（Egress Allow-list） |
-| `gcp/network/nat-timeout-gemini.md` | Cloud NAT TCP TIME_WAIT Timeout 变更架构评估 (Gemini) |
-| `gcp/network/nat-timeout.md` | Cloud NAT TCP TIME_WAIT 从 120s 到 30s 的影响评估 |
-| `gcp/network/nat.md` | case |
-| `gcp/network/ncc.md` | NCC（Network Connectivity Center）基础概念 |
-| `gcp/network/neg.md` | NEG |
-| `gcp/network/network-endpoint-groups.md` | 1. 列出所有相关 NEG |
-| `gcp/network/proxy.md` | Google 的认证方式 |
-| `gcp/network/psc-sre/psc-monitor.md` | * **监控关键指标：** 必须在 Cloud Monitoring 中监控 `private_service_connect/producer/nat_ip_utilization`。 |
-| `gcp/network/psc-sre/psc-subnet-autoscale.md` | ... |
-| `gcp/network/psc-subnet/ip-range.md` | **2 多集群扩展规划 (基于 192.168.x.x)** |
-| `gcp/network/psc-subnet/propagated.md` | 传播连接简介 (Propagated Connections) |
-| `gcp/network/psc-subnet/psc-nat-vs-proxy-only-subnet.md` | PSC NAT Subnet vs Proxy-Only Subnet — 概念详解（参考材料） |
-| `gcp/network/psc-subnet/psc-sub-last-eng.md` | background |
-| `gcp/network/psc-subnet/psc-sub-last.md` | background |
-| `gcp/network/psc-subnet/psc-subnet-enhance.md` | PRIVATE_SERVICE_CONNECT 定义与规划（单区域 10 集群 / 单集群内多 Attachment / 高访问量版） |
-| `gcp/network/psc-subnet/psc-subnet-utilization.md` | PSC Subnet Utilization 深度解析 |
-| `gcp/network/psc-subnet/psc-subnet.md` | 1. 核心逻辑：IP 耗尽 vs 吞吐限制 |
-| `gcp/network/qwen-read-cross-project.md` | Cloud Load Balancing 跨项目服务引用功能详解 |
-| `gcp/network/response-policy.md` | export json |
-| `gcp/network/sidecar.md` | 什么是 Sidecar 容器？ |
-| `gcp/network/summary-tcp-http-timeout-gemini.md` | API Timeout Analysis Summary: Success in Logs but Timeout in Client |
-| `gcp/network/summary-tcp-http-timeout-qwen.md` | Summary: TCP vs HTTP Timeout in GCP Load Balancers |
-| `gcp/network/tcp-wich-http-timeout.md` | Q |
-| `gcp/psa-psc/Hub-Spoke.md` | Hub-Spoke 网络架构指南 |
-| `gcp/psa-psc/Kiro-psc-CloudSQL.md` | Google Cloud Private Service Connect (PSC) 实施指南 - Cloud SQL 场景 |
-| `gcp/psa-psc/dua-network-attacement-to-private-network.md` | 双网卡主机跨 VPC 暴露：基于私有/特权网络 (Privilege Network) 创建 PSC Service Attachment |
-| `gcp/psa-psc/gemini-psc.md` | 使用 Private Service Connect (PSC) 连接跨项目 VPC |
-| `gcp/psa-psc/gke-attachment.md` | Create ServiceAttachment. |
-| `gcp/psa-psc/psa-vpc.md` | **🧩 一、配置整体含义** |
-| `gcp/psa-psc/psa-with-psc.md` | GCP 私有网络连接：PSA 与 PSC 完整指南 |
-| `gcp/psa-psc/psa.md` | 使用以下命令： |
-| `gcp/psa-psc/psc-Redis.md` | Google Cloud Private Service Connect (PSC) 实施指南 - Redis 场景 |
-| `gcp/psa-psc/psc-bard.md` | Summary ask question |
-| `gcp/psa-psc/psc-concept.md` | Private Service Connect (PSC) 概念指南 |
-| `gcp/psa-psc/psc-connect-consumer.md` | verify |
-| `gcp/psa-psc/psc-cross-region.md` | PSC 跨 Region 连接：平台 Consumer 访问不同 Region 的 Producer |
-| `gcp/psa-psc/psc-dr/README.md` | GCP PSC 跨 Region DR 可行性评估 |
-| `gcp/psa-psc/psc-dr/dr-runbook.md` | DR 演练 Runbook：GKE(europe-west2) + PSC → Cloud SQL(europe-west1) |
-| `gcp/psa-psc/psc-psa-compare.md` | **🧭 一、PSA 与 PSC 的核心定位对比** |
-| `gcp/psa-psc/psc-sql-flow-demo/Flow.md` | PSC Demo 流程图和架构说明 |
-| `gcp/psa-psc/psc-sql-flow-demo/README.md` | GKE Pod 通过 PSC 连接 Cloud SQL 演示 |
-| `gcp/psa-psc/psc-sql-flow-demo/docs/DEPLOYMENT_GUIDE.md` | GKE Pod 通过 PSC 连接 Cloud SQL 部署指南 |
-| `gcp/psa-psc/psc-sql-flow-demo/docs/TROUBLESHOOTING.md` | 故障排除指南 |
-| `gcp/psa-psc/psc-sql-flow-demo/k8s/3307.md` | 3307 — 我到底为什么必须开放这个端口？完整 debug 答案 |
-| `gcp/psa-psc/psc-sql-flow-demo/k8s/cloud-sql-proxy-3307-not-listening.md` | Cloud SQL Auth Proxy Sidecar — 3307 真的在 Listen 吗？排查真相清单 |
-| `gcp/psa-psc/psc-sql-flow-demo/k8s/sql-3307-template.md` | Cloud SQL Auth Proxy 平台级 Deploy 模板最佳实践 |
-| `gcp/psa-psc/psc-sql-flow-demo/k8s/why-psc-netpolicy-3307.md` | 为什么 PSC模式下 NetworkPolicy 需要允许 3306/3307 端口 |
-| `gcp/psa-psc/psc-sql-flow-demo/scripts/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/psa-psc/psc-sql-flow-demo/setup/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/psa-psc/psc-sql/README.md` | GKE 通过 PSC 连接 Cloud SQL 示例 |
-| `gcp/psa-psc/psc-thinking.md` | 🟢 核心架构总结：PSC Service Attachment 在 Shared VPC 中的落地 |
-| `gcp/psa-psc/psc-with-vpc-peering-quota-cost.md` | PSC vs VPC Peering - Quota 与 Cost 对比指南 |
-| `gcp/psa-psc/psc.md` | Conditions |
-| `gcp/psa-psc/service-attachment-region.md` | 深度探索：Service Attachment 的暴露方式与前提条件 |
-| `gcp/psa-psc/temp.md` | Temp |
-| `gcp/psa-psc/vpc-peering.md` | VPC Peering 概念指南 |
-| `gcp/psa-psc/why-not-using-vpc-peering.md` | 1. 致命缺陷一：IP 地址重叠（Overlap）的终极噩梦 |
-| `gcp/psa-psc/why-using-psc.md` | gemini |
+| `gcp/network/psc/Hub-Spoke.md` | Hub-Spoke 网络架构指南 |
+| `gcp/network/psc/Kiro-psc-CloudSQL.md` | Google Cloud Private Service Connect (PSC) 实施指南 - Cloud SQL 场景 |
+| `gcp/network/psc/dua-network-attacement-to-private-network.md` | 双网卡主机跨 VPC 暴露：基于私有/特权网络 (Privilege Network) 创建 PSC Service Attachment |
+| `gcp/network/psc/gemini-psc.md` | 使用 Private Service Connect (PSC) 连接跨项目 VPC |
+| `gcp/network/psc/gke-attachment.md` | Create ServiceAttachment. |
+| `gcp/network/psc/psa-vpc.md` | **🧩 一、配置整体含义** |
+| `gcp/network/psc/psa-with-psc.md` | GCP 私有网络连接：PSA 与 PSC 完整指南 |
+| `gcp/network/psc/psa.md` | 使用以下命令： |
+| `gcp/network/psc/psc-Redis.md` | Google Cloud Private Service Connect (PSC) 实施指南 - Redis 场景 |
+| `gcp/network/psc/psc-bard.md` | Summary ask question |
+| `gcp/network/psc/psc-concept.md` | Private Service Connect (PSC) 概念指南 |
+| `gcp/network/psc/psc-connect-consumer.md` | verify |
+| `gcp/network/psc/psc-cross-region.md` | PSC 跨 Region 连接：平台 Consumer 访问不同 Region 的 Producer |
+| `gcp/network/psc/psc-dr/README.md` | GCP PSC 跨 Region DR 可行性评估 |
+| `gcp/network/psc/psc-dr/dr-runbook.md` | DR 演练 Runbook：GKE(europe-west2) + PSC → Cloud SQL(europe-west1) |
+| `gcp/network/psc/psc-psa-compare.md` | **🧭 一、PSA 与 PSC 的核心定位对比** |
+| `gcp/network/psc/psc-sql-flow-demo/Flow.md` | PSC Demo 流程图和架构说明 |
+| `gcp/network/psc/psc-sql-flow-demo/README.md` | GKE Pod 通过 PSC 连接 Cloud SQL 演示 |
+| `gcp/network/psc/psc-sql-flow-demo/docs/DEPLOYMENT_GUIDE.md` | GKE Pod 通过 PSC 连接 Cloud SQL 部署指南 |
+| `gcp/network/psc/psc-sql-flow-demo/docs/TROUBLESHOOTING.md` | 故障排除指南 |
+| `gcp/network/psc/psc-sql-flow-demo/k8s/3307.md` | 3307 — 我到底为什么必须开放这个端口？完整 debug 答案 |
+| `gcp/network/psc/psc-sql-flow-demo/k8s/cloud-sql-proxy-3307-not-listening.md` | Cloud SQL Auth Proxy Sidecar — 3307 真的在 Listen 吗？排查真相清单 |
+| `gcp/network/psc/psc-sql-flow-demo/k8s/sql-3307-template.md` | Cloud SQL Auth Proxy 平台级 Deploy 模板最佳实践 |
+| `gcp/network/psc/psc-sql-flow-demo/k8s/why-psc-netpolicy-3307.md` | 为什么 PSC模式下 NetworkPolicy 需要允许 3306/3307 端口 |
+| `gcp/network/psc/psc-sql-flow-demo/scripts/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/network/psc/psc-sql-flow-demo/setup/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/network/psc/psc-sql/README.md` | GKE 通过 PSC 连接 Cloud SQL 示例 |
+| `gcp/network/psc/psc-thinking.md` | 🟢 核心架构总结：PSC Service Attachment 在 Shared VPC 中的落地 |
+| `gcp/network/psc/psc-with-vpc-peering-quota-cost.md` | PSC vs VPC Peering - Quota 与 Cost 对比指南 |
+| `gcp/network/psc/psc.md` | Conditions |
+| `gcp/network/psc/service-attachment-region.md` | 深度探索：Service Attachment 的暴露方式与前提条件 |
+| `gcp/network/psc/temp.md` | Temp |
+| `gcp/network/psc/vpc-peering.md` | VPC Peering 概念指南 |
+| `gcp/network/psc/why-not-using-vpc-peering.md` | 1. 致命缺陷一：IP 地址重叠（Overlap）的终极噩梦 |
+| `gcp/network/psc/why-using-psc.md` | gemini |
+| `gcp/network/vpc/cross-project-mig.md` | Cross-Project MIG / Backend Service 跨项目调用 |
+| `gcp/network/vpc/firewall/README.md` | GCP Network / Firewall 专题 |
+| `gcp/network/vpc/firewall/network-tag-and-firewall-rules.md` | GCP VPC Firewall：多条规则共用同一个 network tag 时的行为解析 |
+| `gcp/network/vpc/flow-api-timeout.md` | 请求分析 |
+| `gcp/network/vpc/gcp-vpc-connectivity/gcp-vpc-connectivity.md` | 一张图看懂 GCP VPC 与连接方式：Shared VPC、PSC、VPC Peering、NCC |
+| `gcp/network/vpc/gcp-vpc-connectivity/gke-cross-region-subnet-communication.md` | 跨 Region 的 Subnet 天然互通：多个 GKE 分布在不同 Subnet 的连通性 |
+| `gcp/network/vpc/gcp-vpc-connectivity/todo.md` | - I need to verify our project different subnet can directly connected. |
+| `gcp/network/vpc/google-cross-project-service.md` | GCP Cross-Project Service Referencing 深度解析 |
+| `gcp/network/vpc/latest-status.md` | Latest Status |
+| `gcp/network/vpc/nat-egress-allowlist.md` | GCP Cloud NAT 出口白名单（Egress Allow-list） |
+| `gcp/network/vpc/nat-timeout-gemini.md` | Cloud NAT TCP TIME_WAIT Timeout 变更架构评估 (Gemini) |
+| `gcp/network/vpc/nat-timeout.md` | Cloud NAT TCP TIME_WAIT 从 120s 到 30s 的影响评估 |
+| `gcp/network/vpc/nat.md` | case |
+| `gcp/network/vpc/ncc.md` | NCC（Network Connectivity Center）基础概念 |
+| `gcp/network/vpc/neg.md` | NEG |
+| `gcp/network/vpc/network-endpoint-groups.md` | 1. 列出所有相关 NEG |
+| `gcp/network/vpc/proxy.md` | Google 的认证方式 |
+| `gcp/network/vpc/psc-sre/psc-monitor.md` | * **监控关键指标：** 必须在 Cloud Monitoring 中监控 `private_service_connect/producer/nat_ip_utilization`。 |
+| `gcp/network/vpc/psc-sre/psc-subnet-autoscale.md` | ... |
+| `gcp/network/vpc/psc-subnet/ip-range.md` | **2 多集群扩展规划 (基于 192.168.x.x)** |
+| `gcp/network/vpc/psc-subnet/propagated.md` | 传播连接简介 (Propagated Connections) |
+| `gcp/network/vpc/psc-subnet/psc-nat-vs-proxy-only-subnet.md` | PSC NAT Subnet vs Proxy-Only Subnet — 概念详解（参考材料） |
+| `gcp/network/vpc/psc-subnet/psc-sub-last-eng.md` | background |
+| `gcp/network/vpc/psc-subnet/psc-sub-last.md` | background |
+| `gcp/network/vpc/psc-subnet/psc-subnet-enhance.md` | PRIVATE_SERVICE_CONNECT 定义与规划（单区域 10 集群 / 单集群内多 Attachment / 高访问量版） |
+| `gcp/network/vpc/psc-subnet/psc-subnet-utilization.md` | PSC Subnet Utilization 深度解析 |
+| `gcp/network/vpc/psc-subnet/psc-subnet.md` | 1. 核心逻辑：IP 耗尽 vs 吞吐限制 |
+| `gcp/network/vpc/qwen-read-cross-project.md` | Cloud Load Balancing 跨项目服务引用功能详解 |
+| `gcp/network/vpc/response-policy.md` | export json |
+| `gcp/network/vpc/sidecar.md` | 什么是 Sidecar 容器？ |
+| `gcp/network/vpc/summary-tcp-http-timeout-gemini.md` | API Timeout Analysis Summary: Success in Logs but Timeout in Client |
+| `gcp/network/vpc/summary-tcp-http-timeout-qwen.md` | Summary: TCP vs HTTP Timeout in GCP Load Balancers |
+| `gcp/network/vpc/tcp-wich-http-timeout.md` | Q |
 
 ### GCP/mTLS Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/mtls/CA.md` | What is CA |
-| `gcp/mtls/Glb-Client-Authentication.md` | Client Authentication 和 Server TLS Policy 详解 |
-| `gcp/mtls/MTLS-TODO.md` | TODO: |
-| `gcp/mtls/Onboard.md` | summay step |
-| `gcp/mtls/SSLVerifyDepth.md` | nginx |
-| `gcp/mtls/apply-create-static-ip.md` | --network-tier=PREMIUM # 全局IP通常需要 Premium Tier，这是默认值，可以省略 |
-| `gcp/mtls/chatgpt-nginx.md` | 你提出的架构设计是 在 HTTPS Google Load Balancer（GLB）上实现多个 mTLS 认证策略，并由后端的 Nginx 服务器通过 location 区分服务并做 FQDN 校验。这在技术上是可行的，但需要注意 Google GLB 在 mTLS 配置... |
-| `gcp/mtls/compare-allowlisted-with-truststores.md` | compare-allowlisted-with-truststores — `allowlistedCertificates` 与 `trustStores` 对比 |
-| `gcp/mtls/compare-ca-intermediate.md` | summary |
-| `gcp/mtls/flow-mtls-log.md` | - summary flow log |
-| `gcp/mtls/gcp-certificate-manager.md` | --- Configuration --- |
-| `gcp/mtls/get_cert_fingerprint.md` | Function: Display usage instructions for the script |
-| `gcp/mtls/glb-mtls-nginx.md` | Gemini |
-| `gcp/mtls/glb-mtls-test-with-known-ip.md` | GLB mTLS 测试:已知真实 IP + 客户端证书 + 日志过滤 |
-| `gcp/mtls/glb-mtls.md` | summary |
-| `gcp/mtls/glb-verify-curl.md` | curl请求分析 |
-| `gcp/mtls/glb-verify.md` | gemini |
-| `gcp/mtls/how-to-get-ca-int.md` | method 1 |
-| `gcp/mtls/https-glb-pass-client.md` | 方案 1: 使用 HTTP 头部传递证书信息 |
-| `gcp/mtls/intermediate-ca.md` | DigiCert EV RSA CA G2 |
-| `gcp/mtls/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/mtls/migrate-cloud-armor.md` | create rule |
-| `gcp/mtls/migrate-nginx.md` | Directory and file settings for configuration and output |
-| `gcp/mtls/mtls-cloud-armor.md` | 对于GCP的cloud armor rule |
-| `gcp/mtls/mtls-cn.md` | 在 Nginx 中进行的 CN 校验，指的是对客户端证书中的 Subject（主题）字段中的 Common Name（CN）字段 进行检查，用于确认客户端身份。 |
-| `gcp/mtls/mtls-dropin-session.md` | ⸻ |
-| `gcp/mtls/mtls-header.md` | mTLS 工作模式下「HTTP 头」的处理 — GCLB 视角 + 与 Header 的关系 |
-| `gcp/mtls/mtls-mindmap.md` | mTLS / Trust Config 知识点分析 |
-| `gcp/mtls/mtls-nginx.md` | 限制文件上传 |
-| `gcp/mtls/mtls-table.md` | | 文档内容 | 是否在架构中实现？ | 说明 | |
-| `gcp/mtls/mtls-test/generate-ca-and-verify-ca.md` | Function: Display usage instructions for the script |
-| `gcp/mtls/mtls-test/sre-mtls-monitor.md` | SRE Monitoring Strategy for TCP MTLS to HTTPS MTLS GLB Migration |
-| `gcp/mtls/mtls-test/test-case.md` | Test Case Design for Migrating GCP TCP MTLS to HTTPS MTLS GLB |
-| `gcp/mtls/mtls-verify.md` | summary |
-| `gcp/mtls/multiple-mtls.md` | 创建包含所有CA证书的TrustConfig |
-| `gcp/mtls/named.md` | IMRP |
-| `gcp/mtls/onboarding-automation.md` | summary |
-| `gcp/mtls/onboarding-ca-with-fingerprint.md` | CA证书Onboarding流程（含指纹存储） |
-| `gcp/mtls/onboarding-ca.md` | summary Flow |
-| `gcp/mtls/onboarding-verify.md` | Q |
-| `gcp/mtls/onboarding-whitelist.md` | 将本地的 white_list.txt 上传到指定的 GCS 存储桶 |
-| `gcp/mtls/renew.md` | **✅ 场景背景** |
-| `gcp/mtls/ssl-certificates.md` | core concepts |
-| `gcp/mtls/trust-config-client-cert-faq.md` | Trust Config + Client Cert 轮换 — FAQ |
-| `gcp/mtls/trust-config/add-trust-config.md` | 在 GCP 的 mTLS（Mutual TLS） 配置中，尤其是使用 GKE Gateway (或 Gateway API) 时，trustConfig 是用于配置可信根（trustAnchors）和中间证书（intermediateCAs）等内容的关键部分。当你需要进行... |
-| `gcp/mtls/trust-config/allowlistedCertificates.md` | 示例: 计算 PEM 格式根证书的 SHA-256 指纹 |
-| `gcp/mtls/trust-config/analyze-trust-configs.md` | --- Configuration --- |
-| `gcp/mtls/trust-config/explorer-update-cert.md` | Trust Config 证书更新与存储策略探索 (Explorer Update Cert) |
-| `gcp/mtls/trust-config/gcloud-certificate-update-with-import.md` | Q |
-| `gcp/mtls/trust-config/mtls-cert-policy.md` | 问题分析 |
-| `gcp/mtls/trust-config/mtls-key-eng.md` | Detailed Explanation of mTLS Verification and Private Key Validation (mtls-key.md) |
-| `gcp/mtls/trust-config/mtls-key.md` | mTLS 验证与私钥校验详解 (mtls-key.md) |
-| `gcp/mtls/trust-config/mtls-trustconfig-nginx.md` | TrustConfig + Nginx 自定义证书信息路由 |
-| `gcp/mtls/trust-config/multi-user-trust-config.md` | Trust Config for GCP Certificate Manager |
-| `gcp/mtls/trust-config/trust-config-backup.md` | Establishing Robust Backup and Recovery Strategies for GCP TrustConfig |
-| `gcp/mtls/trust-config/trust-config-flow.md` | GCP Trust Config 证书验证流程详解 |
-| `gcp/mtls/trust-config/trust-config-limit.md` | 直接回答 |
-| `gcp/mtls/trust-config/trust-config-lock.md` | 感谢您的进一步说明！您提到希望基于 Cloud Storage Bucket 的机制来实现 Trust Config 文件的锁定，以支持多用户并发更新，避免冲突。以下是基于 Cloud Storage Bucket 的锁定方案，针对多用户同时更新 Trust Config（... |
-| `gcp/mtls/trust-config/trustconfig-multip-ca.md` | trust config Version Control |
-| `gcp/mtls/trust-config/verify-trust-configs-guide.md` | Trust Config 验证脚本使用指南 |
-| `gcp/mtls/verify-user-certificate.md` | Summary |
-| `gcp/mtls/why-need-white-list.md` | Why Need White List |
+| `gcp/security/mtls/CA.md` | What is CA |
+| `gcp/security/mtls/Glb-Client-Authentication.md` | Client Authentication 和 Server TLS Policy 详解 |
+| `gcp/security/mtls/MTLS-TODO.md` | TODO: |
+| `gcp/security/mtls/Onboard.md` | summay step |
+| `gcp/security/mtls/SSLVerifyDepth.md` | nginx |
+| `gcp/security/mtls/apply-create-static-ip.md` | --network-tier=PREMIUM # 全局IP通常需要 Premium Tier，这是默认值，可以省略 |
+| `gcp/security/mtls/chatgpt-nginx.md` | 你提出的架构设计是 在 HTTPS Google Load Balancer（GLB）上实现多个 mTLS 认证策略，并由后端的 Nginx 服务器通过 location 区分服务并做 FQDN 校验。这在技术上是可行的，但需要注意 Google GLB 在 mTLS 配置... |
+| `gcp/security/mtls/compare-allowlisted-with-truststores.md` | compare-allowlisted-with-truststores — `allowlistedCertificates` 与 `trustStores` 对比 |
+| `gcp/security/mtls/compare-ca-intermediate.md` | summary |
+| `gcp/security/mtls/flow-mtls-log.md` | - summary flow log |
+| `gcp/security/mtls/gcp-certificate-manager.md` | --- Configuration --- |
+| `gcp/security/mtls/get_cert_fingerprint.md` | Function: Display usage instructions for the script |
+| `gcp/security/mtls/glb-mtls-nginx.md` | Gemini |
+| `gcp/security/mtls/glb-mtls-test-with-known-ip.md` | GLB mTLS 测试:已知真实 IP + 客户端证书 + 日志过滤 |
+| `gcp/security/mtls/glb-mtls.md` | summary |
+| `gcp/security/mtls/glb-verify-curl.md` | curl请求分析 |
+| `gcp/security/mtls/glb-verify.md` | gemini |
+| `gcp/security/mtls/how-to-get-ca-int.md` | method 1 |
+| `gcp/security/mtls/https-glb-pass-client.md` | 方案 1: 使用 HTTP 头部传递证书信息 |
+| `gcp/security/mtls/intermediate-ca.md` | DigiCert EV RSA CA G2 |
+| `gcp/security/mtls/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/security/mtls/migrate-cloud-armor.md` | create rule |
+| `gcp/security/mtls/migrate-nginx.md` | Directory and file settings for configuration and output |
+| `gcp/security/mtls/mtls-cloud-armor.md` | 对于GCP的cloud armor rule |
+| `gcp/security/mtls/mtls-cn.md` | 在 Nginx 中进行的 CN 校验，指的是对客户端证书中的 Subject（主题）字段中的 Common Name（CN）字段 进行检查，用于确认客户端身份。 |
+| `gcp/security/mtls/mtls-dropin-session.md` | ⸻ |
+| `gcp/security/mtls/mtls-header.md` | mTLS 工作模式下「HTTP 头」的处理 — GCLB 视角 + 与 Header 的关系 |
+| `gcp/security/mtls/mtls-mindmap.md` | mTLS / Trust Config 知识点分析 |
+| `gcp/security/mtls/mtls-nginx.md` | 限制文件上传 |
+| `gcp/security/mtls/mtls-table.md` | | 文档内容 | 是否在架构中实现？ | 说明 | |
+| `gcp/security/mtls/mtls-test/generate-ca-and-verify-ca.md` | Function: Display usage instructions for the script |
+| `gcp/security/mtls/mtls-test/sre-mtls-monitor.md` | SRE Monitoring Strategy for TCP MTLS to HTTPS MTLS GLB Migration |
+| `gcp/security/mtls/mtls-test/test-case.md` | Test Case Design for Migrating GCP TCP MTLS to HTTPS MTLS GLB |
+| `gcp/security/mtls/mtls-verify.md` | summary |
+| `gcp/security/mtls/multiple-mtls.md` | 创建包含所有CA证书的TrustConfig |
+| `gcp/security/mtls/named.md` | IMRP |
+| `gcp/security/mtls/onboarding-automation.md` | summary |
+| `gcp/security/mtls/onboarding-ca-with-fingerprint.md` | CA证书Onboarding流程（含指纹存储） |
+| `gcp/security/mtls/onboarding-ca.md` | summary Flow |
+| `gcp/security/mtls/onboarding-verify.md` | Q |
+| `gcp/security/mtls/onboarding-whitelist.md` | 将本地的 white_list.txt 上传到指定的 GCS 存储桶 |
+| `gcp/security/mtls/renew.md` | **✅ 场景背景** |
+| `gcp/security/mtls/ssl-certificates.md` | core concepts |
+| `gcp/security/mtls/trust-config-client-cert-faq.md` | Trust Config + Client Cert 轮换 — FAQ |
+| `gcp/security/mtls/trust-config/add-trust-config.md` | 在 GCP 的 mTLS（Mutual TLS） 配置中，尤其是使用 GKE Gateway (或 Gateway API) 时，trustConfig 是用于配置可信根（trustAnchors）和中间证书（intermediateCAs）等内容的关键部分。当你需要进行... |
+| `gcp/security/mtls/trust-config/allowlistedCertificates.md` | 示例: 计算 PEM 格式根证书的 SHA-256 指纹 |
+| `gcp/security/mtls/trust-config/analyze-trust-configs.md` | --- Configuration --- |
+| `gcp/security/mtls/trust-config/explorer-update-cert.md` | Trust Config 证书更新与存储策略探索 (Explorer Update Cert) |
+| `gcp/security/mtls/trust-config/gcloud-certificate-update-with-import.md` | Q |
+| `gcp/security/mtls/trust-config/mtls-cert-policy.md` | 问题分析 |
+| `gcp/security/mtls/trust-config/mtls-key-eng.md` | Detailed Explanation of mTLS Verification and Private Key Validation (mtls-key.md) |
+| `gcp/security/mtls/trust-config/mtls-key.md` | mTLS 验证与私钥校验详解 (mtls-key.md) |
+| `gcp/security/mtls/trust-config/mtls-trustconfig-nginx.md` | TrustConfig + Nginx 自定义证书信息路由 |
+| `gcp/security/mtls/trust-config/multi-user-trust-config.md` | Trust Config for GCP Certificate Manager |
+| `gcp/security/mtls/trust-config/trust-config-backup.md` | Establishing Robust Backup and Recovery Strategies for GCP TrustConfig |
+| `gcp/security/mtls/trust-config/trust-config-flow.md` | GCP Trust Config 证书验证流程详解 |
+| `gcp/security/mtls/trust-config/trust-config-limit.md` | 直接回答 |
+| `gcp/security/mtls/trust-config/trust-config-lock.md` | 感谢您的进一步说明！您提到希望基于 Cloud Storage Bucket 的机制来实现 Trust Config 文件的锁定，以支持多用户并发更新，避免冲突。以下是基于 Cloud Storage Bucket 的锁定方案，针对多用户同时更新 Trust Config（... |
+| `gcp/security/mtls/trust-config/trustconfig-multip-ca.md` | trust config Version Control |
+| `gcp/security/mtls/trust-config/verify-trust-configs-guide.md` | Trust Config 验证脚本使用指南 |
+| `gcp/security/mtls/verify-user-certificate.md` | Summary |
+| `gcp/security/mtls/why-need-white-list.md` | Why Need White List |
 
 ### Logging Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/logs/README.md` | Logs 知识库 |
-| `gcp/logs/cross-project-sharing-logs.md` | GCP Cross-Project Log Sharing 最佳实践 |
-| `gcp/logs/docs/Fluentd.md` | Fluentd 日志处理详解：以 GCP + Nginx 为例 |
-| `gcp/logs/docs/Interconnect-flow.md` | Interconnect Flow: UK VPC to HK VPC |
-| `gcp/logs/docs/anaylize-gcp-log.md` | 补充说明 |
-| `gcp/logs/docs/cross-project-vpc-analyze-claude.md` | GCP Shared VPC 跨 Project 日志追踪与 VPC 互联详解 |
-| `gcp/logs/docs/cross-project-vpc-anaylize-ChatGPT.md` | 查询 IP 属于哪个 subnet |
-| `gcp/logs/docs/cross-project-vpc-anaylize-claude-application.md` | GCP Shared VPC 跨 Project 日志追踪与 VPC 互联详解 |
-| `gcp/logs/docs/cross-project-vpc-anaylize-gemini-1.md` | Cross-Project Shared VPC Log Analysis and Interconnect Concepts |
-| `gcp/logs/docs/cross-project-vpc-anaylize-gemini.md` | Cross-Project VPC Log Analysis: A Gemini Synthesis |
-| `gcp/logs/docs/interconnects.md` | GCloud Compute Interconnects Attachments Describe |
-| `gcp/logs/docs/intro.md` | 我需要跨2个GCP Project Shared VPC里面抓日志 |
-| `gcp/logs/docs/proxystatus.md` | 这个日志信息出现在 GCP Logs Explorer 中，提示为： |
-| `gcp/logs/docs/summary-cross.md` | summary |
-| `gcp/logs/docs/test.md` | **gcloud compute interconnects attachments list** |
-| `gcp/logs/docs/vlan.md` | **gcloud compute interconnects attachments list** |
-| `gcp/logs/docs/vpc-claude.md` | GCP Shared VPC 跨 Project 日志追踪完整解决方案 |
-| `gcp/logs/docs/vpc-log.md` | Summary |
-| `gcp/logs/filter-health.md` | 何用gcloud 命令修改mig的health check |
-| `gcp/logs/filter-pod-number.md` | 在 GCP 工程中，如果您想基于某个 Deployment 的 Labels 信息（如 k8s-pod/app）过滤 Pods，并统计它们在一个时间段内的所有 不重复的 pod_name，以下是可行的方法： |
-| `gcp/logs/gcp-log-view.md` | ChatGPT |
-| `gcp/logs/log-limit.md` | **最佳实践方案** |
-| `gcp/logs/log-limition.md` | GCP 日志监控和限制最佳实践 |
-| `gcp/logs/splunk/README.md` | Splunk 知识库 |
-| `gcp/logs/splunk/docs/Splunk-client-agent.md` | 对于Splunk服务端来说,要收集Splunk客户端Agent发送过来的数据,主要需要注意以下两点配置: |
-| `gcp/logs/splunk/docs/Splunk-other.md` | Splunk Other |
-| `gcp/logs/splunk/docs/base.md` | p |
-| `gcp/logs/splunk/docs/splunk-log-format.md` | 在Splunk中，日志格式是指在索引和检索日志数据时使用的特定格式。在Splunk中，主要有两种常见的日志格式：raw格式和restricted格式。 |
+| `gcp/observability/logs/README.md` | Logs 知识库 |
+| `gcp/observability/logs/cross-project-sharing-logs.md` | GCP Cross-Project Log Sharing 最佳实践 |
+| `gcp/observability/logs/docs/Fluentd.md` | Fluentd 日志处理详解：以 GCP + Nginx 为例 |
+| `gcp/observability/logs/docs/Interconnect-flow.md` | Interconnect Flow: UK VPC to HK VPC |
+| `gcp/observability/logs/docs/anaylize-gcp-log.md` | 补充说明 |
+| `gcp/observability/logs/docs/cross-project-vpc-analyze-claude.md` | GCP Shared VPC 跨 Project 日志追踪与 VPC 互联详解 |
+| `gcp/observability/logs/docs/cross-project-vpc-anaylize-ChatGPT.md` | 查询 IP 属于哪个 subnet |
+| `gcp/observability/logs/docs/cross-project-vpc-anaylize-claude-application.md` | GCP Shared VPC 跨 Project 日志追踪与 VPC 互联详解 |
+| `gcp/observability/logs/docs/cross-project-vpc-anaylize-gemini-1.md` | Cross-Project Shared VPC Log Analysis and Interconnect Concepts |
+| `gcp/observability/logs/docs/cross-project-vpc-anaylize-gemini.md` | Cross-Project VPC Log Analysis: A Gemini Synthesis |
+| `gcp/observability/logs/docs/interconnects.md` | GCloud Compute Interconnects Attachments Describe |
+| `gcp/observability/logs/docs/intro.md` | 我需要跨2个GCP Project Shared VPC里面抓日志 |
+| `gcp/observability/logs/docs/proxystatus.md` | 这个日志信息出现在 GCP Logs Explorer 中，提示为： |
+| `gcp/observability/logs/docs/summary-cross.md` | summary |
+| `gcp/observability/logs/docs/test.md` | **gcloud compute interconnects attachments list** |
+| `gcp/observability/logs/docs/vlan.md` | **gcloud compute interconnects attachments list** |
+| `gcp/observability/logs/docs/vpc-claude.md` | GCP Shared VPC 跨 Project 日志追踪完整解决方案 |
+| `gcp/observability/logs/docs/vpc-log.md` | Summary |
+| `gcp/observability/logs/filter-health.md` | 何用gcloud 命令修改mig的health check |
+| `gcp/observability/logs/filter-pod-number.md` | 在 GCP 工程中，如果您想基于某个 Deployment 的 Labels 信息（如 k8s-pod/app）过滤 Pods，并统计它们在一个时间段内的所有 不重复的 pod_name，以下是可行的方法： |
+| `gcp/observability/logs/gcp-log-view.md` | ChatGPT |
+| `gcp/observability/logs/log-limit.md` | **最佳实践方案** |
+| `gcp/observability/logs/log-limition.md` | GCP 日志监控和限制最佳实践 |
+| `gcp/observability/logs/splunk/README.md` | Splunk 知识库 |
+| `gcp/observability/logs/splunk/docs/Splunk-client-agent.md` | 对于Splunk服务端来说,要收集Splunk客户端Agent发送过来的数据,主要需要注意以下两点配置: |
+| `gcp/observability/logs/splunk/docs/Splunk-other.md` | Splunk Other |
+| `gcp/observability/logs/splunk/docs/base.md` | p |
+| `gcp/observability/logs/splunk/docs/splunk-log-format.md` | 在Splunk中，日志格式是指在索引和检索日志数据时使用的特定格式。在Splunk中，主要有两种常见的日志格式：raw格式和restricted格式。 |
 
 ### Pub/Sub & Firestore Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/firestore/README.md` | Firestore 知识库 |
-| `gcp/firestore/docs/firestore-compare.md` | 方法一：使用Cloud Functions进行变更监听 |
-| `gcp/firestore/docs/firestore-export-to-bigquery.md` | Firestore 数据导出到 BigQuery |
-| `gcp/firestore/docs/firestore.md` | Firestore 备份 |
-| `gcp/firestore/docs/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/firestore/docs/tenant-design.md` | Firestore 多项目数据集成与分析架构设计 |
-| `gcp/firestore/docs/tenant.md` | summary |
-| `gcp/firestore/scripts/README.md` | Firestore 脚本工具集 |
-| `gcp/firestore/scripts/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/pub-sub/StreamingPull.md` | A |
-| `gcp/pub-sub/TPS.md` | My Summary |
-| `gcp/pub-sub/Testing.md` | **✅ 说明要点** |
-| `gcp/pub-sub/ack.md` | ✅ Your Architecture: Acknowledge on Receipt (At-Most-Once Delivery) |
-| `gcp/pub-sub/block-enhance.md` | Result |
-| `gcp/pub-sub/cross-project-pub-sub-debug-sa.md` | Cross-Project Pub/Sub + GKE Workload Identity Debug Guide |
-| `gcp/pub-sub/css2/compare-firestore-secret-cost-cn.md` | Firestore 与 GCP Secret Manager 成本比较 |
-| `gcp/pub-sub/css2/compare-firestore-secret-cost.md` | Firestore vs GCP Secret Manager Cost Comparison |
-| `gcp/pub-sub/css2/compare-firestore-secret-table-cn.md` | Firestore 与 Secret Manager 成本对比表 |
-| `gcp/pub-sub/css2/compare-firestore-secret-table.md` | Firestore vs Secret Manager Cost Comparison Table |
-| `gcp/pub-sub/css2/css-enhance-plan.md` | **一、问题分析（你现在真正要解决的是什么）** |
-| `gcp/pub-sub/css2/css-enhance-summary.md` | Cloud Scheduler 服务认证增强方案摘要 (Summary) |
-| `gcp/pub-sub/css2/css-enhance.md` | Cloud Scheduler 服务优化方案：基于 Secret Manager 的认证增强 |
-| `gcp/pub-sub/css2/css-secret-notifications-cn.md` | GCP Secret Manager 事件通知实现最优缓存策略 |
-| `gcp/pub-sub/css2/css-secret-notifications.md` | GCP Secret Manager Event Notifications for Optimal Caching Strategy |
-| `gcp/pub-sub/css2/droid-css-enhance.md` | Cloud Scheduler Service Authentication Enhancement - Droid Analysis Report |
-| `gcp/pub-sub/css2/explorer-ob-schedule-secret-manage.md` | Scheduler Job Onboarding 与 Secret Manager 集成探索 |
-| `gcp/pub-sub/css2/pub-sub-type.md` | **一、问题分析** |
-| `gcp/pub-sub/dlq.md` | no DLP |
-| `gcp/pub-sub/flow-and-concept.md` | 1. 任务触发：Cloud Scheduler 按预定计划，向指定的 Pub/Sub Topic 发布一条消息。 |
-| `gcp/pub-sub/io.md` | 很好，下面我为你清晰解释什么是 IO 密集型场景（IO-bound workload），并结合你现在的 GKE + Pub/Sub + Backend API 的模型来说明它的实际意义。 |
-| `gcp/pub-sub/open_streaming_pulls.md` | **✅** |
-| `gcp/pub-sub/pub-sub-base.md` | 给用户 user@example.com 授予发布权限 |
-| `gcp/pub-sub/pub-sub-block.md` | 你当前的服务结构如下所示： |
-| `gcp/pub-sub/pub-sub-cmek/USAGE.md` | GCP Pub/Sub CMEK Manager - Usage Guide |
-| `gcp/pub-sub/pub-sub-cmek/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/pub-sub/pub-sub-cmek/pub-sub-alma.md` | Cloud Scheduler & Pub/Sub CMEK 集成全解析 / The Ultimate Guide to Pub/Sub CMEK with Cloud Scheduler |
-| `gcp/pub-sub/pub-sub-cmek/pub-sub-cmek-kms-summary.md` | Pub/Sub CMEK & Cloud Scheduler `NOT_FOUND` Error Summary |
-| `gcp/pub-sub/pub-sub-cmek/schedule-job-cmek-kms.md` | Cloud Scheduler + CMEK 完全排障手册 / Complete Troubleshooting Guide |
-| `gcp/pub-sub/pub-sub-cmek/schedule-job-cmek.md` | Cloud Scheduler & CMEK: Resume Failure Analysis / Cloud Scheduler 与 CMEK：恢复失败分析 |
-| `gcp/pub-sub/pub-sub-cmek/schedule-job-resume.md` | Cloud Scheduler Resume Failure: NOT_FOUND / Cloud Scheduler 恢复失败：资源未找到 |
-| `gcp/pub-sub/pub-sub-cmek/scheduler-jobs-describe.md` | **📄 示例命令** |
-| `gcp/pub-sub/pub-sub-command.md` | command |
-| `gcp/pub-sub/pub-sub-max-delivery-attempts.md` | Summary |
-| `gcp/pub-sub/pub-sub-message.md` | Maybe Flow |
-| `gcp/pub-sub/pub-sub-monitor-parameter-english.md` | **Core Metrics for Pub/Sub Consumer Performance** |
-| `gcp/pub-sub/pub-sub-monitor-parameter.md` | **Pub/Sub 消费性能相关核心指标** |
-| `gcp/pub-sub/pub-sub-push-pull-to-ack-delta.md` | 1. Publish to Ack Delta |
-| `gcp/pub-sub/pub-sub-queue-command.md` | summary |
-| `gcp/pub-sub/pub-sub-schedule-time.md` | **✅ GCP Pub/Sub 的两种订阅模式** |
-| `gcp/pub-sub/pub-sub-subscription-create.md` | Pub/Sub Subscription 创建失败：`request is prohibited by organization's policy` 问题分析 |
-| `gcp/pub-sub/pub-sub-subscriptions.md` | ackDeadlineSecends |
-| `gcp/pub-sub/pub-sub-summary-english.md` | Q |
-| `gcp/pub-sub/pub-sub-summary.md` | Q |
-| `gcp/pub-sub/pub-sub-testing-commond.md` | 好的，我们可以通过 gcloud CLI 完成你这个简单的 Pub/Sub 测试，包括： |
-| `gcp/pub-sub/pub-sub-thread.md` | 你的问题很关键。我们来 基于资源配置（1CPU / 1Gi 内存）和后端响应不确定性（10~60s），推导出一个合理的 executor-threads 设置建议。 |
-| `gcp/pub-sub/pub-sub-timeout.md` | **✅ ⏱️** |
-| `gcp/pub-sub/pub-sub-ttl.md` | 是的，你的思路是对的，Java 客户端在 GKE Pod 中配置 TTL（例如设置处理超时时间） 确实可以作为一种“自我约束机制”，来限制处理时间、防止长时间阻塞或卡死重试逻辑，但要注意几点： |
-| `gcp/pub-sub/testing-value-verify.md` | Pub/Sub 消费者性能评估验证 |
-| `gcp/pub-sub/testing-value.md` | summary |
-| `gcp/pub-sub/unacked-message-by-region.md` | ✅ 核心架构：收到消息立即 ACK（At-Most-Once Delivery） |
-| `gcp/pub-sub/wiki.md` | **📡 Google Pub/Sub PULL 模式 + GKE StreamingPull 架构说明** |
+| `gcp/data/firestore/README.md` | Firestore 知识库 |
+| `gcp/data/firestore/docs/firestore-compare.md` | 方法一：使用Cloud Functions进行变更监听 |
+| `gcp/data/firestore/docs/firestore-export-to-bigquery.md` | Firestore 数据导出到 BigQuery |
+| `gcp/data/firestore/docs/firestore.md` | Firestore 备份 |
+| `gcp/data/firestore/docs/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/data/firestore/docs/tenant-design.md` | Firestore 多项目数据集成与分析架构设计 |
+| `gcp/data/firestore/docs/tenant.md` | summary |
+| `gcp/data/firestore/scripts/README.md` | Firestore 脚本工具集 |
+| `gcp/data/firestore/scripts/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/data/pub-sub/StreamingPull.md` | A |
+| `gcp/data/pub-sub/TPS.md` | My Summary |
+| `gcp/data/pub-sub/Testing.md` | **✅ 说明要点** |
+| `gcp/data/pub-sub/ack.md` | ✅ Your Architecture: Acknowledge on Receipt (At-Most-Once Delivery) |
+| `gcp/data/pub-sub/block-enhance.md` | Result |
+| `gcp/data/pub-sub/cross-project-pub-sub-debug-sa.md` | Cross-Project Pub/Sub + GKE Workload Identity Debug Guide |
+| `gcp/data/pub-sub/css2/compare-firestore-secret-cost-cn.md` | Firestore 与 GCP Secret Manager 成本比较 |
+| `gcp/data/pub-sub/css2/compare-firestore-secret-cost.md` | Firestore vs GCP Secret Manager Cost Comparison |
+| `gcp/data/pub-sub/css2/compare-firestore-secret-table-cn.md` | Firestore 与 Secret Manager 成本对比表 |
+| `gcp/data/pub-sub/css2/compare-firestore-secret-table.md` | Firestore vs Secret Manager Cost Comparison Table |
+| `gcp/data/pub-sub/css2/css-enhance-plan.md` | **一、问题分析（你现在真正要解决的是什么）** |
+| `gcp/data/pub-sub/css2/css-enhance-summary.md` | Cloud Scheduler 服务认证增强方案摘要 (Summary) |
+| `gcp/data/pub-sub/css2/css-enhance.md` | Cloud Scheduler 服务优化方案：基于 Secret Manager 的认证增强 |
+| `gcp/data/pub-sub/css2/css-secret-notifications-cn.md` | GCP Secret Manager 事件通知实现最优缓存策略 |
+| `gcp/data/pub-sub/css2/css-secret-notifications.md` | GCP Secret Manager Event Notifications for Optimal Caching Strategy |
+| `gcp/data/pub-sub/css2/droid-css-enhance.md` | Cloud Scheduler Service Authentication Enhancement - Droid Analysis Report |
+| `gcp/data/pub-sub/css2/explorer-ob-schedule-secret-manage.md` | Scheduler Job Onboarding 与 Secret Manager 集成探索 |
+| `gcp/data/pub-sub/css2/pub-sub-type.md` | **一、问题分析** |
+| `gcp/data/pub-sub/dlq.md` | no DLP |
+| `gcp/data/pub-sub/flow-and-concept.md` | 1. 任务触发：Cloud Scheduler 按预定计划，向指定的 Pub/Sub Topic 发布一条消息。 |
+| `gcp/data/pub-sub/io.md` | 很好，下面我为你清晰解释什么是 IO 密集型场景（IO-bound workload），并结合你现在的 GKE + Pub/Sub + Backend API 的模型来说明它的实际意义。 |
+| `gcp/data/pub-sub/open_streaming_pulls.md` | **✅** |
+| `gcp/data/pub-sub/pub-sub-base.md` | 给用户 user@example.com 授予发布权限 |
+| `gcp/data/pub-sub/pub-sub-block.md` | 你当前的服务结构如下所示： |
+| `gcp/data/pub-sub/pub-sub-cmek/USAGE.md` | GCP Pub/Sub CMEK Manager - Usage Guide |
+| `gcp/data/pub-sub/pub-sub-cmek/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/data/pub-sub/pub-sub-cmek/pub-sub-alma.md` | Cloud Scheduler & Pub/Sub CMEK 集成全解析 / The Ultimate Guide to Pub/Sub CMEK with Cloud Scheduler |
+| `gcp/data/pub-sub/pub-sub-cmek/pub-sub-cmek-kms-summary.md` | Pub/Sub CMEK & Cloud Scheduler `NOT_FOUND` Error Summary |
+| `gcp/data/pub-sub/pub-sub-cmek/schedule-job-cmek-kms.md` | Cloud Scheduler + CMEK 完全排障手册 / Complete Troubleshooting Guide |
+| `gcp/data/pub-sub/pub-sub-cmek/schedule-job-cmek.md` | Cloud Scheduler & CMEK: Resume Failure Analysis / Cloud Scheduler 与 CMEK：恢复失败分析 |
+| `gcp/data/pub-sub/pub-sub-cmek/schedule-job-resume.md` | Cloud Scheduler Resume Failure: NOT_FOUND / Cloud Scheduler 恢复失败：资源未找到 |
+| `gcp/data/pub-sub/pub-sub-cmek/scheduler-jobs-describe.md` | **📄 示例命令** |
+| `gcp/data/pub-sub/pub-sub-command.md` | command |
+| `gcp/data/pub-sub/pub-sub-max-delivery-attempts.md` | Summary |
+| `gcp/data/pub-sub/pub-sub-message.md` | Maybe Flow |
+| `gcp/data/pub-sub/pub-sub-monitor-parameter-english.md` | **Core Metrics for Pub/Sub Consumer Performance** |
+| `gcp/data/pub-sub/pub-sub-monitor-parameter.md` | **Pub/Sub 消费性能相关核心指标** |
+| `gcp/data/pub-sub/pub-sub-push-pull-to-ack-delta.md` | 1. Publish to Ack Delta |
+| `gcp/data/pub-sub/pub-sub-queue-command.md` | summary |
+| `gcp/data/pub-sub/pub-sub-schedule-time.md` | **✅ GCP Pub/Sub 的两种订阅模式** |
+| `gcp/data/pub-sub/pub-sub-subscription-create.md` | Pub/Sub Subscription 创建失败：`request is prohibited by organization's policy` 问题分析 |
+| `gcp/data/pub-sub/pub-sub-subscriptions.md` | ackDeadlineSecends |
+| `gcp/data/pub-sub/pub-sub-summary-english.md` | Q |
+| `gcp/data/pub-sub/pub-sub-summary.md` | Q |
+| `gcp/data/pub-sub/pub-sub-testing-commond.md` | 好的，我们可以通过 gcloud CLI 完成你这个简单的 Pub/Sub 测试，包括： |
+| `gcp/data/pub-sub/pub-sub-thread.md` | 你的问题很关键。我们来 基于资源配置（1CPU / 1Gi 内存）和后端响应不确定性（10~60s），推导出一个合理的 executor-threads 设置建议。 |
+| `gcp/data/pub-sub/pub-sub-timeout.md` | **✅ ⏱️** |
+| `gcp/data/pub-sub/pub-sub-ttl.md` | 是的，你的思路是对的，Java 客户端在 GKE Pod 中配置 TTL（例如设置处理超时时间） 确实可以作为一种“自我约束机制”，来限制处理时间、防止长时间阻塞或卡死重试逻辑，但要注意几点： |
+| `gcp/data/pub-sub/testing-value-verify.md` | Pub/Sub 消费者性能评估验证 |
+| `gcp/data/pub-sub/testing-value.md` | summary |
+| `gcp/data/pub-sub/unacked-message-by-region.md` | ✅ 核心架构：收到消息立即 ACK（At-Most-Once Delivery） |
+| `gcp/data/pub-sub/wiki.md` | **📡 Google Pub/Sub PULL 模式 + GKE StreamingPull 架构说明** |
 
 ### SQL/BigQuery Documentation
 
@@ -2093,199 +2095,206 @@
 | `database/sql/docs/v4-claude.md` | only need REPLACE |
 | `database/sql/docs/v4-detail-explan.md` | 1. `WITH` 子查询（公用表表达式，CTE） |
 | `database/sql/docs/v4-fix.md` | 您遇到的问题确实是由于在连接表时产生了不必要的组合,导致了笛卡尔积。这主要是因为`aibangteams`表中没有区分region的信息,而`gke_pods`表中包含region信息。为了解决这个问题,我们需要在JOIN条件中添加更多的限制,以确保只连接正确的数据。以下是... |
-| `gcp/bigquery/big-query-bk.md` | 创建BigQuery客户端 |
-| `gcp/bigquery/bigquery-base-practice.md` | Q |
-| `gcp/bigquery/bigquery-how-to-insert-update.md` | requirements |
-| `gcp/bigquery/bigquey-cmek.md` | 我来帮你创建一个描述BigQuery数据集位置选择流程的图表。考虑到这是一个决策树形式的流程，我觉得用flowchart会是最清晰的选择。​​​​​​​​​​​​​​​​ |
-| `gcp/bigquery/create-table-from-other-pro.md` | 在 Google Cloud 中，跨项目访问 BigQuery 表是可能的。你可以在 A 工程中创建一个数据库，并引用 B 工程的 b.abc_stats 表。具体步骤如下： |
-| `gcp/bigquery/create-table-schema.md` | create table |
-| `gcp/bigquery/numeric.md` | 在 BigQuery 中，NUMERIC 和 FLOAT64 都是用于存储数值数据的类型，但它们有几个关键区别： |
-| `gcp/sql/eid.md` | Requirements |
-| `gcp/sql/gcp-postgresql.md` | 1. **PostgreSQL 的基础概念** |
-| `gcp/sql/sync_data.md` | 设置错误处理 |
+| `gcp/data/bigquery/big-query-bk.md` | 创建BigQuery客户端 |
+| `gcp/data/bigquery/bigquery-base-practice.md` | Q |
+| `gcp/data/bigquery/bigquery-how-to-insert-update.md` | requirements |
+| `gcp/data/bigquery/bigquey-cmek.md` | 我来帮你创建一个描述BigQuery数据集位置选择流程的图表。考虑到这是一个决策树形式的流程，我觉得用flowchart会是最清晰的选择。​​​​​​​​​​​​​​​​ |
+| `gcp/data/bigquery/create-table-from-other-pro.md` | 在 Google Cloud 中，跨项目访问 BigQuery 表是可能的。你可以在 A 工程中创建一个数据库，并引用 B 工程的 b.abc_stats 表。具体步骤如下： |
+| `gcp/data/bigquery/create-table-schema.md` | create table |
+| `gcp/data/bigquery/numeric.md` | 在 BigQuery 中，NUMERIC 和 FLOAT64 都是用于存储数值数据的类型，但它们有几个关键区别： |
+| `gcp/data/sql/eid.md` | Requirements |
+| `gcp/data/sql/gcp-postgresql.md` | 1. **PostgreSQL 的基础概念** |
+| `gcp/data/sql/sync_data.md` | 设置错误处理 |
 
 ### GKE Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/gke/GKE-cluster-autoscaler.md` | node pool |
-| `gcp/gke/GKE-upgrade-contained2.md` | GKE containerd 2.0 Upgrade Assessment |
-| `gcp/gke/README.md` | GKE (Google Kubernetes Engine) 知识库 |
-| `gcp/gke/connect-gke.md` | 获取凭据（这会自动更新你的 ~/.kube/config） |
-| `gcp/gke/docs/Blue-Green-design.md` | Summary |
-| `gcp/gke/docs/Blue-Green.md` | Blue-Green and Canary Deployment: Key Focus Areas |
-| `gcp/gke/docs/GKE-Labels.md` | GKE 集群标签 |
-| `gcp/gke/docs/GKE-Master.md` | Application-layer secrets encryption 的类型和密钥的配置可能会影响到能否连接 GKE 集群的 master 节点。 |
-| `gcp/gke/docs/GKE-Pod-Disk.md` | **✅** |
-| `gcp/gke/docs/Kong-canary.md` | 示例：创建 Upstream |
-| `gcp/gke/docs/Multi-tenant.md` | **🧭 一、总体思路：你需要从三大维度出发** |
-| `gcp/gke/docs/connect-GKE.md` | For our environment, we don't want to mix components. It's both Nginx and squid. Your team should also provide corresponding options late... |
-| `gcp/gke/docs/experimental-install.md` | experimental-install.yaml 分析报告 |
-| `gcp/gke/docs/explorer-gke-type.md` | GKE CRD 在集群升级后的保留行为探索 |
-| `gcp/gke/docs/gke-blue-green.md` | 蓝绿部署操作思路 (结合你的 API 流) |
-| `gcp/gke/docs/gke-job-runner.md` | GKE 上的 Job Runner（任务执行）概念入门 |
-| `gcp/gke/docs/gke-node-version.md` | 对于无法直接登录的GKE (Google Kubernetes Engine) 节点，您仍然有几种方法可以获取节点信息，包括Linux版本。以下是一些常用的方法： |
-| `gcp/gke/docs/gke-sa-gcp-sa-addbinding-claude.md` | Q |
-| `gcp/gke/docs/gke-sa-gcp-sa-addbinding.md` | 创建一个 GCP 服务账户 |
-| `gcp/gke/docs/gke-service-protection.md` | GKE 中的服务保护功能解析 |
-| `gcp/gke/docs/gke-type.md` | 命令1：查看GatewayClass资源 |
-| `gcp/gke/docs/gke-upgrade.md` | GKE cluster 在做GKE master upgrade的时候 deployment 是平滑的？有没有downtime? 我是运行了至少2个Pod |
-| `gcp/gke/docs/grafana-gke.md` | chatgpt |
-| `gcp/gke/docs/intra-namespace-call.md` | GKE 同 Namespace 内部调用（Intra Namespace Call）方案 |
-| `gcp/gke/docs/knative-on-gke.md` | Knative on GKE：Serverless 基础概念 |
-| `gcp/gke/docs/multi-tenant-cluster.md` | **🧭 一、总体思路：你需要从三大维度出发** |
-| `gcp/gke/docs/node-pool-describe.md` | strategy |
-| `gcp/gke/docs/universal-control-plane-argocd-crossplane.md` | 通用控制平面：Argo CD + Crossplane + GKE |
-| `gcp/gke/filter-deployment.md` | reference |
-| `gcp/gke/gcloud-auth-login-docker.md` | Docker 场景下的 gcloud 用户授权（Jumpbox 模式） |
-| `gcp/gke/gcloud-auth-login.md` | gcloud auth login 自动化探索（Docker / CI / 无浏览器环境） |
-| `gcp/gke/gcp-clock.md` | GCP/GKE 时钟同步机制评估 |
-| `gcp/gke/gke-endpoint.md` | GKE 连接端点探索：DNS Endpoint 与 Central API Proxy |
-| `gcp/gke/gke-mindmap.md` | GKE 知识点分析 |
-| `gcp/gke/gke-secret-manager.md` | GKE Secret Manager 集成深度分析 |
-| `gcp/gke/how-node-upgraded.md` | How-node-upgrade |
-| `gcp/gke/kong-blue-green.md` | 创建蓝色环境的服务 |
-| `gcp/gke/lifecycle.md` | lifecycle.json |
-| `gcp/gke/localpolicy-with-topology.md` | GKE 节点池 Location Policy 与 Topology Spread Constraints |
-| `gcp/gke/namespace-stuck-terminating-neg-root-cause.md` | GKE Namespace 卡在 Terminating：NEG 视角的根因分析 |
-| `gcp/gke/pod-node-affinity.md` | 详细解释 |
-| `gcp/gke/runtime-namespace-networkpolicy.md` | GKE Runtime Namespace NetworkPolicy 设计与落地 |
-| `gcp/gke/script/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/gke/script/upgrade-gke-cluster.md` | 使用当前激活的 gcloud project，轮询所有集群 |
-| `gcp/gke/version.md` | GKE Version Management: Channels, Lifecycle & Control Mechanisms |
-| `gcp/gke/what-gke.md` | What is GKE (Google Kubernetes Engine)? |
-| `gcp/gke/workload-identify.md` | GKE Namespace 创建脚本详解 |
-| `gcp/gke/workload-with-annotate.md` | Workload Identity 与 Namespace Annotate 深度解析 |
+| `gcp/compute/gke/GKE-cluster-autoscaler.md` | node pool |
+| `gcp/compute/gke/GKE-upgrade-contained2.md` | GKE containerd 2.0 Upgrade Assessment |
+| `gcp/compute/gke/README.md` | GKE (Google Kubernetes Engine) 知识库 |
+| `gcp/compute/gke/connect-gke.md` | 获取凭据（这会自动更新你的 ~/.kube/config） |
+| `gcp/compute/gke/docs/Blue-Green-design.md` | Summary |
+| `gcp/compute/gke/docs/Blue-Green.md` | Blue-Green and Canary Deployment: Key Focus Areas |
+| `gcp/compute/gke/docs/GKE-Labels.md` | GKE 集群标签 |
+| `gcp/compute/gke/docs/GKE-Master.md` | Application-layer secrets encryption 的类型和密钥的配置可能会影响到能否连接 GKE 集群的 master 节点。 |
+| `gcp/compute/gke/docs/GKE-Pod-Disk.md` | **✅** |
+| `gcp/compute/gke/docs/Kong-canary.md` | 示例：创建 Upstream |
+| `gcp/compute/gke/docs/Multi-tenant.md` | **🧭 一、总体思路：你需要从三大维度出发** |
+| `gcp/compute/gke/docs/connect-GKE.md` | For our environment, we don't want to mix components. It's both Nginx and squid. Your team should also provide corresponding options late... |
+| `gcp/compute/gke/docs/experimental-install.md` | experimental-install.yaml 分析报告 |
+| `gcp/compute/gke/docs/explorer-gke-type.md` | GKE CRD 在集群升级后的保留行为探索 |
+| `gcp/compute/gke/docs/gke-blue-green.md` | 蓝绿部署操作思路 (结合你的 API 流) |
+| `gcp/compute/gke/docs/gke-job-runner.md` | GKE 上的 Job Runner（任务执行）概念入门 |
+| `gcp/compute/gke/docs/gke-node-version.md` | 对于无法直接登录的GKE (Google Kubernetes Engine) 节点，您仍然有几种方法可以获取节点信息，包括Linux版本。以下是一些常用的方法： |
+| `gcp/compute/gke/docs/gke-sa-gcp-sa-addbinding-claude.md` | Q |
+| `gcp/compute/gke/docs/gke-sa-gcp-sa-addbinding.md` | 创建一个 GCP 服务账户 |
+| `gcp/compute/gke/docs/gke-service-protection.md` | GKE 中的服务保护功能解析 |
+| `gcp/compute/gke/docs/gke-type.md` | 命令1：查看GatewayClass资源 |
+| `gcp/compute/gke/docs/gke-upgrade.md` | GKE cluster 在做GKE master upgrade的时候 deployment 是平滑的？有没有downtime? 我是运行了至少2个Pod |
+| `gcp/compute/gke/docs/grafana-gke.md` | chatgpt |
+| `gcp/compute/gke/docs/intra-namespace-call.md` | GKE 同 Namespace 内部调用（Intra Namespace Call）方案 |
+| `gcp/compute/gke/docs/knative-on-gke.md` | Knative on GKE：Serverless 基础概念 |
+| `gcp/compute/gke/docs/multi-tenant-cluster.md` | **🧭 一、总体思路：你需要从三大维度出发** |
+| `gcp/compute/gke/docs/node-pool-describe.md` | strategy |
+| `gcp/compute/gke/docs/universal-control-plane-argocd-crossplane.md` | 通用控制平面：Argo CD + Crossplane + GKE |
+| `gcp/compute/gke/filter-deployment.md` | reference |
+| `gcp/compute/gke/gcloud-auth-login-docker.md` | Docker 场景下的 gcloud 用户授权（Jumpbox 模式） |
+| `gcp/compute/gke/gcloud-auth-login.md` | gcloud auth login 自动化探索（Docker / CI / 无浏览器环境） |
+| `gcp/compute/gke/gcp-clock.md` | GCP/GKE 时钟同步机制评估 |
+| `gcp/compute/gke/gke-endpoint.md` | GKE 连接端点探索：DNS Endpoint 与 Central API Proxy |
+| `gcp/compute/gke/gke-mindmap.md` | GKE 知识点分析 |
+| `gcp/compute/gke/gke-secret-manager.md` | GKE Secret Manager 集成深度分析 |
+| `gcp/compute/gke/how-node-upgraded.md` | How-node-upgrade |
+| `gcp/compute/gke/kong-blue-green.md` | 创建蓝色环境的服务 |
+| `gcp/compute/gke/lifecycle.md` | lifecycle.json |
+| `gcp/compute/gke/localpolicy-with-topology.md` | GKE 节点池 Location Policy 与 Topology Spread Constraints |
+| `gcp/compute/gke/namespace-stuck-terminating-neg-root-cause.md` | GKE Namespace 卡在 Terminating：NEG 视角的根因分析 |
+| `gcp/compute/gke/pod-node-affinity.md` | 详细解释 |
+| `gcp/compute/gke/runtime-namespace-networkpolicy.md` | GKE Runtime Namespace NetworkPolicy 设计与落地 |
+| `gcp/compute/gke/script/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/compute/gke/script/upgrade-gke-cluster.md` | 使用当前激活的 gcloud project，轮询所有集群 |
+| `gcp/compute/gke/version.md` | GKE Version Management: Channels, Lifecycle & Control Mechanisms |
+| `gcp/compute/gke/what-gke.md` | What is GKE (Google Kubernetes Engine)? |
+| `gcp/compute/gke/workload-identify.md` | GKE Namespace 创建脚本详解 |
+| `gcp/compute/gke/workload-with-annotate.md` | Workload Identity 与 Namespace Annotate 深度解析 |
 
 ### Cost & Dashboard Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/cost/README.md` | Cost 知识库 |
-| `gcp/cost/collect-information.md` | **提取文本** |
-| `gcp/cost/cost-sql.md` | 配置 GKE 集群的资源使用导出 |
-| `gcp/cost/cross-project-public-tls-mtls-billing.md` | Cross-Project × Public TLS / mTLS 服务暴露的 GCP 计费深度分析 |
-| `gcp/cost/gcp-cost/README.md` | GCP 日志成本优化工具包 |
-| `gcp/cost/gcp-cost/audit-log.md` | 检查审计日志配置 |
-| `gcp/cost/gcp-cost/buckets-archive.md` | summary |
-| `gcp/cost/gcp-cost/buckets.md` | Cloud Logging 日志存储桶 (Log Buckets) 详解 |
-| `gcp/cost/gcp-cost/gcp-cost-gemini.md` | GCP 日志成本优化与治理权威指南 |
-| `gcp/cost/gcp-cost/gcp-log-cost.md` | Summay |
-| `gcp/cost/gcp-cost/gcp-logging-cost-optimization-guide.md` | GCP 日志成本优化完整指南 |
-| `gcp/cost/gcp-cost/script.md` | gcp-logging-audit-script.sh - GCP 项目日志配置审计脚本 |
-| `gcp/cost/gcp-cost/workload.md` | 审计 GKE 集群配置 |
-| `gcp/cost/gke-cost-allocations.md` | Q |
-| `gcp/cost/gke_cluster_resource_consumption.md` | Gke Cluster Resource Consumption |
-| `gcp/cost/gke_cluster_resource_usage.md` | <https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-usage-metering> |
-| `gcp/cost/one-off-design.md` | V1 |
-| `gcp/dashboard/report/README.md` | Report 知识库 |
-| `gcp/dashboard/report/docs/3.md` | Coze |
-| `gcp/dashboard/report/docs/Bigquery-create-table.md` | 1. 查看原表结构（使用 --schema 参数只获取表结构） |
-| `gcp/dashboard/report/docs/Google-LookStudio.md` | **1. 数据源层优化（BigQuery → 缓存/汇总层）** |
-| `gcp/dashboard/report/docs/JQL-Search.md` | 我对 Jira REST API 的 /search 端点和 JQL 查询还不太熟悉，特别是如何通过 JQL 查询不同的条件、日期、关键字等内容。详细讲解 JQL 查询的基础知识，并提供大量示例，帮助我理解如何通过不同的查询条件获取 Jira 数据。所有示例都可以直接用于... |
-| `gcp/dashboard/report/docs/JQL.md` | 入门 Jira 查询语言 (JQL) 和 Jira REST API 的 `/search` 端点。JQL 是非常强大的工具，可以让你精确地从 Jira 中检索你想要的数据。让我们一步一步来学习。 |
-| `gcp/dashboard/report/docs/api-cost-180.md` | 根据你的描述，180 的默认套餐已经包含了初始资源费用 (19*1 + 19*0.5)，即用户扩展资源时，只需要为额外扩展部分的资源支付费用。那么我们可以重新分析公式中的收费逻辑。 |
-| `gcp/dashboard/report/docs/api-cost.md` | Q |
-| `gcp/dashboard/report/docs/architecture-design.md` | Summary |
-| `gcp/dashboard/report/docs/bigquery-add-data.md` | summary |
-| `gcp/dashboard/report/docs/bigquery-alert.md` | BigQuery触发器以发送告警？ |
-| `gcp/dashboard/report/docs/bigquery-class.md` | 使用Looker Studio进行可视化 |
-| `gcp/dashboard/report/docs/bigquery-compare.md` | 定时任务和比对操作 |
-| `gcp/dashboard/report/docs/bigquery-cpu-memory.md` | 为了实现你要的逻辑，我们的目标是对比两张表（A 表为实际使用情况，B 表为 Onboarding 提交情况），对每一个团队的 count-cpu 和 count-memory 进行比较，只输出超出 任意一项资源 的团队记录。 |
-| `gcp/dashboard/report/docs/bigquery-pub-sub.md` | 方案4：利用BigQuery和Pub/Sub |
-| `gcp/dashboard/report/docs/bigquery-scheduler-functions.md` | 方案1：直接从BigQuery查询并发送邮件 |
-| `gcp/dashboard/report/docs/bq-sa-query.md` | Q |
-| `gcp/dashboard/report/docs/buckets-to-Bigquery.md` | 数据加载方式 |
-| `gcp/dashboard/report/docs/calc.md` | <!DOCTYPE html> |
-| `gcp/dashboard/report/docs/charge-model.md` | 为了更好地处理 Pod 数量的选择及其逻辑，同时简化管理流程，可以参考以下方案，将 Pod 数量的信息与 API 紧密绑定，并存储在一个合适的数据库或配置管理系统中。以下是推荐的解决方案： |
-| `gcp/dashboard/report/docs/class.md` | 以下是对应的Mermaid代码： |
-| `gcp/dashboard/report/docs/config-hpa.md` | summary |
-| `gcp/dashboard/report/docs/cross-pro-groq.md` | So you have two BigQuery projects, one for dev and one for prod, and you want to combine the data from both projects to calculate the tot... |
-| `gcp/dashboard/report/docs/cross-pro.md` | cross dev and prd get differnet priv |
-| `gcp/dashboard/report/docs/enhance-apppy.md` | Q |
-| `gcp/dashboard/report/docs/get-hpa.md` | summary |
-| `gcp/dashboard/report/docs/id.md` | 默认配置 |
-| `gcp/dashboard/report/docs/improvements-summary.md` | 时区应用改进总结 |
-| `gcp/dashboard/report/docs/jira-bigquery-studio.md` | Question |
-| `gcp/dashboard/report/docs/jira-get-page.md` | Build JQL query |
-| `gcp/dashboard/report/docs/jira-jql.md` | Q |
-| `gcp/dashboard/report/docs/k8s-cronjob-monitor.md` | Create email |
-| `gcp/dashboard/report/docs/looker-studio-bak.md` | Looker Studio 的版本控制功能 |
-| `gcp/dashboard/report/docs/looker-studio-filter.md` | 步骤1：创建时间过滤器 |
-| `gcp/dashboard/report/docs/looker-studio.md` | Google Data Studio 和数据分析关键概念 |
-| `gcp/dashboard/report/docs/lookerstudio-data-credentials.md` | 好的，明白了。您在使用 Looker Studio (原 Google Data Studio) 时遇到了 "Data Set Configuration Error"，错误信息是 "The data source no longer has access to the u... |
-| `gcp/dashboard/report/docs/merge.md` | 示例 |
-| `gcp/dashboard/report/docs/ob.md` | ob value |
-| `gcp/dashboard/report/docs/offering.md` | **🧭 Understand Our Offering — Discussion & Debate** |
-| `gcp/dashboard/report/docs/pm-sql.md` | ChatGPT |
-| `gcp/dashboard/report/docs/quota-requirement.md` | 1. Quota监控和预警机制 |
-| `gcp/dashboard/report/docs/report-alert.md` | Q |
-| `gcp/dashboard/report/docs/report-vs-dashboard.md` | Google Looker Studio |
-| `gcp/dashboard/report/docs/sink-and-coll.md` | ask |
-| `gcp/dashboard/report/docs/special-case-data.md` | **一、问题本质（先定性）** |
-| `gcp/dashboard/report/docs/studio-time.md` | Looker Studio (Google Data Studio) SQL 查询时间字段最佳实践 |
+| `gcp/observability/cost/README.md` | Cost 知识库 |
+| `gcp/observability/cost/collect-information.md` | **提取文本** |
+| `gcp/observability/cost/cost-sql.md` | 配置 GKE 集群的资源使用导出 |
+| `gcp/observability/cost/cross-project-public-tls-mtls-billing.md` | Cross-Project × Public TLS / mTLS 服务暴露的 GCP 计费深度分析 |
+| `gcp/observability/cost/gcp-cost/README.md` | GCP 日志成本优化工具包 |
+| `gcp/observability/cost/gcp-cost/audit-log.md` | 检查审计日志配置 |
+| `gcp/observability/cost/gcp-cost/buckets-archive.md` | summary |
+| `gcp/observability/cost/gcp-cost/buckets.md` | Cloud Logging 日志存储桶 (Log Buckets) 详解 |
+| `gcp/observability/cost/gcp-cost/gcp-cost-gemini.md` | GCP 日志成本优化与治理权威指南 |
+| `gcp/observability/cost/gcp-cost/gcp-log-cost.md` | Summay |
+| `gcp/observability/cost/gcp-cost/gcp-logging-cost-optimization-guide.md` | GCP 日志成本优化完整指南 |
+| `gcp/observability/cost/gcp-cost/script.md` | gcp-logging-audit-script.sh - GCP 项目日志配置审计脚本 |
+| `gcp/observability/cost/gcp-cost/workload.md` | 审计 GKE 集群配置 |
+| `gcp/observability/cost/gke-cost-allocations.md` | Q |
+| `gcp/observability/cost/gke_cluster_resource_consumption.md` | Gke Cluster Resource Consumption |
+| `gcp/observability/cost/gke_cluster_resource_usage.md` | <https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-usage-metering> |
+| `gcp/observability/cost/one-off-design.md` | V1 |
+| `gcp/observability/dashboard/report/README.md` | Report 知识库 |
+| `gcp/observability/dashboard/report/docs/3.md` | Coze |
+| `gcp/observability/dashboard/report/docs/Bigquery-create-table.md` | 1. 查看原表结构（使用 --schema 参数只获取表结构） |
+| `gcp/observability/dashboard/report/docs/Google-LookStudio.md` | **1. 数据源层优化（BigQuery → 缓存/汇总层）** |
+| `gcp/observability/dashboard/report/docs/JQL-Search.md` | 我对 Jira REST API 的 /search 端点和 JQL 查询还不太熟悉，特别是如何通过 JQL 查询不同的条件、日期、关键字等内容。详细讲解 JQL 查询的基础知识，并提供大量示例，帮助我理解如何通过不同的查询条件获取 Jira 数据。所有示例都可以直接用于... |
+| `gcp/observability/dashboard/report/docs/JQL.md` | 入门 Jira 查询语言 (JQL) 和 Jira REST API 的 `/search` 端点。JQL 是非常强大的工具，可以让你精确地从 Jira 中检索你想要的数据。让我们一步一步来学习。 |
+| `gcp/observability/dashboard/report/docs/api-cost-180.md` | 根据你的描述，180 的默认套餐已经包含了初始资源费用 (19*1 + 19*0.5)，即用户扩展资源时，只需要为额外扩展部分的资源支付费用。那么我们可以重新分析公式中的收费逻辑。 |
+| `gcp/observability/dashboard/report/docs/api-cost.md` | Q |
+| `gcp/observability/dashboard/report/docs/architecture-design.md` | Summary |
+| `gcp/observability/dashboard/report/docs/bigquery-add-data.md` | summary |
+| `gcp/observability/dashboard/report/docs/bigquery-alert.md` | BigQuery触发器以发送告警？ |
+| `gcp/observability/dashboard/report/docs/bigquery-class.md` | 使用Looker Studio进行可视化 |
+| `gcp/observability/dashboard/report/docs/bigquery-compare.md` | 定时任务和比对操作 |
+| `gcp/observability/dashboard/report/docs/bigquery-cpu-memory.md` | 为了实现你要的逻辑，我们的目标是对比两张表（A 表为实际使用情况，B 表为 Onboarding 提交情况），对每一个团队的 count-cpu 和 count-memory 进行比较，只输出超出 任意一项资源 的团队记录。 |
+| `gcp/observability/dashboard/report/docs/bigquery-pub-sub.md` | 方案4：利用BigQuery和Pub/Sub |
+| `gcp/observability/dashboard/report/docs/bigquery-scheduler-functions.md` | 方案1：直接从BigQuery查询并发送邮件 |
+| `gcp/observability/dashboard/report/docs/bq-sa-query.md` | Q |
+| `gcp/observability/dashboard/report/docs/buckets-to-Bigquery.md` | 数据加载方式 |
+| `gcp/observability/dashboard/report/docs/calc.md` | <!DOCTYPE html> |
+| `gcp/observability/dashboard/report/docs/charge-model.md` | 为了更好地处理 Pod 数量的选择及其逻辑，同时简化管理流程，可以参考以下方案，将 Pod 数量的信息与 API 紧密绑定，并存储在一个合适的数据库或配置管理系统中。以下是推荐的解决方案： |
+| `gcp/observability/dashboard/report/docs/class.md` | 以下是对应的Mermaid代码： |
+| `gcp/observability/dashboard/report/docs/config-hpa.md` | summary |
+| `gcp/observability/dashboard/report/docs/cross-pro-groq.md` | So you have two BigQuery projects, one for dev and one for prod, and you want to combine the data from both projects to calculate the tot... |
+| `gcp/observability/dashboard/report/docs/cross-pro.md` | cross dev and prd get differnet priv |
+| `gcp/observability/dashboard/report/docs/enhance-apppy.md` | Q |
+| `gcp/observability/dashboard/report/docs/get-hpa.md` | summary |
+| `gcp/observability/dashboard/report/docs/id.md` | 默认配置 |
+| `gcp/observability/dashboard/report/docs/improvements-summary.md` | 时区应用改进总结 |
+| `gcp/observability/dashboard/report/docs/jira-bigquery-studio.md` | Question |
+| `gcp/observability/dashboard/report/docs/jira-get-page.md` | Build JQL query |
+| `gcp/observability/dashboard/report/docs/jira-jql.md` | Q |
+| `gcp/observability/dashboard/report/docs/k8s-cronjob-monitor.md` | Create email |
+| `gcp/observability/dashboard/report/docs/looker-studio-bak.md` | Looker Studio 的版本控制功能 |
+| `gcp/observability/dashboard/report/docs/looker-studio-filter.md` | 步骤1：创建时间过滤器 |
+| `gcp/observability/dashboard/report/docs/looker-studio.md` | Google Data Studio 和数据分析关键概念 |
+| `gcp/observability/dashboard/report/docs/lookerstudio-data-credentials.md` | 好的，明白了。您在使用 Looker Studio (原 Google Data Studio) 时遇到了 "Data Set Configuration Error"，错误信息是 "The data source no longer has access to the u... |
+| `gcp/observability/dashboard/report/docs/merge.md` | 示例 |
+| `gcp/observability/dashboard/report/docs/ob.md` | ob value |
+| `gcp/observability/dashboard/report/docs/offering.md` | **🧭 Understand Our Offering — Discussion & Debate** |
+| `gcp/observability/dashboard/report/docs/pm-sql.md` | ChatGPT |
+| `gcp/observability/dashboard/report/docs/quota-requirement.md` | 1. Quota监控和预警机制 |
+| `gcp/observability/dashboard/report/docs/report-alert.md` | Q |
+| `gcp/observability/dashboard/report/docs/report-vs-dashboard.md` | Google Looker Studio |
+| `gcp/observability/dashboard/report/docs/sink-and-coll.md` | ask |
+| `gcp/observability/dashboard/report/docs/special-case-data.md` | **一、问题本质（先定性）** |
+| `gcp/observability/dashboard/report/docs/studio-time.md` | Looker Studio (Google Data Studio) SQL 查询时间字段最佳实践 |
 
 ### GCP General Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/README.md` | GCP (Google Cloud Platform) |
-| `gcp/Release/architecture/00-architecture-overview.md` | 00 · 架构总纲：GitHub-first GitOps 控制面 |
-| `gcp/Release/architecture/01-core-concepts.md` | 01 · 核心概念词典 |
-| `gcp/Release/architecture/02-flow-detail.md` | 02 · 端到端链路细节 |
-| `gcp/Release/architecture/03-architecture-review.md` | 03 · 架构评审：还应该考虑哪些东西 |
-| `gcp/Release/architecture/04-explaining-to-novices.md` | 04 · 面向新人的讲解材料 |
-| `gcp/Release/architecture/05-source-index.md` | 05 · 已有资料索引 |
-| `gcp/Release/architecture/README.md` | Release · 架构文档集 · GitHub-first GitOps 控制面 |
+| `gcp/README.md` | GCP (Google Cloud Platform) 知识库 |
 | `gcp/adr/008-static-pod-no-secret-configmap-k8s-137.md` | ADR-008: 应对 Kubernetes v1.37 Static Pod 禁止引用 Secret/ConfigMap 的架构变更 |
 | `gcp/adr/README.md` | GCP Architecture Decision Records (ADR) |
-| `gcp/artifact-registry/README.md` | Artifact Registry |
-| `gcp/artifact-registry/cleanup-policy-assessment.md` | Artifact Registry Cleanup Policy 评估报告 |
-| `gcp/artifact-registry/cleanup-policy-design.md` | GAR 清理策略设计：以「在用镜像保护集」为核心的白名单式清理 |
-| `gcp/gcp-cloud-build/README.md` | Cloud Build |
-| `gcp/gcp-cloud-build/cloudbuild-guide.md` | Cloud Build 实操指南（GCP） |
-| `gcp/gcp-cloud-build/gcp-cloud-build-concepts.md` | GCP Cloud Build: Comprehensive Concepts Guide |
-| `gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md` | 用 Cloud Build 做 CVE 自动修复闭环 |
-| `gcp/gcp-cloud-build/how-to-explore-go-modules.md` | Go 依赖探索手册（`go mod why` / `go mod graph` / `go list -deps`） |
-| `gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md` | 从 GitHub 到 Cloud Build：打通「push → 构建镜像 → 推 Artifact Registry」的完整链路 |
-| `gcp/gcp-cloud-build/how-to-pr-checks-with-cloud-build.md` | 用 Cloud Build 做 PR 门禁：仓库里的 CI 配置 → PR 上的 Checks |
-| `gcp/gcp-cloud-build/mindmap.md` | Cloud Build 知识地图（MindMap） |
-| `gcp/gcp-infor/README.md` | GCP-Infor - GCP Platform Information Tools |
-| `gcp/gcp-infor/REVIEW-REPORT.md` | GCP-Infor Scripts Review Report |
-| `gcp/gcp-infor/assistant/README.md` | GCP Infor (Linux) - Notes + Verification Helpers |
-| `gcp/gcp-infor/assistant/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/gcp-infor/gcpfetch-README.md` | GCPFetch - GCP Platform Information Tool |
-| `gcp/gcp-infor/linux-scripts/gcp-knowledge.md` | GCP Platform Knowledge - Linux Environment |
-| `gcp/gcp-infor/merged-scripts.md` | Shell Scripts Collection |
-| `gcp/gcp-mindmap.md` | GCP 知识点分析 |
-| `gcp/gsutil.md` | 以下提供一种快速删除 GCP buckets 中文件的方式，建议使用 gsutil 命令，该工具支持并行处理，从而大大加快删除速度。下面是步骤和示例： |
-| `gcp/housekeep/instance-delete.md` | GCP 资源清理指南 |
-| `gcp/iam/README.md` | IAM 治理（Project 级权限收敛） |
-| `gcp/iam/project-iam-tighten-design-deepseek.md` | GCP Project 级 Tighten IAM Control —— 第二视角（DeepSeek） |
-| `gcp/iam/project-iam-tighten-design.md` | GCP Project 级 IAM 权限收敛（Tighten IAM Control）——总体设计探索 |
-| `gcp/misc/Capacity-Planning-and-Backup-Strategy.md` | **问题总结** |
-| `gcp/misc/High-availability.md` | current configure |
-| `gcp/misc/Resilience.md` | GCP API 平台弹性增强规划 |
-| `gcp/misc/appd-ppt.md` | 以下是关于自定义 APPD（Application Performance Data）汇总功能的 PPT 展示内容大纲，旨在向用户介绍这个功能及其在 GCP 上的实现流程。 |
-| `gcp/misc/big-memory-cpu.md` | Analysis |
-| `gcp/misc/big-memroy-cpu-analysis.md` | Grok |
-| `gcp/misc/multi.md` | pic |
-| `gcp/misc/resiliences-gpt.md` | Google Cloud Platform API 平台配置增强与优化 |
-| `gcp/recaptcha/recaptcha.md` | reCAPTCHA resilient design |
-| `gcp/terraform/README.md` | Terraform GCP 仓库结构 — 最佳实践 |
-| `gcp/terraform/examples/envs/dev-project-a/README.md` | `examples/envs/dev-project-a/` — 完整 dev env 例子 |
-| `gcp/terraform/references/2025-best-practices-validation.md` | GCP Terraform Monorepo Best Practices — 2025/2026 Validation |
-| `gcp/terraform/references/directory-structure.md` | 目录结构 — 详细分解 |
-| `gcp/terraform/references/state-and-backend.md` | State / Backend / Secret 管理 |
-| `gcp/terraform/references/terragrunt-decision.md` | Terragrunt 升级决策 |
-| `gcp/terraform/resourceset/SCHEMA.md` | ResourceSet — Canonical Schema |
-| `gcp/terraform/templates/module/README.md` | Module `<name>` |
-| `gcp/tools/filter-jq.md` | 提取的信息 |
-| `gcp/tools/git.md` | 尝试获取操作系统类型 |
-| `gcp/vertex-ai/README.md` | Vertex AI — BYOC 模式 |
-| `gcp/vertex-ai/byoc-iam-cicd.md` | Vertex AI — IAM / CI/CD / Pipelines / Gotchas |
-| `gcp/vertex-ai/byoc-prediction.md` | Vertex AI — Custom Prediction (BYOC) 端到端 |
-| `gcp/vertex-ai/byoc-training.md` | Vertex AI — Custom Training (BYOC) 端到端 |
+| `gcp/compute/README.md` | 计算资源（Compute） |
+| `gcp/compute/artifact-registry/README.md` | Artifact Registry |
+| `gcp/compute/artifact-registry/cleanup-policy-assessment.md` | Artifact Registry Cleanup Policy 评估报告 |
+| `gcp/compute/artifact-registry/cleanup-policy-design.md` | GAR 清理策略设计：以「在用镜像保护集」为核心的白名单式清理 |
+| `gcp/compute/cloud-build/README.md` | Cloud Build |
+| `gcp/compute/cloud-build/cloudbuild-guide.md` | Cloud Build 实操指南（GCP） |
+| `gcp/compute/cloud-build/gcp-cloud-build-concepts.md` | GCP Cloud Build: Comprehensive Concepts Guide |
+| `gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md` | 用 Cloud Build 做 CVE 自动修复闭环 |
+| `gcp/compute/cloud-build/how-to-explore-go-modules.md` | Go 依赖探索手册（`go mod why` / `go mod graph` / `go list -deps`） |
+| `gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md` | 从 GitHub 到 Cloud Build：打通「push → 构建镜像 → 推 Artifact Registry」的完整链路 |
+| `gcp/compute/cloud-build/how-to-pr-checks-with-cloud-build.md` | 用 Cloud Build 做 PR 门禁：仓库里的 CI 配置 → PR 上的 Checks |
+| `gcp/compute/cloud-build/mindmap.md` | Cloud Build 知识地图（MindMap） |
+| `gcp/compute/vertex-ai/README.md` | Vertex AI — BYOC 模式 |
+| `gcp/compute/vertex-ai/byoc-iam-cicd.md` | Vertex AI — IAM / CI/CD / Pipelines / Gotchas |
+| `gcp/compute/vertex-ai/byoc-prediction.md` | Vertex AI — Custom Prediction (BYOC) 端到端 |
+| `gcp/compute/vertex-ai/byoc-training.md` | Vertex AI — Custom Training (BYOC) 端到端 |
+| `gcp/data/README.md` | 数据与存储（Data） |
+| `gcp/gcp-mindmap.md` | GCP 知识地图 |
+| `gcp/mesh/README.md` | 网格（Service Mesh） |
+| `gcp/network/README.md` | 网络（Network） |
+| `gcp/observability/README.md` | 可观测性（Observability） |
+| `gcp/ops/README.md` | 运维（Ops） |
+| `gcp/ops/gcp-infor/README.md` | GCP-Infor - GCP Platform Information Tools |
+| `gcp/ops/gcp-infor/REVIEW-REPORT.md` | GCP-Infor Scripts Review Report |
+| `gcp/ops/gcp-infor/assistant/README.md` | GCP Infor (Linux) - Notes + Verification Helpers |
+| `gcp/ops/gcp-infor/assistant/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/ops/gcp-infor/gcpfetch-README.md` | GCPFetch - GCP Platform Information Tool |
+| `gcp/ops/gcp-infor/linux-scripts/gcp-knowledge.md` | GCP Platform Knowledge - Linux Environment |
+| `gcp/ops/gcp-infor/merged-scripts.md` | Shell Scripts Collection |
+| `gcp/ops/housekeep/instance-delete.md` | GCP 资源清理指南 |
+| `gcp/ops/misc/Capacity-Planning-and-Backup-Strategy.md` | **问题总结** |
+| `gcp/ops/misc/High-availability.md` | current configure |
+| `gcp/ops/misc/Resilience.md` | GCP API 平台弹性增强规划 |
+| `gcp/ops/misc/appd-ppt.md` | 以下是关于自定义 APPD（Application Performance Data）汇总功能的 PPT 展示内容大纲，旨在向用户介绍这个功能及其在 GCP 上的实现流程。 |
+| `gcp/ops/misc/big-memory-cpu.md` | Analysis |
+| `gcp/ops/misc/big-memroy-cpu-analysis.md` | Grok |
+| `gcp/ops/misc/multi.md` | pic |
+| `gcp/ops/misc/resiliences-gpt.md` | Google Cloud Platform API 平台配置增强与优化 |
+| `gcp/ops/tools/filter-jq.md` | 提取的信息 |
+| `gcp/ops/tools/git.md` | 尝试获取操作系统类型 |
+| `gcp/platform/README.md` | 平台工程（Platform） |
+| `gcp/platform/release/architecture/00-architecture-overview.md` | 00 · 架构总纲：GitHub-first GitOps 控制面 |
+| `gcp/platform/release/architecture/01-core-concepts.md` | 01 · 核心概念词典 |
+| `gcp/platform/release/architecture/02-flow-detail.md` | 02 · 端到端链路细节 |
+| `gcp/platform/release/architecture/03-architecture-review.md` | 03 · 架构评审：还应该考虑哪些东西 |
+| `gcp/platform/release/architecture/04-explaining-to-novices.md` | 04 · 面向新人的讲解材料 |
+| `gcp/platform/release/architecture/05-source-index.md` | 05 · 已有资料索引 |
+| `gcp/platform/release/architecture/README.md` | Release · 架构文档集 · GitHub-first GitOps 控制面 |
+| `gcp/platform/terraform/README.md` | Terraform GCP 仓库结构 — 最佳实践 |
+| `gcp/platform/terraform/examples/envs/dev-project-a/README.md` | `examples/envs/dev-project-a/` — 完整 dev env 例子 |
+| `gcp/platform/terraform/references/2025-best-practices-validation.md` | GCP Terraform Monorepo Best Practices — 2025/2026 Validation |
+| `gcp/platform/terraform/references/directory-structure.md` | 目录结构 — 详细分解 |
+| `gcp/platform/terraform/references/state-and-backend.md` | State / Backend / Secret 管理 |
+| `gcp/platform/terraform/references/terragrunt-decision.md` | Terragrunt 升级决策 |
+| `gcp/platform/terraform/resourceset/SCHEMA.md` | ResourceSet — Canonical Schema |
+| `gcp/platform/terraform/templates/module/README.md` | Module `<name>` |
+| `gcp/security/README.md` | 安全（Security） |
+| `gcp/security/iam/README.md` | IAM 治理（Project 级权限收敛） |
+| `gcp/security/iam/project-iam-tighten-design-deepseek.md` | GCP Project 级 Tighten IAM Control —— 第二视角（DeepSeek） |
+| `gcp/security/iam/project-iam-tighten-design.md` | GCP Project 级 IAM 权限收敛（Tighten IAM Control）——总体设计探索 |
+| `gcp/security/recaptcha/recaptcha.md` | reCAPTCHA resilient design |
 
 ### Gateway/Kong Documentation
 
@@ -3435,6 +3444,7 @@
 | :--- | :--- |
 | `ai/README.md` | AI |
 | `ai/ai-mindmap.md` | AI 知识点分析 |
+| `ai/ai-newsletter/2026-07-01-ai-trending.md` | 🤖 AI 早报 · 2026-07-01 |
 | `ai/concept/INSTALL.md` | 安装指南 |
 | `ai/concept/PROJECT_SUMMARY.md` | 本地知识库智能检索系统 - 项目总结 |
 | `ai/concept/QUICKSTART.md` | 快速开始指南 |
@@ -3488,12 +3498,6 @@
 | `ai/prompt/jira-pm.md` | You are a project team member familiar with software development workflows and cloud platforms (GCP, GKE, K8S, Kong, etc.). |
 | `ai/prompt/sre-prompt.md` | You are a Platform SRE responsible for responding to user-reported issues on an API platform. |
 | `ai/to.md` | macOS 本地 AI 夜间自学习与知识库自动整理方案 |
-
-### AI Newsletter Documentation
-
-| File Path | Title |
-| :--- | :--- |
-| `ai-newsletter/2026-07-01-ai-trending.md` | 🤖 AI 早报 · 2026-07-01 |
 
 ### OpenAI Documentation
 

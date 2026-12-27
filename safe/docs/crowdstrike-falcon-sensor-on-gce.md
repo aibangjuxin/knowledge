@@ -7,7 +7,7 @@
 > GKE DaemonSet 部署的完整 Helm 细节（仅给出与 GCE 的差异对比，见 §8）。
 >
 > **配套文档**：本文回答「**怎么装**」；「**在哪个阶段装**」（镜像构建 / 实例模板装配 / 首次启动）的通用判断框架见
-> [gce-instance-build-stages.md](../../gcp/gce/gce-instance-build-stages.md)——
+> [gce-instance-build-stages.md](../../gcp/compute/gce/gce-instance-build-stages.md)——
 > Falcon 的结论是「**包在 Stage One、注册在 Stage Three**」，摘要见本文 §2.1。
 
 ---
@@ -86,7 +86,7 @@
 
 「选哪条路」之外还有第二个决定：**这个包在实例生命周期的哪个阶段引入**。
 完整的判断框架（制品 vs 绑定、六问决策表、阶段契约、反模式）见
-[gce-instance-build-stages.md](../../gcp/gce/gce-instance-build-stages.md)，Falcon 的落位是：
+[gce-instance-build-stages.md](../../gcp/compute/gce/gce-instance-build-stages.md)，Falcon 的落位是：
 
 | 阶段 | 做什么 |
 |---|---|
@@ -290,7 +290,7 @@ curl -H 'Metadata-Flavor: Google' \
 > - ✅ 真正的密钥走 **Secret Manager + 实例 Service Account**，启动脚本运行时取。
 
 metadata 相关的完整机制（作用域、优先级、guest attributes、Pod 内可读范围）见
-[instance-metadata-and-custom-attributes.md](../../gcp/gce/instance-metadata-and-custom-attributes.md)。
+[instance-metadata-and-custom-attributes.md](../../gcp/compute/gce/instance-metadata-and-custom-attributes.md)。
 
 ### 5.2 三种注入方式对比
 
@@ -632,9 +632,9 @@ FALCON_DEBUG=1 bash falcon-linux-install.sh 2>&1 | tee /tmp/falcon-install.log
 
 **GCP 侧相关**
 
-- GCE 实例 metadata 机制：见 [instance-metadata-and-custom-attributes.md](../../gcp/gce/instance-metadata-and-custom-attributes.md)
-- 实例生命周期阶段与「包在哪个阶段引入」：见 [gce-instance-build-stages.md](../../gcp/gce/gce-instance-build-stages.md)
-- GCP 网络出口与路由：见 [gcp-nat-route.md](../../gcp/gce/gcp-nat-route.md)
+- GCE 实例 metadata 机制：见 [instance-metadata-and-custom-attributes.md](../../gcp/compute/gce/instance-metadata-and-custom-attributes.md)
+- 实例生命周期阶段与「包在哪个阶段引入」：见 [gce-instance-build-stages.md](../../gcp/compute/gce/gce-instance-build-stages.md)
+- GCP 网络出口与路由：见 [gcp-nat-route.md](../../gcp/compute/gce/gcp-nat-route.md)
 
 ---
 

@@ -19,12 +19,12 @@ External / VPC Client
 ```
 
 **Source-of-truth docs in user's knowledge tree**:
-- `gcp/asm/3.md` — overview + Producer (B Project) side resources
-- `gcp/asm/3-tenant-project.md` — comprehensive Tenant side resource guide (940 lines, 3 scripts)
-- `gcp/cross-project/psc-firewall.md` — Producer-side backend VM firewall rules
-- `gcp/cross-project/cross-project-psc-architecture.{html,svg}` — dark-themed SVG architecture diagram (visual reference)
-- `gcp/lb/refer-lb-create.sh` — reverse-extract tool for understanding existing LB chains
-- `gcp/ingress/public-ingress/public-ingress-tenant-project-psc.md` — concrete 1468-line implementation guide for both Public + Internal two-mode pattern in restricted enterprise environments
+- `gcp/mesh/asm/3.md` — overview + Producer (B Project) side resources
+- `gcp/mesh/asm/3-tenant-project.md` — comprehensive Tenant side resource guide (940 lines, 3 scripts)
+- `gcp/network/cross-project/psc-firewall.md` — Producer-side backend VM firewall rules
+- `gcp/network/cross-project/cross-project-psc-architecture.{html,svg}` — dark-themed SVG architecture diagram (visual reference)
+- `gcp/network/lb/refer-lb-create.sh` — reverse-extract tool for understanding existing LB chains
+- `gcp/network/ingress/public-ingress/public-ingress-tenant-project-psc.md` — concrete 1468-line implementation guide for both Public + Internal two-mode pattern in restricted enterprise environments
 
 ## 5 Critical Gotchas (all trip up first-time implementers)
 
@@ -180,7 +180,7 @@ The corollary of Gotcha #1 (PSC NEG forces the entire LB chain to be regional) i
 
 **When this matters**: a common pattern is an org that already disabled Global GLBs for cost/security reasons but still needs public ingress. PSC NEG bridges them — the LB is regional but the backend is cross-project, giving you "Global GLB semantics with Regional LB constraints" for free.
 
-**Related insight — `--allow-global-access` flag on Producer's ILB is also unneeded** in the same-region case (it only matters when Producer's region differs from Tenant's). See `gcp/psa-psc/psc-cross-region.md` for the cross-region Global Access detail.
+**Related insight — `--allow-global-access` flag on Producer's ILB is also unneeded** in the same-region case (it only matters when Producer's region differs from Tenant's). See `gcp/network/psc/psc-cross-region.md` for the cross-region Global Access detail.
 
 ## 4-Way LB Type Decision Matrix (Public/Internal × Global/Regional)
 
@@ -322,11 +322,11 @@ gcloud compute service-attachments describe ${PRODUCER_SA} \
 
 ## Reverse-Extract Workflow (when starting from an existing reference LB)
 
-Use `gcp/lb/refer-lb-create.sh` to discover the resource shape of an existing MIG-based LB, then translate to PSC NEG:
+Use `gcp/network/lb/refer-lb-create.sh` to discover the resource shape of an existing MIG-based LB, then translate to PSC NEG:
 
 ```bash
 # 1. Run the reverse-extract on a reference project with a working LB
-bash /Users/lex/git/knowledge/gcp/lb/refer-lb-create.sh <MIG_NAME> \
+bash /Users/lex/git/knowledge/gcp/network/lb/refer-lb-create.sh <MIG_NAME> \
   --project <REFERENCE_PROJECT> --region ${REGION} --prefix ref
 
 # 2. From the output, capture these values:

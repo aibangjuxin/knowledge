@@ -271,7 +271,7 @@ GitHub 官方也提到 ruleset 的优势：
 }
 ```
 
-> 注意：本仓库 `gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` 里把
+> 注意：本仓库 `gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` 里把
 > `require_code_owner_review` 列成了独立 rule type；按 REST API schema，
 > 它是 `pull_request` 规则的 **参数**，写脚本时别当成 rule type 传。
 
@@ -502,5 +502,5 @@ ruleset:     require_code_owner_review = true
   - `linux/howgit/github-repo-role-permissions.md` —— 仓库角色（R/T/W/M/A）权限体系
   - `linux/howgit/why-to-using-githubapps.md` —— App / OAuth / PAT / Webhook 身份体系
   - `linux/howgit/gh-user-guide.md` —— gh CLI 实战（本文的 `gh api` 用法基础）
-  - `gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` —— ruleset 与门禁整体设计
+  - `gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md` —— ruleset 与门禁整体设计
     （注意其中 `require_code_owner_review` 的 rule type 说法与 REST API schema 不一致，见 §6.2）

@@ -66,7 +66,7 @@ bin/kb-search.sh -m index "Secret Manager"
 ## 3. 命中之后怎么读（省 token 的纪律）
 
 1. **先看目录 README 路由**：仓库里 `README.md` 常常已经是「文档 → 用途」映射表
-   （例：`gcp/secret-manage/migrate-k8s-secret-to-sm/README.md` 的「1. 文档索引」），按表挑 2~4 篇，**不要逐篇读**。
+   （例：`gcp/security/secret-manager/migrate-k8s-secret-to-sm/README.md` 的「1. 文档索引」），按表挑 2~4 篇，**不要逐篇读**。
 2. **分段读**：`sed -n '1,80p' file.md` 先看目录结构，再决定读哪一段；不要整篇 `cat` 拉进上下文。
 3. **一次 exec 编排多步**：读 → 判断 → 改 → 校验 放在同一个 `exec` 里（codemode），把多轮工具往返压成一轮。
 4. **只读改得到的文件**：不相关的候选文件只留路径，不进上下文。

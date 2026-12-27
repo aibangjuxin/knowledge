@@ -109,7 +109,7 @@ mindmap
 | `architecture-diagram/` | 架构图生成：`assets/` + `examples/` |
 | `dark-architecture/` | 另一套架构表达风格 |
 
-> `architectrue/` 与 `ai/prompt/architectrue*.md`、`gcp/asm/` 是同一套方法论的三种形态：
+> `architectrue/` 与 `ai/prompt/architectrue*.md`、`gcp/mesh/asm/` 是同一套方法论的三种形态：
 > **人读的 Prompt、Agent 读的 Skill、落地读的笔记**。
 
 ### 2. GCP 专项类
@@ -178,7 +178,7 @@ mindmap
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
   [../ai/ai-mindmap.md](../ai/ai-mindmap.md) ·
   [../develop/develop-mindmap.md](../develop/develop-mindmap.md) ·
-  [../gcp/ucp/argocd-mindmap.md](../gcp/ucp/argocd-mindmap.md)
+  [../gcp/platform/gitops/argocd-mindmap.md](../gcp/platform/gitops/argocd-mindmap.md)
 - [README.md](./README.md) ·
   [skills-lock.json](./skills-lock.json) ·
   [archify/SKILL.md](./archify/SKILL.md) ·

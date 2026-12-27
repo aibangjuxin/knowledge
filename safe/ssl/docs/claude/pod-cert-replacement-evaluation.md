@@ -827,7 +827,7 @@ graph TD
 
 | 参考文档 | 路径 | 关键内容 |
 |----------|------|----------|
-| ASM mTLS 深度探索 | `gcp/asm/asm-mtls-explorer.md` | Pod 间 mTLS 实现机制，SPIFFE + SDS 内存级证书 |
+| ASM mTLS 深度探索 | `gcp/mesh/asm/asm-mtls-explorer.md` | Pod 间 mTLS 实现机制，SPIFFE + SDS 内存级证书 |
 | GLB 证书管理方案 | `safe/ssl/gcp-glb-ssl-certificate-update.md` | Legacy vs Certificate Manager 模式的限制对比 |
 | GCLB 证书管理 | `webservice/nginx/docs/GCLB-Certificate-Management.md` | Target HTTPS Proxy 证书配额（15 / 100 / Certificate Map） |
 | Why SAN | `safe/ssl/why-san.md` | 多 SAN 证书设计原则、安全边界与运维边界 |

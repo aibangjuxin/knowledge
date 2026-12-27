@@ -77,7 +77,7 @@ crane export gcr.io/distroless/static-debian13:nonroot - | tar -t | head -40
 | `FROM scratch` 与多阶段构建的底层原理 | [../docker/docs/03-from-scratch-multi-stage-build.md](../docker/docs/03-from-scratch-multi-stage-build.md) |
 | 镜像搬运 / 加层 / 改元数据 / 保 digest | [../docker/docs/02-crane-cli.md](../docker/docs/02-crane-cli.md) |
 | CNB 规范与生命周期（run image / rebase / 层模型） | [../buildpacks/lifecycle.md](../buildpacks/lifecycle.md) · [../buildpacks/enterprise-image-build.md](../buildpacks/enterprise-image-build.md) |
-| GitHub → Cloud Build 的完整打通（Trigger / GitHub App / IAM） | [../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md) |
+| GitHub → Cloud Build 的完整打通（Trigger / GitHub App / IAM） | [../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md) |
 | 上游镜像的持续维护（控制面/制品面分层、状态机、一次构建一次扫描） | [../../safe/fix-cve/how-to-maintain-upstream-images.md](../../safe/fix-cve/how-to-maintain-upstream-images.md) |
 | base 镜像受限时的准入与精简 | [../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md](../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md) |
 

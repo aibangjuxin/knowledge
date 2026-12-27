@@ -7,7 +7,7 @@
 相关材料：
 
 - [`squid-sni.md`](squid/docs/squid-sni.md)
-- [`sni-nginx-solution.md`](../gcp/cross-project/public-tls-ingress/sni-nginx-solution.md)
+- [`sni-nginx-solution.md`](../gcp/network/cross-project/public-tls-ingress/sni-nginx-solution.md)
 
 本文根据两份材料中的实际 Nginx 片段重新校准了一个关键边界：`proxy_pass http://ourintra.squid.proxy:3128` 时，Nginx 到 Squid 是 HTTP；`proxy_ssl_*` 指令不会在这一跳执行。它也不是 Nginx 自动建立的 `CONNECT` 隧道。
 

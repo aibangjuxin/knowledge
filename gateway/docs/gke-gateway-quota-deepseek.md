@@ -13,7 +13,7 @@
 > - 本地文档：`gateway/docs/gke-gateway-quota.md`、`gateway/docs/current-q.md`
 > - 本地文档：`gateway/no-gateway/diagram/gke-Gateway-quota.md`、`gateway/no-gateway/diagram/gke-gateway-todo.md`
 > - 本地文档：`safe/ssl/docs/claude/routeaction/url-map-quota.md` (2026-03 修订版)
-> - 本地文档：`safe/ssl/docs/claude/glb-termina-https-3.md`、`gcp/glb/target-https-proxies.md`
+> - 本地文档：`safe/ssl/docs/claude/glb-termina-https-3.md`、`gcp/network/glb/target-https-proxies.md`
 > - Google Cloud 公开文档：`load-balancing/docs/quotas`、`kubernetes-engine/docs/concepts/gateway-api`
 
 ---
@@ -198,7 +198,7 @@ Q0: 先问一个最重要的问题 — 项目能否加入 "Configuration size fo
 | `gateway/no-gateway/diagram/gke-gateway-todo.md` | §4.3 HTTPRoute 路由规则设计 — 跟 CCCC "每 API 一个 HTTPRoute" 反模式直接相关 | ⚠️ 应该在 §4.3 加反模式警告 |
 | `safe/ssl/docs/claude/routeaction/url-map-quota.md` | **最完整的对应文档**：128 KB / path matcher / predicates / 分片 | ⭐ 已经在 2026-03 修订版覆盖 CCCC 所有问题 |
 | `safe/ssl/docs/claude/glb-termina-https-3.md` | GLB + Nginx 透明代理 + GKE Gateway 路由 | 不需要更新 |
-| `gcp/glb/target-https-proxies.md` | URL Map / SSL Cert / Target Proxy 绑定关系 | 不需要更新 |
+| `gcp/network/glb/target-https-proxies.md` | URL Map / SSL Cert / Target Proxy 绑定关系 | 不需要更新 |
 | `safe/ssl/docs/claude/routeaction/flow-url-map.md` | URL Map 透明代理流量编排 | 不需要更新 |
 | `cloud/k8s/k8s-gateway/k8s-gateway-api-report.md` | 不同 Gateway Controller (Istio / Kong / NGINX) 的 allowedRoutes 差异 | CCCC 场景用的是 Google 官方 controller，不直接相关 |
 
@@ -316,7 +316,7 @@ Q0: 先问一个最重要的问题 — 项目能否加入 "Configuration size fo
 - `safe/ssl/docs/claude/routeaction/url-map-quota.md` — GCP GLB URL Map 核心限制与配额深度指南（2026-03 修订版）
 - `safe/ssl/docs/claude/glb-termina-https-3.md` — GLB URL Map 映射 + Nginx 透明代理 + GKE Gateway 路由
 - `safe/ssl/docs/claude/routeaction/flow-url-map.md` — URL Map 透明代理流量编排
-- `gcp/glb/target-https-proxies.md` — Target HTTPS Proxies 与 URL Map 绑定关系
+- `gcp/network/glb/target-https-proxies.md` — Target HTTPS Proxies 与 URL Map 绑定关系
 - `skills/architectrue/references/k8s-gateway-listener-tenant-api.md` — ListenerSet 多租户架构
 - `cloud/k8s/k8s-gateway/k8s-gateway-api-report.md` — 不同 Gateway Controller 实现差异
 

@@ -244,4 +244,4 @@ initContainers:
 - 工具链定位与本机现状：[rust-toolchain-and-secret-manager.md](rust-toolchain-and-secret-manager.md)
 - Rust secret 生态清单：[rust-secret-ecosystem.md](rust-secret-ecosystem.md)
 - Rust 工具链速查：[develop/rust/README.md](../../develop/rust/README.md)
-- GCP Secret Manager 侧已有笔记：[gcp/secret-manage/](../../gcp/secret-manage/)
+- GCP Secret Manager 侧已有笔记：[gcp/security/secret-manager/](../../gcp/security/secret-manager/)

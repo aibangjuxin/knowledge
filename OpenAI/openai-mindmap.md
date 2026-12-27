@@ -56,8 +56,8 @@ mindmap
 **Verifying GCP Global Load Balancer mTLS Configuration Prior to DNS Cutover**——
 在**切 DNS 之前**验证 GLB 的 mTLS 配置是否正确。
 这是一篇**上线前检查清单**性质的文件，与
-`gcp/mtls/glb-verify.md`、`gcp/mtls/glb-verify-curl.md`、
-`gcp/mtls/glb-mtls-test-with-known-ip.md` 属于同一条线，
+`gcp/security/mtls/glb-verify.md`、`gcp/security/mtls/glb-verify-curl.md`、
+`gcp/security/mtls/glb-mtls-test-with-known-ip.md` 属于同一条线，
 但视角更聚焦：**"切换前我该确认什么"**。
 
 #### `docs/claude-cloudflare.md`
@@ -77,8 +77,8 @@ mindmap
 
 ```
 路线 A · GLB mTLS 上线前（1 小时）
-  docs/Verifying-GLB.md → ../gcp/mtls/glb-verify.md
-  → ../gcp/mtls/glb-mtls-test-with-known-ip.md
+  docs/Verifying-GLB.md → ../gcp/security/mtls/glb-verify.md
+  → ../gcp/security/mtls/glb-mtls-test-with-known-ip.md
 
 路线 B · 代理环境排障（30 分钟）
   docs/claude-cloudflare.md → ../linux/network/forward-reverse/curl-request-squid.md
@@ -99,7 +99,7 @@ mindmap
 ## 关联文档
 
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
-  [../gcp/mtls/mtls-mindmap.md](../gcp/mtls/mtls-mindmap.md) ·
+  [../gcp/security/mtls/mtls-mindmap.md](../gcp/security/mtls/mtls-mindmap.md) ·
   [../linux/linux-mindmap.md](../linux/linux-mindmap.md) ·
   [../ai/ai-mindmap.md](../ai/ai-mindmap.md)
 - [README.md](./README.md) ·

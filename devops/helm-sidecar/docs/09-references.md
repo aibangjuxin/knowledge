@@ -51,7 +51,7 @@
 | KubeOps（Operator 驱动交付范式） | [../../kubeops/README.md](../../kubeops/README.md) |
 | 交付范式对比（CI 推 / GitOps 拉 / Operator 驱动） | [../../kubeops/docs/04-delivery-paradigms.md](../../kubeops/docs/04-delivery-paradigms.md) |
 | OPA Gatekeeper（准入校验） | [../../../OPA-Gatekeeper/README.md](../../../OPA-Gatekeeper/README.md) |
-| GKE 专项笔记 | [../../../gcp/gke/README.md](../../../gcp/gke/README.md) |
+| GKE 专项笔记 | [../../../gcp/compute/gke/README.md](../../../gcp/compute/gke/README.md) |
 | Docker 最佳实践 | [../../docker/README.md](../../docker/README.md) |
 
 ---

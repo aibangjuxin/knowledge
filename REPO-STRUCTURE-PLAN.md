@@ -242,7 +242,62 @@ Phase 1 已执行完毕：所有移动均使用 `git mv`（保留文件历史）
 | 软链 `~/.local/bin/{pi-usage,treeview,mdview}` | 全部存在 |
 | 脱敏闸门 `bash scripts/sanitize-check.sh --staged` | 通过（exit 0） |
 
-### 9.4 回滚方式
+---
+
+## 10. Phase 2：`gcp/` 目录按技术域重排（2026-12-27 已执行）
+
+> 原则不变：**只移动，不删除**；同一类文件收敛到同一分类；所有移动用 `git mv` 保留历史。
+
+### 10.1 重排动机
+
+`gcp/` 原本按 **GCP 产品名** 平铺（41 个一级目录：`asm/` `gke/` `network/` `ucp/` `mtls/` `sa/` …）。
+问题是**同一技术主题被拆散到多个产品目录**（例如「入口」散在 `ingress/` `glb/` `lb/` `cross-project/` `psa-psc/`；
+「交付」散在 `ucp/` `Release/` `terraform/`；「身份与密钥」散在 `iam/` `sa/` `mtls/` `secret-manage/` `recaptcha/`），
+找一篇笔记要先知道它属于哪个产品，而不是先知道它属于哪个技术问题。
+
+### 10.2 新结构：10 个技术域
+
+| 新分类 | 主题 | 由哪些旧目录合并而来 |
+| --- | --- | --- |
+| [gcp/compute/](gcp/compute/) | 计算资源 | `artifact-registry/` `cloud-build/` `cloud-run/` `gce/` `gke/` `vertex-ai/` |
+| [gcp/data/](gcp/data/) | 数据与存储 | `bigquery/` `buckets/`(→gcs) `firestore/` `pub-sub/` `sql/` `storage/` |
+| [gcp/network/](gcp/network/) | 网络 | `network/`(→vpc) `cloud-armor/` `cross-project/` `glb/` `ingress/` `lb/` `psa-psc/`(→psc) |
+| [gcp/mesh/](gcp/mesh/) | 服务网格 | `asm/` |
+| [gcp/platform/](gcp/platform/) | 平台工程 | `ucp/`(→gitops) `Release/`(→release) `terraform/` `example-infra-gcp-release/` |
+| [gcp/security/](gcp/security/) | 安全 | `iam/` `mtls/` `recaptcha/` `sa/`(→service-account) `secret-manage/`(→secret-manager) |
+| [gcp/observability/](gcp/observability/) | 可观测性 | `cost/` `dashboard/` `logs/` |
+| [gcp/ops/](gcp/ops/) | 运维工具 | `gcp-infor/` `housekeep/` `misc/` `tools/` |
+| [gcp/migration/](gcp/migration/) | 迁移 | `migrate-gcp/` |
+| [gcp/adr/](gcp/adr/) | 架构决策记录 | 原样保留 |
+
+> `gcp/` 根下保留 `gcp-mindmap.md`、`README.md` 两个文件；原先散落在根目录的 `gsutil.md` 归入 [gcp/data/gcs/](gcp/data/gcs/)，`release-workflow-architecture.html` 归入 [gcp/platform/release/](gcp/platform/release/)。
+
+### 10.3 同步更新的引用
+
+| 范围 | 处理 |
+| --- | --- |
+| 仓库内相对链接 | 逐个重算层级（`../` 深度随目录深度变化） |
+| 仓库内路径文本 | 正文中出现的 `gcp/<旧目录>/…` 改为新路径（如 `gcp/asm/istio-context.md` → `gcp/mesh/asm/istio-context.md`） |
+| `gcp/gcp-mindmap.md`、`gcp/README.md` | 重写为新分类结构的导览 |
+| `knowledge-mindmap.md` | 目录统计与节点链接同步到新路径 |
+| `bin/gen-verify-search.py` | `SHELL_RULES` / `DOC_RULES` 的 `gcp/` 前缀改为新分类路径；重新生成 `verify-search.md` |
+| `docs/`（GitHub Pages 镜像） | 由 `bin/sync-html-to-docs.sh` 重新同步，源侧与镜像逐文件一致 |
+| `README.md` | 目录表中 `gcp/` 一行改为「按 10 大技术域分类」 |
+
+**刻意不动**：`linux/howgit/docs/git-log*.md`（历史提交记录里的旧路径是事实）、
+以及所有指向**外部仓库** `/Users/lex/git/gcp`（旧结构仍在）的绝对路径引用。
+
+### 10.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 断链 `python3 bin/check-relative-links.py` | **314**（重排前基线 313；差额逐条比对后确认全部来自 `cci://` 语法误报与被 `.gitignore` 忽略的本地目录 `gcp/platform/gitops/argocd-topics/build/`，**新增回归断链 = 0**） |
+| 索引 `python3 bin/gen-verify-search.py --check` | 通过（477 脚本 / 2803 文档） |
+| 文件数（受版本控制） | `gcp/` 下 1804 → 1813（**+9** = 9 份新增分类级 `README.md`；`gcp/adr/README.md` 为改写原有文件），**无文件丢失**（按 `git diff --cached --name-status -M HEAD` 的 1936 条重命名映射逐个回填校验，HEAD 中每个文件都能在新结构中找到对应） |
+| 分类 README | 10 个分类各一份 `README.md`，各自相对链接断链 0 |
+| 脱敏闸门 `bash scripts/sanitize-check.sh --staged` | 通过 |
+
+### 10.5 回滚方式
 
 ```bash
 # 全部改动已暂存但未提交，可整体撤销（未跟踪的新文件会留在磁盘上）

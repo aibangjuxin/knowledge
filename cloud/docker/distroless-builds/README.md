@@ -49,7 +49,7 @@
 
 | 案例 | 文档 |
 |---|---|
-| **A · Gatekeeper（OPA）** | `gcp/gke/opa-gatekeeper/build/` —— 完整流水线 + 可运行 POC |
-| **B · Argo CD** | `gcp/ucp/argocd-topics/build/` —— 同一个骨架下的另一个组件 |
+| **A · Gatekeeper（OPA）** | `gcp/compute/gke/opa-gatekeeper/build/` —— 完整流水线 + 可运行 POC |
+| **B · Argo CD** | `gcp/platform/gitops/argocd-topics/build/` —— 同一个骨架下的另一个组件 |
 
 > 本目录是**把两个案例抽象成可复用方法论**的那一层。

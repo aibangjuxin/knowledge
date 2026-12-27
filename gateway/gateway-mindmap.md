@@ -193,8 +193,8 @@ mindmap
 
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
   [../webservice/webservice-mindmap.md](../webservice/webservice-mindmap.md) ·
-  [../gcp/ingress/ingress-control-mindmap.md](../gcp/ingress/ingress-control-mindmap.md) ·
-  [../gcp/gke/gke-mindmap.md](../gcp/gke/gke-mindmap.md) ·
+  [../gcp/network/ingress/ingress-control-mindmap.md](../gcp/network/ingress/ingress-control-mindmap.md) ·
+  [../gcp/compute/gke/gke-mindmap.md](../gcp/compute/gke/gke-mindmap.md) ·
   [../safe/safe-mindmap.md](../safe/safe-mindmap.md)
 - [README.md](./README.md) ·
   [no-gateway/version-control/core-concepts.md](./no-gateway/version-control/core-concepts.md) ·

@@ -3,7 +3,7 @@
 Analyze the `safe/` knowledge base. Categorize the security documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
 本文档覆盖 `safe/` 下的 **192 篇文档 / 11 个子目录**——这是全库的**安全主线**，
-与 `gcp/mtls/`、`gcp/cloud-armor/` 构成"一个平台的安全纵深"。
+与 `gcp/security/mtls/`、`gcp/network/cloud-armor/` 构成"一个平台的安全纵深"。
 
 > **一句话结论**
 > ★ 这个目录的主线是 **"从发现漏洞到合规闭环"**：
@@ -198,7 +198,7 @@ mindmap
 
 ## 结论
 
-1. **`ssl/` 与 `gcp/mtls/` 是同一件事的两端**：前者讲协议与信任链原理，
+1. **`ssl/` 与 `gcp/security/mtls/` 是同一件事的两端**：前者讲协议与信任链原理，
    后者讲 GCP 上的操作与自动化；配着读效果最好。
 2. **truststore 是最常见的"假命题"**：`certificate-truststore.md` 明确告诉你
    怎么**判断它到底是不是 truststore 问题**，以及有哪些"不推荐但常见"的绕过法。
@@ -213,9 +213,9 @@ mindmap
 ## 关联文档
 
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
-  [../gcp/mtls/mtls-mindmap.md](../gcp/mtls/mtls-mindmap.md) ·
-  [../gcp/cloud-armor/cloud-armor-mindmap.md](../gcp/cloud-armor/cloud-armor-mindmap.md) ·
-  [../gcp/gke/gke-mindmap.md](../gcp/gke/gke-mindmap.md) ·
+  [../gcp/security/mtls/mtls-mindmap.md](../gcp/security/mtls/mtls-mindmap.md) ·
+  [../gcp/network/cloud-armor/cloud-armor-mindmap.md](../gcp/network/cloud-armor/cloud-armor-mindmap.md) ·
+  [../gcp/compute/gke/gke-mindmap.md](../gcp/compute/gke/gke-mindmap.md) ·
   [../develop/develop-mindmap.md](../develop/develop-mindmap.md)
 - [README.md](./README.md) ·
   [ssl/certificate-truststore.md](./ssl/certificate-truststore.md) ·

@@ -1,289 +1,239 @@
-# GCP 知识点分析
+# GCP 知识地图
 
-Analyze the `gcp/` knowledge base. Categorize the GCP documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
+本文档是 `gcp/` 目录的**全局导航**：告诉你每个分类放了什么、什么时候该去那里翻。
 
-本文档覆盖 `knowledge/gcp/` 下的 **938 篇文档 / 40+ 子目录**——这是整个知识库的主线，
-也是最贴近日常工作的一篇导航。
+`gcp/` 现在按 **10 个技术域** 组织，共 **约 1900 个文件 / 1000+ 篇 Markdown**，
+另附大量可直接使用的 shell 脚本与架构图（HTML / SVG / PNG）。
+分类按"**这套东西解决什么问题**"划分，而不是按 GCP 产品清单罗列——
+同一个问题（比如"服务怎么从公网安全进来"）的资料会被收在一个分类里，便于横向对照。
 
 > **一句话结论**
-> ★ 这个目录本质在回答一个问题：**怎么在 GCP 上把一个企业级 API 平台稳稳地暴露出去**——
+> ★ 这套笔记的主线是：**怎么在 GCP 上把一个企业级 API 平台稳稳地暴露出去**——
 > 公网入口用哪种 LB、跨项目怎么连、身份怎么验、流量怎么限、成本怎么控、交付怎么自动化。
-> 全部子域都围绕这条主线展开。
+> 十个分类是这条主线的十个切面。
+
+分类总览与逐目录说明见同目录的 [README.md](README.md)；
+跨领域（云原生之外）的总图见 [../knowledge-mindmap.md](../knowledge-mindmap.md)。
 
 ---
 
-## 文档体系分析
-
-按"**资源类型**"而不是"产品名"重组，可得八个板块：
-
-1. **入口与负载均衡** — `glb/` `lb/` `ingress/` `gateway/`
-2. **网络与跨项目连接** — `network/` `psa-psc/` `cross-project/` `logs/`
-3. **身份、加密与安全** — `mtls/` `cloud-armor/` `secret-manage/` `sa/` `recaptcha/`
-4. **运行时** — `gke/` `cloud-run/` `gce/` `asm/`
-5. **数据与集成** — `bigquery/` `pub-sub/` `firestore/` `storage/` `sql/` `buckets/`
-6. **交付、迁移与治理** — `ucp/` `migrate-gcp/` `cost/` `terraform/` `adr/` `dashboard/`
-7. **运维与排障** — `misc/` `housekeep/` `tools/` `gcp-infor/`
-8. **架构决策记录（ADR）** — `adr/008-static-pod-no-secret-configmap-k8s-137.md`
-
----
-
-## 知识点 MindMap
+## 知识地图（MindMap）
 
 ```mermaid
 mindmap
-  root((GCP\n知识体系))
-    入口与负载均衡
-      glb
-        Global与Regional选择
-        跨Region流量分配
-        多层超时与重试
-        证书追加与Proxy
-      lb
-        三种LB模式与DDoS
-        Backend Service模型
-        多个ILB共享一个BS
-        IAP的oauth2ClientId
-      ingress
-        Ingress Controller体系
-        全局与局部配置
-        注解与Snippet
-        流量分配与健康检查
-      gateway
-        GKE Gateway配额
-        当前设计
-    网络与跨项目
-      network
-        NEG与负载均衡
-        PSC Subnet容量规划
-        NAT与TIME_WAIT
-        超时与响应策略
-      psa-psc
-        PSA与PSC对比
-        Hub-Spoke架构
-        跨Region连接
-        Cloud SQL与Redis接入
-      cross-project
-        PSC NEG五道闸门
-        域名与SNI语义
-        Firewall决策树
-        BigQuery跨项目联邦
-      logs
-        跨项目日志共享
-        Interconnect与IP追踪
-        Splunk与Fluentd
-    身份与安全
-      mtls
-        Trust Config模型
-        CA Onboarding流程
-        证书轮换与指纹
-        客户端认证
-      cloud-armor
-        规则优先级模型
-        API级隔离
-        地址组与IP白名单
-        mTLS与CEL变量
-      secret-manage
-        版本化与幂等
-        IAM与细粒度条件
-        审计脚本
-        Java与Python集成
-      sa
-        KSA与GSA绑定
-        Workload Identity
-        SA密钥配额与清理
-        Service Agent
-    运行时
-      gke
-        集群与节点池
-        版本通道与升级
-        Gateway与蓝绿发布
-        多租户与命名空间
-      cloud-run
-        Serverless VPC Access
-        Job与Service
-        Binary Authorization
-        监控与成本
-      gce
-        MIG与有状态MIG
-        静态IP与双网卡
-        Scope与IAM交集
-        健康检查排障
-      asm
-        ASM与Istio对比
-        Ambient Mesh
-        Waypoint与策略
-        Gloo与跨项目Mesh
-    数据与集成
-      bigquery
-        表结构与写入
-        成本与配额
-      pub-sub
-        Push与Pull模式
-        StreamingPull调优
-        CMEK与Scheduler
-        DLQ与重试
-      firestore
-        导出到BigQuery
-        多项目数据建模
-      storage
-        Bucket与IAM
-        NAS与SMB NFS
-        PV PVC与StorageClass
-    交付与治理
-      ucp
-        Argo CD核心模型
-        GitHub Enterprise
-        规则集与门禁
-        自研GitHub App
-      migrate-gcp
-        DNS与Secret迁移
-        Namespace迁移工具
-        POP到联邦化GCP
-        Argo CD发布推送
-      cost
-        日志成本治理
-        GKE资源成本
-        跨项目计费归属
-      terraform
-        仓库结构规范
-        State与Backend
-        Terragrunt决策
-      adr
-        静态Pod合规
-    运维与排障
-      misc
-        弹性与高可用
-        容量规划
-      housekeep
-        资源清理
-      gcp-infor
-        环境预检脚本
-      tools
-        Git与jq技巧
+  root((GCP 知识体系))
+    adr 架构决策记录
+      ADR 模板与命名规范
+      Static Pod 合规决策
+    compute 计算
+      artifact-registry 镜像仓库
+      cloud-build 持续构建
+      cloud-run 无服务器
+      gce 虚拟机
+      gke Kubernetes
+      vertex-ai 机器学习平台
+    data 数据
+      bigquery 数据仓库
+      firestore 文档数据库
+      gcs 对象存储
+      pub-sub 消息队列
+      sql 关系数据库
+      storage 存储方案
+    mesh 服务网格
+      asm 网格主体
+        diagram 架构图
+        gloo Gloo 对比
+        istio-egress 出口网关
+        k8s-gateway-ambient Ambient 模式
+        no-mtls 无 mTLS
+        no-mtls-sidecar-yamls 无 sidecar YAML
+        solo Solo 模式
+    migration 迁移
+      migrate-dns DNS 迁移
+      migrate-secret-manage 密钥迁移
+      migration-info 迁移信息与统计
+      pop-migrate POP 搬迁
+    network 网络
+      cloud-armor WAF 与边缘防护
+      cross-project 跨项目
+      glb 全局负载均衡
+      ingress 集群入口
+      lb 负载均衡
+      psc 私有服务连接
+      vpc 虚拟私有云
+    observability 可观测
+      cost 成本分析
+      dashboard 报表看板
+      logs 日志检索
+    ops 运维
+      gcp-infor 巡检采集
+      housekeep 资源清理
+      misc 容量与高可用
+      tools 通用小工具
+    platform 平台工程
+      gitops GitOps 交付
+      release 发布流水线
+      terraform 基础设施即代码
+    security 安全
+      iam 权限收敛
+      mtls 双向认证
+      recaptcha 人机校验
+      secret-manager 密钥管理
+      service-account 服务账号
 ```
 
 ---
 
-## 主要知识领域详解
+## 领域详解
 
-### 1. 入口与负载均衡
+### 1. adr —— 架构决策记录（约 3 文件 / 2 md）
 
-| 子目录 | 核心问题 | 关键结论 |
-|---|---|---|
-| `glb/` | Global vs Regional 怎么选？ | 跨 Region 流量分配靠 **4 层机制**（Anycast IP → 全球 VIP → 后端选择 → outlier detection）；多层超时要**逐层**设，不能只调 BS timeout |
-| `lb/` | 经典 ALB / Managed ALB / Proxy NLB 区别？ | `EXTERNAL_HTTP_HTTPS`（经典）**只能挂 Instance Group**；Managed 系列才支持 NEG/PSC NEG；IAP 一开就会冒出 `oauth2ClientId` |
-| `ingress/` | Ingress Controller 配置怎么分层？ | **全局 ConfigMap + 局部注解 + Snippet** 三层；Snippet 只在标准注解表达不了时才用；配置加载顺序决定最终生效值 |
-| `gateway/` | GKE Gateway 配额够吗？ | 配额是硬约束，需按 `gke-gateway-quota.md` 逐项核对 |
+体量最小但信息密度最高的分类。采用 **Context / Decision / Consequences / Alternatives**
+四段式模板（Michael Nygard 风格），文件名遵循 `NNN-<kebab-case-title>.md` 规范。
+目前收录 K8s v1.37 起 Static Pod 禁止引用 Secret / ConfigMap 的合规决策及应对模式。
+适合当作**架构决策写作模板**来抄。
+→ [adr/README.md](adr/README.md) · [ADR-008 Static Pod 合规](adr/008-static-pod-no-secret-configmap-k8s-137.md)
 
-### 2. 网络与跨项目连接
+### 2. compute —— 计算（约 223 文件 / 171 md）
 
-- `network/`：`NEG` 是 LB 与后端之间的解耦层；**PSC NAT Subnet vs Proxy-Only Subnet** 是最容易搞混的一对
-  （前者决定 PSC 连接数，后者是 LB 的代理面）；Cloud NAT 的 `TIME_WAIT` 从 120s 调 30s 有明确收益与代价。
-- `psa-psc/`：**PSA（Private Service Access）vs PSC** 是本目录最核心的一对概念——
-  PSA 是"给 Google 托管服务用网段"，PSC 是"服务生产者发布、消费方连接"。
-  附带 Hub-Spoke、跨 Region、Cloud SQL/Redis 接 PSC 的完整示例。
-- `cross-project/`：**PSC NEG 的"5 道闸门"**（scheme 类型、SA 权限、subnet 归属、SA 必须第三个 VPC、无健康检查）
-  是跨项目落地的判据清单；域名/SNI 语义在 5 跳里各出现一次，必须先画清"域名到底在哪跳被消费"。
-- `logs/`：跨项目日志共享有两条路——**Log Scopes（逻辑聚合，推荐）** vs **Log Sink（物理导出）**；
-  Shared VPC 下定位 IP 来源靠 Interconnect Attachment → Cloud Router IP → BGP 状态。
+覆盖"代码怎么变成跑着的进程"这条链路上的全部环节：容器构建（Cloud Build）、
+镜像仓库治理（Artifact Registry）、运行形态（Cloud Run / GCE / GKE）以及 AI 平台（Vertex AI）。
+典型场景是排查"服务跑不起来"——到底是构建、镜像、副本调度还是节点问题。
+→ [Cloud Build 心智模型](compute/cloud-build/mindmap.md) · [GKE 心智模型](compute/gke/gke-mindmap.md) ·
+[Cloud Run 部署](compute/cloud-run/cloud-run-deploy.md) · [实例组（MIG）](compute/gce/instance-groups.md)
 
-### 3. 身份、加密与安全
+### 3. data —— 数据（约 154 文件 / 113 md）
 
-- `mtls/`（61 篇，见 `mtls/mtls-mindmap.md`）：Trust Config 的 5 步链验证、
-  `allowlistedCertificates` 比 `trustStores` **更严格**（纯白名单模式）、CA Onboarding 自动化、证书轮换。
-- `cloud-armor/`（33 篇，见 `cloud-armor/cloud-armor-mindmap.md`）：
-  规则是**优先级数值小者先评估，一旦匹配即终止**；API 级隔离推荐"**按 API 拆 Backend Service，但复用同一个 Nginx**"。
-- `secret-manage/`：版本化即幂等（用版本号做"目标状态"）；IAM 支持 Conditions 做细粒度授权；
-  `list-secret/` 提供了从"10 行"到"50 行并发"的三个版本演进。
-- `sa/`：**KSA 必须绑定 GSA** 才能在 GKE 里代表 GCP 身份；
-  `iam.serviceAccountUser` 是"能冒充这个 SA"的高危权限；SA key 有 **10 个配额上限**，要有 housekeep。
+数据仓库（BigQuery）、消息队列（Pub/Sub）、文档数据库（Firestore）、关系库（Cloud SQL）
+以及两类存储（GCS 对象存储 / NAS·NFS·PV 等块存储）。
+这一类笔记的重点是**数据模型与生命周期**：分区怎么设计、版本与生命周期策略怎么定、
+消息为什么没被 ack、跨项目怎么授权读取。
+→ [BigQuery 基础实践](data/bigquery/bigquery-base-practice.md) ·
+[流式拉取调优](data/pub-sub/open_streaming_pulls.md) · [DLQ 机制](data/pub-sub/dlq.md) ·
+[GCS 版本与生命周期](data/gcs/buckets-version-lifecycle.md) ·
+[GKE 多租户 PV 设计](data/storage/gke-pv-multi-tenant-design.md) ·
+[Cloud SQL PostgreSQL](data/sql/gcp-postgresql.md)
 
-### 4. 运行时
+### 4. mesh —— 服务网格（约 247 文件 / 114 md）
 
-- `gke/`（见 `gke/gke-mindmap.md`）：版本通道（Rapid/Regular/Stable/Extended）、节点池 Location Policy、
-  拓扑分布约束与 PDB 的组合、蓝绿/金丝雀、Workload Identity 与 Namespace 标注。
-- `cloud-run/`：Serverless VPC Access Connector 的两种模式；Job 的网络行为与 Service 不同；
-  Binary Authorization 三种签名方案（Cloud KMS / OpenPGP / cosign）。
-- `gce/`：MIG 的 `target-distribution-shape`（EVEN→BALANCED）与 `Instance Redistribution`；
-  有状态 MIG 与 Autoscaling **互斥**；Access Scopes 与 IAM Roles 取**交集**。
-- `asm/`（见 `asm/asm-mindmap.md`）：ASM 托管控制面 vs 自管 Istio、
-  **Ambient vs Sidecar** 的拓扑级差异、Waypoint 承担 L7 策略、Revision 机制横向对比。
+资料集中在 `asm/` 一个子目录里，是全库唯一"以某个产品为主线"的分类：
+托管 ASM 与自管 Istio 的取舍、Ambient 与 Sidecar 两种拓扑的差异、
+AuthorizationPolicy / PeerAuthentication 授权模型、跨项目网格与出口网关。
+内层再按主题分 `diagram/`（架构图）、`gloo/`（Gloo 对比）、`istio-egress/`（出口网关 YAML 链路）、
+`k8s-gateway-ambient/`（Ambient 模式 20 篇系列）、`no-mtls/` 与 `no-mtls-sidecar-yamls/`（无 mTLS / 无 sidecar 形态）、`solo/`（Solo 模式）。
+→ [ASM 心智模型](mesh/asm/asm-mindmap.md) · [Ambient vs Sidecar](mesh/asm/k8s-gateway-ambient/01-ambient-vs-sidecar.md) ·
+[跨项目网格](mesh/asm/cross-project-mesh.md)
 
-### 5. 数据与集成
+### 5. migration —— 迁移（约 70 文件 / 34 md）
 
-- `pub-sub/`（52 篇）：Pull vs Push 的本质区别（看客户端实现，或看 Monitoring 的
-  `open_streaming_pulls` 指标）、`unacked_messages_by_region` 的排查顺序、
-  `ackDeadlineSeconds` 的时间窗口包含哪些环节、CMEK + Cloud Scheduler 的 `NOT_FOUND` 权限陷阱。
-- `bigquery/` `firestore/` `storage/` `sql/` `buckets/`：
-  表结构设计、批量写入、查询成本、导出与生命周期策略、多租户数据建模（按 project_id 分区）。
+讲"怎么把东西搬到 GCP 上"以及"怎么在多套 GCP 之间搬迁"：DNS 分阶段切换、
+Secret Manager 批量迁移、POP 到联邦化 GCP 的工程化流程（带脚本、配置、备份），
+外加迁移过程中的信息统计记录。
+→ [DNS 切换步骤](migration/migrate-dns/How-to-switch-dns.md) ·
+[Secret Manager 迁移](migration/migrate-secret-manage/migrate-gcp-secret-manager.md) ·
+[POP 迁移说明](migration/pop-migrate/README.md)
 
-### 6. 交付、迁移与治理
+### 6. network —— 网络（约 327 文件 / 203 md）
 
-- `ucp/`（见 `ucp/argocd-mindmap.md`）：Argo CD 的三层权限边界（RBAC → AppProject → K8s RBAC）、
-  GitHub-first 的"三个开关"、自研 GitHub App（CR Check）做 PR 门禁。
-- `migrate-gcp/`：DNS 迁移三步（目标发现 → 新记录 → 切换）、Secret Manager 迁移、
-  Namespace 批量提取与统计工具、POP → 联邦化 GCP 的 HLD。
-- `cost/`：**日志成本是最大头**——`WORKLOADS` 日志可关闭、Log Bucket 的 `_Default` vs `_Required`、
-  自定义桶分环境保留；跨项目 TLS/mTLS 的计费归属要看 **Forwarding Rule + Envoy + 数据处理费**三块。
-- `terraform/`：模块放公共 registry 而不是 vendor 进私有仓；GCS backend 一项目一桶 + CMEK + 版本控制；
-  **20 个环境以内纯 Terraform 仍然更优**。
-- `adr/`：**ADR-008** —— K8s v1.37 起 Static Pod 禁止引用 Secret/ConfigMap，
-  自管 kubeadm / bare-metal / attached cluster **必跑**审计脚本。
+**体量最大的分类**，也是这套知识库的重心。围绕三个问题展开：
+*流量怎么进来*（glb / lb / ingress）、*私有网络怎么连*（vpc / psc）、
+*怎么防护和隔离*（cloud-armor / cross-project）。
+跨项目部分有成体系的架构图与判据清单（PSC NEG 的接入条件、域名与 SNI 语义等）。
+→ [PSC 心智模型](network/psc/psc-concept.md) · [PSA 与 PSC 对比](network/psc/psc-psa-compare.md) ·
+[GLB 全局流量分配](network/glb/glb-gtm.md) · [LB 三种模式](network/lb/lb.md) ·
+[Ingress 控制面](network/ingress/ingress-control-mindmap.md) ·
+[Cloud Armor 心智模型](network/cloud-armor/cloud-armor-mindmap.md) ·
+[跨项目架构](network/cross-project/cross-project-mindmap.md) ·
+[NCC 网络连接中心](network/vpc/ncc.md)
 
-### 7. 运维与排障
+### 7. observability —— 可观测（约 118 文件 / 91 md）
 
-- `misc/`：API 平台弹性增强、Cloud Armor 配合、高资源节点池评估（e2-highmem-8 / n2-highmem-8）。
-- `gcp-infor/`：环境预检（`gcp-preflight.sh`、`gcpfetch.sh`）、Linux 侧注意事项、脚本审查报告。
-- `housekeep/`：按依赖顺序删 FR → BS → IP 的清理流程。
+三块：**成本分析**（日志与 GKE 资源是成本大头，含跨项目计费归属拆解）、
+**报表看板**（成品 HTML 报表与脚本）、**日志检索**（跨项目日志共享、过滤、配额限制、Splunk 对接）。
+→ [成本分析](observability/cost/README.md) · [跨项目日志共享](observability/logs/cross-project-sharing-logs.md) ·
+[日志配额限制](observability/logs/log-limit.md)
+
+### 8. ops —— 运维（约 30 文件 / 18 md）
+
+日常动手的部分：环境信息采集与预检脚本（`gcp-infor/`）、资源清理规范（`housekeep/`）、
+容量规划与高可用设计杂项（`misc/`）、jq / git 等通用小工具（`tools/`）。
+体量小但使用频率最高。
+→ [巡检采集](ops/gcp-infor/README.md) · [资源清理](ops/housekeep/instance-delete.md) ·
+[高可用设计](ops/misc/High-availability.md) · [git 技巧](ops/tools/git.md)
+
+### 9. platform —— 平台工程（约 428 文件 / 113 md）
+
+文件数第二多的分类，但 Markdown 占比最低——大量内容是 YAML、脚本与 HTML 架构图。
+包含 Argo CD / Flux 的完整交付体系（`gitops/`）、发布流水线的架构图（`release/`）、
+以及 Terraform 实践（`terraform/`）。
+→ [Argo CD 心智模型](platform/gitops/argocd-mindmap.md) · [UCP 心智模型](platform/gitops/ucp-mindmap.md) ·
+[发布流水线架构](platform/release/release-workflow-architecture.html) ·
+[Terraform 参考](platform/terraform/README.md)
+
+### 10. security —— 安全（约 288 文件 / 154 md）
+
+覆盖身份与凭据两条主线：**权限**（IAM 收敛设计、服务账号治理、KSA/GSA 链路）、
+**凭据**（Secret Manager 版本化与轮换、mTLS 证书信任链、reCAPTCHA 接入）。
+其中 `mtls/`（43 篇）是全库最系统的单主题目录之一，含 Trust Config、CA Onboarding 与客户端认证全链路。
+→ [mTLS 心智模型](security/mtls/mtls-mindmap.md) · [IAM 收敛设计](security/iam/README.md) ·
+[密钥版本管理](security/secret-manager/gcp-secret-manage-version.md) ·
+[KSA 与 IAM 认证链路](security/service-account/gke-ksa-iam-authentication-flow.md) ·
+[reCAPTCHA](security/recaptcha/recaptcha.md)
 
 ---
 
-## 三条阅读路线
+## 按场景的阅读路线
 
 ```
-路线 A · 搞清楚"公网入口怎么选"（2 小时）
-  lb/lb.md（三种模式）→ glb/glb-gtm.md（Global 机制）
-  → glb/glb-retry-timeout.md（超时）→ ingress/ingress-control-mindmap.md
+路线 A · 公网入口怎么选（2 小时）
+  network/lb/lb.md（三种模式与后端模型）
+  → network/glb/glb-gtm.md（Global 的四层流量分配）
+  → network/glb/glb-retry-timeout.md（逐层超时）
+  → network/ingress/ingress-control-mindmap.md（集群内入口分层）
 
-路线 B · 搞清楚"跨项目怎么连"（半天）
-  psa-psc/psc-psa-compare.md → network/psc-subnet/psc-nat-vs-proxy-only-subnet.md
-  → cross-project/public-tls-basingpath-cross/bs-type.md
-  → cross-project/public-tls-ingress/psc-neg-requirements.md
+路线 B · 私有网络与跨项目怎么连（半天）
+  network/psc/psc-concept.md（PSC 是什么）
+  → network/psc/psc-psa-compare.md（PSA 与 PSC 的分工）
+  → network/vpc/ncc.md（多 VPC 互联）
+  → network/cross-project/cross-project-mindmap.md（跨项目落地判据）
 
-路线 C · 搞清楚"身份与安全怎么叠"（半天）
-  mtls/CA.md → mtls/trust-config/trust-config-flow.md
-  → cloud-armor/cloud-armor-priority.md
-  → safe/ssl/certificate-truststore.md → sa/gke-ksa-iam-authentication-flow.md
+路线 C · 身份与安全怎么叠（半天）
+  security/mtls/CA.md → security/mtls/trust-config/（信任链）
+  → network/cloud-armor/cloud-armor-mindmap.md（边缘策略）
+  → security/service-account/gke-ksa-iam-authentication-flow.md（集群内身份）
+
+路线 D · 服务网格选型与落地（半天）
+  mesh/asm/asm-mindmap.md（ASM 与自管 Istio）
+  → mesh/asm/k8s-gateway-ambient/01-ambient-vs-sidecar.md（拓扑级差异）
+  → mesh/asm/istio-egress/（出口网关完整链路）
+  → mesh/asm/no-mtls/（无 mTLS 形态的取舍）
+
+路线 E · 服务上线与持续交付（半天）
+  compute/cloud-build/mindmap.md（构建）
+  → compute/cloud-run/cloud-run-deploy.md 或 compute/gke/gke-mindmap.md（运行时）
+  → platform/gitops/argocd-mindmap.md（GitOps 交付）
+  → platform/release/release-workflow-architecture.html（发布流水线）
+
+路线 F · 成本与合规体检（1 小时）
+  observability/cost/README.md → observability/logs/log-limit.md
+  → ops/gcp-infor/README.md（环境预检）
+  → security/iam/README.md（权限收敛）
+  → adr/008-static-pod-no-secret-configmap-k8s-137.md（合规硬约束）
 ```
-
----
-
-## 结论
-
-1. **`gcp/` 不是"GCP 产品手册"，而是一套"企业级 API 平台"的完整设计论证**。
-   几乎每一篇都在回答"这个资源在整条链路里处于什么位置、依赖什么、失败了怎么定位"。
-2. **「入口」 是全库的重心**：`glb` `lb` `ingress` `gateway` `cross-project` `mtls` `cloud-armor`
-   七个目录反复讨论同一件事——**流量怎么进来、身份怎么验、规则怎么配**。
-3. **有一批"反直觉"的结论值得单独记住**（散落在各子目录的 TL;DR 里）：
-   - 经典 ALB **不能**挂 PSC NEG；
-   - PSC NEG 后端**没有健康检查**；
-   - Cloud Armor 规则**一旦匹配即终止**后续评估；
-   - 有状态 MIG 与 Autoscaling **互斥**；
-   - Service Attachment **必须**在第三个 VPC；
-   - Access Scopes 与 IAM Roles 取**交集**。
-4. **「ADR」 目录虽小但很重**：它是唯一带"blast radius / 严格定义 / 应对模式"结构的目录，
-   适合当作**架构决策写作模板**来抄。
 
 ---
 
 ## 关联文档
 
-- 已有：[ingress/ingress-control-mindmap.md](./ingress/ingress-control-mindmap.md) ·
-  [ucp/argocd-mindmap.md](./ucp/argocd-mindmap.md)
-- 子域：[asm/asm-mindmap.md](./asm/asm-mindmap.md) ·
-  [mtls/mtls-mindmap.md](./mtls/mtls-mindmap.md) ·
-  [cross-project/cross-project-mindmap.md](./cross-project/cross-project-mindmap.md) ·
-  [cloud-armor/cloud-armor-mindmap.md](./cloud-armor/cloud-armor-mindmap.md) ·
-  [gke/gke-mindmap.md](./gke/gke-mindmap.md)
-- 上级：[../knowledge-mindmap.md](../knowledge-mindmap.md)
-- 同构参考（Go 仓库按同一命名与六段式结构组织）：[../../go/go-mindmap.md](../../go/go-mindmap.md)
+- 本目录说明：[README.md](README.md)（分类总览与逐目录要点）
+- 上级地图：[../knowledge-mindmap.md](../knowledge-mindmap.md)
+- 子域心智模型：
+  [compute/cloud-build/mindmap.md](compute/cloud-build/mindmap.md) ·
+  [compute/gke/gke-mindmap.md](compute/gke/gke-mindmap.md) ·
+  [mesh/asm/asm-mindmap.md](mesh/asm/asm-mindmap.md) ·
+  [network/ingress/ingress-control-mindmap.md](network/ingress/ingress-control-mindmap.md) ·
+  [network/cloud-armor/cloud-armor-mindmap.md](network/cloud-armor/cloud-armor-mindmap.md) ·
+  [network/cross-project/cross-project-mindmap.md](network/cross-project/cross-project-mindmap.md) ·
+  [platform/gitops/argocd-mindmap.md](platform/gitops/argocd-mindmap.md) ·
+  [platform/gitops/ucp-mindmap.md](platform/gitops/ucp-mindmap.md) ·
+  [security/mtls/mtls-mindmap.md](security/mtls/mtls-mindmap.md)

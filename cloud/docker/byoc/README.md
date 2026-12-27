@@ -107,4 +107,4 @@ graph LR
 - 上级目录：[`../README.md`](../README.md) (Docker 知识库索引)
 - 同级：[`../multistage-builds/`](../multistage-builds/) (多阶段构建模板)
 - 通用概念：[`../../../concept/`](../../../concept/)
-- GCP-specific：[`../../../gcp/vertex-ai/`](../../../gcp/) (Vertex AI 子目录)
+- GCP-specific：[`../../../gcp/compute/vertex-ai/`](../../../gcp/) (Vertex AI 子目录)

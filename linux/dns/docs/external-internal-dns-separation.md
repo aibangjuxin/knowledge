@@ -458,7 +458,7 @@ kubectl exec -it pod-a -- nslookup kubernetes.default.svc.cluster.local
 |------|------|----------|
 | Pod 间证书替代评估 | `safe/ssl/docs/claude/pod-cert-replacement-evaluation.md` | 13 个维度评估不替代方案 |
 | GCLB 证书管理 | `webservice/nginx/docs/GCLB-Certificate-Management.md` | Target HTTPS Proxy 证书配额 |
-| ASM mTLS 深度探索 | `gcp/asm/asm-mtls-explorer.md` | Pod 间 mTLS 实现机制 |
+| ASM mTLS 深度探索 | `gcp/mesh/asm/asm-mtls-explorer.md` | Pod 间 mTLS 实现机制 |
 | GKE DNS 解析图 | `linux/dns/gke-dns-resolution.drawio.svg` | GKE DNS 解析流程图 |
 | GCP DNS forwarding | `linux/dns/gcp-dns-forwarding.drawio.png` | Cloud DNS 转发配置图 |
 

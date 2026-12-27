@@ -945,7 +945,7 @@ graph LR
 | a-b-c-cors.md | [同目录](a-b-c-cors.md) | A UI → B/C 的场景拆分、B/C 两条链路对比定位、nginx 分层直连排查、架构规避 |
 | cors-chain-locate.md | [同目录](cors-chain-locate.md) | 链式形态判定（真/伪 CORS）、Hop Ladder、关联 ID 跨跳追踪、链式陷阱清单 |
 | cros-whitelist.md | [同目录](cros-whitelist.md) | 白名单的本质（不是访问控制）、map 实现、匹配规则与常见错误写法 |
-| cross-nginx-header.md | [gcp/safe/](../../gcp/safe/cross-nginx-header.md) | 公网域名入口 + Host 改写架构（与 CORS 共存时的变量使用铁律） |
+| cross-nginx-header.md | [safe/cross-site/](../../../safe/cross-site/cross-nginx-header.md) | 公网域名入口 + Host 改写架构（与 CORS 共存时的变量使用铁律） |
 | nginx-cors-deep-dive.md | [同目录](nginx-cors-deep-dive.md) | 完整原理、12 个场景、Nginx 配置模板全集、服务间授信、第三方 UI 接入 |
 | cors-chain-locate.md 配套 | [同目录](cors-chain-locate.md) | 链式定位的完整演练与决策树 |
 

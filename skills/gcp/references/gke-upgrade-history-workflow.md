@@ -8,8 +8,8 @@ Query GKE cluster upgrade operations via `gcloud container operations list/descr
 
 | Script | Path | Purpose |
 |--------|------|---------|
-| `gke-upgrade-history.sh` | `~/git/knowledge/gcp/gke/script/` | Main tool (v2.0, portable, multi-format) |
-| `verify-gke-cluster-upgrade.sh` | `~/git/knowledge/gcp/gke/script/` | Lex's original script |
+| `gke-upgrade-history.sh` | `~/git/knowledge/gcp/compute/gke/script/` | Main tool (v2.0, portable, multi-format) |
+| `verify-gke-cluster-upgrade.sh` | `~/git/knowledge/gcp/compute/gke/script/` | Lex's original script |
 
 ## GKE Operations API Key Facts
 

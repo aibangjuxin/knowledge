@@ -152,7 +152,7 @@ scripts/sanitize-replace.sh --list-rules      # 查看生效的规则表
 
 - 本仓库历史已被 squash 成两个提交（根提交 + 本说明文件），
   更早的历史在 2026-11-18 通过**删除仓库 + 改名重建**方式彻底清除。
-- `gcp/example-infra-gcp-release/` 与 `docs/gcp/example-infra-gcp-release/`
+- `gcp/platform/release/example-infra-gcp-release/` 与 `docs/gcp/platform/release/example-infra-gcp-release/`
   是私有仓库 release 流程的架构图（HTML/SVG），已脱敏后保留；
   该私有仓库的完整 tar 快照已从公开仓库移除，**不要再把私有仓库打包提交进来**。
 - 因此 `git push --force` 在本仓库要格外谨慎：一旦推入含敏感内容的 commit，

@@ -375,8 +375,8 @@ oc new-app --name=test-app \
 |---|---|
 | `cloud/k8s/docs/cronjob.md` / `deployment2.md` 等 | OpenShift 100% 兼容这些 K8s 概念 — 你学的 K8s 基础全部适用 |
 | `cloud/k8s/k8s-gateway/` | K8s Gateway API 也是 OpenShift 支持的标准(OpenShift 4.12+ 内置 Istio 支持 Gateway API)|
-| `gcp/asm/` | OpenShift Service Mesh 跟你已经在用的 GKE ASM **底层都是 Istio**,迁移 YAML 大多兼容 |
-| `gcp/gcp-cloud-build/` | OpenShift Pipelines 跟你已经在用的 Cloud Build 都是 Tekton 家族 |
+| `gcp/mesh/asm/` | OpenShift Service Mesh 跟你已经在用的 GKE ASM **底层都是 Istio**,迁移 YAML 大多兼容 |
+| `gcp/compute/cloud-build/` | OpenShift Pipelines 跟你已经在用的 Cloud Build 都是 Tekton 家族 |
 | `safe/docs/` | OpenShift 跟你的"安全合规"目标天然契合(ACS + SOC2 合规) |
 
 ---

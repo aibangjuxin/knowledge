@@ -91,4 +91,4 @@ flowchart LR
 - [../kong/docs/capture-kong-log.md](../kong/docs/capture-kong-log.md) —— Kong 日志采集实战
 - [../kong/docs/kong-opentelemetry.md](../kong/docs/kong-opentelemetry.md) —— OTel：metrics / traces 的接入
 - [../higress/Higress.md](../higress/Higress.md) —— Higress 插件目录（含 transformer / traffic-editor）
-- [../../gcp/logs/](../../gcp/logs/) —— GCP Cloud Logging 实践
+- [../../gcp/observability/logs/](../../gcp/observability/logs/) —— GCP Cloud Logging 实践

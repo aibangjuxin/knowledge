@@ -5,7 +5,7 @@
 > 分支一提交只是**触发器**；真正决定安全的是「**一次构建、一次推送、一次扫描**」这条不变量，
 > 以及「**部署永远用 digest**」这条纪律。
 
-配套阅读：[../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md)（GitHub App / Trigger / IAM 的完整打通）·
+配套阅读：[../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md)（GitHub App / Trigger / IAM 的完整打通）·
 [03-upstream-build-and-release.md](03-upstream-build-and-release.md)（上游怎么做的）·
 [../../safe/fix-cve/how-to-maintain-upstream-images.md](../../safe/fix-cve/how-to-maintain-upstream-images.md)（控制面/制品面范式）
 
@@ -32,7 +32,7 @@
 
 > **第 ⑤ 条最关键**：**不要在同一个仓库里既放「构建产物」又放「可部署产物」**。
 > 「构建完直接进生产仓库」等于**跳过扫描**——
-> 详见 [../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md](../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md)。
+> 详见 [../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md](../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md)。
 
 ---
 
@@ -309,7 +309,7 @@ attestations:
 | **豁免必须有到期日** | 永久豁免 = 永久漏洞 |
 
 > 完整规则与差分判定（D1–D4）见
-> [../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md](../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md)。
+> [../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md](../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md)。
 
 ---
 
@@ -379,7 +379,7 @@ attestations:
 
 ## 延伸
 
-- [../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md)（GitHub App / Developer Connect / GHE 场景 / IAM 全景）
-- [../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md](../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md)（CVE 自动修复闭环）
+- [../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md)（GitHub App / Developer Connect / GHE 场景 / IAM 全景）
+- [../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md](../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md)（CVE 自动修复闭环）
 - [../../safe/fix-cve/how-to-maintain-upstream-images.md](../../safe/fix-cve/how-to-maintain-upstream-images.md)（控制面/制品面范式）
 - [03-upstream-build-and-release.md](03-upstream-build-and-release.md)（上游的同类做法）

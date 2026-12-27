@@ -131,7 +131,7 @@ mindmap
 ```
 路线 A · 线上 502，按流程排查（2 小时）
   docs/how-to-debug.md → docs/how-to-debug-flow.md
-  → docs/flow-debug.md → ../gcp/cross-project/cross-project-sre-summary.md
+  → docs/flow-debug.md → ../gcp/network/cross-project/cross-project-sre-summary.md
 
 路线 B · Header 莫名丢了（1 小时）
   header-tracing/README.md → references/kong-layer.md

@@ -63,6 +63,6 @@ git diff main...HEAD -- '*.sh' | grep -E '^\+' | grep -E '&& .* \|\| '
 
 Created 2026-06-18 after the `p12.pwd` newline bug reached production
 (see `../java/java-auth/p12-decrypt.md`). Initial audit applied to
-`gcp/ingress/public-mtls-global-ingress/scripts/` (5 scripts, 1,976 LOC).
+`gcp/network/ingress/public-mtls-global-ingress/scripts/` (5 scripts, 1,976 LOC).
 
 Author: Lex. Methodology: standard industry practice + lessons learned from GCP / Bash work.

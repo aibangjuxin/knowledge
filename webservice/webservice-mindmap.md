@@ -182,7 +182,7 @@ API 版本号重写、路径重写、RBAC 验证、TLS 问题总结、`k3s-insta
 
 路线 B · 搞清 SNI 在链路里怎么走（2 小时）
   explorer-sni.md → nginx/docs/proxy-pass/nginx-proxy-pass-sni.md
-  → squid/docs/squid-sni.md → ../gcp/cross-project/public-mtls-ingress/Why-missing-sni.md
+  → squid/docs/squid-sni.md → ../gcp/network/cross-project/public-mtls-ingress/Why-missing-sni.md
 
 路线 C · 做公网出口（1 天）
   egress/docs/architecture-design.md → feasibility-analysis.md

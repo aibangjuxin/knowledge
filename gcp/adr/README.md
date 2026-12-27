@@ -82,11 +82,11 @@
 | 009 | GKE Pod 挂载公司 NAS 安全 + 架构影响评估 | Proposed | 2026-08-28 |
 | 011 | GKE Pod 跨项目访问 Cloud Storage Bucket 安全与架构影响评估 | Proposed | 2026-08-31 |
 
-> **ADR-009 主体不在本目录** — 它在 `gcp/storage/nas/ADR-009-gke-pod-mount-internal-nas-security-review.md`,配套 8 个衍生文档(架构图 / 决策树 / 概念澄清 / eli5 / 部署参考集等)。ADR-009 跨多个目录,因为涉及 storage / network / security / 多租户多个领域。
+> **ADR-009 主体不在本目录** — 它在 `gcp/data/storage/nas/ADR-009-gke-pod-mount-internal-nas-security-review.md`,配套 8 个衍生文档(架构图 / 决策树 / 概念澄清 / eli5 / 部署参考集等)。ADR-009 跨多个目录,因为涉及 storage / network / security / 多租户多个领域。
 >
 > **ADR-010 已预留给 NAS 实施细节**(等 infra-gcp 验证完后由 ADR-009 §10 触发),所以 bucket 场景直接跳到 **ADR-011**。
 >
-> **ADR-011 主体不在本目录** — 它在 `gcp/storage/buckets/ADR-011-gke-pod-cross-project-bucket-security-review.md`,配套 3 个衍生文档(决策树 / 概念澄清 / 架构图 / eli5 / 部署参考集等)。跨 project 访问是核心场景,涉及 IAM / WIF / 多租户 / 合规多个领域。
+> **ADR-011 主体不在本目录** — 它在 `gcp/data/storage/buckets/ADR-011-gke-pod-cross-project-bucket-security-review.md`,配套 3 个衍生文档(决策树 / 概念澄清 / 架构图 / eli5 / 部署参考集等)。跨 project 访问是核心场景,涉及 IAM / WIF / 多租户 / 合规多个领域。
 
 ---
 
@@ -103,8 +103,8 @@
 | 1 | [`gcp/adr/008-static-pod-no-secret-configmap-k8s-137.md`](./008-static-pod-no-secret-configmap-k8s-137.md) | **ADR 正文** | 19.8 KB / 353 行 | 新建 · 9 章节 · 双语分栏 · 一手来源已列 |
 | 2 | [`gcp/adr/008-static-pod-compliance-architecture.html`](./008-static-pod-compliance-architecture.html) | **架构图**（深色 SVG） | 26.3 KB / 422 行 | 新建 · 问题域 / 解决域两栏 · ID 可追溯 |
 | 3 | [`gcp/adr/README.md`](./README.md) | 目录索引 + 综合入口 | — | **本文档** · 从纯索引升级为 ADR-008 入口 |
-| 4 | [`gcp/gke/script/audit-static-pod-refs.sh`](../../gke/script/audit-static-pod-refs.sh) | **审计脚本** | 19.9 KB / 563 行 · `0755` | 新建 · 6 类违规字段检测 · `--self-test` 内置 |
-| 5 | [`gcp/gke/docs/gke-upgrade.md`](../../gke/docs/gke-upgrade.md) | **升级 runbook** | 17.2 KB / 374 行（+121） | 修改 · 加 `Pre-Upgrade: Static Pod Audit` + `Post-Upgrade Verification` |
+| 4 | [`gcp/compute/gke/script/audit-static-pod-refs.sh`](../../gke/script/audit-static-pod-refs.sh) | **审计脚本** | 19.9 KB / 563 行 · `0755` | 新建 · 6 类违规字段检测 · `--self-test` 内置 |
+| 5 | [`gcp/compute/gke/docs/gke-upgrade.md`](../../gke/docs/gke-upgrade.md) | **升级 runbook** | 17.2 KB / 374 行（+121） | 修改 · 加 `Pre-Upgrade: Static Pod Audit` + `Post-Upgrade Verification` |
 | 6 | `~/.hermes/profiles/architect-gcp/MEMORY.md` | 持久化记忆 | +1 条目 | 已更新 · 跨会话可用 |
 
 ### 文档之间的交叉引用（已闭环）
@@ -133,7 +133,7 @@
 
 ```bash
 # 自管 kubeadm / GKE on bare-metal / attached cluster 用户必跑
-bash ~/git/knowledge/gcp/gke/script/audit-static-pod-refs.sh
+bash ~/git/knowledge/gcp/compute/gke/script/audit-static-pod-refs.sh
 
 # 或一行命令等效（脚本可用之前/不想用脚本时）
 grep -rE "configMapRef|secretRef" /etc/kubernetes/manifests/

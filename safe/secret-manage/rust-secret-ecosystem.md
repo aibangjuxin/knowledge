@@ -144,7 +144,7 @@
 
 | 场景 | 优先看 | 理由 |
 |:---|:---|:---|
-| GCP 环境内部注入 secret | 现有 Java/Go 方案 + `gcp/secret-manage/` | 不需要新造轮子；Rust 客户端 `google-secretmanager1` 非官方重点维护 |
+| GCP 环境内部注入 secret | 现有 Java/Go 方案 + `gcp/security/secret-manager/` | 不需要新造轮子；Rust 客户端 `google-secretmanager1` 非官方重点维护 |
 | 多云统一 secret CLI | `fnox` / `novops` / `secret-vault` crate | 已有成品，MIT 优先 |
 | **复用 Vault（自建）并自研 init container** | `vault-client-rs`（**不是** `hashicorp_vault`）+ 自己的 trait 抽象 | 见 [POC 设计](vault-rust-init-container-poc.md) |
 | K8s secret 注入 sidecar | `aws-workload-credentials-provider` 作参考实现 | AWS 官方 Rust agent，架构最值得抄 |

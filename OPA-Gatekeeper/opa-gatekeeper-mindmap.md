@@ -150,9 +150,9 @@ mindmap
 ## 关联文档
 
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
-  [../gcp/gke/gke-mindmap.md](../gcp/gke/gke-mindmap.md) ·
+  [../gcp/compute/gke/gke-mindmap.md](../gcp/compute/gke/gke-mindmap.md) ·
   [../safe/safe-mindmap.md](../safe/safe-mindmap.md) ·
-  [../gcp/ucp/argocd-mindmap.md](../gcp/ucp/argocd-mindmap.md)
+  [../gcp/platform/gitops/argocd-mindmap.md](../gcp/platform/gitops/argocd-mindmap.md)
 - [Rego/README.md](./Rego/README.md) ·
   [Rego/docs/rego-concept.md](./Rego/docs/rego-concept.md) ·
   [docs/gke-policy-controller-requirement.md](./docs/gke-policy-controller-requirement.md) ·

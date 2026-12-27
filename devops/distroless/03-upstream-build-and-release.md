@@ -363,4 +363,4 @@ jobs:
   [RELEASES.md](https://github.com/GoogleContainerTools/distroless/blob/main/RELEASES.md) ·
   [rules_distroless](https://github.com/GoogleContainerTools/rules_distroless)
 - 本仓库：镜像操作库 [../buildpacks/imgutil.md](../buildpacks/imgutil.md) ·
-  Cloud Build 打通 [../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md)
+  Cloud Build 打通 [../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md)

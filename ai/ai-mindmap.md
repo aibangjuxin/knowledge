@@ -115,7 +115,7 @@ mindmap
 
 ### 2. Prompt 库（`prompt/`）
 - `architectrue-cn.md` / `architectrue.md`：**GKE & GCP 架构技术合作伙伴提示词**——
-  与 `skills/architectrue/`、`gcp/asm/` 构成同一套方法论的三种形态；
+  与 `skills/architectrue/`、`gcp/mesh/asm/` 构成同一套方法论的三种形态；
 - `sre-prompt.md`：SRE 场景提示词；
 - `jira-pm.md`：Jira / PM 场景；
 - `enhance-prompt.md`：**提示词增强器**（与 `skills/prompt-refiner/` 呼应）。
@@ -145,7 +145,7 @@ mindmap
 路线 A · 用 AI 做架构评审（1 小时）
   prompt/architectrue-cn.md → skills/architectrue/SKILL.md
   → .claude/agents/engineering/backend-architect.md
-  → ../gcp/asm/asm-mindmap.md
+  → ../gcp/mesh/asm/asm-mindmap.md
 
 路线 B · 把自己的知识库变成可问的（半天）
   concept/INSTALL.md → concept/QUICKSTART.md → concept/USAGE.md

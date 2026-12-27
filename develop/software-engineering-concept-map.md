@@ -1760,11 +1760,11 @@ flowchart LR
 |---|---|
 | **本文的上位/下位关系**：系统性质清单（幂等、原子、并发、失败、交付的完整推演） | [software-properties.md](./software-properties.md) |
 | **抽象机制本身**：Handler/Adapter/Repository 同构，「决策外置」的判据与代价（本文 §5 抽象、§4 边界设计的实现手段） | [software-abstraction-mechanisms.md](./software-abstraction-mechanisms.md) |
-| 原子性与幂等性的完整推演（本文 §6.1~§6.3 的场景实例） | [how-to-atomic-idempotency.md](../gcp/ucp/argocd-topics/how-to-atomic-idempotency.md) |
-| push 模型下的六个投递契约（本文 §6.9 投递语义） | [git-apps/12-webhook-push-vs-pull.md](../gcp/ucp/argocd-topics/git-apps/12-webhook-push-vs-pull.md) |
-| 门禁服务的 Go 工程实践：数据模型、规则引擎、可观测性、安全、测试 | [git-apps/13-cr-check-go-design.md](../gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md) |
-| 门禁怎么从 check 变成"必须通过"（本文 §2.7 门禁形态） | [git-apps/14-rulesets-and-gitapp-gate.md](../gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) |
-| 重试 / 超时 / 幂等在云负载均衡上的实操（本文 §6.9） | [gcp/glb/glb-retry-timeout.md](../gcp/glb/glb-retry-timeout.md) |
+| 原子性与幂等性的完整推演（本文 §6.1~§6.3 的场景实例） | [how-to-atomic-idempotency.md](../gcp/platform/gitops/argocd-topics/how-to-atomic-idempotency.md) |
+| push 模型下的六个投递契约（本文 §6.9 投递语义） | [git-apps/12-webhook-push-vs-pull.md](../gcp/platform/gitops/argocd-topics/git-apps/12-webhook-push-vs-pull.md) |
+| 门禁服务的 Go 工程实践：数据模型、规则引擎、可观测性、安全、测试 | [git-apps/13-cr-check-go-design.md](../gcp/platform/gitops/argocd-topics/git-apps/13-cr-check-go-design.md) |
+| 门禁怎么从 check 变成"必须通过"（本文 §2.7 门禁形态） | [git-apps/14-rulesets-and-gitapp-gate.md](../gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) |
+| 重试 / 超时 / 幂等在云负载均衡上的实操（本文 §6.9） | [gcp/network/glb/glb-retry-timeout.md](../gcp/network/glb/glb-retry-timeout.md) |
 | HTTP 客户端侧的重试、幂等、断路器、超时 | [java/java-core/java-post.md](./java/java-core/java-post.md) |
 | 系统设计速查（CAP、一致性、分区、扩展——本文 §6.4 的展开） | [system-design-cheatsheet.md](../system-design/system-design-cheatsheet.md) |
 | 测试方法论（分层、契约、故障注入——本文 §6.11 矩阵） | [develop-process/test/README.md](./develop-process/test/README.md) |

@@ -108,5 +108,5 @@ wasmplugins.extensions.istio.io           (2026-05-29)
 
 ## 参考文档
 
-- `gcp/gke/docs/gke-type.md` — CRD 清单原始记录
-- `gcp/gke/docs/explorer-gke-type.md` — 探索文档完整版（含 ListenerSet 专项章节）
+- `gcp/compute/gke/docs/gke-type.md` — CRD 清单原始记录
+- `gcp/compute/gke/docs/explorer-gke-type.md` — 探索文档完整版（含 ListenerSet 专项章节）

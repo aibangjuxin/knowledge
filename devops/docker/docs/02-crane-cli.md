@@ -321,7 +321,7 @@ appended
 **`crane delete` 只删 tag**：删完之后
 `crane digest 127.0.0.1:5555/demo/alpine@sha256:6baf4358...` **仍然能解析**——
 manifest 与 blob 还占着存储。→ 真正省空间要靠 GAR 的 cleanup policy
-（见 [gcp/artifact-registry/cleanup-policy-assessment.md](../../../gcp/artifact-registry/cleanup-policy-assessment.md)）。
+（见 [gcp/compute/artifact-registry/cleanup-policy-assessment.md](../../../gcp/compute/artifact-registry/cleanup-policy-assessment.md)）。
 
 ### S7 · 离线导出与校验
 
@@ -482,7 +482,7 @@ steps:
 2. **能用 `crane digest` 就不 `docker pull`**——前者几十 KB，后者几百 MB，直接决定 build-minute 和 egress 账单；
 3. **跨仓库搬运用 `crane copy`**——保留 digest，扫描结果、准入策略、审计链都不会断。
 
-> 与 [gcp/gcp-cloud-build/mindmap.md](../../../gcp/gcp-cloud-build/mindmap.md) 的
+> 与 [gcp/compute/cloud-build/mindmap.md](../../../gcp/compute/cloud-build/mindmap.md) 的
 > 「制品不可变（digest 晋级）」一条直接对应：
 > crane 是把「tag 引用」升级成「digest 引用」最省事的工具。
 
@@ -493,8 +493,8 @@ steps:
 | 场景 | 去哪看 |
 | :--- | :--- |
 | 镜像离线打包 / 压缩 / 平台不匹配 | [01-offline-image-packaging.md](01-offline-image-packaging.md) |
-| GAR 存储与清理策略（删 tag 不删 blob 的后果） | [gcp/artifact-registry/cleanup-policy-assessment.md](../../../gcp/artifact-registry/cleanup-policy-assessment.md) |
-| Cloud Build 流水线 / 制品不可变 / digest 晋级 | [gcp/gcp-cloud-build/mindmap.md](../../../gcp/gcp-cloud-build/mindmap.md)、[gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md](../../../gcp/gcp-cloud-build/how-to-autofix-cve-with-cloud-build.md) |
+| GAR 存储与清理策略（删 tag 不删 blob 的后果） | [gcp/compute/artifact-registry/cleanup-policy-assessment.md](../../../gcp/compute/artifact-registry/cleanup-policy-assessment.md) |
+| Cloud Build 流水线 / 制品不可变 / digest 晋级 | [gcp/compute/cloud-build/mindmap.md](../../../gcp/compute/cloud-build/mindmap.md)、[gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md](../../../gcp/compute/cloud-build/how-to-autofix-cve-with-cloud-build.md) |
 | 换 base 镜像修 CVE 的边界条件 | [safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md](../../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md) |
 | Buildpacks（不用 Dockerfile 出镜像） | [devops/buildpacks/](../../buildpacks/) |
 

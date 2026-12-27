@@ -464,9 +464,9 @@ CNB 不是孤立技术,它是「**镜像构建 → 供应链 → 运行时**」�
 | scratch / distroless 精简镜像 | [../../cloud/docker/multistage-builds/](../../cloud/docker/multistage-builds/) · [../docker/docs/03-from-scratch-multi-stage-build.md](../docker/docs/03-from-scratch-multi-stage-build.md) |
 | base image 约束与 CVE 修复 | [../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md](../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md) |
 | 上游镜像自建与维护 | [../../safe/fix-cve/how-to-maintain-upstream-images.md](../../safe/fix-cve/how-to-maintain-upstream-images.md) |
-| Cloud Build 流水线 | [../../gcp/gcp-cloud-build/](../../gcp/gcp-cloud-build/) |
-| Artifact Registry 仓库与清理策略 | [../../gcp/artifact-registry/](../../gcp/artifact-registry/) |
-| GKE 上跑构建控制器 | [../../gcp/gke/](../../gcp/gke/) |
+| Cloud Build 流水线 | [../../gcp/compute/cloud-build/](../../gcp/compute/cloud-build/) |
+| Artifact Registry 仓库与清理策略 | [../../gcp/compute/artifact-registry/](../../gcp/compute/artifact-registry/) |
+| GKE 上跑构建控制器 | [../../gcp/compute/gke/](../../gcp/compute/gke/) |
 | 镜像操作底层库 | [imgutil.md](imgutil.md) |
 | lifecycle 规范与阶段机制 | [lifecycle.md](lifecycle.md) |
 

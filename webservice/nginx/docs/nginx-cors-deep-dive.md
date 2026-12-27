@@ -1346,7 +1346,7 @@ reply_header_add Vary Origin
 | samesite-deep-dive.md | [safe/cross-site/](../../safe/cross-site/samesite-deep-dive.md) | SameSite 深度 |
 | nginx-header-violation-cwe-16.md | [safe/cwe/](../../safe/cwe/nginx-header-violation-cwe-16.md) | 头配置违规 |
 | cwe-16-nginx.md | [safe/cwe/](../../safe/cwe/cwe-16-nginx.md) | CWE-16 与 Nginx |
-| ingress-snippet.md | [gcp/ingress/](../../gcp/ingress/ingress-snippet.md) | Ingress 侧配置 |
+| ingress-snippet.md | [gcp/network/ingress/](../../../gcp/network/ingress/ingress-snippet.md) | Ingress 侧配置 |
 
 ---
 

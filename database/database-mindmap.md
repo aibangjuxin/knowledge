@@ -117,7 +117,7 @@ mindmap
 
 路线 B · 多租户 Redis 隔离（1 小时）
   redis/redis.md → redis/redis-connect-claude.md
-  → ../gcp/psa-psc/psc-Redis.md
+  → ../gcp/network/psc/psc-Redis.md
 
 路线 C · 搭一张分析表（半天）
   sql/Bigquery-create-table.md → sql/bug-query-example.md

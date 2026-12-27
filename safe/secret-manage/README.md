@@ -25,7 +25,7 @@
 
 ## 相关已有笔记
 
-- GCP 侧的具体操作与权限问题：[gcp/secret-manage/](../../gcp/secret-manage/)
+- GCP 侧的具体操作与权限问题：[gcp/security/secret-manager/](../../gcp/security/secret-manager/)
   （含 `secret-todo.md`：secretVersionAdder 权限评估、轮换方案）
 - Rust 工具链本身：[develop/rust/](../../develop/rust/)
 - 通用安全类笔记：[safe/](../../safe/)

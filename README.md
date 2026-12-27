@@ -17,7 +17,7 @@
 
 | Path            | Description                                                             |
 | --------------- | ----------------------------------------------------------------------- |
-| `gcp/`          | GCP 架构：负载均衡、VPC、IAP、Cloud Armor、多租户                        |
+| `gcp/`          | GCP 架构（主线）：按 10 大技术域分类 —— 计算 / 数据 / 网络 / 网格 / 平台 / 安全 / 可观测 / 运维 / 迁移 / ADR |
 | `cloud/`        | 通用云实践：aws、ali、docker、k8s（含 `cloud/k8s/Mytools/`）            |
 | `OPA-Gatekeeper/` | OPA Gatekeeper 准入控制：Rego 策略、PolicyController 对比              |
 | `devops/`       | 交付与自动化：CI/CD、GitOps、Buildpacks、应用生命周期、Helm 迁移         |

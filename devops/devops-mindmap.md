@@ -314,7 +314,7 @@ mindmap
 
 路线 C · 治理 Agent 的 Token 消耗（1 小时）
   hermes-perf/hermes-slow-and-token-burn-solutions.md
-  → ../gcp/ucp/argocd-topics/session-token-usage.md
+  → ../gcp/platform/gitops/argocd-topics/session-token-usage.md
   → ../skills/skills-mindmap.md
 
 路线 D · 想把镜像构建纳入统一治理（2 小时）
@@ -332,7 +332,7 @@ mindmap
   → distroless/07-scratch-vs-distroless.md（scratch 对比与选型规则）
   → distroless/04-distroless-with-buildpacks.md（run image / ABI / rebase）
   → distroless/05-enterprise-ci-automation.md（触发器与门禁闭环）
-  → ../gcp/gcp-cloud-build/how-to-github-trigger-cloud-build.md
+  → ../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md
 
 路线 F · 想把 CVE 结论管成可审计的流程（1.5 小时）
   github-issue/README.md（速查卡 + 判定词表）
@@ -418,7 +418,7 @@ Kubernetes 没有别名机制，忽略前缀是做不到的。
 ## 关联文档
 
 - [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
-  [../gcp/ucp/argocd-mindmap.md](../gcp/ucp/argocd-mindmap.md) ·
+  [../gcp/platform/gitops/argocd-mindmap.md](../gcp/platform/gitops/argocd-mindmap.md) ·
   [../safe/safe-mindmap.md](../safe/safe-mindmap.md) ·
   [../skills/skills-mindmap.md](../skills/skills-mindmap.md)
 - [kubeops/README.md](./kubeops/README.md) ·

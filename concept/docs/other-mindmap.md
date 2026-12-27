@@ -110,7 +110,7 @@ mindmap
 ### 5. 其他
 `linux/howgit/docs/git-log-analysis-2026-02-23.md`（**Git Log 分析报告**——
 这是全库少见的"对 Git 历史做主题分类"的产物，与
-`gcp/asm/git-log-analysis-2026-W12-W13.md` 同类）、
+`gcp/mesh/asm/git-log-analysis-2026-W12-W13.md` 同类）、
 `macos/neofetch/neofetch.md`、`misc/coffee-recipes.md`。
 
 ---

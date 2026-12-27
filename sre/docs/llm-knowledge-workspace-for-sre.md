@@ -492,7 +492,7 @@ V1 用简单搜索就够了：
 
 建议直接选：
 
-1. `gcp/cross-project/`
+1. `gcp/network/cross-project/`
 2. `kong/`
 3. `sre/`
 
@@ -545,7 +545,7 @@ V1 用简单搜索就够了：
 如果你要继续往前推，我建议下一步按这个顺序做：
 
 1. 在 repo 里创建 `kb/` 四层目录
-2. 选 `gcp/cross-project/` 作为第一批试点
+2. 选 `gcp/network/cross-project/` 作为第一批试点
 3. 我帮你写一个“目录编译到 wiki”的 skill 或脚本
 4. 再补一个“知识库 health check” skill
 5. 最后再决定要不要加轻量搜索或本地 RAG

@@ -424,11 +424,11 @@ flowchart TD
 
 | 文档 | 关系 |
 |---|---|
-| `gcp/gke/opa-gatekeeper/build/README.md` | ★ **案例 A（Gatekeeper/OPA）**：通用骨架的完整落地 + POC |
-| `gcp/gke/opa-gatekeeper/build/06-gatekeeper-manager.md` | 上游的"主二进制"概念（`V3 产物形态的判断依据） |
-| `gcp/gke/opa-gatekeeper/build/04-source-intake-and-internal-code-entry.md` | ★ **三道缝**（依赖缝 / 源码缝 / 镜像缝） |
-| `gcp/gke/opa-gatekeeper/build/05-cve-violation-fastfix-playbook.md` | ★ **CVE 分诊表 + 每日重建** |
-| `gcp/ucp/argocd-topics/build/01-argocd-main-binary.md` | ★ **案例 B（Argo CD）**：同一个骨架下的另一个组件 |
+| `gcp/compute/gke/opa-gatekeeper/build/README.md` | ★ **案例 A（Gatekeeper/OPA）**：通用骨架的完整落地 + POC |
+| `gcp/compute/gke/opa-gatekeeper/build/06-gatekeeper-manager.md` | 上游的"主二进制"概念（`V3 产物形态的判断依据） |
+| `gcp/compute/gke/opa-gatekeeper/build/04-source-intake-and-internal-code-entry.md` | ★ **三道缝**（依赖缝 / 源码缝 / 镜像缝） |
+| `gcp/compute/gke/opa-gatekeeper/build/05-cve-violation-fastfix-playbook.md` | ★ **CVE 分诊表 + 每日重建** |
+| `gcp/platform/gitops/argocd-topics/build/01-argocd-main-binary.md` | ★ **案例 B（Argo CD）**：同一个骨架下的另一个组件 |
 
 > ★ **两个案例的完整流水线文档在另一个仓库**（`gcp`）。
 > 本篇是**把它们抽象成可复用方法论**的那一层。

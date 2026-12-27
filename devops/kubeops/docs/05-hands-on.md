@@ -244,7 +244,7 @@ jobs:
 > [GKE Workload Identity](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity)
 > 或 [GitHub OIDC](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect)
 > 让 CI 以**最小权限**短时身份访问集群,只允许 patch CR。
-> (本仓库相关实践:`gcp/gke/`、`skills/gke-workload-identity/`)
+> (本仓库相关实践:`gcp/compute/gke/`、`skills/gke-workload-identity/`)
 
 ### 5.2 Operator 侧:把 CR 翻译成 Deployment
 

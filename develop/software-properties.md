@@ -987,7 +987,7 @@ SOLID / 简约原则的**性质视角**解读：
 ## 10. 案例：GitOps 门禁场景下的原子性与幂等性
 
 > 本节收编自对 **Argo CD / GitHub App 门禁**场景的探索（原始文档见
-> [how-to-atomic-idempotency.md](../gcp/ucp/argocd-topics/how-to-atomic-idempotency.md)）。
+> [how-to-atomic-idempotency.md](../gcp/platform/gitops/argocd-topics/how-to-atomic-idempotency.md)）。
 > 保留其核心推演，并把它接到本文的性质框架上。
 
 ### 10.1 先看清模型：这是"收敛"问题，不是"请求-响应"问题
@@ -1124,11 +1124,11 @@ in_progress ──▶ completed(conclusion)
 | 主题 | 文档 |
 |---|---|
 | **上位索引**：性质之上的概念骨架（SSOT / 审计基线 / 可验证交付物 / 权威技术系统 / 数据所有权 / 边界规则 / 寻址） | [software-engineering-concept-map.md](./software-engineering-concept-map.md) |
-| 原子性与幂等性的完整推演（本文 §10 的来源） | [how-to-atomic-idempotency.md](../gcp/ucp/argocd-topics/how-to-atomic-idempotency.md) |
-| push 模型下的六个投递契约（本文 §10.2 的来源） | [git-apps/12-webhook-push-vs-pull.md](../gcp/ucp/argocd-topics/git-apps/12-webhook-push-vs-pull.md) |
-| 门禁服务的 Go 工程实践：数据模型、规则引擎、可观测性、安全、测试 | [git-apps/13-cr-check-go-design.md](../gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md) |
-| 门禁怎么从 check 变成"必须通过" | [git-apps/14-rulesets-and-gitapp-gate.md](../gcp/ucp/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) |
-| 重试 / 超时 / 幂等在云负载均衡上的实操 | [gcp/glb/glb-retry-timeout.md](../gcp/glb/glb-retry-timeout.md) |
+| 原子性与幂等性的完整推演（本文 §10 的来源） | [how-to-atomic-idempotency.md](../gcp/platform/gitops/argocd-topics/how-to-atomic-idempotency.md) |
+| push 模型下的六个投递契约（本文 §10.2 的来源） | [git-apps/12-webhook-push-vs-pull.md](../gcp/platform/gitops/argocd-topics/git-apps/12-webhook-push-vs-pull.md) |
+| 门禁服务的 Go 工程实践：数据模型、规则引擎、可观测性、安全、测试 | [git-apps/13-cr-check-go-design.md](../gcp/platform/gitops/argocd-topics/git-apps/13-cr-check-go-design.md) |
+| 门禁怎么从 check 变成"必须通过" | [git-apps/14-rulesets-and-gitapp-gate.md](../gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) |
+| 重试 / 超时 / 幂等在云负载均衡上的实操 | [gcp/network/glb/glb-retry-timeout.md](../gcp/network/glb/glb-retry-timeout.md) |
 | HTTP 客户端侧的重试、幂等、断路器、超时 | [develop/java/java-core/java-post.md](./java/java-core/java-post.md) |
 | 系统设计速查（CAP、一致性、分区、扩展） | [system-design-cheatsheet.md](../system-design/system-design-cheatsheet.md) |
 | 测试方法论（分层、契约、故障注入） | [develop-process/test/README.md](./develop-process/test/README.md) |

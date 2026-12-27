@@ -368,7 +368,7 @@ echo "✓ 清理完成"
 
 ## Cert files for CloudFlare-fronted variant (optional)
 
-If the user also fronts this with CloudFlare (instead of the public GLB being directly reachable), use the CloudFlare Origin Certificates in `~/git/gcp/ingress/public-ingress/cert/`:
+If the user also fronts this with CloudFlare (instead of the public GLB being directly reachable), use the CloudFlare Origin Certificates in `~/git/gcp/network/ingress/public-ingress/cert/`:
 
 - `cf-origin-abjx-uk-taobao.pem` + matching key
 - `cf-origin-abjx-uk-wildcard.pem` + matching key
@@ -381,11 +381,11 @@ Internet → CloudFlare edge (CF public cert)
         → GLB → Backend
 ```
 
-For CloudFlare-fronted variants, also do the [CloudFlare domain bypass setup](#) so Loon doesn't intercept CloudFlare's edge responses. See `gcp/cross-project/cross-project-psc-architecture.html` for the visual reference.
+For CloudFlare-fronted variants, also do the [CloudFlare domain bypass setup](#) so Loon doesn't intercept CloudFlare's edge responses. See `gcp/network/cross-project/cross-project-psc-architecture.html` for the visual reference.
 
 ## See also
 
 - Parent reference: `cross-project-psc-architecture.md` (general pattern, gotchas, decision matrices)
 - `setup-gke.md` (the GKE cluster, VPC, and bastion setup that this builds on)
-- `gcp/ingress/public-ingress/public-ingress-external-https-lb.md` (the 1468-line implementation guide this env-specific application was extracted from)
-- `gcp/ingress/public-ingress/cert/README.md` (the cert directory, including the CloudFlare Origin certs)
+- `gcp/network/ingress/public-ingress/public-ingress-external-https-lb.md` (the 1468-line implementation guide this env-specific application was extracted from)
+- `gcp/network/ingress/public-ingress/cert/README.md` (the cert directory, including the CloudFlare Origin certs)

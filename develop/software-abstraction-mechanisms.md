@@ -740,7 +740,7 @@ python -m common.utils.cloud_logging --upload-file ../release-logs/<UUID>.jsonl
    `-m` 是以 `__main__` 的身份执行模块。
 
 > 详细的 `-m` vs 脚本入口 vs `console_scripts` 对比，见
-> [PYTHON-LOGGING-FLOW.md §2.7](../gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md)。
+> [PYTHON-LOGGING-FLOW.md §2.7](../gcp/security/secret-manager/ob/PYTHON-LOGGING-FLOW.md)。
 
 #### ③ 装配期决策：`--upload-file`
 
@@ -962,16 +962,16 @@ def main(argv=None):
 | **本文的上位关系**：系统性质清单（幂等、原子、可测、可演进——这些性质怎么由抽象机制保障） | [software-properties.md](./software-properties.md) |
 | **概念地图**：抽象机制在整体概念体系中的位置 | [software-engineering-concept-map.md](./software-engineering-concept-map.md) |
 | **本目录总览**（本文属于"方法论"一节） | [develop-mindmap.md](./develop-mindmap.md) |
-| **依赖倒置的具体落地**：门禁服务的 Go 工程实践（接口/实现分离、契约测试） | [git-apps/13-cr-check-go-design.md](../gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md) |
+| **依赖倒置的具体落地**：门禁服务的 Go 工程实践（接口/实现分离、契约测试） | [git-apps/13-cr-check-go-design.md](../gcp/platform/gitops/argocd-topics/git-apps/13-cr-check-go-design.md) |
 | **插件式扩展**：K8s 准入控制（Webhook → 校验 → 放行/拒绝，即拦截形状） | [OPA-Gatekeeper/](../OPA-Gatekeeper/) |
 | **策略模式在配置层的落地**：ConfigMap 适配（同一个契约、两套实现） | [go/docs/platform-configmap-adapter.md](./go/docs/platform-configmap-adapter.md) |
-| **重试/超时/熔断**：把可靠性策略做成可替换组件 | [gcp/glb/glb-retry-timeout.md](../gcp/glb/glb-retry-timeout.md) |
+| **重试/超时/熔断**：把可靠性策略做成可替换组件 | [gcp/network/glb/glb-retry-timeout.md](../gcp/network/glb/glb-retry-timeout.md) |
 | **HTTP 客户端的适配与重试** | [java/java-core/java-post.md](./java/java-core/java-post.md) |
 | **可测性作为抽象收益的证据**：分层测试与故障注入 | [develop-process/test/README.md](./develop-process/test/README.md) |
-| **本文的活体例子**：obflow 框架（Handler/Adapter/Repository/插件注册表） | [gcp/secret-manage/ob/ARCHITECTURE.md](../gcp/secret-manage/ob/ARCHITECTURE.md) |
-| **日志三路分发的完整机制**（Handler 形态的详解） | [gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md](../gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md) |
-| **模块入口 `-m` 的完整语义**（本文 §9.3 的 `-m` 部分展开） | [gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md §2.7](../gcp/secret-manage/ob/PYTHON-LOGGING-FLOW.md) |
-| **跨进程产物契约的另一个实例**：CI/CD 流水线的产物与门禁 | [gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md](../gcp/ucp/argocd-topics/git-apps/13-cr-check-go-design.md) |
+| **本文的活体例子**：obflow 框架（Handler/Adapter/Repository/插件注册表） | [gcp/security/secret-manager/ob/ARCHITECTURE.md](../gcp/security/secret-manager/ob/ARCHITECTURE.md) |
+| **日志三路分发的完整机制**（Handler 形态的详解） | [gcp/security/secret-manager/ob/PYTHON-LOGGING-FLOW.md](../gcp/security/secret-manager/ob/PYTHON-LOGGING-FLOW.md) |
+| **模块入口 `-m` 的完整语义**（本文 §9.3 的 `-m` 部分展开） | [gcp/security/secret-manager/ob/PYTHON-LOGGING-FLOW.md §2.7](../gcp/security/secret-manager/ob/PYTHON-LOGGING-FLOW.md) |
+| **跨进程产物契约的另一个实例**：CI/CD 流水线的产物与门禁 | [gcp/platform/gitops/argocd-topics/git-apps/13-cr-check-go-design.md](../gcp/platform/gitops/argocd-topics/git-apps/13-cr-check-go-design.md) |
 
 ---
 

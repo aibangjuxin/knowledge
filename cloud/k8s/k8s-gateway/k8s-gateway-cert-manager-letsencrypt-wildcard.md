@@ -9,7 +9,7 @@
 >
 > **这篇文章在我们的场景里怎么用**:见 §11 「场景适配 — 这套东西怎么帮到我」。
 > 简单预告:**Cross-project 场景下** Tenant 侧的 cert 通常走
-> `gcp/cross-project/public-tls-ingress/` + Google Managed Certificates,
+> `gcp/network/cross-project/public-tls-ingress/` + Google Managed Certificates,
 > **Master 侧 K8s Gateway 内部**才是 cert-manager + DNS-01 的真正用武之地 —
 > 因为 wildcard (`*.example.uk`) 必须 DNS-01,Google Managed Cert **又不支持
 > wildcard**,所以 cert-manager 是 GKE 内部补 wildcard 的唯一路径。
@@ -412,11 +412,11 @@ kubectl delete certificate yourdomain-tls -n nginx-gateway
 
 | 层 | 资源 | 现状 | 文档 |
 |---|---|---|---|
-| **Tenant Project** (Project A) | GCP GLB + Google Managed Certificate | ✅ 已经用 Google 托管证书终结 TLS,流量进 PSC | `gcp/cross-project/public-tls-ingress/` |
-| **PSC 边界** | TLS **不解**,端到端从 Tenant GLB 到 Master ILB | (Google Managed Cert 不会跨越 PSC) | `gcp/cross-project/public-tls-ingress/` |
+| **Tenant Project** (Project A) | GCP GLB + Google Managed Certificate | ✅ 已经用 Google 托管证书终结 TLS,流量进 PSC | `gcp/network/cross-project/public-tls-ingress/` |
+| **PSC 边界** | TLS **不解**,端到端从 Tenant GLB 到 Master ILB | (Google Managed Cert 不会跨越 PSC) | `gcp/network/cross-project/public-tls-ingress/` |
 | **Master Project** (Project B) MIG Nginx | TLS **不解** (proxy_pass 到 K8s Gateway VIP:443) | nginx `proxy_ssl_server_name on` + SNI = `team1.example.uk` | `cloud/k8s/k8s-gateway/public-fqdn-explorer.md` §3.3 |
 | **Master Project** K8s Gateway | **这里就是本文的用武之地** | 现在 `public-fqdn-explorer.md` 是基于自建 wildcard + 自管 secret;**可以升级成 cert-manager + DNS-01** | (本文) |
-| **Backend Namespace Deployment** | 纯 HTTP (mTLS 在 Istio/ASM 内部) | 跟本文无关 | `gcp/asm/solo/` |
+| **Backend Namespace Deployment** | 纯 HTTP (mTLS 在 Istio/ASM 内部) | 跟本文无关 | `gcp/mesh/asm/solo/` |
 
 ### 11.2 三个最具体的帮助点
 
@@ -504,8 +504,8 @@ kubectl rollout restart deployment cert-manager -n cert-manager
 | `cloud/k8s/k8s-gateway/tenant-namespace-k8s-gateway.md` | 多租户 Gateway 基础,本文的 cert-manager 是它的 TLS 一环 |
 | `cloud/k8s/k8s-gateway/k8s-gateway-timeout.md` | Gateway timeout / retry,与 TLS 无关但在同一系列 |
 | `cloud/k8s/k8s-tls-Opaque.md` | Secret 类型对比(`kubernetes.io/tls` vs `Opaque`),cert-manager 输出的是 `kubernetes.io/tls` |
-| `gcp/cross-project/public-tls-ingress/` | Tenant GLB 终结 TLS,本文管不到 |
-| `gcp/ingress/ingress-control.md` | 老的 Ingress controller 模式,Gateway API 是替代品 |
+| `gcp/network/cross-project/public-tls-ingress/` | Tenant GLB 终结 TLS,本文管不到 |
+| `gcp/network/ingress/ingress-control.md` | 老的 Ingress controller 模式,Gateway API 是替代品 |
 
 **外部引用**:
 

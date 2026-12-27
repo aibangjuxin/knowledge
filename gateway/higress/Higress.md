@@ -478,7 +478,7 @@ spec:
 
 ## 11. 与本仓库现有内容的选型关系
 
-本仓库已有 `gateway/kong/`（Kong 文档）、`gateway/no-gateway/`（无网关直连方案）、`gateway/docs/Design.md`（平台接入分类）、`gcp/gke/`、`gcp/ingress/` 等。Higress 的定位：
+本仓库已有 `gateway/kong/`（Kong 文档）、`gateway/no-gateway/`（无网关直连方案）、`gateway/docs/Design.md`（平台接入分类）、`gcp/compute/gke/`、`gcp/network/ingress/` 等。Higress 的定位：
 
 | 场景 | 建议 |
 |---|---|
