@@ -226,6 +226,7 @@ rex api call -s <session_id> com.superlogical.terminal.format \
 
 - [plugins/pi-usage/README.md](../../plugins/pi-usage/README.md) —— 本文的实例，完整用法与排错
 - [plugins/pi-usage/DEVELOPMENT.md](../../plugins/pi-usage/DEVELOPMENT.md) —— 该实例的**开发与调试文档**：API 清单、自动化验证、坑位与扩展指南
+- [Rex-block-new-exploration.md](./Rex-block-new-exploration.md) —— 接着本文往下走：`rex block new` / `session.new_block` 的四层「造 block」地图、本机实测与能做的新功能清单
 - [plugins/rex-tree/README.md](../../plugins/rex-tree/README.md) —— 另一个 Lua 插件：浮层文件树
 - [Rex-directory-tree.md](./Rex-directory-tree.md) —— 用脚本 + `session.new_split` 开面板（不用插件也能开）
 - [Rex-smart-splits.md](./Rex-smart-splits.md) —— Neovim 与 Rex 窗格合成一张网格（已停用）
