@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-27
 
 ## Shell Scripts (`.sh`)
 
@@ -528,9 +528,15 @@
 | File Path | Description |
 | :--- | :--- |
 | `bin/fix-rag-ingest-launchd.sh` | fix-rag-ingest-launchd.sh |
+| `bin/fm.sh` | fm.sh - Format markdown files using local Ollama AI (Shell only version) |
+| `bin/gh-weekly-dashboard.sh` | gh-weekly-dashboard.sh — GitHub Weekly Activity Dashboard (beautified v2) |
+| `bin/git-auto-commit.sh` | Git Auto Commit |
 | `bin/git-detail-status.sh` | Git 提交记录智能分析工具 v2.0 |
 | `bin/git-ios.sh` | Git Ios |
+| `bin/git-iphone-push.sh` | cd /Users/lex/Downloads/git/groovy |
 | `bin/git-mac.sh` | 获取操作系统类型 |
+| `bin/git-push.sh` | 函数：获取操作系统类型 |
+| `bin/git-template-push.sh` | Replace with the path to your Git repository |
 | `bin/git_detail_stats.sh` | 配置参数 |
 | `bin/kb-search.sh` | kb-search.sh — 个人知识库的统一检索入口（关键词 → 语义 → 索引 三级降级） |
 | `bin/push-c.sh` | !/usr/bin/env bash |
@@ -631,19 +637,13 @@
 | `ai/docs/vscode-agent-migration/templates/scripts/link-skills-to-copilot.sh` | Build a symlink farm that exposes skills from one or more source roots inside a |
 | `ai/docs/vscode-agent-migration/templates/scripts/with-agent-env.sh` | with-agent-env.sh |
 | `concept/api-service/python-api-demo/python-health-demo/generate_certs.sh` | Default password if not set |
-| `fm.sh` | fm.sh - Format markdown files using local Ollama AI (Shell only version) |
-| `gh-weekly-dashboard.sh` | gh-weekly-dashboard.sh — GitHub Weekly Activity Dashboard (beautified v2) |
 | `gif/docs/git.sh` | Git |
 | `gif/scripts/covert-mp4-git.sh` | Covert Mp4 Git |
 | `gif/scripts/vide-cut.sh` | Video to GIF Converter with Smart Splitting |
 | `gif/scripts/video-watermark.sh` | Video Text Watermark Adder |
-| `git-push.sh` | 函数：获取操作系统类型 |
-| `git.sh` | Git |
 | `linux/tools/export-vscode-plug.sh` | export-vscode-plug.sh |
-| `other/scripts/git.sh` | cd /Users/lex/Downloads/git/groovy |
 | `push-llama.sh` | push-llama.sh |
 | `push.sh` | Push |
-| `rais.sh` | Replace with the path to your Git repository |
 | `test-merge.sh` | Test Merge |
 | `vscode/get-vsix-en.sh` | Get Vsix En |
 
@@ -2299,6 +2299,7 @@
 | `gateway/concepts/microservices-concepts-8-slides.md` | 微服务核心概念（8 张图） |
 | `gateway/concepts/transform.md` | Transform（报文转换）概念详解 |
 | `gateway/docs/Design.md` | Claude |
+| `gateway/docs/F5.md` | F5 GTM and LTM |
 | `gateway/docs/README.md` | Gateway 知识库 |
 | `gateway/docs/current-q.md` | 问题分析 |
 | `gateway/docs/gke-gateway-quota-deepseek.md` | GKE Gateway API 配额深度解析 — 与 CCCC 迁移案例的对照分析 |
@@ -2412,6 +2413,7 @@
 | `develop/java/encoding/encoding.md` | 增加 `-Dfile.encoding=UTF-8` 参数的影响 |
 | `develop/java/general/commons-io.md` | 在 GKE 上部署的 Java 应用中，出现“升级 commons-io 版本导致部署失败”的问题，通常可能涉及以下几种情况： |
 | `develop/java/general/context-path.md` | GKE Java 应用配置与调试指南 |
+| `develop/java/general/enum.md` | Java |
 | `develop/java/general/gar-version.md` | 利用制品仓库元数据管理版本信息 |
 | `develop/java/general/java-develop-language.md` | Java Application Development Methods: Identifying Spring Boot, Tomcat, and JAR Applications |
 | `develop/java/general/java-log-level.md` | Java Application Log Level Control in Kubernetes Deployments |
@@ -2541,6 +2543,7 @@
 | `develop/React/docs/README.md` | React Docker Application |
 | `develop/React/docs/README_knowledge.md` | React 知识库 |
 | `develop/React/scripts/merged-scripts.md` | Shell Scripts Collection |
+| `develop/dev-tools/jira-update.md` | 1. 获取 Jira API Token |
 | `develop/dev-tools/orca.md` | Orca — Worktree-Native IDE for Parallel AI Coding Agents |
 | `develop/develop-process/ob/README.md` | OB 知识库 |
 | `develop/develop-process/ob/docs/egress-summary.md` | 运行在我GKE 环境里面的用户的Runtime GKE Pod 默认是无法访问外部地址的 |
@@ -2599,6 +2602,8 @@
 | `develop/shell-review/audit-public-mtls-global-ingress-scripts.md` | Shell Script Audit — `public-mtls-global-ingress/scripts/` |
 | `develop/shell-review/audit-verify-pub-priv-ip-glm-ipv6.md` | Shell Script Review — `verify-pub-priv-ip-glm-ipv6.sh` |
 | `develop/shell-review/checklist.md` | Shell PR Review — One-Page Checklist |
+| `develop/shell-review/merge-usage.md` | Merge Shell Scripts 使用说明 |
+| `develop/shell-review/merged-file.md` | bash |
 | `develop/shell-review/methodology.md` | Shell Script Review — Methodology |
 | `develop/shell-review/skill/SKILL.md` | Shell Script Review — Hermes Skill |
 | `develop/shell-review/skill/references/README.md` | Shell Review — Reference Index |
@@ -2607,6 +2612,8 @@
 | `develop/vscode/README.md` | VSCode 知识库 |
 | `develop/vscode/plug.md` | indent-rainbow |
 | `develop/vscode/strings-antigravity.md` | 分析 <host>：使用 strings 命令进行静态分析指南 |
+| `develop/vscode/todo-extension-commands.md` | Summary User onboarding issue: |
+| `develop/vscode/vscode-shortcuts.md` | 在 VS Code 中,可以通过快捷键快速插入当前时间。操作步骤如下: |
 | `develop/waza/install-plan.md` | Waza Skills — Hermes Port (Architecture Profile) |
 
 ### Nginx Documentation
@@ -2764,6 +2771,8 @@
 | `webservice/apache/docs/airflow.md` | Airflow 的核心功能 |
 | `webservice/apache/docs/harbor-airflow.md` | 基于您的需求，Harbor + Airflow 的组合架构可以有效地实现自动化 Release 部署，支持多环境管理和版本发布。下面是一个可能的架构设计思路，以帮助您评估其可行性： |
 | `webservice/apache/docs/mindmap.md` | Apache Knowledge Mind Map |
+| `webservice/docs/proxy.md` | Reverse Proxy |
+| `webservice/docs/svg.md` | SVG的主要特点： |
 | `webservice/egress/README.md` | Egress 知识库 |
 | `webservice/egress/docs/Explore-egress.md` | 我们是运行在GCP平台的一个做API的平台 |
 | `webservice/egress/docs/Readme.md` | Egress 知识库 |
@@ -2939,9 +2948,11 @@
 | `linux/howgit/docs/delete-fork.md` | 在GitHub上删除fork的仓库非常简单，只需几步即可完成： |
 | `linux/howgit/docs/fork.md` | 当您没有对原始仓库（通常是主仓库，如master）的提交权限，但想要对其进行修改，您通常会采用以下两种方式之一： |
 | `linux/howgit/docs/gh.md` | GitHub CLI (`gh`) 速览 |
+| `linux/howgit/docs/git-analysis-weekly.md` | Weekly Git Log Analysis |
 | `linux/howgit/docs/git-blame.md` | Git Blame 与代码格式化：保持历史清晰的工程实践 |
 | `linux/howgit/docs/git-error.md` | fatal: Not possible to fast-forward, aborting. |
 | `linux/howgit/docs/git-flow.md` | 当涉及到Git的工作流程时，有很多不同的工作流程模型，最常见的是Git Flow。以下是一个简单的Git Flow的Mermaid流程图示例： |
+| `linux/howgit/docs/git-log-analysis-2026-02-23.md` | Git Log Analysis Report (Last Week) |
 | `linux/howgit/docs/git-log.md` | 显示最近20次提交涉及的文件列表 |
 | `linux/howgit/docs/git-rebase.md` | 方法一：使用 `git rebase`（保持线性历史） |
 | `linux/howgit/docs/git-ref-concept-table.md` | Git ref / tag / branch / commit 概念速查表 |
@@ -3070,6 +3081,7 @@
 | `safe/cross-site/cross-analysis.md` | Cross-Site Cookie Analysis |
 | `safe/cross-site/cross-nginx-header.md` | Cross-Nginx Header Rewrite — Internal Domain Isolation |
 | `safe/cross-site/cross-site-cookie-deepseek.md` | Cross-Site Cookie 深度分析 — 同一域名多路径路由方案 |
+| `safe/cross-site/recaptcha.md` | one page |
 | `safe/cross-site/samesite-deep-dive.md` | SameSite Cookie 深度解析 |
 | `safe/cwe/cve-2025-68973.md` | CVE-2025-68973: GPGV Security Vulnerability Fix Guide |
 | `safe/cwe/cwe-16-error-page.md` | **🧩 问题场景解析** |
@@ -3128,6 +3140,7 @@
 | `safe/docs/periodic-container-scanning-claude.md` | Periodic Container Scanning Solution - Claude's Design |
 | `safe/docs/pipeline-script.md` | Q |
 | `safe/docs/psa.md` | GKE Pod Security Admission (PSA) 详解 |
+| `safe/docs/purl-and-artifact.md` | pURL 与 Artifact 概念细化 |
 | `safe/docs/saasp-pod-nginx-squid.md` | 网络拓扑是： |
 | `safe/docs/safe-reference.md` | 1. Clone the repository |
 | `safe/docs/scan.md` | Apple Container + Kali Linux 安全扫描环境搭建指南 |
@@ -3266,6 +3279,9 @@
 | :--- | :--- |
 | `sre/README.md` | SRE |
 | `sre/docs/How-to-reply.md` | ⸻ |
+| `sre/docs/appd-bt.md` | 200个Business Transaction的限制 |
+| `sre/docs/appd-why-custom.md` | 1. **业务隔离和独立性** |
+| `sre/docs/appd.md` | one page |
 | `sre/docs/cr-release-integration.md` | Change Request × Release 集成工具调研 |
 | `sre/docs/debug-header.md` | 深度排查：`X-AIBANG-client-secret` Header 丢失问题 |
 | `sre/docs/flow-debug-gemini.md` | gemini |
@@ -3345,10 +3361,13 @@
 | `macos/macos-mindmap.md` | macOS 知识点分析 |
 | `macos/native-tools/README.md` | native-tools |
 | `macos/native-tools/macos-tools.md` | Personal portable CLI tools |
+| `macos/neofetch/neofetch.md` | - https://github.com/dylanaraps/neofetch |
 | `macos/terminal/Rex/README.md` | Rex |
 | `macos/terminal/Rex/articles/Yazi-wechat-article.md` | 微信公众号稿：Yazi |
 | `macos/terminal/Rex/articles/yazi-wechat/publish-pack.md` | 发布包：《我把 Finder 搬进了终端：Yazi 初体验》 |
 | `macos/terminal/Rex/docs/features/Rex-Kitty-Graphics.md` | Rex × Kitty 图形协议：在窗格里画图 |
+| `macos/terminal/Rex/docs/features/Rex-block-new-exploration.md` | Rex「造 block」全景：`rex block new` 到底能做什么 |
+| `macos/terminal/Rex/docs/features/Rex-custom-block.md` | Rex 的 block 机制：什么才是「custom block」 |
 | `macos/terminal/Rex/docs/features/Rex-directory-tree.md` | Rex 里预览目录结构（treeview） |
 | `macos/terminal/Rex/docs/features/Rex-smart-splits.md` | Rex × Neovim：smart-splits 打通窗口网格（安装 + 使用） |
 | `macos/terminal/Rex/docs/markdown/How-to-view-markdown.md` | How to view Markdown（在终端里直接 Review Markdown） |
@@ -3360,6 +3379,9 @@
 | `macos/terminal/Rex/docs/markdown/mdview-zoom-control.md` | mdview 的放大率：默认值、来源与调整方法 |
 | `macos/terminal/Rex/docs/markdown/mdview.md` | mdview 是什么（技术说明） |
 | `macos/terminal/Rex/docs/tools/Yazi-terminal-file-manager.md` | Yazi：终端里的文件管理器（不是目录树） |
+| `macos/terminal/Rex/plugins/pi-roam-plugins.md` | Pi Roam Plugins |
+| `macos/terminal/Rex/plugins/pi-usage/DEVELOPMENT.md` | pi-usage 开发与调试指南 |
+| `macos/terminal/Rex/plugins/pi-usage/README.md` | pi-usage —— Rex 里的 pi 会话 token 实时面板 |
 | `macos/terminal/Rex/plugins/rex-tree/README.md` | rex-tree —— Rex 原生浮层目录树 |
 | `macos/trans/README.md` | Translation App |
 | `macos/zhifubao/README.md` | 支付宝 |
@@ -3394,18 +3416,23 @@
 | `concept/api-service/docs/api-ChatGPT.md` | **问题分析** |
 | `concept/api-service/docs/api-kiro.md` | API 平台架构深度解析与演进策略 |
 | `concept/api-service/docs/api.md` | API 平台演进：从标准 API 到多模式服务支持 |
+| `concept/api-service/docs/endpoint.md` | 区分API的URL和Endpoints的URL |
 | `concept/api-service/python-api-demo/explore-deployment-env.md` | 深入探索 Kubernetes Deployment 中的环境变量 |
 | `concept/api-service/python-api-demo/python-health-demo/README.md` | Python Health Check & Env Var Demo |
 | `concept/concept-mindmap.md` | Concept 方法论知识点分析 |
 | `concept/docs/README.md` | Concept 知识库 |
+| `concept/docs/data-types.md` | 当我们在编程时，数据类型是一个非常重要的概念。它们定义了数据的性质以及可以对数据执行的操作。以下是一些常见的数据类型，并附带例子和说明： |
+| `concept/docs/explorer-knowledge.md` | Personal Knowledge Base Management & Search Strategies |
+| `concept/docs/markdown-syntax.md` | Mermaid语法示例： |
 | `concept/docs/model-driven-thinking.md` | 从命令驱动到模型驱动 |
+| `concept/docs/other-mindmap.md` | Other 杂项知识点分析 |
+| `concept/docs/pr-knowledge-mindmap.md` | Pull Request 知识点分析 |
 | `concept/docs/rfc.md` | Request for Comments (RFC) |
 
 ### AI Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `ai-newsletter/2026-07-01-ai-trending.md` | 🤖 AI 早报 · 2026-07-01 |
 | `ai/README.md` | AI |
 | `ai/ai-mindmap.md` | AI 知识点分析 |
 | `ai/concept/INSTALL.md` | 安装指南 |
@@ -3424,6 +3451,7 @@
 | `ai/docs/embedder-batch-size-tuning.md` | Embedder `batch_size` Tuning — Ollama `/v1/embeddings` 长 Batch 压力探索 |
 | `ai/docs/llam-server.md` | how to upgrade it |
 | `ai/docs/llama-server-install-macos.md` | llama-server 在 macOS 上的安装与升级（Homebrew bottle 坏了，改自编译） |
+| `ai/docs/ollama-commit-message.md` | 使用远程 Ollama |
 | `ai/docs/ollama-warmup-pattern.md` | Ollama `/v1/embeddings` Hang Bug — Warmup Pattern (macOS 实战视角) |
 | `ai/docs/ollama.md` | ollama list |
 | `ai/docs/opencode-autoresearch-migration.md` | 把 pi-autoresearch 的方法论迁移到 OpenCode |
@@ -3431,6 +3459,7 @@
 | `ai/docs/opencode-autoresearch/templates/README.md` | autoresearch 参考素材（OpenCode） |
 | `ai/docs/pi-autoresearch-internals.md` | pi-autoresearch 原理与内部实现 |
 | `ai/docs/pi-autoresearch.md` | pi-autoresearch 使用手册 |
+| `ai/docs/pi-pocket-company-deployment-eval.md` | Pi Pocket 公司内部落地可行性评估 |
 | `ai/docs/prompt.md` | Linux & Cloud Infrastructure Expert Prompt |
 | `ai/docs/skill-authoring-playbook.md` | 把 Skill 写好的手艺：技巧手册 + 深化加工任务书 |
 | `ai/docs/vscode-agent-migration/01-迁移总览与概念映射.md` | 01 · 迁移总览与概念映射 |
@@ -3446,6 +3475,10 @@
 | `ai/docs/vscode-agent-migration/templates/agents/gcp-operator.agent.md` | Hard rules |
 | `ai/docs/vscode-agent-migration/templates/instructions/copilot-instructions.md` | 用户级通用规范（示例：把 pi 的 APPEND_SYSTEM.md 迁移到这里） |
 | `ai/docs/vscode-agent-migration/templates/instructions/gcp.instructions.md` | GCP / Kubernetes 资源文件规范 |
+| `ai/docs/vscode-copilot-api-gateway/01-插件剖析.md` | 01 · 插件剖析：github-copilot-api-vscode 到底做了什么 |
+| `ai/docs/vscode-copilot-api-gateway/02-自建可行性.md` | 02 · 自建可行性：基于 VS Code 写一个自己的网关插件 |
+| `ai/docs/vscode-copilot-api-gateway/03-方案对比与接入.md` | 03 · 方案对比、消费端接入与风险清单 |
+| `ai/docs/vscode-copilot-api-gateway/README.md` | VS Code ↔ Copilot 本地网关：可行性评估 |
 | `ai/nightly-plan.md` | 夜间知识整理 —— 执行方案 |
 | `ai/prompt/English-prompt.md` | Claude |
 | `ai/prompt/README.md` | Prompt 知识库 |
@@ -3455,6 +3488,30 @@
 | `ai/prompt/jira-pm.md` | You are a project team member familiar with software development workflows and cloud platforms (GCP, GKE, K8S, Kong, etc.). |
 | `ai/prompt/sre-prompt.md` | You are a Platform SRE responsible for responding to user-reported issues on an API platform. |
 | `ai/to.md` | macOS 本地 AI 夜间自学习与知识库自动整理方案 |
+
+### AI Newsletter Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `ai-newsletter/2026-07-01-ai-trending.md` | 🤖 AI 早报 · 2026-07-01 |
+
+### OpenAI Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `OpenAI/README.md` | OpenAI |
+| `OpenAI/docs/English.md` | 我需要系统性学习英语，请按照一定的顺序为我列举 8000 个常用英语单词（注意，不需要一次性列举所有，每次 3 个）。使用印欧语音变规律提供单词，包含发音，例句，词根记忆方法（词根加粗显示），详细描述和联想宫殿。示例：**Capable** [ˈkeɪpəbl]: 有能力的... |
+| `OpenAI/docs/README.md` | OpenAI & AI Tools 知识库 |
+| `OpenAI/docs/Share.md` | How Can AI Transform Our Work? |
+| `OpenAI/docs/Verifying-GLB.md` | Verifying GCP Global Load Balancer mTLS Configuration Prior to DNS Cutover |
+| `OpenAI/docs/chattts.md` | To activate this environment, use |
+| `OpenAI/docs/claude-cloudflare.md` | Cloudflare 自身不要代理（容易被反爬虫判断）所以 Cloudflare 域名必须直连 |
+| `OpenAI/docs/concept.md` | 温度（Temperature） |
+| `OpenAI/docs/fix-gemini-region-loon.md` | Fix Gemini 地区不支持（Loon 路由排查记录） |
+| `OpenAI/docs/pic.md` | Prompt share To unwind after a long week I invite you to generate people being kind to animals. Share your creations. prompt: a person ca... |
+| `OpenAI/docs/trans.md` | Optimized prompt: Would you be able to help me translate input English into Chinese or translate my spoken Chinese into English? |
+| `OpenAI/docs/web-development.md` | Copy, paste and submit a prompt in the Messages tab. See the magic for yourself! :魔法棒: |
+| `OpenAI/openai-mindmap.md` | OpenAI 与 AI 工具知识点分析 |
 
 ### OPA Gatekeeper Documentation
 
@@ -3510,11 +3567,84 @@
 | `OPA-Gatekeeper/opa-gatekeeper-mindmap.md` | OPA Gatekeeper 知识点分析 |
 | `OPA-Gatekeeper/policy-controller-vs-open-source-comparison.md` | GKE Policy Controller vs 开源 OPA Gatekeeper 深度对比评估报告 |
 
-### General Documentation
+### Cloud General Documentation
 
 | File Path | Title |
 | :--- | :--- |
-| `AGENTS.md` | AGENTS.md |
+| `cloud/README.md` | Cloud |
+| `cloud/cloud-mindmap.md` | Cloud 知识点分析 |
+| `cloud/docs/akamai.md` | Akamai的主要产品和服务 |
+| `cloud/docs/aws-vs-gcp.md` | 以下是 AWS 与 GCP 部分主要产品和服务的对比，重点关注同类服务的名称和功能对比： |
+
+### Flow/Diagram Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `flow/Excalidraw/README.md` | Excalidraw |
+| `flow/Excalidraw/excalidraw-first.md` | Excalidraw Data |
+| `flow/Infographic-with-mermaid.md` | Infographic vs. Mermaid：深度解析与实战指南 |
+| `flow/README.md` | Flow |
+| `flow/docs/How-to-expose-gemini.md` | 在GCP中隔离VPC间通过虚拟机实例暴露内部服务的方案分析 |
+| `flow/docs/How-to-expose-grok.md` | **1. Understanding the Network Setup** |
+| `flow/docs/How-to-expose-internalservice.md` | Chatgp |
+| `flow/docs/How-to-get-route.md` | summary |
+| `flow/docs/L7-L4-request-flow.md` | 回包流程 |
+| `flow/docs/README.md` | Flow (Network Flow) 知识库 |
+| `flow/docs/external-flow.md` | describe |
+| `flow/docs/gantt-example.md` | **解释** |
+| `flow/docs/gantt-syntax.md` | Mermaid Gantt Chart Syntax Guide |
+| `flow/docs/gke.md` | GKE Traffic Flow & Architecture |
+| `flow/docs/internal-flow.md` | - [L7-L4-request](./L7-L4-request.md) |
+| `flow/docs/mermaid.md` | flow Kong mtls |
+| `flow/docs/pub-ingress-flow.md` | Nginx与Squid代理配置分析 |
+| `flow/draw/README.md` | Draw 知识库 |
+| `flow/draw/docs/Draw-Java-application.md` | Draw Java Application |
+| `flow/draw/docs/ca-onboarding-flow.md` | CA证书Onboarding流程 |
+| `flow/draw/docs/obsidian-excalidraw.md` | ![[first]] |
+| `flow/draw/docs/onboarding.md` | sequenceDiagram |
+| `flow/draw/docs/renew-cert.md` | 对应的流程图（Mermaid格式） |
+| `flow/draw/docs/url.md` | Url |
+| `flow/flow-mindmap.md` | Flow 流量链路知识点分析 |
+| `flow/flow-nginx-enhance/Summary.md` | 架构优化总结：HTTPS负载均衡器 + Cloud Armor + 金丝雀部署实施方案 |
+| `flow/flow-nginx-enhance/all-flow.md` | 架构流程图集合 - All Flow Charts |
+| `flow/flow-nginx-enhance/canary-deployment.md` | Nginx 金丝雀部署配置详解 |
+| `flow/flow-nginx-enhance/multp-lb-single-backendservice.md` | HTTPS Load Balancer |
+| `flow/flow-nginx-enhance/simple-architecture.md` | 架构优化建议：实现 Cloud Armor 精细化控制与蓝绿部署 |
+| `flow/flow-nginx-enhance/swith-https.md` | 平滑切换至外部HTTPS负载均衡器 (零停机方案) |
+
+### System Design Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `system-design/system-design-cheatsheet-cn.md` | 系统设计速查表（System Design Cheatsheet） |
+| `system-design/system-design-cheatsheet.md` | System Design Cheatsheet |
+| `system-design/system-design-tradeoffs.md` | System design |
+
+### Presentation Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `presentations/README.md` | 演示文稿（Presentations） |
+
+### Miscellaneous Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `misc/README.md` | misc · 个人杂项 |
+| `misc/coffee-recipes.md` | **咖啡饮品比例表** |
+| `misc/legacy-knowledge-README.md` | Knowledge |
+| `misc/legacy-other-README.md` | Other |
+
+### Best Practices Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `best-practices/README.md` | Best Practices 索引 — 全仓导航 |
+
+### English Learning Documentation
+
+| File Path | Title |
+| :--- | :--- |
 | `English/README.md` | English |
 | `English/docs/Release.md` | - update DP |
 | `English/docs/apply-testing.md` | Dear Team, |
@@ -3535,99 +3665,37 @@
 | `English/docs/talk-architecture.md` | Architecture Talk Guide - English & Chinese对照 |
 | `English/docs/thanks.md` | Subject: Thank you for your help and support |
 | `English/english-mindmap.md` | English 知识点分析 |
-| `OpenAI/README.md` | OpenAI |
-| `OpenAI/docs/English.md` | 我需要系统性学习英语，请按照一定的顺序为我列举 8000 个常用英语单词（注意，不需要一次性列举所有，每次 3 个）。使用印欧语音变规律提供单词，包含发音，例句，词根记忆方法（词根加粗显示），详细描述和联想宫殿。示例：**Capable** [ˈkeɪpəbl]: 有能力的... |
-| `OpenAI/docs/README.md` | OpenAI & AI Tools 知识库 |
-| `OpenAI/docs/Share.md` | How Can AI Transform Our Work? |
-| `OpenAI/docs/Verifying-GLB.md` | Verifying GCP Global Load Balancer mTLS Configuration Prior to DNS Cutover |
-| `OpenAI/docs/chattts.md` | To activate this environment, use |
-| `OpenAI/docs/claude-cloudflare.md` | Cloudflare 自身不要代理（容易被反爬虫判断）所以 Cloudflare 域名必须直连 |
-| `OpenAI/docs/concept.md` | 温度（Temperature） |
-| `OpenAI/docs/fix-gemini-region-loon.md` | Fix Gemini 地区不支持（Loon 路由排查记录） |
-| `OpenAI/docs/pic.md` | Prompt share To unwind after a long week I invite you to generate people being kind to animals. Share your creations. prompt: a person ca... |
-| `OpenAI/docs/trans.md` | Optimized prompt: Would you be able to help me translate input English into Chinese or translate my spoken Chinese into English? |
-| `OpenAI/docs/web-development.md` | Copy, paste and submit a prompt in the Messages tab. See the magic for yourself! :魔法棒: |
-| `OpenAI/openai-mindmap.md` | OpenAI 与 AI 工具知识点分析 |
+
+### Shortcut/CLI Workflow Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `shortcut/README.md` | Shortcut |
+| `shortcut/docs/merged-scripts.md` | Shell Scripts Collection |
+| `shortcut/docs/trans.md` | - prompt |
+
+### Site Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `docs/README.md` | Sync URL Manifest |
+
+### General Documentation
+
+| File Path | Title |
+| :--- | :--- |
+| `AGENTS.md` | AGENTS.md |
 | `README.md` | Knowledge |
-| `best-practices/README.md` | Best Practices 索引 — 全仓导航 |
+| `REPO-STRUCTURE-PLAN.md` | 知识库目录结构评估与整理方案 |
+| `bin/gh-weekly-dashboard.README.md` | gh-weekly-dashboard.sh — GitHub Weekly Activity Dashboard |
 | `bin/sync-html-to-docs.md` | Sync HTML files from knowledge workspace to docs directory |
 | `bin/sync-skills.md` | sync-skills.py |
-| `cloud/README.md` | Cloud |
-| `cloud/cloud-mindmap.md` | Cloud 知识点分析 |
 | `develop/README.md` | Develop |
 | `develop/develop-mindmap.md` | Develop 应用开发知识点分析 |
 | `develop/rust/README.md` | Rust 开发环境 |
 | `develop/software-abstraction-mechanisms.md` | 可替换组件的抽象机制 · 从 Handler 到一整族设计手法 |
 | `develop/software-engineering-concept-map.md` | 软件工程概念地图 · 开发者的高层心智模型 |
 | `develop/software-properties.md` | 软件系统的关键性质 · 开发者应该主动考虑的那几十个"性质" |
-| `docs/README.md` | Sync URL Manifest |
-| `flow/Excalidraw/README.md` | Excalidraw |
-| `flow/Excalidraw/excalidraw-first.md` | Excalidraw Data |
-| `flow/Infographic-with-mermaid.md` | Infographic vs. Mermaid：深度解析与实战指南 |
-| `flow/README.md` | Flow |
-| `flow/docs/How-to-expose-gemini.md` | 在GCP中隔离VPC间通过虚拟机实例暴露内部服务的方案分析 |
-| `flow/docs/How-to-expose-grok.md` | **1. Understanding the Network Setup** |
-| `flow/docs/How-to-expose-internalservice.md` | Chatgp |
-| `flow/docs/How-to-get-route.md` | summary |
-| `flow/docs/L7-L4-request-flow.md` | 回包流程 |
-| `flow/docs/README.md` | Flow (Network Flow) 知识库 |
-| `flow/docs/external-flow.md` | describe |
-| `flow/docs/gke.md` | GKE Traffic Flow & Architecture |
-| `flow/docs/internal-flow.md` | - [L7-L4-request](./L7-L4-request.md) |
-| `flow/docs/pub-ingress-flow.md` | Nginx与Squid代理配置分析 |
-| `flow/draw/README.md` | Draw 知识库 |
-| `flow/draw/docs/Draw-Java-application.md` | Draw Java Application |
-| `flow/draw/docs/ca-onboarding-flow.md` | CA证书Onboarding流程 |
-| `flow/draw/docs/obsidian-excalidraw.md` | ![[first]] |
-| `flow/draw/docs/onboarding.md` | sequenceDiagram |
-| `flow/draw/docs/renew-cert.md` | 对应的流程图（Mermaid格式） |
-| `flow/draw/docs/url.md` | Url |
-| `flow/flow-mindmap.md` | Flow 流量链路知识点分析 |
-| `flow/flow-nginx-enhance/Summary.md` | 架构优化总结：HTTPS负载均衡器 + Cloud Armor + 金丝雀部署实施方案 |
-| `flow/flow-nginx-enhance/all-flow.md` | 架构流程图集合 - All Flow Charts |
-| `flow/flow-nginx-enhance/canary-deployment.md` | Nginx 金丝雀部署配置详解 |
-| `flow/flow-nginx-enhance/multp-lb-single-backendservice.md` | HTTPS Load Balancer |
-| `flow/flow-nginx-enhance/simple-architecture.md` | 架构优化建议：实现 Cloud Armor 精细化控制与蓝绿部署 |
-| `flow/flow-nginx-enhance/swith-https.md` | 平滑切换至外部HTTPS负载均衡器 (零停机方案) |
-| `gh-weekly-dashboard.README.md` | gh-weekly-dashboard.sh — GitHub Weekly Activity Dashboard |
 | `gif/README.md` | GIF |
 | `gif/docs/shio-code.md` | 使用说明 |
-| `git-analysis-weekly.md` | Weekly Git Log Analysis |
 | `knowledge-mindmap.md` | Knowledge 知识库总览分析 |
-| `knowledge/README.md` | Knowledge |
-| `knowledge/docs/akamai.md` | Akamai的主要产品和服务 |
-| `knowledge/docs/aws-gcp.md` | 以下是 AWS 与 GCP 部分主要产品和服务的对比，重点关注同类服务的名称和功能对比： |
-| `knowledge/docs/data.md` | 当我们在编程时，数据类型是一个非常重要的概念。它们定义了数据的性质以及可以对数据执行的操作。以下是一些常见的数据类型，并附带例子和说明： |
-| `knowledge/docs/endpoint.md` | 区分API的URL和Endpoints的URL |
-| `knowledge/docs/gante.md` | Mermaid Gantt Chart Syntax Guide |
-| `knowledge/docs/purl-and-artifact.md` | pURL 与 Artifact 概念细化 |
-| `knowledge/docs/system-design-tradeoffs.md` | System design |
-| `md/gante.md` | **解释** |
-| `md/markdown.md` | Mermaid语法示例： |
-| `md/push.md` | 使用远程 Ollama |
-| `merge-usage.md` | Merge Shell Scripts 使用说明 |
-| `merged-file.md` | bash |
-| `other/README.md` | Other |
-| `other/anaylize-git-log-2026-02-23.md` | Git Log Analysis Report (Last Week) |
-| `other/coff.md` | **咖啡饮品比例表** |
-| `other/docs/F5.md` | F5 GTM and LTM |
-| `other/docs/jira-update.md` | 1. 获取 Jira API Token |
-| `other/docs/mermaid.md` | flow Kong mtls |
-| `other/docs/proxy.md` | Reverse Proxy |
-| `other/docs/vscode.md` | 在 VS Code 中,可以通过快捷键快速插入当前时间。操作步骤如下: |
-| `other/docs/枚举.md` | Java |
-| `other/explorer-knowledge.md` | Personal Knowledge Base Management & Search Strategies |
-| `other/neofetch.md` | - https://github.com/dylanaraps/neofetch |
-| `other/other-mindmap.md` | Other 杂项知识点分析 |
-| `other/ppt/README.md` | PPT (PowerPoint) 知识库 |
-| `other/ppt/docs/appd-bt.md` | 200个Business Transaction的限制 |
-| `other/ppt/docs/appd-why-custom.md` | 1. **业务隔离和独立性** |
-| `other/ppt/docs/appd.md` | one page |
-| `other/ppt/docs/recaptcha.md` | one page |
-| `other/ppt/docs/svg.md` | SVG的主要特点： |
-| `other/pr-knowledge-mindmap.md` | Pull Request 知识点分析 |
-| `shortcut/README.md` | Shortcut |
-| `shortcut/docs/merged-scripts.md` | Shell Scripts Collection |
-| `shortcut/docs/trans.md` | - prompt |
-| `system-design/system-design-cheatsheet-cn.md` | 系统设计速查表（System Design Cheatsheet） |
-| `system-design/system-design-cheatsheet.md` | System Design Cheatsheet |

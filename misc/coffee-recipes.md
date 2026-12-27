@@ -16,7 +16,7 @@
 | **比例**     | 1:4               | 1:2（水）         | 1:4             |
 
 
-- ![coff](./gif/coff.JPG)
+- ![coff](../gif/images/coff.JPG)
 
 ---
 

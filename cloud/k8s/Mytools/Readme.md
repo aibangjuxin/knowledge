@@ -243,7 +243,7 @@ fi
 
 
 custom.sh
-alias push='cd /Users/lex/git/knowledge && bash -x git.sh'
+alias push='cd /Users/lex/git/knowledge && bash -x bin/git-auto-commit.sh'
 
 Using the KUBECONFIG environment variable in a zsh (or any shell) environment is a powerful way to manage access to multiple Kubernetes (K8s) clusters. By setting KUBECONFIG, you can specify a custom configuration file for kubectl to interact with different clusters without overwriting your default ~/.kube/config file. This is particularly useful when working with multiple K8s clusters (like different GKE clusters or clusters from other providers).
 

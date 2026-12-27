@@ -650,7 +650,7 @@ knowledge/
 │       │   └── scripts/jira.py
 │       └── confluence-postmortem/
 ├── ai/prompt/jira-pm.md                  # ← 已有的 description 生成 prompt，可作为 references/examples.md 的素材
-└── other/docs/jira-update.md             # ← 已有的 Insomnia 手工流程，可作为 contract 的对照参考
+└── develop/dev-tools/jira-update.md       # ← 已有的 Insomnia 手工流程，可作为 contract 的对照参考
 ```
 
 **脱敏要求（public 仓库）**：
@@ -665,7 +665,7 @@ knowledge/
 | 已有文件 | 在新方案里的位置 |
 |:---|:---|
 | `ai/prompt/jira-pm.md` | 生成 description 的模板来源 → `references/examples.md` |
-| `other/docs/jira-update.md` | 手工 API 调用流程 → 校验 contract 是否覆盖了同样的能力 |
+| `develop/dev-tools/jira-update.md` | 手工 API 调用流程 → 校验 contract 是否覆盖了同样的能力 |
 | `gcp/dashboard/report/docs/jira-*.md` | JQL 查询模式 → `search` 操作的 JQL 片段库 |
 | `skills/README.md` | skill 目录约定 |
 

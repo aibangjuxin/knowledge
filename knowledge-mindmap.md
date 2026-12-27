@@ -32,11 +32,11 @@ Analyze the `knowledge/` repository structure and content. Categorize the top-le
 | `macos/` | 39 | 本机环境与终端工具 |
 | `English/` | 35 | 英文词汇 + 职场话术模板 |
 | `flow/` | 27 | **流量链路与架构图集** |
-| `other/` | 18 | 杂项 + PPT + 已有 mindmap 范例 |
+| `presentations/` | 5 | PPT 演示文稿素材（AppDynamics / reCAPTCHA） |
 | `concept/` | 15 | 方法论（模型驱动、RFC） |
 | `devops/` | 59 | Buildpacks / KubeOps / 应用生命周期与发布编排 |
 | `OpenAI/` | 11 | AI 工具用法与 mTLS 验证 |
-| `knowledge/docs/` | 8 | 系统设计权衡、pURL、Akamai 等横向笔记 |
+| `misc/` | 3 | 个人杂项 + 已解散目录的历史说明 |
 
 ---
 
@@ -285,8 +285,8 @@ Concept → Resource Model → Dependencies → Command
 ### 8. 个人环境
 
 `macos/`（launchd / Apple Container / Rex 终端 Markdown 预览 / Kitty 图形协议 / OCR）、
-`English/`（每日词汇积累 + 邮件/假期/绩效话术模板）、`other/`（PPT 素材、`pr-knowledge-mindmap.md` 范例）、
-`shortcut/`、`gif/`、`md/`。
+`English/`（每日词汇积累 + 邮件/假期/绩效话术模板）、`presentations/`（PPT 素材）、
+`concept/docs/`（`pr-knowledge-mindmap.md` 范例）、`shortcut/`、`gif/`、`misc/`。
 
 ---
 
@@ -329,7 +329,7 @@ Concept → Resource Model → Dependencies → Command
 
 ## 本库 MindMap 索引
 
-本仓库已生成的思维导图文档（全部沿用 `other/pr-knowledge-mindmap.md` 的结构）：
+本仓库已生成的思维导图文档（全部沿用 `concept/docs/pr-knowledge-mindmap.md` 的结构）：
 
 | 目录 | 思维导图 | 覆盖 |
 |---|---|---|
@@ -360,7 +360,7 @@ Concept → Resource Model → Dependencies → Command
 | macOS | [macos/macos-mindmap.md](./macos/macos-mindmap.md) | 终端 / 截图 / 系统 |
 | English | [English/english-mindmap.md](./English/english-mindmap.md) | 词汇机制 / 职场话术 |
 | OpenAI | [OpenAI/openai-mindmap.md](./OpenAI/openai-mindmap.md) | GLB mTLS 验证 / 代理 |
-| Other | [other/other-mindmap.md](./other/other-mindmap.md) | mindmap 范例 / 知识库管理 |
+| Concept · 杂项 | [concept/docs/other-mindmap.md](./concept/docs/other-mindmap.md) | mindmap 范例 / 知识库管理（原 `other/`） |
 
 ---
 
@@ -369,7 +369,7 @@ Concept → Resource Model → Dependencies → Command
 - 仓库元信息：[README.md](./README.md) · [AGENTS.md](./AGENTS.md) · [best-practices/README.md](./best-practices/README.md)
 - 方法论：[concept/docs/model-driven-thinking.md](./concept/docs/model-driven-thinking.md) ·
   [concept/docs/rfc.md](./concept/docs/rfc.md) ·
-  [knowledge/docs/system-design-tradeoffs.md](./knowledge/docs/system-design-tradeoffs.md)
+  [system-design/system-design-tradeoffs.md](./system-design/system-design-tradeoffs.md)
 - 领域总览：[gcp/gcp-mindmap.md](./gcp/gcp-mindmap.md) ·
   [cloud/cloud-mindmap.md](./cloud/cloud-mindmap.md) ·
   [linux/linux-mindmap.md](./linux/linux-mindmap.md) ·

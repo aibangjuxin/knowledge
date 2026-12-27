@@ -112,7 +112,19 @@ DOC_RULES: list[tuple[str, tuple[str, ...]]] = [
     ("Database/Redis Documentation", ("database",)),
     ("Concept/API Service Documentation", ("concept",)),
     ("AI Documentation", ("ai",)),
+    ("AI Newsletter Documentation", ("ai-newsletter",)),
+    ("OpenAI Documentation", ("OpenAI",)),
     ("OPA Gatekeeper Documentation", ("OPA-Gatekeeper",)),
+    ("Cloud General Documentation", ("cloud",)),
+    ("Flow/Diagram Documentation", ("flow",)),
+    ("System Design Documentation", ("system-design",)),
+    ("Presentation Documentation", ("presentations",)),
+    ("Miscellaneous Documentation", ("misc",)),
+    ("Best Practices Documentation", ("best-practices",)),
+    ("English Learning Documentation", ("English",)),
+    ("Shortcut/CLI Workflow Documentation", ("shortcut",)),
+    ("VS Code Documentation", ("vscode",)),
+    ("Site Documentation", ("docs",)),
     ("General Documentation", ()),  # fallback
 ]
 

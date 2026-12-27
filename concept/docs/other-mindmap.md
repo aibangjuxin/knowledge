@@ -1,8 +1,10 @@
 # Other 杂项知识点分析
 
-Analyze the `other/` knowledge base. Categorize the miscellaneous / presentation / knowledge-management documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
+Analyze the former `other/` knowledge base. Categorize the miscellaneous / presentation / knowledge-management documents by technical domain, summarize the key knowledge points, and present everything as a Markdown document with a Mermaid mindmap.
 
-本文档覆盖 `other/` 下的 **18 篇文档 / 2 个子目录**。
+> 📦 本文档记录的是**整理前**的 `other/` 目录全貌（18 篇文档 / 2 个子目录）。
+> 该目录已于 2026-12-27 解散，内容按领域拆入 `gateway/`、`webservice/`、`flow/`、
+> `develop/`、`sre/`、`safe/`、`concept/`、`linux/`、`macos/`、`bin/`、`presentations/`、`misc/`。
 
 > **一句话结论**
 > ★ 这个目录里有**全库第一个 mindmap 范例**——
@@ -14,11 +16,16 @@ Analyze the `other/` knowledge base. Categorize the miscellaneous / presentation
 
 ## 文档体系分析
 
-1. **`pr-knowledge-mindmap.md`** — **本知识库第一个 mindmap，也是本次所有 mindmap 的风格基准**
+1. **`pr-knowledge-mindmap.md`**（现 `concept/docs/pr-knowledge-mindmap.md`）— **本知识库第一个 mindmap，也是本次所有 mindmap 的风格基准**
 2. **`ppt/`（5 篇）** — 一页纸 PPT：AppDynamics、reCAPTCHA、SVG、AppD 定制原因
+   → 文稿分别落到 `sre/docs/appd*.md`、`safe/cross-site/recaptcha.md`、`webservice/docs/svg.md`；
+   演示文稿落到 `presentations/`
 3. **`docs/`（5 篇）** — F5、反向代理、vscode、Jira 更新、枚举、Mermaid
-4. **顶层** — `explorer-knowledge.md`（**个人知识库管理与检索策略**）、
-   `anaylize-git-log-2026-02-23.md`、`neofetch.md`、`coff.md`
+   → 分别落到 `gateway/docs/F5.md`、`webservice/docs/proxy.md`、`develop/vscode/vscode-shortcuts.md`、
+   `develop/dev-tools/jira-update.md`、`develop/java/general/enum.md`、`flow/docs/mermaid.md`
+4. **顶层** — `explorer-knowledge.md`（**个人知识库管理与检索策略**，现 `concept/docs/`）、
+   `anaylize-git-log-2026-02-23.md`（现 `linux/howgit/docs/git-log-analysis-2026-02-23.md`）、
+   `neofetch.md`（现 `macos/neofetch/neofetch.md`）、`coff.md`（现 `misc/coffee-recipes.md`）
 
 ---
 
@@ -94,17 +101,17 @@ mindmap
 
 > "一页纸"这个约束本身值得学：能在**一页**里讲清楚，才说明真的理解了。
 
-### 4. 工具速查（`docs/`）
-- `docs/mermaid.md`：**Mermaid 语法**（本库所有图的语法参考）；
-- `docs/proxy.md`：反向代理；
-- `docs/F5.md`：F5；
-- `docs/vscode.md`、`docs/jira-update.md`、`docs/枚举.md`。
+### 4. 工具速查（原 `docs/`）
+- `flow/docs/mermaid.md`：**Mermaid 语法**（本库所有图的语法参考）；
+- `webservice/docs/proxy.md`：反向代理；
+- `gateway/docs/F5.md`：F5；
+- `develop/vscode/vscode-shortcuts.md`、`develop/dev-tools/jira-update.md`、`develop/java/general/enum.md`。
 
 ### 5. 其他
-`anaylize-git-log-2026-02-23.md`（**Git Log 分析报告**——
+`linux/howgit/docs/git-log-analysis-2026-02-23.md`（**Git Log 分析报告**——
 这是全库少见的"对 Git 历史做主题分类"的产物，与
 `gcp/asm/git-log-analysis-2026-W12-W13.md` 同类）、
-`neofetch.md`、`coff.md`。
+`macos/neofetch/neofetch.md`、`misc/coffee-recipes.md`。
 
 ---
 
@@ -112,15 +119,15 @@ mindmap
 
 ```
 路线 A · 看 mindmap 怎么写（30 分钟）
-  pr-knowledge-mindmap.md → ../knowledge-mindmap.md
-  → ../gcp/gcp-mindmap.md
+  pr-knowledge-mindmap.md → ../../knowledge-mindmap.md
+  → ../../gcp/gcp-mindmap.md
 
 路线 B · 学知识库管理（1 小时）
-  explorer-knowledge.md → ../AGENTS.md → ../README.md
+  explorer-knowledge.md → ../../AGENTS.md → ../../README.md
 
 路线 C · 画图与表达（1 小时）
-  docs/mermaid.md → ../flow/Infographic-with-mermaid.md
-  → ppt/docs/appd.md
+  ../../flow/docs/mermaid.md → ../../flow/Infographic-with-mermaid.md
+  → ../../sre/docs/appd.md
 ```
 
 ---
@@ -137,11 +144,11 @@ mindmap
 
 ## 关联文档
 
-- [../knowledge-mindmap.md](../knowledge-mindmap.md) ·
-  [../flow/flow-mindmap.md](../flow/flow-mindmap.md) ·
-  [../concept/concept-mindmap.md](../concept/concept-mindmap.md)
-- [README.md](./README.md) ·
+- [../../knowledge-mindmap.md](../../knowledge-mindmap.md) ·
+  [../../flow/flow-mindmap.md](../../flow/flow-mindmap.md) ·
+  [../concept-mindmap.md](../concept-mindmap.md)
+- [../../README.md](../../README.md) ·
   [pr-knowledge-mindmap.md](./pr-knowledge-mindmap.md) ·
   [explorer-knowledge.md](./explorer-knowledge.md) ·
-  [docs/mermaid.md](./docs/mermaid.md) ·
-  [ppt/README.md](./ppt/README.md)
+  [../../flow/docs/mermaid.md](../../flow/docs/mermaid.md) ·
+  [../../presentations/README.md](../../presentations/README.md)
