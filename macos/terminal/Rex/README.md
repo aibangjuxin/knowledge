@@ -16,6 +16,7 @@ Rex/
 │   └── tools/           # ③ 外部终端工具
 ├── scripts/             # 可执行脚本（~/.local/bin 的软链都指向这里）
 ├── plugins/             # 要装进 ~/.config/rex/ 的 Rex 原生插件
+│   ├── pi-usage/         #   pi 会话 token 实时面板（终端分屏）
 │   └── rex-tree/
 └── articles/            # 对外稿件 + 配图素材
 ```
@@ -77,6 +78,7 @@ python3 bin/check-relative-links.py macos/terminal/Rex
 | --- | --- |
 | [Rex-directory-tree.md](./docs/features/Rex-directory-tree.md) | **在 Rex 里预览目录结构**：Rex 没有内置文件树，用自建 `treeview` 脚本在右侧开分屏展示目录树，并**实时跟随源终端的 `cd`**；含安装、完整命令表、面板长什么样、`--close` 收面板、开分屏的原理（`session.new_split` + OSC7 cwd 上报）、故障排查，以及 **Rex 原生浮层树 rex-tree 插件** |
 | [Rex-smart-splits.md](./docs/features/Rex-smart-splits.md) | **（当前已停用）** 用 **smart-splits.nvim v3 + smart-splits-backend-rex** 把 Neovim 的 window 和 Rex 的 pane 合成**同一张网格**：backend 原理、两端安装步骤（Neovim 插件 / `~/.config/rex/init.lua` 注册 action）、**§四 使用指南**（键位速查 / 行为矩阵 / 日常场景 / 命令行用法 / 可调旋钮 / FAQ）、checkhealth 验证、macOS Option→Alt 与键位被抢这两个坑、卸载回滚 |
+| [Rex-custom-block.md](./docs/features/Rex-custom-block.md) | **Rex 的 block 机制与「custom block」**：澄清 Rex 里没有 "custom block" 这个功能项（真正的可扩展入口叫 **plugin**），讲清 block / block creator / plugin 三层概念、5 个内置 flavor、Lua 插件加载与管理命令，**并以 pi-usage token 面板为完整实例**（`session.new_split` + `layout.block` + label 找回面板 + ratio 语义 + 验证与坑位清单） |
 | [Rex-Kitty-Graphics.md](./docs/features/Rex-Kitty-Graphics.md) | 用 Kitty 图形协议往 Rex 窗格里画图：Rex 支不支持图形协议的验证过程、协议要点、安装步骤、用法（消音词卡 / 任意 PNG）、故障排查 |
 
 ### ③ docs/tools/ —— 外部终端工具
@@ -89,6 +91,8 @@ python3 bin/check-relative-links.py macos/terminal/Rex
 
 | 文档 | 说明 |
 | --- | --- |
+| [plugins/pi-usage/README.md](./plugins/pi-usage/README.md) | **pi 会话 token 实时面板**（自写 Lua + Python）：`<C-Alt-U>` 在当前窗格右侧开一个小分屏，实时显示**你正在用的那个 pi 会话**的 context / paid / cache read / total sent / 估算花费（会话按 cwd 匹配，不会串台），外加 **MiniMax general 配额余量**（5h 窗口余量 + weekly 余量与重置倒计时，后台线程拉取，不阻塞面板刷新）；**焦点切到面板后按 `q` / `Ctrl+Q` / `Esc` 直接关掉面板**（同 mdview 预览窗格的手感）。含安装、快捷键与 `rex do` 命令、字段含义、**原理**（`session.new_split` + session jsonl 解析 + `options.exit` 语义 + `Ctrl+Q` 与 XOFF 流控的坑）、可调旋钮、故障排查 |
+| [plugins/pi-usage/DEVELOPMENT.md](./plugins/pi-usage/DEVELOPMENT.md) | **pi-usage 插件的开发与调试文档**：架构图、Lua↔Python 数据流、旋钮表、用到的 Rex API 清单、**不开 GUI 的自动化验证手段**（`rex api call` 直接读/写面板 pty 注入按键）、已知坑位表（termios 标志位下标、`Ctrl+Q` 与 XOFF、配额 unavailable / boost 系数）、配额拉取链路（HTTP → mmx CLI 兜底）、扩展指南与回归清单 |
 | [plugins/rex-tree/README.md](./plugins/rex-tree/README.md) | **Rex 原生浮层目录树插件**（自写 Lua）：`Ctrl+Space` 浮出可交互文件树，方向键移动 / `Enter` 展开折叠或打开文件 / 直接打字过滤 / `Ctrl+D` 把选中目录 cd 回原窗格。含安装、**完整键位表**（照抄 keymap 实测）、**§2.1-2.2 命令行怎么执行/怎么看效果**（`rex do` + `rex capture`，可脚本化）、可调旋钮、原理与排错 |
 
 ### ⑤ articles/ —— 对外稿件与素材
@@ -125,6 +129,10 @@ treeview                 # 右侧分屏显示当前目录树，实时跟随 cd
 treeview --left          # 面板开在左侧
 treeview -l .            # 不开分屏，直接在当前 pane 打印一棵树
 treeview --close         # 关掉本 session 的树面板
+
+# 4) 看当前 pi 会话的 token 用量（Rex 右侧实时面板）
+<Ctrl-Alt-U>              # 开 / 关 token 面板（也可以 rex do pi_usage_panel）
+pi-usage                  # 在终端里直接打印一次当前会话的用量
 ```
 
 ## 七、迁移记录（2026-12-26 目录重构）
