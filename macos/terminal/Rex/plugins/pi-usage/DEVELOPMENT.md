@@ -31,6 +31,11 @@ Rex.app
   │                              ├─ rex.bind("ctrl+alt+u", "pi_usage_panel")
   │                              ├─ rex.action{ pi_usage_panel / pi_usage_open / pi_usage_close }
   │                              │
+  │                              │
+  │                              ├─ pi 扩展 ~/.pi/agent/extensions/pi-usage-panel.ts
+  │                              │     └─ /piusage → rex do pi_usage_open -b $REX_BLOCK
+  │                              │                     --args '{"anchor":...,"session_file":...}'
+  │                              │
   │                              └─ rex.session.new_split{ ... layout=rex.layout.block{...} }
   │                                          │
   │                                          ▼
@@ -41,6 +46,7 @@ Rex.app
   │                                          │ 在这个 block 的 pty 里执行
   │                                          ▼
   │                              /bin/sh -c "PI_PANEL_CWD=... exec pi-usage --interval 2"
+  │                                          （可选 PI_PANEL_SESSION_FILE=...）
   │                                          │
   │                                          ▼
   └──────────────────────────────▶  plugins/pi-usage/pi-usage.py
@@ -62,6 +68,7 @@ Rex.app
 | --- | --- | --- |
 | `pi-usage.lua` | Rex 侧：注册 action / 快捷键、开分屏、找 cwd、关面板 | 改**位置、比例、快捷键、开关逻辑** |
 | `pi-usage.py` | 面板侧：找会话、算数字、渲染、收按键 | 改**显示什么、怎么算、收什么键** |
+| `~/.pi/agent/extensions/pi-usage-panel.ts` | pi 侧：注册 `/piusage` 命令，调 `rex do` 打开面板 | 改**命令名、参数、通知文案** |
 | `README.md` | 使用文档 | 改用法/字段说明 |
 | 本文件 | 开发文档 | 改架构/扩展方式/排错 |
 
@@ -77,8 +84,32 @@ Rex.app
 
 | 通道 | 值 | 用途 |
 | --- | --- | --- |
-| 环境变量 | `PI_PANEL_CWD=<聚焦窗格的 cwd>` | py 侧据此挑会话（同一目录的 pi 会话） |
+| 环境变量 | `PI_PANEL_CWD=<锚点窗格的 cwd>` | py 侧据此挑会话（同一目录的 pi 会话） |
+| 环境变量 | `PI_PANEL_SESSION_FILE=<绝对路径>` | 可选：py 侧**直接锁定**要显示的会话 jsonl（优先级高于 cwd 匹配） |
 | argv | `--interval <秒>` | 刷新间隔 |
+
+### action 参数（anchor / session_file）
+
+`rex.action` 的 `run(ctx, args)` 里 `args` 来自 `rex do --args '<json>'`：
+
+| 参数 | 作用 | 缺省 |
+| --- | --- | --- |
+| `anchor` | 分屏锚点 block id（面板开在谁右边） | `focused_block_id(ctx)`：`ctx.block_id` 优先，否则取当前聚焦块 |
+| `session_file` | 面板要显示的 pi 会话 jsonl | 不传 → 只给 `PI_PANEL_CWD`，py 侧按 cwd 猜 |
+
+Lua 侧拼命令时：
+
+```lua
+local cmd = "PI_PANEL_CWD=" .. sh_quote(cwd)
+if args.session_file and args.session_file ~= "" then
+  cmd = cmd .. " PI_PANEL_SESSION_FILE=" .. sh_quote(args.session_file)
+end
+cmd = cmd .. " exec " .. sh_quote(M.opts.script) ..
+            " --interval " .. tostring(M.opts.interval)
+```
+
+> ⚠️ `rex do`（脚本调用）**没有** `ctx.block_id`，所以不传 `anchor` 时永远锚到
+> “当前聚焦块”。要在 AI 聊天窗格旁开面板，必须显式传 `anchor`，或用 `rex do -b <block>`。
 
 ```lua
 -- pi-usage.lua
@@ -132,7 +163,7 @@ QuotaPoller(后台线程, --quota-interval 秒)
 
 | 旋钮 | 在哪改 | 默认 | 影响 |
 | --- | --- | --- | --- |
-| `toggle_key` | `pi-usage.lua` → `M.opts.toggle_key` | `"ctrl+alt+u"` | 全局开关面板的键 |
+| `toggle_key` | `pi-usage.lua` → `M.opts.toggle_key` | `"ctrl+alt+u"` | 全局开关面板的键（macOS 上 = ⌃ Control + ⌥ Option + U） |
 | `script` | `pi-usage.lua` → `M.opts.script` | `~/.local/bin/pi-usage` | 跑哪个脚本 |
 | `ratio` | `pi-usage.lua` → `M.opts.ratio` | `0.68` | **主窗格**占比，面板 = 1 − ratio |
 | `interval` | `pi-usage.lua` → `M.opts.interval` | `2` | 刷新秒数（同时传给 py） |
@@ -146,6 +177,11 @@ QuotaPoller(后台线程, --quota-interval 秒)
 
 > `setup{...}` 传进来的参数会**覆盖** `M.opts` 的同名键（`M.setup` 里 `for k,v in pairs(opts)`），
 > 所以在 `init.lua` 里就能改，不用动源码：
+
+> **关于 `alt` 这个修饰键名**：Rex 沿用 X11 / 终端传统写法，`alt` 在 macOS 上指的是
+> **Option（⌥）**键，不是 ⌘ Command（Rex 认的修饰键名有 `option` / `super` / `command` /
+> `control`，`alt` 是别名）。所以 `ctrl+alt+u` = **⌃ Control + ⌥ Option + U**。
+> 想确认绑定结果：`rex keymap | grep pi_usage`。
 
 ```lua
 dofile(rex_plugins .. "/pi-usage/pi-usage.lua").setup{

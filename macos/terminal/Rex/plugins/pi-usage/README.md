@@ -119,6 +119,21 @@ rex keymap | grep pi_usage   # 应该能看到 ctrl+alt+u -> pi_usage_panel
 | `<C-Q>` | 关闭面板 | 面板获得焦点后（在面板里敲） |
 | `Esc` | 关闭面板 | 面板获得焦点后（在面板里敲） |
 
+### `<C-Alt-U>` 到底按哪几个键（macOS）
+
+| 写法 | macOS 物理按键 | 说明 |
+| --- | --- | --- |
+| `<C-Alt-U>` / Rex 里的 `ctrl+alt+u` | **⌃ Control + ⌥ Option + U**（三个键一起按） | `alt` = **Option（⌥）**，**不是** ⌘ Command |
+| 同一个键写成 `ctrl+option+u` | 完全等价 | Rex 的修饰键名 `option` / `super` / `command` / `control` 都认，`alt` 是沿用 X11 / 终端传统的写法 |
+
+- 物理键盘上 Mac 没有单独的 Alt 键，**Option（⌥）就是 Alt**（Rex 设置里的
+  `terminal.keyboard.option` 问的就是「Option 键发 Alt 还是打特殊字符」）。
+- Rex 自己的默认键位里 `cmd+alt+shift+left` 这类写法把 `cmd`（⌘）和 `alt`（⌥）并列，
+  可以佐证二者不是同一个键。
+- 按 `⌥` + 字母时，**终端输入**默认会变成特殊字符（如 `⌥u` → `˘`）；但本插件的
+  开关键由 Rex 的 `rex.bind` **在终端之前拦截**，所以照样触发面板，不受这个影响。
+- 想确认当前绑的是哪个键：`rex keymap | grep pi_usage`。
+
 > 后三个键是**面板自己的**快捷键，行为跟 mdview 预览窗格一致：
 > 焦点切到面板窗格后直接按 `q` / `Ctrl+Q` / `Esc`，面板立刻消失。
 > 面板没获得焦点时这些键会照常发给下面的 shell，不会误关。
@@ -130,6 +145,34 @@ rex do pi_usage_panel    # 切换：没开就开，开了就关
 rex do pi_usage_open     # 总是开（若已存在同名面板，会先关掉再开，不会叠加）
 rex do pi_usage_close    # 关掉
 ```
+
+默认开在**当前聚焦窗格**旁边。要指定开在某个窗格（例如 AI 聊天窗格）旁边：
+
+```bash
+# -b 指定目标块，--args 给 action 传参（anchor / session_file）
+rex do pi_usage_open -b "$REX_BLOCK"   --args '{"anchor":"'"$REX_BLOCK"'","session_file":"'"$PI_SESSION_FILE"'"}'
+```
+
+| action 参数 | 含义 |
+| --- | --- |
+| `anchor` | 面板分屏的锚点 block id；不给就用当前聚焦块 |
+| `session_file` | 面板要显示的 pi 会话 jsonl 绝对路径；不给就按 cwd / 环境变量猜 |
+
+### 在 AI 聊天窗格里一键打开：`/piusage`
+
+在 pi 里直接敲 `/piusage`（pi 扩展 `~/.pi/agent/extensions/pi-usage-panel.ts`），
+面板就开在**当前这个 AI 聊天窗格的右边**，并绑定**本会话**的 session 文件：
+
+```text
+/piusage          # 切换（没开就开，开了就关）
+/piusage open     # 总是开
+/piusage close    # 关掉
+```
+
+原理：pi 扩展拿环境变量里的 `REX_BLOCK` / `PI_SESSION_FILE`，
+调用 `rex do pi_usage_open -b $REX_BLOCK --args '{"anchor":...,"session_file":...}'`。
+
+> 首次使用需要 `/reload` 让 pi 加载扩展。
 
 ### 直接在终端里跑脚本
 
@@ -194,7 +237,7 @@ pi-usage --no-quota      # 不显示 MiniMax 配额区块
 
 ```lua
 dofile(rex_plugins .. "/pi-usage/pi-usage.lua").setup{
-  toggle_key = "ctrl+alt+u",                     -- 快捷键
+  toggle_key = "ctrl+alt+u",                     -- 快捷键：macOS 上 = ⌃ Control + ⌥ Option + U
   script     = os.getenv("HOME").."/.local/bin/pi-usage", -- 脚本路径
   ratio      = 0.68,                              -- 主窗格占比（面板 = 1 - ratio）
   interval   = 2,                                 -- 刷新秒数
@@ -205,9 +248,9 @@ dofile(rex_plugins .. "/pi-usage/pi-usage.lua").setup{
 
 | 现象 | 原因 / 解法 |
 | --- | --- |
-| 面板显示的是**别的**会话 | cwd 没匹配上（换过目录）；面板标题里的 `via cwd` 会提示；也可以直接 `PI_PANEL_SESSION_FILE=<path> pi-usage` 指定 |
+| 面板显示的是**别的**会话 | cwd 没匹配上（换过目录）；面板标题里的 `via cwd` 会提示；也可以直接 `PI_PANEL_SESSION_FILE=<path> pi-usage` 指定；用 `/piusage` 打开则由 pi 扩展直接传 `session_file`，不会错配 |
 | 面板写着 `no session file found` | `~/.pi/agent/sessions` 下没找到对应 cwd 的 jsonl；先在目标窗格里跑一次 pi |
-| `<C-Alt-U>` 没反应 | 快捷键被系统/别的 App 抢了，或 focus 不在 Rex 窗格；换键（如 `ctrl+alt+i`）或用 `rex do pi_usage_panel` |
+| `<C-Alt-U>` 没反应 | 这是 **⌃ Control + ⌥ Option + U**（`alt` = Option，不是 ⌘）；先确认 Option 键按对了；再查快捷键被系统/别的 App 抢了、或 focus 不在 Rex 窗格；换键（如 `ctrl+alt+i`）或用 `rex do pi_usage_panel` |
 | 面板里数字不动 | 面板是独立进程，看的是 jsonl 的最新记录；确认 pi 会话在写同一个 jsonl |
 | 面板里按 `q` / `Ctrl+Q` 没反应 | 焦点不在面板窗格（键发给了下面的 shell）；先用 `Cmd+\` 切到面板再按；`Ctrl+Q` 若是“输出卡住”，说明 tty 的 `IXON` 没关掉，见 §五 第 4 步 |
 | 面板关不掉 / 关了还留个空窗格 | 检查 `pi-usage.lua` 里 `options.exit.on_completion` 是否为 `true`；`rex config reload` 后再试 |
@@ -221,6 +264,7 @@ dofile(rex_plugins .. "/pi-usage/pi-usage.lua").setup{
 | --- | --- |
 | `pi-usage.lua` | Rex 插件：开 / 关面板、快捷键、三个 action |
 | `pi-usage.py` | 脚本本体：解析 pi session jsonl，渲染面板内容 |
+| `~/.pi/agent/extensions/pi-usage-panel.ts` | pi 扩展：注册 `/piusage` 命令，把面板开在当前 AI 聊天窗格旁 |
 | `~/.local/bin/pi-usage` | 指向 `pi-usage.py` 的软链（全局命令） |
 | `~/.config/rex/init.lua` | 加载插件的地方（`dofile(rex_plugins .. "/pi-usage/pi-usage.lua").setup{}`） |
 | [DEVELOPMENT.md](./DEVELOPMENT.md) | **开发与调试文档**：架构、数据流、API 清单、排错、扩展指南 |

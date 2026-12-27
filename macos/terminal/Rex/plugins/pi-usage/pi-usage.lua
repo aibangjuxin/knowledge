@@ -13,6 +13,7 @@ local LABEL = "pi-tokens"
 
 local M = {}
 M.opts = {
+  -- Toggle key. "alt" is the Option key (macOS): Ctrl+Option+U, not Cmd.
   toggle_key = "ctrl+alt+u",
   -- The script that prints the usage. It ships next to this file as
   -- pi-usage.py; setup() may point it somewhere else.
@@ -120,7 +121,11 @@ local function close_panel()
   return { status = "closed", block_id = block_id }
 end
 
-local function open_panel(ctx)
+-- args (optional):
+--   anchor       block id to split next to; defaults to the focused block
+--   session_file exact pi session file the panel should display
+local function open_panel(ctx, args)
+  args = args or {}
   local session_id = ctx and ctx.session_id
   if not session_id then
     return { status = "error", error = "no session" }
@@ -134,14 +139,17 @@ local function open_panel(ctx)
     S.block_id, S.session_id = nil, nil
   end
 
-  local anchor = focused_block_id(ctx)
+  local anchor = (args.anchor and args.anchor ~= "") and args.anchor or focused_block_id(ctx)
   if not anchor then
     return { status = "error", error = "no focused block to split" }
   end
 
   local cwd = cwd_of(anchor) or os.getcwd()
-  local cmd = "PI_PANEL_CWD=" .. sh_quote(cwd) ..
-              " exec " .. sh_quote(M.opts.script) ..
+  local cmd = "PI_PANEL_CWD=" .. sh_quote(cwd)
+  if args.session_file and args.session_file ~= "" then
+    cmd = cmd .. " PI_PANEL_SESSION_FILE=" .. sh_quote(args.session_file)
+  end
+  cmd = cmd .. " exec " .. sh_quote(M.opts.script) ..
               " --interval " .. tostring(M.opts.interval)
 
   local res, err = rex.session.new_split{
@@ -184,7 +192,7 @@ local function open_panel(ctx)
   }
 end
 
-local function toggle_panel(ctx)
+local function toggle_panel(ctx, args)
   if alive(S.block_id) then return close_panel() end
   local existing = find_panel(ctx and ctx.session_id or S.session_id)
   if existing then
@@ -192,7 +200,7 @@ local function toggle_panel(ctx)
     S.session_id = ctx and ctx.session_id or S.session_id
     return close_panel()
   end
-  return open_panel(ctx)
+  return open_panel(ctx, args)
 end
 
 -- Actions ------------------------------------------------------------------
@@ -212,11 +220,11 @@ end
 local function setup_actions()
   action("pi_usage_panel", "Pi: Token Usage Panel",
          "Toggle the live token-usage panel next to the focused pane",
-         function(ctx) return toggle_panel(ctx) end)
+         function(ctx, args) return toggle_panel(ctx, args) end)
 
   action("pi_usage_open", "Pi: Open Token Usage Panel",
          "Open the live token-usage panel next to the focused pane",
-         function(ctx) return open_panel(ctx) end)
+         function(ctx, args) return open_panel(ctx, args) end)
 
   action("pi_usage_close", "Pi: Close Token Usage Panel",
          "Close the live token-usage panel",

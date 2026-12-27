@@ -1,0 +1,14 @@
+{
+  "githubCopilotApi.server.enabled": true,
+  "githubCopilotApi.server.host": "127.0.0.1",
+  "githubCopilotApi.server.port": 3030,
+  "githubCopilotApi.server.apiKey": "change-me-to-a-long-random-string",
+  "githubCopilotApi.server.allowedHosts": ["127.0.0.1:3030", "localhost:3030"],
+  "githubCopilotApi.server.rateLimitPerMinute": 60,
+  "githubCopilotApi.server.maxConcurrentRequests": 4,
+  "githubCopilotApi.server.requestTimeoutSeconds": 180,
+  "githubCopilotApi.server.maxPayloadSizeMb": 1,
+  "githubCopilotApi.server.enableWebSocket": false,
+  "githubCopilotApi.audit.retentionDays": 30,
+  "githubCopilotApi.audit.logRequestBodies": false
+}

@@ -23,6 +23,7 @@ ai/
 ├── pi-autoresearch.md                       # pi 扩展 pi-autoresearch 使用手册(自主实验回路)
 ├── pi-autoresearch-internals.md             # ★ pi-autoresearch 原理与内部实现(状态机/判定算法/git 账本协议)
 ├── opencode-autoresearch-migration.md       # ★ 把 autoresearch 方法论迁移到 OpenCode(可行性方案+原语映射)
+├── vscode-copilot-api-gateway/        # ★ VS Code 暴露本地 Copilot 网关的可行性评估
 ├── .claude/                            # Claude相关配置或工具
 └── README.md                           # 本说明文件
 ```
@@ -44,6 +45,7 @@ ai/
 - `pi-autoresearch.md`: **pi 扩展 pi-autoresearch 使用手册**——自主实验回路(改代码→跑基准→keep/discard→回滚→循环)的完整用法：`/autoresearch` 子命令、`experiment_set`/`experiment` 工具参数、`.auto/` 会话文件(prompt.md/measure.sh/checks.sh/config.json)、多目标 Pareto 模式、置信度评分(MAD)、TIMING 计时、hooks 钩子、`finalize` 整理可评审分支、快捷键开启与故障排查、**脚本化/非交互驱动踩坑**（必须显式 `/autoresearch` 激活、与 pi-codemode-extension 冲突、两段式 `pi -p` + `pi -c` 配方）、**mp 项目实战案例**（渲染提速 5×，输出逐字节不变）
 - `pi-autoresearch-internals.md`: **pi-autoresearch 原理与内部实现**——源码级拆解:Extension(基建) vs Skill(领域知识) 的分层、`loop.ts` 纯状态机(event→step→effect,三相位 off/paused/on)、**"无限循环"不是定时器而是 Pi 原生 `{continue:true}` 边界**、`experiment` 工具 18 步执行管线、`METRIC`/`TIMING` 协议与格式闸门、**git 账本协议**(keep 纯代码提交 / discard 存 `refs/autoresearch/attempts/<N>` + 回滚)、Pi 会话树为主 + `.auto/log.jsonl` 为辅的持久化、确定性压缩、MAD 置信度与 Pareto/geomean 判定;附**本机实测复盘**(RPC 模式跑通 4 轮把 Python 循环优化到 O(1))与**已知坑**(discard 时 `git clean -fdq` 会删未跟踪文件、`git add -A` 会卷进无关文件、print 模式驱动不了)
 - `opencode-autoresearch-migration.md`: **把 autoresearch 方法论迁移到 OpenCode 的可行性方案**——不搬代码搬**六条不变量**(指标机器可读/判定不由 LLM 说了算/每次尝试只有 keep-discard 两种归宿/工作区永远从上一个已采纳状态出发/续跑用 harness 原生边界/中断即暂停/压缩后从文件重建状态);含 **pi 机制 → OpenCode 原语映射表**(`tool` 插件钩子当裁判、`session.idle`+`session.prompt()` 续跑、`experimental.session.compacting` 确定性压缩、`permission.ask` 免审批、**Automations** experimental REST 定时)、**三档落地路径**(L0 纯提示词 → L1 插件 → L2 闲时)、**六个必须重新设计的点**、落地清单与风险表;附 `opencode-autoresearch/templates/` 参考素材(**未在任何环境安装或跑通**)
+- `vscode-copilot-api-gateway/`: **VS Code ↔ Copilot 本地网关的可行性评估**(自研插件 / 让 pi·OpenCode 调用 VS Code 里的 Copilot)——插件源码剖析(路线清单、配置项、安全模型)、自研骨架与工作量(十个候选路径对比 + 消费端能力矩阵)、消费端接入配置片段与合规风险清单
 - `skill-authoring-playbook.md`: **工艺手册**——把 skill 写好的 12 条技巧(description 路由公式 / 渐进披露 / 决策表 / preflight / 错误阶梯 / 副作用闸门 / 幂等 / few-shot 边界覆盖等)、AI 当作者/审稿人/测试生成器的三种用法、24 分评审打分表、API 漂移的反脆弱手段,以及一份**可直接投喂 AI 的分阶段深化加工任务书**
 
 ## 快速检索
@@ -60,6 +62,7 @@ ai/
 - 把 pi / OpenCode 迁到 VS Code Agent(含 GCP/K8s 访问与 .zshrc 变量影响评估): 查看 `vscode-agent-migration/README.md`
 - 让 pi 自主跑优化循环(性能/体积/训练指标): 查看 `pi-autoresearch.md`(怎么用) + `pi-autoresearch-internals.md`(原理/内部机制/实测复盘)
 - 在 OpenCode 上复现同一套自主优化回路(公司环境): 查看 `opencode-autoresearch-migration.md`
+- 让 pi / OpenCode 调 VS Code 里的 Copilot(本地 3030 网关、自研插件可行性): 查看 `vscode-copilot-api-gateway/README.md`
 
 ## 相关 Skill / 仓库
 - 配套 RAG 实现: `~/git/rag/` (基于 Ollama 的本地 RAG pipeline)
@@ -78,3 +81,14 @@ ai/
 - `vscode-agent-migration/06-迁移执行手册.md`: 交给公司 AI 的 Phase 0-6 可执行手册
 - `vscode-agent-migration/07-验收清单与故障排查.md`: 验收清单与故障排查表
 - `vscode-agent-migration/templates/`: GCP/GKE skill、custom agent、指令、MCP、设置片段与校验脚本
+
+## vscode-copilot-api-gateway/ (新增)
+
+评估「用 VS Code 暴露本地 Copilot 服务，让 pi / OpenCode 等外部 Agent 工具调用」的可行性,
+并对比「现成第三方插件 / 自研内部插件 / Copilot CLI 与 ACP / 消费端原生 provider / 统一网关 / MCP / VS Code Agent Host(AHP) / 反向 Custom Endpoint」十条路径。
+
+- `vscode-copilot-api-gateway/README.md`: 总览、参考链接、关键事实速查
+- `vscode-copilot-api-gateway/01-插件剖析.md`: `github-copilot-api-vscode` 源码级拆解(架构、路由清单、配置项、安全模型、可复用部分)
+- `vscode-copilot-api-gateway/02-自建可行性.md`: 自研 VS Code 网关插件的 API 依赖、最小骨架、MVP 边界、10 个坑、工作量估算
+- `vscode-copilot-api-gateway/03-方案对比与接入.md`: 十方案对比、OpenCode/pi/Continue/aider 消费端能力矩阵、推荐路线与两周 spike 排期、pi/OpenCode 接入配置、风险合规清单
+- `vscode-copilot-api-gateway/templates/`: pi `models.json`、OpenCode `opencode.jsonc`、VS Code 设置片段

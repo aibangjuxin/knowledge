@@ -1,0 +1,13 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "copilot-gateway": {
+      "baseUrl": "http://127.0.0.1:3030/v1",
+      "api": "openai-completions",
+      "apiKey": "$COPILOT_GATEWAY_KEY",
+      "models": [
+        { "id": "gpt-4o-copilot" }
+      ]
+    }
+  }
+}
