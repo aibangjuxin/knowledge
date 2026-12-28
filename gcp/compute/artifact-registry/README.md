@@ -8,6 +8,12 @@
 | [gar-container.md](gar-container.md) | GAR 容器镜像（container）仓库的构建、推送与使用说明 |
 | [cleanup-policy-design.md](cleanup-policy-design.md) | 清理策略**设计稿**：在用集合三层采集、发布侧 tag 规范与策略映射、非生产范围与生产隔离、S0–S8 门禁式执行流程（dry run 评审 → 关闭 dry run → 验证留痕）、风险登记与待确认问题 |
 
+## 相关文档
+
+| 文件 | 内容 |
+|:--|:--|
+| [04-nexus-dev-to-prd-promotion.md](../../devops/docker/docs/04-nexus-dev-to-prd-promotion.md) | Nexus Dev → Nexus PRD → GAR → GKE 的镜像晋级链路：digest 无损复制、扫描/签名/审批四层门禁、审计留痕与巡检（本目录的 GAR 只作为「消费端」，不是构建源） |
+
 ## 脚本
 
 | 文件 | 用途 |
