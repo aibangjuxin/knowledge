@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deploy-plan.xml —— 合法的部署计划示例
+  校验命令: xmllint noout schema deploy-plan.xsd deploy-plan.xml (见 README)
+-->
+<deployPlan xmlns="https://example.com/schema/deploy-plan/1.0" version="1.0">
+  <metadata>
+    <name>example-apiname1</name>
+    <owner>appteam</owner>
+    <createdAt>2026-12-28T10:00:00+08:00</createdAt>
+  </metadata>
+
+  <targets id="target-1">
+    <service>example-apiname1</service>
+    <environment>staging</environment>
+    <replicas>2</replicas>
+    <labels>
+      <label key="tier" value="backend"/>
+      <label key="region" value="internal"/>
+    </labels>
+  </targets>
+
+  <targets id="target-2">
+    <service>example-apiname2</service>
+    <environment>prod</environment>
+    <replicas>4</replicas>
+  </targets>
+
+  <stages name="rollout">
+    <step id="step-1" when="approved">
+      <description>先在 staging 灰度</description>
+      <command>deployctl apply --env staging</command>
+    </step>
+    <step id="step-2">
+      <description>再全量到 prod</description>
+      <command>deployctl apply --env prod</command>
+    </step>
+  </stages>
+</deployPlan>

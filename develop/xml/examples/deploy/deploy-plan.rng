@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deploy-plan.rng —— RELAX NG (紧凑语法) 版本的 schema, 与 deploy-plan.xsd 等价
+  用法: xmllint (noout + relaxng) deploy-plan.rng deploy-plan.xml
+  选型建议: XSD 生态最全(工具/IDE 支持好); RELAX NG 语法更简洁, 适合纯结构约束
+-->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         ns="https://example.com/schema/deploy-plan/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <element name="deployPlan">
+      <attribute name="version"><text/></attribute>
+      <oneOrMore>
+        <element name="metadata">
+          <element name="name"><text/></element>
+          <element name="owner"><text/></element>
+          <optional><element name="createdAt"><data type="dateTime"/></element></optional>
+        </element>
+      </oneOrMore>
+      <oneOrMore>
+        <element name="targets">
+          <attribute name="id"><text/></attribute>
+          <element name="service"><text/></element>
+          <element name="environment">
+            <choice>
+              <value>dev</value>
+              <value>staging</value>
+              <value>prod</value>
+            </choice>
+          </element>
+          <optional><element name="replicas"><data type="nonNegativeInteger"/></element></optional>
+          <optional>
+            <element name="labels">
+              <zeroOrMore>
+                <element name="label">
+                  <attribute name="key"><text/></attribute>
+                  <attribute name="value"><text/></attribute>
+                </element>
+              </zeroOrMore>
+            </element>
+          </optional>
+        </element>
+      </oneOrMore>
+      <optional>
+        <oneOrMore>
+          <element name="stages">
+            <attribute name="name"><text/></attribute>
+            <oneOrMore>
+              <element name="step">
+                <attribute name="id"><text/></attribute>
+                <optional><attribute name="when"><text/></attribute></optional>
+                <optional><element name="description"><text/></element></optional>
+                <element name="command"><text/></element>
+              </element>
+            </oneOrMore>
+          </element>
+        </oneOrMore>
+      </optional>
+    </element>
+  </start>
+</grammar>

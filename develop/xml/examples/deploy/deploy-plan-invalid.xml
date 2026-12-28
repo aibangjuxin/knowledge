@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deploy-plan-invalid.xml —— 故意写错的样例，用来演示 XSD 校验报错
+  错误点:
+    1) environment 取值 "production" 不在枚举内
+    2) replicas 为负数，违反 xs:nonNegativeInteger
+    3) targets 缺少必填的 id 属性
+-->
+<deployPlan xmlns="https://example.com/schema/deploy-plan/1.0" version="1.0">
+  <metadata>
+    <name>example-apiname1</name>
+    <owner>appteam</owner>
+  </metadata>
+
+  <targets>
+    <service>example-apiname1</service>
+    <environment>production</environment>
+    <replicas>-1</replicas>
+  </targets>
+</deployPlan>

@@ -28,7 +28,7 @@
 
 | Path            | Description                                                     |
 | --------------- | --------------------------------------------------------------- |
-| `develop/`      | 语言与工具链：go、java、node、python、rust、React、shell-review  |
+| `develop/`      | 语言与工具链：go、java、node、python、rust、React、shell-review、xml |
 | `bin/`          | 可执行工具脚本：git 辅助、fm、链接检查、索引生成器               |
 | `scripts/`      | 仓库闸门脚本：脱敏检查 / 替换 / 钩子安装                        |
 | `database/`     | 数据库：SQL、Redis、数据建模                                    |

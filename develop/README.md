@@ -13,3 +13,4 @@
 - `python/`: 子目录: docs, examples, lex, nba, scripts
 - `vscode/`: 文件: README.md, plug.md, strings-antigravity.md
 - `dev-tools/`: 文件: orca.md — Worktree-Native IDE for parallel AI coding agents
+- `xml/`: 子目录: docs, examples — XML 语法、校验（XSD / Schematron / RELAX NG）、最佳实践与安全解析

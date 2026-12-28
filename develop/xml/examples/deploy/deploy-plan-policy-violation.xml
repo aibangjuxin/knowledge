@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deploy-plan-policy-violation.xml —— XSD 合法, 但违反 Schematron 业务规则
+  违反点: prod 环境既没有审批步骤, 副本数 20 也超过上限 10
+-->
+<deployPlan xmlns="https://example.com/schema/deploy-plan/1.0" version="1.0">
+  <metadata>
+    <name>example-apiname1</name>
+    <owner>appteam</owner>
+  </metadata>
+
+  <targets id="target-1">
+    <service>example-apiname1</service>
+    <environment>prod</environment>
+    <replicas>20</replicas>
+  </targets>
+</deployPlan>

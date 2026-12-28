@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deploy-plan.xsd —— 部署计划 XML 的 XML Schema (XSD 1.0) 定义
+  targetNamespace: https://example.com/schema/deploy-plan/1.0
+  版本策略：schema URI 里带版本号 (1.0)，破坏性变更时升到 1.1 并保留旧版本文件。
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:dp="https://example.com/schema/deploy-plan/1.0"
+           targetNamespace="https://example.com/schema/deploy-plan/1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="1.0">
+
+  <!-- 根元素 -->
+  <xs:element name="deployPlan" type="dp:DeployPlanType"/>
+
+  <xs:complexType name="DeployPlanType">
+    <xs:sequence>
+      <xs:element name="metadata" type="dp:MetadataType"/>
+      <xs:element name="targets" type="dp:TargetType" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="stages" type="dp:StageType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="MetadataType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="owner" type="xs:string"/>
+      <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TargetType">
+    <xs:sequence>
+      <xs:element name="service" type="xs:string"/>
+      <xs:element name="environment" type="dp:EnvironmentType"/>
+      <xs:element name="replicas" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="labels" type="dp:LabelsType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- 环境枚举：用 XSD 枚举把取值范围写进 schema，校验期就能挡住拼写错误 -->
+  <xs:simpleType name="EnvironmentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="dev"/>
+      <xs:enumeration value="staging"/>
+      <xs:enumeration value="prod"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- 标签集合：key/value 列表，属性无序 -->
+  <xs:complexType name="LabelsType">
+    <xs:sequence>
+      <xs:element name="label" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="key" type="xs:string" use="required"/>
+          <xs:attribute name="value" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="StageType">
+    <xs:sequence>
+      <xs:element name="step" type="dp:StepType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="StepType">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <xs:element name="command" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="when" type="xs:string" use="optional"/>
+  </xs:complexType>
+
+</xs:schema>

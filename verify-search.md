@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-27
+**Last Updated:** 2026-12-28
 
 ## Shell Scripts (`.sh`)
 
@@ -167,6 +167,7 @@
 | `develop/node/scripts/convert-cert.sh` | 证书格式转换脚本 |
 | `develop/node/scripts/test-local.sh` | 本地测试脚本 |
 | `develop/shell-review/skill/scripts/review.sh` | review.sh — one-shot Shell script audit driver |
+| `develop/xml/scripts/validate-xml.sh` | validate-xml.sh —— XML 校验脚本（well-formed + XSD + Schematron） |
 
 ### GitOps / Argo CD Scripts
 
@@ -3700,6 +3701,11 @@
 | `develop/software-abstraction-mechanisms.md` | 可替换组件的抽象机制 · 从 Handler 到一整族设计手法 |
 | `develop/software-engineering-concept-map.md` | 软件工程概念地图 · 开发者的高层心智模型 |
 | `develop/software-properties.md` | 软件系统的关键性质 · 开发者应该主动考虑的那几十个"性质" |
+| `develop/xml/README.md` | XML 实践与校验 |
+| `develop/xml/docs/01-xml-syntax-basics.md` | XML 语法基础 |
+| `develop/xml/docs/02-xml-validation.md` | XML 校验体系 |
+| `develop/xml/docs/03-xml-best-practices.md` | XML 最佳实践 |
+| `develop/xml/docs/04-xml-security-and-parsing.md` | XML 安全与解析 |
 | `gif/README.md` | GIF |
 | `gif/docs/shio-code.md` | 使用说明 |
 | `knowledge-mindmap.md` | Knowledge 知识库总览分析 |
