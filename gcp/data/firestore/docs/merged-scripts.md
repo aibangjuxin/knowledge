@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2025-12-30 19:34:14
-Directory: /Users/lex/git/knowledge/firestore
+Directory: ../../../../firestore
 
 ## `firestore-get-collection-chatgpt.sh`
 

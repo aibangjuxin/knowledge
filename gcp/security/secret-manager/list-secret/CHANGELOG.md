@@ -194,6 +194,6 @@ bash list-secrets-groups-sa.sh
 ## 支持
 
 如有问题或建议，请：
-1. 查看 [README-audit-scripts.md](../README-audit-scripts.md)
-2. 查看 [QUICK-REFERENCE.md](../QUICK-REFERENCE.md)
+1. 查看 [README-audit-scripts.md](README-audit-scripts.md)
+2. 查看 [QUICK-REFERENCE.md](QUICK-REFERENCE.md)
 3. 查看 [BUGFIX-NOTES.md](./BUGFIX-NOTES.md)

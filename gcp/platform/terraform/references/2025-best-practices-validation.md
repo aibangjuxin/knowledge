@@ -1,6 +1,6 @@
 # GCP Terraform Monorepo Best Practices — 2025/2026 Validation
 
-> Web research conducted 2026-06-27 to validate the v1 layout at `/Users/lex/git/knowledge/gcp/platform/terraform/` against current authoritative sources.
+> Web research conducted 2026-06-27 to validate the v1 layout at `..` against current authoritative sources.
 > Verdict at-a-glance: **v1 layout is still best-practice**. Only one notable shift: the foundation blueprint now uses `<stage>/business_unit_<n>/<env>/` instead of a flat `envs/<env>/` layout — see Q2.
 
 ---

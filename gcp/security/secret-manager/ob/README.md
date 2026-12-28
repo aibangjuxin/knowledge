@@ -70,7 +70,7 @@ ob/
 **一条命令跑完整条流程**（推荐）：
 
 ```bash
-cd /Users/lex/git/knowledge/gcp/security/secret-manager/ob
+cd .
 
 # 本机
 python3 app/main.py --job app/config/job.example.json

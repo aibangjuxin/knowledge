@@ -129,7 +129,7 @@ GCP 文档常写"前 5 条 forwarding rules per project per region 免费",但�
 | **Global External Application LB** (`EXTERNAL_MANAGED` global) | **~$0.035-$0.045/小时 ≈ $25-32/月/实例** `[std]`(Global 比 Regional 贵) | $0.025/GB |
 | **Regional External Application LB** (`EXTERNAL_MANAGED` regional) | ~$0.035/小时 | $0.008-0.025/GB |
 
-### 3.3 真实账单复盘(Lex 2026-06-20 工程 `aibang-12345678-ajbx-dev` europe-west2)
+### 3.3 真实账单复盘(Lex 2026-06-20 工程 `aibang-12345678-clientb-dev` europe-west2)
 
 | 来源 | L7 Envoy 月费 |
 |---|---:|
@@ -599,7 +599,7 @@ summary:
 
 ## 12. 与 Lex 工程相关的额外参考
 
-- 工程账单复盘 + pause/resume 脚本:`/Users/lex/git/gcp/cost/`(aibang-12345678-ajbx-dev 实际数据)
+- 工程账单复盘 + pause/resume 脚本:`.`(aibang-12345678-clientb-dev 实际数据)
 - LB / mTLS / PSC 通用配置文档:知识库 `gcp/network/glb/`、`gcp/security/mtls/`、`gcp/network/psc/`
 - PSC vs VPC Peering cost/quota 对比(已有 Aug 2025 数字基线):`gcp/network/psc/psc-with-vpc-peering-quota-cost.md`
 - 日志成本优化(详细):`gcp/observability/cost/gcp-cost/gcp-log-cost.md`

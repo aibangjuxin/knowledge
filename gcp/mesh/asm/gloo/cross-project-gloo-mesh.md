@@ -169,7 +169,7 @@ apiVersion: networking.istio.io/v1beta1
 kind: Gateway
 metadata:
   name: runtime-team-gateway
-  namespace: abjx-int
+  namespace: clienta-int
 spec:
   selector:
     app: runtime-istio-ingressgateway
@@ -179,10 +179,10 @@ spec:
       name: https-team
       protocol: HTTPS
     hosts:
-    - "*.abjx.appdev.aibang"
+    - "*.clienta.appdev.aibang"
     tls:
       mode: SIMPLE
-      credentialName: wildcard-abjx-appdev-aibang-cert
+      credentialName: wildcard-clienta-appdev-aibang-cert
       minProtocolVersion: TLSV1_2
 ```
 
@@ -194,22 +194,22 @@ apiVersion: networking.gloo.solo.io/v2
 kind: VirtualGateway
 metadata:
   name: runtime-team-gateway
-  namespace: abjx-int
+  namespace: clienta-int
 spec:
   workloads:
   - selector:
       labels:
         app: gloo-gateway        # Gloo Gateway Pod 标签
-      namespace: abjx-int
+      namespace: clienta-int
   listeners:
   - http: {}
     port:
       number: 443
     tls:
       mode: SIMPLE
-      secretName: wildcard-abjx-appdev-aibang-cert
+      secretName: wildcard-clienta-appdev-aibang-cert
     allowedRouteTables:
-    - host: "*.abjx.appdev.aibang"
+    - host: "*.clienta.appdev.aibang"
 ```
 
 **差异说明**：
@@ -227,13 +227,13 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
 metadata:
-  name: api1-abjx-vs
-  namespace: abjx-int
+  name: api1-clienta-vs
+  namespace: clienta-int
 spec:
   gateways:
   - runtime-team-gateway
   hosts:
-  - api1.abjx.appdev.aibang
+  - api1.clienta.appdev.aibang
   http:
   - name: route-api1
     match:
@@ -241,7 +241,7 @@ spec:
         prefix: /
     route:
     - destination:
-        host: api1-backend.abjx-int.svc.cluster.local
+        host: api1-backend.clienta-int.svc.cluster.local
         port:
           number: 8443
     timeout: 60s
@@ -258,14 +258,14 @@ spec:
 apiVersion: networking.gloo.solo.io/v2
 kind: RouteTable
 metadata:
-  name: api1-abjx-rt
-  namespace: abjx-int
+  name: api1-clienta-rt
+  namespace: clienta-int
 spec:
   hosts:
-  - api1.abjx.appdev.aibang
+  - api1.clienta.appdev.aibang
   virtualGateways:
   - name: runtime-team-gateway
-    namespace: abjx-int
+    namespace: clienta-int
   http:
   - name: route-api1
     matchers:
@@ -275,7 +275,7 @@ spec:
       destinations:
       - ref:
           name: api1-backend
-          namespace: abjx-int
+          namespace: clienta-int
         port:
           number: 8443
     labels:
@@ -299,13 +299,13 @@ apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
   name: api1-backend-dr
-  namespace: abjx-int
+  namespace: clienta-int
 spec:
-  host: api1-backend.abjx-int.svc.cluster.local
+  host: api1-backend.clienta-int.svc.cluster.local
   trafficPolicy:
     tls:
       mode: SIMPLE
-      sni: api1.abjx.appdev.aibang
+      sni: api1.clienta.appdev.aibang
 ```
 
 **Gloo Mesh 等价配置**：
@@ -316,16 +316,16 @@ apiVersion: trafficcontrol.policy.gloo.solo.io/v2
 kind: TrafficPolicy
 metadata:
   name: api1-backend-tls
-  namespace: abjx-int
+  namespace: clienta-int
 spec:
   applyToDestinations:
   - selector:
       name: api1-backend
-      namespace: abjx-int
+      namespace: clienta-int
   policy:
     tls:
       mode: SIMPLE
-      sni: api1.abjx.appdev.aibang
+      sni: api1.clienta.appdev.aibang
 ```
 
 **差异说明**：
@@ -342,11 +342,11 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: api1-abjx-se
-  namespace: abjx-int
+  name: api1-clienta-se
+  namespace: clienta-int
 spec:
   hosts:
-  - api1.abjx.appdev.aibang
+  - api1.clienta.appdev.aibang
   location: MESH_INTERNAL
   ports:
   - number: 443
@@ -362,11 +362,11 @@ spec:
 apiVersion: networking.gloo.solo.io/v2
 kind: ExternalService
 metadata:
-  name: api1-abjx-ext
-  namespace: abjx-int
+  name: api1-clienta-ext
+  namespace: clienta-int
 spec:
   hosts:
-  - api1.abjx.appdev.aibang
+  - api1.clienta.appdev.aibang
   ports:
   - name: https
     number: 443
@@ -380,8 +380,8 @@ spec:
 | 资源 | 文件 | 原因 |
 | --- | --- | --- |
 | Nginx 配置 | `server_name`, `proxy_pass`, `proxy_ssl_*` | Nginx 不感知 mesh 类型 |
-| Pod TLS Secret | `wildcard-abjx-appdev-aibang-pod-cert` | K8s Secret 通用 |
-| Gateway TLS Secret | `wildcard-abjx-appdev-aibang-cert` | K8s Secret 通用 |
+| Pod TLS Secret | `wildcard-clienta-appdev-aibang-pod-cert` | K8s Secret 通用 |
+| Gateway TLS Secret | `wildcard-clienta-appdev-aibang-cert` | K8s Secret 通用 |
 | Deployment | Pod 监听 8443 + 挂载证书 | 应用层不变 |
 | Service | `api1-backend:8443` | K8s Service 通用 |
 
@@ -419,7 +419,7 @@ meshctl cluster register \
 ### Phase 2：部署 Gloo Gateway
 
 ```bash
-# 部署 Gloo Gateway 到 abjx-int namespace
+# 部署 Gloo Gateway 到 clienta-int namespace
 # 使用与 ASM Ingress Gateway 相同的 Service type: LoadBalancer
 # 确保 ILB 流量能到达新 Gateway
 ```
@@ -439,24 +439,24 @@ meshctl cluster register \
 
 ```bash
 # North-South 验证
-curl --resolve api1.abjx.appdev.aibang:443:<NGINX_IP> \
-     https://api1.abjx.appdev.aibang/healthz -v
+curl --resolve api1.clienta.appdev.aibang:443:<NGINX_IP> \
+     https://api1.clienta.appdev.aibang/healthz -v
 
 # 检查项:
-# 1. Nginx Host 保持 api1.abjx.appdev.aibang ✓
-# 2. Gloo Gateway 匹配 *.abjx.appdev.aibang ✓
+# 1. Nginx Host 保持 api1.clienta.appdev.aibang ✓
+# 2. Gloo Gateway 匹配 *.clienta.appdev.aibang ✓
 # 3. Gateway → Pod 使用 TLS ✓
-# 4. Pod 证书 SAN 覆盖 api1.abjx.appdev.aibang ✓
+# 4. Pod 证书 SAN 覆盖 api1.clienta.appdev.aibang ✓
 ```
 
 ```bash
 # East-West 验证
-kubectl exec -n abjx-int -it <api2-pod> -- \
-  curl https://api1.abjx.appdev.aibang/healthz -v
+kubectl exec -n clienta-int -it <api2-pod> -- \
+  curl https://api1.clienta.appdev.aibang/healthz -v
 
 # 确认:
 # 1. 内部 DNS 解析正确 ✓
-# 2. 返回证书为 *.abjx.appdev.aibang ✓
+# 2. 返回证书为 *.clienta.appdev.aibang ✓
 ```
 
 ### Phase 5：下线 ASM
@@ -464,9 +464,9 @@ kubectl exec -n abjx-int -it <api2-pod> -- \
 ```bash
 # 确认所有流量已切换到 Gloo Gateway
 # 删除旧 ASM 资源
-kubectl delete gateway runtime-team-gateway -n abjx-int
-kubectl delete virtualservice api1-abjx-vs -n abjx-int
-kubectl delete destinationrule api1-backend-dr -n abjx-int
+kubectl delete gateway runtime-team-gateway -n clienta-int
+kubectl delete virtualservice api1-clienta-vs -n clienta-int
+kubectl delete destinationrule api1-backend-dr -n clienta-int
 
 # 卸载 ASM
 # 注意：按 Google 文档操作，避免影响 sidecar
@@ -495,14 +495,14 @@ sequenceDiagram
     participant G as Gloo Gateway
     participant P as Pod
 
-    C->>N: HTTPS api1.abjx.appdev.aibang
-    Note over N: 终止 TLS（cert: *.abjx.appdev.aibang）
-    N->>G: HTTPS api1.abjx.appdev.aibang
+    C->>N: HTTPS api1.clienta.appdev.aibang
+    Note over N: 终止 TLS（cert: *.clienta.appdev.aibang）
+    N->>G: HTTPS api1.clienta.appdev.aibang
     Note over N,G: 保持 Host/SNI 为业务域名
     Note over G: VirtualGateway SIMPLE 终止 TLS
     G->>G: RouteTable 进行 HTTP 路由
     G->>P: 新建 TLS 到 api1-backend:8443
-    Note over G,P: TrafficPolicy.tls.sni=api1.abjx.appdev.aibang
+    Note over G,P: TrafficPolicy.tls.sni=api1.clienta.appdev.aibang
     Note over P: Pod 终止业务 TLS
     P-->>G: HTTPS response
     G-->>N: HTTPS response
@@ -543,20 +543,20 @@ ILB 的后端 Service 需要从指向 ASM Ingress Gateway 的 Pod 切换为指�
 
 ```bash
 # 旧：ILB → ASM Ingress Gateway Service
-# Service: runtime-istio-ingressgateway.abjx-int.svc.cluster.local:443
+# Service: runtime-istio-ingressgateway.clienta-int.svc.cluster.local:443
 
 # 新：ILB → Gloo Gateway Service
-# Service: gloo-gateway.abjx-int.svc.cluster.local:443
+# Service: gloo-gateway.clienta-int.svc.cluster.local:443
 ```
 
 **Nginx 的 `proxy_pass` 也需要对应修改**：
 
 ```nginx
 # 旧
-proxy_pass https://runtime-istio-ingressgateway.abjx-int.svc.cluster.local:443;
+proxy_pass https://runtime-istio-ingressgateway.clienta-int.svc.cluster.local:443;
 
 # 新
-proxy_pass https://gloo-gateway.abjx-int.svc.cluster.local:443;
+proxy_pass https://gloo-gateway.clienta-int.svc.cluster.local:443;
 ```
 
 ### 8.2 健康检查通道
@@ -625,8 +625,8 @@ GLB → PSC NEG → Service Attachment → ILB → Gateway 的健康检查链路
 - [Gloo Gateway 文档](https://docs.solo.io/gloo-mesh-gateway/)
 - [Solo.io: Migrating from Istio to Gloo Mesh](https://www.solo.io/topics/istio/istio-to-gloo-mesh/)
 - [Gloo Mesh API Reference](https://docs.solo.io/gloo-mesh-enterprise/latest/reference/api/)
-- 本仓库：[nginx+simple+merge.md](../../nginx/docs/proxy-pass/nginx+simple+merge.md) — 端到端 TLS 硬需求
-- 本仓库：[cross-project-sre-summary.md](../cross-project/cross-project-sre-summary.md) — SRE 监控需求
+- 本仓库：[nginx+simple+merge.md](../../../../webservice/nginx/docs/proxy-pass/nginx+simple+merge.md) — 端到端 TLS 硬需求
+- 本仓库：[cross-project-sre-summary.md](../../../network/cross-project/cross-project-sre-summary.md) — SRE 监控需求
 
 ---
 

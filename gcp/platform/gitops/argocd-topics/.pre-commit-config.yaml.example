@@ -1,0 +1,31 @@
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: check-yaml              # YAML 语法校验(Crossplane/Argo CD 最重要)
+  - id: check-json
+  - id: check-merge-conflict
+  - id: detect-private-key      # 私钥拦截
+  - id: end-of-file-fixer
+  - id: trailing-whitespace
+- repo: https://github.com/adrienverge/yamllint
+  rev: v1.35.1
+  hooks:
+  - id: yamllint
+    args: [--config-file=precommit/.yamllint.yml]
+- repo: https://github.com/shellcheck-py/shellcheck-py
+  rev: v0.10.0.1
+  hooks:
+  - id: shellcheck
+- repo: https://github.com/gitleaks/gitleaks
+  rev: v8.24.0
+  hooks:
+  - id: gitleaks
+- repo: local
+  hooks:
+  - id: cr-consistency            # 仓库自己的检查(unsupported = 调本机 bash)
+    entry: ./tooling/check-cr-consistency.sh
+    language: unsupported
+    pass_filenames: false
+    always_run: true
+    stages: [pre-commit, pre-push]

@@ -81,7 +81,7 @@
 ### 对当前文档和清单的影响
 
 1. `GKE Standard` 仍然适合这个方案，这一点不变。
-2. 但当前 [istioyaml](/Users/lex/git/knowledge/gcp/mesh/asm/istioyaml) 清单 **不是 Squid 场景的可直接 apply 版本**。
+2. 但当前 [istioyaml](../istioyaml) 清单 **不是 Squid 场景的可直接 apply 版本**。
 3. 这套清单成立的前提是“上游是 relay 型 proxy / 非显式代理 / 或透明插入式出口”。
 4. 如果要继续保留 `Pod -> sidecar -> egress gateway -> Squid -> SaaS` 这条链路，那么 egress gateway 需要具备对 Squid 发显式代理请求的能力，通常意味着：
    - 对 HTTPS 出站生成 `CONNECT`
@@ -97,7 +97,7 @@
 
 如果你要看专门面向 Squid 的版本，请直接参考：
 
-- [istio-egress-squid.md](/Users/lex/git/knowledge/gcp/mesh/asm/istio-egress-squid.md)
+- [istio-egress-squid.md](istio-egress-squid.md)
 ## 1. Goal and Constraints
 
 ### 目标
@@ -245,7 +245,7 @@ flowchart TD
 
 ### 4.0 对当前清单的修正说明
 
-当前目录下的 [istioyaml](/Users/lex/git/knowledge/gcp/mesh/asm/istioyaml) 清单：
+当前目录下的 [istioyaml](../istioyaml) 清单：
 
 - **不是** `Squid explicit forward proxy` 的可直接 apply 版本
 - 它对应的是“relay 型上游 / 非显式代理”的示例

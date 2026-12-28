@@ -56,7 +56,7 @@ If you only want "GCP platform" counts, it is often better to make Kubernetes co
 ## Run
 
 ```bash
-cd /Users/lex/git/knowledge/gcp/ops/gcp-infor
+cd ..
 
 # Preflight only
 ./assistant/gcp-preflight.sh --project YOUR_PROJECT_ID

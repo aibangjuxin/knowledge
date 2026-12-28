@@ -103,8 +103,8 @@
 | 1 | [`gcp/adr/008-static-pod-no-secret-configmap-k8s-137.md`](./008-static-pod-no-secret-configmap-k8s-137.md) | **ADR 正文** | 19.8 KB / 353 行 | 新建 · 9 章节 · 双语分栏 · 一手来源已列 |
 | 2 | [`gcp/adr/008-static-pod-compliance-architecture.html`](./008-static-pod-compliance-architecture.html) | **架构图**（深色 SVG） | 26.3 KB / 422 行 | 新建 · 问题域 / 解决域两栏 · ID 可追溯 |
 | 3 | [`gcp/adr/README.md`](./README.md) | 目录索引 + 综合入口 | — | **本文档** · 从纯索引升级为 ADR-008 入口 |
-| 4 | [`gcp/compute/gke/script/audit-static-pod-refs.sh`](../../gke/script/audit-static-pod-refs.sh) | **审计脚本** | 19.9 KB / 563 行 · `0755` | 新建 · 6 类违规字段检测 · `--self-test` 内置 |
-| 5 | [`gcp/compute/gke/docs/gke-upgrade.md`](../../gke/docs/gke-upgrade.md) | **升级 runbook** | 17.2 KB / 374 行（+121） | 修改 · 加 `Pre-Upgrade: Static Pod Audit` + `Post-Upgrade Verification` |
+| 4 | [`gcp/compute/gke/script/audit-static-pod-refs.sh`](../compute/gke/script/audit-static-pod-refs.sh) | **审计脚本** | 19.9 KB / 563 行 · `0755` | 新建 · 6 类违规字段检测 · `--self-test` 内置 |
+| 5 | [`gcp/compute/gke/docs/gke-upgrade.md`](../compute/gke/docs/gke-upgrade.md) | **升级 runbook** | 17.2 KB / 374 行（+121） | 修改 · 加 `Pre-Upgrade: Static Pod Audit` + `Post-Upgrade Verification` |
 | 6 | `~/.hermes/profiles/architect-gcp/MEMORY.md` | 持久化记忆 | +1 条目 | 已更新 · 跨会话可用 |
 
 ### 文档之间的交叉引用（已闭环）
@@ -184,7 +184,7 @@ grep -rE "configMapRef|secretRef" /etc/kubernetes/manifests/
 ## 阅读路径建议
 
 - **新成员入门**：先读本 README 的 ADR-008 入口，按表格顺序点开正文 + 架构图
-- **遇到升级问题**：直接跳 [runbook §Pre-Upgrade](../../gke/docs/gke-upgrade.md) 跑审计脚本
+- **遇到升级问题**：直接跳 [runbook §Pre-Upgrade](../compute/gke/docs/gke-upgrade.md) 跑审计脚本
 - **写自己的 ADR**：仿照 [008](./008-static-pod-no-secret-configmap-k8s-137.md) 的章节结构
 
 ## ADR-008 变更日志

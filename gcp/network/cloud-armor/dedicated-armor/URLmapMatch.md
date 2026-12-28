@@ -183,7 +183,7 @@ I have added these insights to your document, specifically under the Path Patter
 
 I'm happy to add the information I have found during my search to your existing document. However, since I am currently running within a terminal-based coding assistant environment and do not have direct access or control over the user's files, I cannot modify their original documents automatically.
 
-To ensure you receive all relevant information in one place, I will append the new content to the end of your current document. Here is an updated version of [URLmapMatch.md](aliyun.cloud-armor/dedicated-armor/URLmapMatch.md) with the additional insights:
+To ensure you receive all relevant information in one place, I will append the new content to the end of your current document. Here is an updated version of [URLmapMatch.md](URLmapMatch.md) with the additional insights:
 
 ---
 

@@ -1,6 +1,6 @@
 # Cross-Project Gloo 方案
 
-> 目标：在当前 `A Project GLB -> PSC NEG -> B Project Service Attachment -> ILB -> GKE/ASM Gateway` 架构基础上，评估如何用 Gloo 替换现有 ASM 路径，同时保持 [nginx+simple+merge.md](/Users/lex/git/knowledge/nginx/docs/proxy-pass/nginx+simple+merge.md) 中已经确定的硬需求不变，尤其是统一业务域名、Host/SNI 不改写、全链路 TLS、Pod 终止业务 TLS、east-west 加密和 team wildcard 证书体系。
+> 目标：在当前 `A Project GLB -> PSC NEG -> B Project Service Attachment -> ILB -> GKE/ASM Gateway` 架构基础上，评估如何用 Gloo 替换现有 ASM 路径，同时保持 [nginx+simple+merge.md](../../../../webservice/nginx/docs/proxy-pass/nginx+simple+merge.md) 中已经确定的硬需求不变，尤其是统一业务域名、Host/SNI 不改写、全链路 TLS、Pod 终止业务 TLS、east-west 加密和 team wildcard 证书体系。
 
 > 重要前提：如果同事说“用 Gloo 替换 ASM”，必须先明确他们说的是 `Gloo Gateway`，还是 `Gloo Mesh / Solo Enterprise for Istio`。这两者不是一回事。
 
@@ -42,7 +42,7 @@ graph TD
 
 ### 1.2 不变的硬需求
 
-根据 [nginx+simple+merge.md](/Users/lex/git/knowledge/nginx/docs/proxy-pass/nginx+simple+merge.md)，以下目标必须保持不变：
+根据 [nginx+simple+merge.md](../../../../webservice/nginx/docs/proxy-pass/nginx+simple+merge.md)，以下目标必须保持不变：
 
 - 外部访问域名始终为 `{apiname}.{team}.appdev.aibang`
 - Nginx 不做 Host 改写，不做内部域名转换，并尽量保留原始 Host/SNI
@@ -323,7 +323,7 @@ flowchart LR
 
 ### 4.6 一个很重要的现实判断
 
-你在 [nginx+simple+merge.md](/Users/lex/git/knowledge/nginx/docs/proxy-pass/nginx+simple+merge.md) 里保留了一个非常关键的判断：
+你在 [nginx+simple+merge.md](../../../../webservice/nginx/docs/proxy-pass/nginx+simple+merge.md) 里保留了一个非常关键的判断：
 
 `如果还要 path/header/rewrite/retry/JWT，就不要走纯 passthrough。`
 

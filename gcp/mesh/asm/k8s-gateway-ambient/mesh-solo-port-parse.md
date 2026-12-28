@@ -3,7 +3,7 @@
 > **作者**: architect-gcp Bot
 > **日期**: 2026-09-25
 > **范围**: Istio ambient mesh + Solo Istio 1.30+ 全端口清单 + 在 NetworkPolicy 中的角色
-> **触发**: `grep -rnE '\b15[0-9]{3}\b' /Users/lex/git/gcp/gateway-2.0/k8s-gateway-ambient/` 拿到的端口,加上官方文档补全
+> **触发**: `grep -rnE '\b15[0-9]{3}\b' .` 拿到的端口,加上官方文档补全
 > **来源**:
 >   - ztunnel 官方 ARCHITECTURE.md (`github.com/istio/ztunnel`)
 >   - Istio 官方 Application Requirements (`istio.io/latest/docs/ops/deployment/application-requirements/`)

@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-09-06 18:48:33
-Directory: /Users/lex/git/gcp/ingress/public-mtls-global-ingress/cert
+Directory: ../../../../safe/cert
 
 ## `inspect-certs-linux.sh`
 
@@ -377,7 +377,7 @@ echo "════════════════════════�
 # Usage:
 #   ./e2e-test.sh --global-ip 8.233.132.127 --domain tenantmtls.taobao.example.uk
 #   ./e2e-test.sh --global-ip 8.233.132.127 --domain tenantmtls.taobao.example.uk \
-#                  --project aibang-12345678-ajbx-dev
+#                  --project aibang-12345678-clientb-dev
 #   ./e2e-test.sh --help
 #
 # Exit codes:
@@ -415,7 +415,7 @@ ${BOLD}Required:${RESET}
   --domain=DOMAIN       TLS SAN domain (e.g. tenantmtls.taobao.example.uk)
 
 ${BOLD}Optional:${RESET}
-  --project=PROJECT     GCP project ID (default: aibang-12345678-ajbx-dev)
+  --project=PROJECT     GCP project ID (default: aibang-12345678-clientb-dev)
   --path=PATH           URL path to GET (default: /)
   --scenarios=LIST      Comma-separated scenario numbers (default: 1,2,3,4,5,6,7)
   --quiet               Suppress per-step output
@@ -438,7 +438,7 @@ EOF
 # -----------------------------------------------------------------------------
 GLOBAL_IP=""
 DOMAIN=""
-PROJECT="aibang-12345678-ajbx-dev"
+PROJECT="aibang-12345678-clientb-dev"
 REQ_PATH="/"
 SCENARIOS="1,2,3,4,5,6,7"
 QUIET=false
@@ -818,12 +818,12 @@ FINAL_SUMMARY="${TR_DIR}/final-summary.md"
     echo
     echo "## Architecture summary"
     echo
-    echo "- **Frontend:** Global External Managed HTTPS LB (\`ajbx-public-mtls-fr-global\`)"
-    echo "- **mTLS:** TrustConfig (\`ajbx-mtls-trust-config-global\`) + ServerTlsPolicy (\`ajbx-mtls-server-tls-policy-global\`, REJECT_INVALID)"
-    echo "- **Backend service:** Global Backend Service (\`ajbx-public-mtls-bs-global\`, EXTERNAL_MANAGED, HTTPS)"
-    echo "- **PSC bridge:** \`ajbx-public-mtls-global-neg\` → Producer SA \`ajbx-tenant-vpc-mtls-sa-global\`"
-    echo "- **Producer:** MIG (\`ajbx-tenant-vpc-mtls-mig\`) via INTERNAL TCP passthrough NLB (\`ajbx-tenant-vpc-mtls-tp-bs\`) with allow-global-access"
-    echo "- **Server cert:** TrustAsia DV (\`ajbx-public-mtls-cert-global\`)"
+    echo "- **Frontend:** Global External Managed HTTPS LB (\`clientb-public-mtls-fr-global\`)"
+    echo "- **mTLS:** TrustConfig (\`clientb-mtls-trust-config-global\`) + ServerTlsPolicy (\`clientb-mtls-server-tls-policy-global\`, REJECT_INVALID)"
+    echo "- **Backend service:** Global Backend Service (\`clientb-public-mtls-bs-global\`, EXTERNAL_MANAGED, HTTPS)"
+    echo "- **PSC bridge:** \`clientb-public-mtls-global-neg\` → Producer SA \`clientb-tenant-vpc-mtls-sa-global\`"
+    echo "- **Producer:** MIG (\`clientb-tenant-vpc-mtls-mig\`) via INTERNAL TCP passthrough NLB (\`clientb-tenant-vpc-mtls-tp-bs\`) with allow-global-access"
+    echo "- **Server cert:** TrustAsia DV (\`clientb-public-mtls-cert-global\`)"
     echo
     echo "## Per-scenario details"
     echo
@@ -884,7 +884,7 @@ echo "   ${FINAL_SUMMARY}                  (overall)"
 #
 # Common options:
 #   --url-map=NAME     (default: lex-poc-mtls-um-global, or $URL_MAP)
-#   --project=ID       (default: aibang-12345678-ajbx-dev, or $PROJECT)
+#   --project=ID       (default: aibang-12345678-clientb-dev, or $PROJECT)
 #   --matcher=NAME     path matcher name (default: pm-tenant)
 #   --backup-dir=PATH  (default: <script dir>/urlmap-backups)
 #   --yes / -y         skip interactive confirmation
@@ -943,7 +943,7 @@ for arg in "$@"; do
   esac
 done
 
-: "${PROJECT:=aibang-12345678-ajbx-dev}"
+: "${PROJECT:=aibang-12345678-clientb-dev}"
 : "${URL_MAP:=lex-poc-mtls-um-global}"
 : "${MATCHER:=pm-tenant}"
 : "${BACKUP_DIR:=$SCRIPT_DIR/urlmap-backups}"

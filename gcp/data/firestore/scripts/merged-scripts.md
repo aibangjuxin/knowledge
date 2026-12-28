@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-02-07 13:21:14
-Directory: /Users/lex/git/knowledge/firestore/scripts
+Directory: ../../../../firestore/scripts
 
 ## `firestore-get-specific-fields.sh`
 

@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2025-09-01 14:48:56
-Directory: /Users/lex/git/knowledge/gcp/migration/migrate-secret-manage
+Directory: .
 
 ## `01-setup.sh`
 

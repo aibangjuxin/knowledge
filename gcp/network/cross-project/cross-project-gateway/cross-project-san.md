@@ -6,8 +6,8 @@
 
 结合现有文档：
 
-- [rt-psc-gateway.md](/Users/lex/git/knowledge/gcp/network/cross-project/rt-psc-gateway.md)
-- [rt-cross-project-fqdn.md](/Users/lex/git/knowledge/gcp/network/cross-project/rt-cross-project-fqdn.md)
+- [rt-psc-gateway.md](rt-psc-gateway.md)
+- [rt-cross-project-fqdn.md](rt-cross-project-fqdn.md)
 
 当前问题可以拆成两个部分：
 
@@ -307,7 +307,7 @@ listeners:
 
 ### Step 4：创建 PSC Service Attachment 和 Endpoint
 
-这部分沿用 [rt-psc-gateway.md](/Users/lex/git/knowledge/gcp/network/cross-project/rt-psc-gateway.md) 的做法：
+这部分沿用 [rt-psc-gateway.md](rt-psc-gateway.md) 的做法：
 
 - Producer Project:
   - 创建 Gateway / ILB

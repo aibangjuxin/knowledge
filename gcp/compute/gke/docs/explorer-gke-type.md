@@ -491,7 +491,7 @@ kubectl get crd listenersets.gateway.networking.k8s.io \
 
 ## 十一、ListenerSet 使用理由（中英对照结论）
 
-> **参考文档**：`/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/ListenerSet.html`（架构图）、`/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/k8s-gateway-api-report.md`（深度分析报告）
+> **参考文档**：`../../../../cloud/k8s/k8s-gateway/ListenerSet.html`（架构图）、`../../../../cloud/k8s/k8s-gateway/k8s-gateway-api-report.md`（深度分析报告）
 
 ### 11.1 问题背景：多租户共享单一物理 Gateway 的 namespace 边界冲突
 

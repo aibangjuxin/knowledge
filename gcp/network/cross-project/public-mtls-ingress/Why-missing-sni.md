@@ -67,7 +67,7 @@ SSL服务器名称指示（SNI）扩展仅支持INTERNET_FQDN_PORT端点。在�
 ✅ 润色建议(可选):中文翻译里"负载平衡器"统一改为"负载均衡器";"客户端hello"改为"ClientHello";"在客户端hello中向配置的FQDN发送SNI"改为"SNI 在 ClientHello 中被设置为已配置的 FQDN"。
 ```
 - reference
-- /Users/lex/git/gcp/ingress/public-mtls-global-ingress/shared-glb-cn-a-sni.md
+- shared-glb-cn-a-sni.md
 ⚠️ 此文档已被 ADR-014 [`shared-glb-nginx-sni.md`](./shared-glb-nginx-sni.md) 取代。建议在正式版 reference 中改为 ADR-014,探索稿作为决策追溯保留。
 - [shared-glb-cn-a-sni.md](./shared-glb-cn-a-sni.md)
 ✅ 链接形式有效。但建议改为 ADR-014:`[shared-glb-nginx-sni.md (ADR-014)](./shared-glb-nginx-sni.md)`

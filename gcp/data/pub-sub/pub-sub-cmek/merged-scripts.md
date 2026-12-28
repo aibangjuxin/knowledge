@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-01-26 10:58:22
-Directory: /Users/lex/git/knowledge/gcp/data/pub-sub/pub-sub-cmek
+Directory: .
 
 ## `pubsub-cmek-manager.sh`
 
@@ -23,7 +23,7 @@ set -euo pipefail
 # ============================================================================
 
 # Project and Resource Configuration
-PROJECT_ID="${PROJECT_ID:-aibang-projectid-abjx01-dev}"
+PROJECT_ID="${PROJECT_ID:-aibang-projectid-clienta01-dev}"
 LOCATION="${LOCATION:-europe-west2}"
 KEY_RING="${KEY_RING:-your-key-ring}"
 KEY_NAME="${KEY_NAME:-your-key-name}"

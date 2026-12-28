@@ -71,7 +71,7 @@ graph TD
 ```
 
 - About Trust config yaml 
-- [allowlistedCertificates](./allowlistedCertificates.md)
+- [allowlistedCertificates](trust-config/allowlistedCertificates.md)
 - 为了安全性和禁止废弃证书访问平台,我们不使用allowlistedCertificates配置
 ```yaml
 name: "TRUST_CONFIG_ID"

@@ -2,7 +2,7 @@
 
 > **对象**：
 > - 门禁策略：[`06-repo-feature-conventions.json`](./06-repo-feature-conventions.json)（ruleset 名 `dev-branch-guard`）
-> - 校验器：`/Users/lex/git/knowledge/.github/workflows/cr-prefix.yml`（仓库内路径：`.github/workflows/cr-prefix.yml`）
+> - 校验器：`../../../../../../.github/workflows/cr-prefix.yml`（仓库内路径：`.github/workflows/cr-prefix.yml`）
 > - 实测仓库：`aibangjuxin/knowledge`（本文所有"线上实测"结论均来自 `gh api` 直查，2026-11-08）
 >
 > **一句话结论**
@@ -181,7 +181,7 @@
 ---
 
 ## 3. 逐段拆解 `cr-prefix.yml`
-- /Users/lex/git/knowledge/.github/workflows/cr-prefix.yml
+- ../../../../../../.github/workflows/cr-prefix.yml
 ### 3.1 触发器
 
 ```yaml
@@ -767,7 +767,7 @@ cd examples/rulesets && python3 validate-rulesets.py --strict
 | [`06-repo-feature-conventions.json`](./06-repo-feature-conventions.json) | ★ 本文的"锁"：分支保护 + 绑定 `cr-prefix` |
 | [`07-commit-message-cr-prefix-protected.json`](./07-commit-message-cr-prefix-protected.json) | "锁"的主分支版本（**当前 disabled**） |
 | [`workflows/cr-prefix-check.yaml`](./workflows/cr-prefix-check.yaml) | "钥匙"的仓库模板（严格版 `^CR[0-9]{6}`，带 `workflow_dispatch` + 分支名校验开关） |
-| `/Users/lex/git/knowledge/.github/workflows/cr-prefix.yml` | ★ 你实际使用的"钥匙"（宽松版 `CH[0-9]+` contains 语义） |
+| `../../../../../../.github/workflows/cr-prefix.yml` | ★ 你实际使用的"钥匙"（宽松版 `CH[0-9]+` contains 语义） |
 | [`apply-rulesets.sh`](./apply-rulesets.sh) | 下发 / 切 enforcement 的脚本（`PUT` 全量替换，用 `--dry-run` 先看） |
 | [`validate-rulesets.py`](./validate-rulesets.py) | 静态契约检查（C1/C2/C3 + 字段完整性） |
 | [`simulate-commit-gate.py`](./simulate-commit-gate.py) | 三层判定本地模拟（不连 GitHub） |

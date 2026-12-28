@@ -601,7 +601,7 @@ Workspace is Gloo Mesh's abstraction for multi-tenant isolation:
 
 ```bash
 # Create Workspace YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/01-workspace.yaml
+cat <<EOF > yamls/01-workspace.yaml
 apiVersion: admin.gloo.solo.io/v2
 kind: Workspace
 metadata:
@@ -616,7 +616,7 @@ spec:
 EOF
 
 # Apply Workspace
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/01-workspace.yaml
+kubectl apply -f yamls/01-workspace.yaml
 ```
 
 **Explanation**:
@@ -628,7 +628,7 @@ kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/01-workspace.y
 
 ```bash
 # Create WorkspaceSettings YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/02-workspace-settings.yaml
+cat <<EOF > yamls/02-workspace-settings.yaml
 apiVersion: admin.gloo.solo.io/v2
 kind: WorkspaceSettings
 metadata:
@@ -649,7 +649,7 @@ spec:
 EOF
 
 # Apply WorkspaceSettings
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/02-workspace-settings.yaml
+kubectl apply -f yamls/02-workspace-settings.yaml
 ```
 
 **Explanation**:
@@ -676,7 +676,7 @@ kubectl get workspacesettings -n ${WORKLOAD_NAMESPACE} team-a-settings -o yaml
 
 ```bash
 # Create backend deployment YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/03-backend-deployment.yaml
+cat <<EOF > yamls/03-backend-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -763,14 +763,14 @@ data:
 EOF
 
 # Apply deployment
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/03-backend-deployment.yaml
+kubectl apply -f yamls/03-backend-deployment.yaml
 ```
 
 ### 8.2 Create Kubernetes Service
 
 ```bash
 # Create service YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/04-backend-service.yaml
+cat <<EOF > yamls/04-backend-service.yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -790,7 +790,7 @@ spec:
 EOF
 
 # Apply service
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/04-backend-service.yaml
+kubectl apply -f yamls/04-backend-service.yaml
 ```
 
 ### 8.3 Enable Automatic Sidecar Injection
@@ -850,7 +850,7 @@ VirtualGateway defines the ingress gateway listener configuration:
 
 ```bash
 # Create VirtualGateway YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/05-virtual-gateway.yaml
+cat <<EOF > yamls/05-virtual-gateway.yaml
 apiVersion: networking.gloo.solo.io/v2
 kind: VirtualGateway
 metadata:
@@ -871,7 +871,7 @@ spec:
 EOF
 
 # Apply VirtualGateway
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/05-virtual-gateway.yaml
+kubectl apply -f yamls/05-virtual-gateway.yaml
 ```
 
 **Explanation**:
@@ -885,7 +885,7 @@ RouteTable defines HTTP routing rules (replaces Istio VirtualService):
 
 ```bash
 # Create RouteTable YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/06-route-table.yaml
+cat <<EOF > yamls/06-route-table.yaml
 apiVersion: networking.gloo.solo.io/v2
 kind: RouteTable
 metadata:
@@ -925,7 +925,7 @@ spec:
 EOF
 
 # Apply RouteTable
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/06-route-table.yaml
+kubectl apply -f yamls/06-route-table.yaml
 ```
 
 **Explanation**:
@@ -956,7 +956,7 @@ kubectl get gateway -n ${WORKLOAD_NAMESPACE}
 
 ```bash
 # Create PeerAuthentication for STRICT mTLS
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/07-peer-authentication.yaml
+cat <<EOF > yamls/07-peer-authentication.yaml
 apiVersion: security.istio.io/v1beta1
 kind: PeerAuthentication
 metadata:
@@ -968,7 +968,7 @@ spec:
 EOF
 
 # Apply PeerAuthentication
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/07-peer-authentication.yaml
+kubectl apply -f yamls/07-peer-authentication.yaml
 ```
 
 **Explanation**:
@@ -982,7 +982,7 @@ TrafficPolicy controls traffic behavior to specific destinations:
 
 ```bash
 # Create TrafficPolicy YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/08-traffic-policy.yaml
+cat <<EOF > yamls/08-traffic-policy.yaml
 apiVersion: trafficcontrol.policy.gloo.solo.io/v2
 kind: TrafficPolicy
 metadata:
@@ -1011,7 +1011,7 @@ spec:
 EOF
 
 # Apply TrafficPolicy
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/08-traffic-policy.yaml
+kubectl apply -f yamls/08-traffic-policy.yaml
 ```
 
 **Explanation**:
@@ -1023,7 +1023,7 @@ kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/08-traffic-pol
 
 ```bash
 # Create AccessPolicy YAML (restrict access to gateway only)
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/09-access-policy.yaml
+cat <<EOF > yamls/09-access-policy.yaml
 apiVersion: security.policy.gloo.solo.io/v2
 kind: AccessPolicy
 metadata:
@@ -1045,7 +1045,7 @@ spec:
 EOF
 
 # Apply AccessPolicy (optional, uncomment if needed)
-# kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/09-access-policy.yaml
+# kubectl apply -f yamls/09-access-policy.yaml
 ```
 
 **Note**: AccessPolicy is optional. Enable it in production for strict L7 authorization.
@@ -1195,8 +1195,8 @@ echo "=== All Tests Completed ==="
 Save and run:
 
 ```bash
-chmod +x /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/e2e-validation.sh
-bash /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/e2e-validation.sh
+chmod +x yamls/e2e-validation.sh
+bash yamls/e2e-validation.sh
 ```
 
 ### 12.2 Manual Validation Commands
@@ -1489,18 +1489,18 @@ kubectl wait --for=condition=Ready pods -l app=gloo-gateway -n ${GATEWAY_NAMESPA
 
 # Step 8: Deploy sample application
 echo "Step 8: Deploying sample application..."
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/03-backend-deployment.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/04-backend-service.yaml
+kubectl apply -f yamls/03-backend-deployment.yaml
+kubectl apply -f yamls/04-backend-service.yaml
 kubectl label namespace ${WORKLOAD_NAMESPACE} istio-injection=enabled --overwrite
 
 # Step 9: Configure Gloo resources
 echo "Step 9: Configuring Gloo resources..."
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/01-workspace.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/02-workspace-settings.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/05-virtual-gateway.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/06-route-table.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/07-peer-authentication.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/08-traffic-policy.yaml
+kubectl apply -f yamls/01-workspace.yaml
+kubectl apply -f yamls/02-workspace-settings.yaml
+kubectl apply -f yamls/05-virtual-gateway.yaml
+kubectl apply -f yamls/06-route-table.yaml
+kubectl apply -f yamls/07-peer-authentication.yaml
+kubectl apply -f yamls/08-traffic-policy.yaml
 
 # Step 10: Validate installation
 echo "Step 10: Validating installation..."

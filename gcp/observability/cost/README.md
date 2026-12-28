@@ -40,7 +40,7 @@ cost/
 | "我的 Cloud Logging 账单暴增,怎么优化?" | `gcp-cost/gcp-log-cost.md` |
 | "GKE 集群成本怎么拆到 namespace / team?" | `gke-cost-allocations.md` |
 | "PSC vs VPC Peering 哪个更划算?" | `psa-psc/psc-with-vpc-peering-quota-cost.md`(同仓库,不在本目录) |
-| "我的 LB 链 / Cloud Armor 怎么暂停减少费用?" | `/Users/lex/git/gcp/cost/`(工程脚本,不在本仓库) |
+| "我的 LB 链 / Cloud Armor 怎么暂停减少费用?" | `.`(工程脚本,不在本仓库) |
 
 ## 阅读路径推荐
 

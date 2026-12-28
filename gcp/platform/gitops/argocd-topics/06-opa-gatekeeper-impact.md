@@ -225,14 +225,14 @@ Gatekeeper 在第 2 步拦截时：
 | 文档 | 内容 |
 |---|---|
 | [`../../gke/opa-gatekeeper/README.md`](../../gke/opa-gatekeeper/README.md) | 目录总览与快速场景索引 |
-| [`../../gke/opa-gatekeeper/policy-controller-vs-open-source-comparison.md`](../../gke/opa-gatekeeper/policy-controller-vs-open-source-comparison.md) | GKE Policy Controller vs 开源 Gatekeeper 选型 |
+| [`../../gke/opa-gatekeeper/policy-controller-vs-open-source-comparison.md`](../../../../OPA-Gatekeeper/policy-controller-vs-open-source-comparison.md) | GKE Policy Controller vs 开源 Gatekeeper 选型 |
 | [`../../gke/opa-gatekeeper/gke-policy-controller-with-gatekeeper.md`](../../gke/opa-gatekeeper/gke-policy-controller-with-gatekeeper.md) | GKE 上用 Policy Controller 的方案 |
-| [`../../gke/opa-gatekeeper/gatekeeper-concepts.md`](../../gke/opa-gatekeeper/gatekeeper-concepts.md) | 概念说明 |
-| [`../../gke/opa-gatekeeper/single-cluster-opa-gatekeeper-setup.md`](../../gke/opa-gatekeeper/single-cluster-opa-gatekeeper-setup.md) | 单集群安装步骤 |
+| [`../../gke/opa-gatekeeper/gatekeeper-concepts.md`](../../../../OPA-Gatekeeper/docs/gatekeeper-concepts.md) | 概念说明 |
+| [`../../gke/opa-gatekeeper/single-cluster-opa-gatekeeper-setup.md`](../../../../OPA-Gatekeeper/docs/single-cluster-opa-gatekeeper-setup.md) | 单集群安装步骤 |
 | [`../../gke/opa-gatekeeper/verify-gatekeeper.sh`](../../gke/opa-gatekeeper/verify-gatekeeper.sh) | **可执行验证脚本** |
-| [`../../gke/opa-gatekeeper/gatekeeper-release-3.14.yaml`](../../gke/opa-gatekeeper/gatekeeper-release-3.14.yaml) | Release 3.14 完整清单 |
+| [`../../gke/opa-gatekeeper/gatekeeper-release-3.14.yaml`](../../../../OPA-Gatekeeper/docs/gatekeeper-release-3.14.yaml) | Release 3.14 完整清单 |
 | [`../../gke/opa-gatekeeper/dynamic-context-aware-policy.md`](../../gke/opa-gatekeeper/dynamic-context-aware-policy.md) | 动态上下文感知策略 |
-| [`../../gke/opa-gatekeeper/multi-tenant-resource-quota-exception-handling.md`](../../gke/opa-gatekeeper/multi-tenant-resource-quota-exception-handling.md) | 多租户配额异常处理 |
+| [`../../gke/opa-gatekeeper/multi-tenant-resource-quota-exception-handling.md`](../../../../OPA-Gatekeeper/docs/multi-tenant-resource-quota-exception-handling.md) | 多租户配额异常处理 |
 
 **本文档不重复 Gatekeeper 的安装和 Constraint 模板细节**，只讲它对 Argo CD 的影响。
 

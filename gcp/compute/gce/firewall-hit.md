@@ -23,7 +23,7 @@ gcloud logging read "resource.type=gce_firewall_rule AND resource.labels.firewal
 
 是的，你说得对，我来修正这个错误。在 GCP 中查看防火墙规则命中情况，应该使用 `gcloud logging read` 命令。以下是正确的方法：
 
-```markdown:/Users/lex/git/knowledge/gcp/firewall-hit.md
+```markdown:../../firewall-hit.md
 查看防火墙规则的命中情况：
 
 1. 查看特定防火墙规则的命中日志：

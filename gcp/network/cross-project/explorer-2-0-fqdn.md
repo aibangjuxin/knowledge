@@ -48,9 +48,9 @@
 
 相关历史材料：
 
-- [URLmapMatch.md](/Users/lex/git/knowledge/gcp/network/cloud-armor/dedicated-armor/URLmapMatch.md)
-- [cloud-armor-change.md](/Users/lex/git/knowledge/gcp/network/cloud-armor/cloud-armor-change.md)
-- [qwen-read-cross-project.md](/Users/lex/git/knowledge/gcp/network/vpc/qwen-read-cross-project.md)
+- [URLmapMatch.md](../cloud-armor/dedicated-armor/URLmapMatch.md)
+- [cloud-armor-change.md](../cloud-armor/cloud-armor-change.md)
+- [qwen-read-cross-project.md](../vpc/qwen-read-cross-project.md)
 
 其中最有价值的结论是：
 
@@ -68,9 +68,9 @@
 
 相关痕迹：
 
-- [flow-debug-gemini.md](/Users/lex/git/knowledge/sre/docs/flow-debug-gemini.md)
-- [how-to-debug-flow.md](/Users/lex/git/knowledge/sre/docs/how-to-debug-flow.md)
-- [cloud-armor-change.md](/Users/lex/git/knowledge/gcp/network/cloud-armor/cloud-armor-change.md)
+- [flow-debug-gemini.md](../../../sre/docs/flow-debug-gemini.md)
+- [how-to-debug-flow.md](../../../sre/docs/how-to-debug-flow.md)
+- [cloud-armor-change.md](../cloud-armor/cloud-armor-change.md)
 
 这说明你当前架构里，Nginx 实际承担了两件事：
 
@@ -582,6 +582,6 @@ SAN 是证书层能力，不是路由层能力。
 - [URL Maps REST reference](https://docs.cloud.google.com/compute/docs/reference/rest/v1/urlMaps)
 - [Certificate Manager best practices](https://docs.cloud.google.com/certificate-manager/docs/certificate-manager-best-practices)
 - [Certificate selection logic](https://docs.cloud.google.com/certificate-manager/docs/certificate-selection-logic)
-- [URLmapMatch.md](/Users/lex/git/knowledge/gcp/network/cloud-armor/dedicated-armor/URLmapMatch.md)
-- [cloud-armor-change.md](/Users/lex/git/knowledge/gcp/network/cloud-armor/cloud-armor-change.md)
-- [qwen-read-cross-project.md](/Users/lex/git/knowledge/gcp/network/vpc/qwen-read-cross-project.md)
+- [URLmapMatch.md](../cloud-armor/dedicated-armor/URLmapMatch.md)
+- [cloud-armor-change.md](../cloud-armor/cloud-armor-change.md)
+- [qwen-read-cross-project.md](../vpc/qwen-read-cross-project.md)

@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2025-09-01 16:25:20
-Directory: /Users/lex/git/knowledge/gcp/migration/migrate-dns
+Directory: .
 
 ## `01-discovery.sh`
 

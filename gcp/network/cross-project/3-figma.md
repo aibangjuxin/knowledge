@@ -834,7 +834,7 @@ Use enterprise cloud architecture style, clean containers, rounded cards, labele
 ```
 
 **第二种方式：把 Markdown 先改成 Mermaid，再放进支持 Mermaid 的流程**
-你的 [3.md](/Users/lex/git/knowledge/gcp/network/cross-project/3.md) 里已经有 Mermaid 图了。  
+你的 [3.md](3.md) 里已经有 Mermaid 图了。  
 如果你想要“先出图，再进 Figma”，可以这样做：
 
 1. 先把 Mermaid 渲染成图。
@@ -846,11 +846,11 @@ Use enterprise cloud architecture style, clean containers, rounded cards, labele
 - 再在 Figma 里做视觉升级
 
 **第三种方式：把 Markdown当作“设计脚本”，手动搭 Figma**
-这个方式最稳定，尤其适合你现在这份 [3-figma.md](/Users/lex/git/knowledge/gcp/network/cross-project/3-figma.md)。
+这个方式最稳定，尤其适合你现在这份 [3-figma.md](3-figma.md)。
 
 做法是：
 1. 在 Figma 新建 3 个 Frame。
-2. 按 [3-figma.md](/Users/lex/git/knowledge/gcp/network/cross-project/3-figma.md) 里的 `Frame 1 / 2 / 3` 结构搭容器。
+2. 按 [3-figma.md](3-figma.md) 里的 `Frame 1 / 2 / 3` 结构搭容器。
 3. 把每个“节点标题 / 正文 / 连线文案”复制进对应卡片。
 4. 再统一套颜色和样式。
 
@@ -859,8 +859,8 @@ Use enterprise cloud architecture style, clean containers, rounded cards, labele
 - 一份 Mermaid
 - 一份拆好的 Frame/Node 清单
 
-你现在手里其实已经有第 3 种最适合自动生成的素材了，就是 [3-figma.md](/Users/lex/git/knowledge/gcp/network/cross-project/3-figma.md)。
+你现在手里其实已经有第 3 种最适合自动生成的素材了，就是 [3-figma.md](3-figma.md)。
 
 如果你愿意，我下一步可以直接帮你做两件事里的一个：
-1. 把 [3-figma.md](/Users/lex/git/knowledge/gcp/network/cross-project/3-figma.md) 进一步压成一段“可直接贴给 FigJam AI 的英文 prompt”
+1. 把 [3-figma.md](3-figma.md) 进一步压成一段“可直接贴给 FigJam AI 的英文 prompt”
 2. 直接帮你生成一版 Mermaid / FigJam diagram 内容，让你不用自己再改

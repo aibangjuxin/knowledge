@@ -1842,7 +1842,7 @@ Jira REST API 示例
 有以下几种方法：
 
 1. **使用 Jira REST API**：
-```python:/Users/lex/git/knowledge/report/jira_export.py
+```python:../../../../../report/jira_export.py
 from jira import JIRA
 import pandas as pd
 
@@ -1875,7 +1875,7 @@ df.to_csv('jira_data.csv', index=False)
 ```
 
 2. **使用 Jira CLI**：
-```bash:/Users/lex/git/knowledge/report/export_jira.sh
+```bash:../../../../../report/export_jira.sh
 #!/bin/bash
 
 # 安装 Jira CLI
@@ -1891,7 +1891,7 @@ jira list --query="project = YOUR_PROJECT" --template=csv > jira_export.csv
 ### 2. 导入 BigQuery
 
 1. **使用 Google Cloud SDK**：
-```bash:/Users/lex/git/knowledge/report/upload_to_bigquery.sh
+```bash:../../../../../report/upload_to_bigquery.sh
 #!/bin/bash
 
 # 设置项目
@@ -1908,7 +1908,7 @@ bq load \
 ```
 
 2. **使用 Python BigQuery 客户端**：
-```python:/Users/lex/git/knowledge/report/bigquery_upload.py
+```python:../../../../../report/bigquery_upload.py
 from google.cloud import bigquery
 import pandas as pd
 
@@ -1939,7 +1939,7 @@ job.result()  # 等待完成
 
 ### 自动化流程
 可以创建一个完整的自动化脚本：
-```python:/Users/lex/git/knowledge/report/automated_pipeline.py
+```python:../../../../../report/automated_pipeline.py
 import schedule
 import time
 from jira import JIRA

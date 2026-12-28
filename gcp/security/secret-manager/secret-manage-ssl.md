@@ -379,7 +379,7 @@ cat my-cert-public.pem my-cert-chain.pem > full-cert-combined.pem
 
 是的，对于大型证书文件，我们可以使用命令行工具进行拆解。以下是具体的拆解方案：
 
-```markdown:/Users/lex/git/knowledge/gcp/security/secret-manager/secret-manage-ssl.md
+```markdown:secret-manage-ssl.md
 ### 1. 使用 awk 命令拆分证书文件
 
 ```bash

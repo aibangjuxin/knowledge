@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-06-08 18:16:01
-Directory: /Users/lex/git/gcp/ingress/public-tls-ingress/scripts
+Directory: ../../../security/iam/scripts
 
 ## `lex-poc-housekeep-consumer-resource.sh`
 
@@ -57,9 +57,9 @@ ${BOLD}Usage:${RESET} $0 [options]
 
 ${BOLD}Options:${RESET}
  --prefix=NAME override resource name prefix (default: lex-poc)
- --project=ID override GCP project (default: aibang-12345678-ajbx-dev)
+ --project=ID override GCP project (default: aibang-12345678-clientb-dev)
  --region=REGION override GCP region (default: europe-west2)
- --network=NAME override consumer VPC network (default: aibang-12345678-ajbx-dev-internal-vpc1)
+ --network=NAME override consumer VPC network (default: aibang-12345678-clientb-lex-internal-vpc1)
  --dry-run print what would be deleted, do not actually delete
  --force skip the interactive confirm prompt
  --help, -h show this help
@@ -106,12 +106,12 @@ done
 # Section2. Defaults
 # -----------------------------------------------------------------------------
 : "${PREFIX:=lex-poc}"
-: "${PROJECT:=aibang-12345678-ajbx-dev}"
+: "${PROJECT:=aibang-12345678-clientb-dev}"
 : "${REGION:=europe-west2}"
-: "${NETWORK:=aibang-12345678-ajbx-dev-internal-vpc1}"
+: "${NETWORK:=aibang-12345678-clientb-lex-internal-vpc1}"
 
 # Derived resource names
-SUBNET_PROXY="${PREFIX}-${REGION}-abjx-proxy"
+SUBNET_PROXY="${PREFIX}-${REGION}-clienta-proxy"
 GLB_IP="${PREFIX}-public-glb-ip"
 SSL_CERT="${PREFIX}-public-cert"
 TARGET_HTTPS_PROXY="${PREFIX}-public-proxy"
@@ -436,7 +436,7 @@ echo
 # Pre-requisites (must exist before running):
 # - VPC + core subnet + GKE subnet (doc section5.2 items1-3)
 # - cert/key files in CERT_DIR (filename has underscore, see doc section6.1)
-# - Producer-side (ajbx-tenant-vpc) Service Attachment must exist or be created after
+# - Producer-side (clientb-tenant-vpc) Service Attachment must exist or be created after
 #
 # Usage:
 # ./lex-poc-create-consumer-resource.sh # default PREFIX=lex-poc
@@ -474,10 +474,10 @@ ${BOLD}Usage:${RESET} $0 [options]
 
 ${BOLD}Options:${RESET}
  --prefix=NAME override resource name prefix (default: lex-poc)
- --project=ID override GCP project (default: aibang-12345678-ajbx-dev)
+ --project=ID override GCP project (default: aibang-12345678-clientb-dev)
  --region=REGION override GCP region (default: europe-west2)
- --network=NAME override consumer VPC network (default: aibang-12345678-ajbx-dev-internal-vpc1)
- --core-subnet=NAME override PSC-NEG core subnet (default: <network>-europe-west2-abjx-core)
+ --network=NAME override consumer VPC network (default: aibang-12345678-clientb-lex-internal-vpc1)
+ --core-subnet=NAME override PSC-NEG core subnet (default: <network>-europe-west2-clienta-core)
  --proxy-cidr=CIDR override proxy-only subnet CIDR (default:192.168.96.0/24)
  --cert-dir=PATH override cert/key directory (default: ~/tmp/lex-poc-certs)
  --help, -h show this help
@@ -520,10 +520,10 @@ done
 # Section2. Defaults (single source of truth at top)
 # -----------------------------------------------------------------------------
 : "${PREFIX:=lex-poc}"
-: "${PROJECT:=aibang-12345678-ajbx-dev}"
+: "${PROJECT:=aibang-12345678-clientb-dev}"
 : "${REGION:=europe-west2}"
-: "${NETWORK:=aibang-12345678-ajbx-dev-internal-vpc1}"
-: "${CORE_SUBNET:=${NETWORK}-europe-west2-abjx-core}"
+: "${NETWORK:=aibang-12345678-clientb-lex-internal-vpc1}"
+: "${CORE_SUBNET:=${NETWORK}-europe-west2-clienta-core}"
 : "${PROXY_SUBNET_CIDR:=192.168.96.0/24}"
 : "${CERT_DIR:=$HOME/tmp/lex-poc-certs}"
 
@@ -533,7 +533,7 @@ CERT_FILE="$CERT_DIR/tenant.taobao.example.uk_bundle.crt"
 KEY_FILE="$CERT_DIR/tenant.taobao.example.uk.key"
 
 # Derived resource names (PREFIX assembly)
-SUBNET_PROXY="${PREFIX}-${REGION}-abjx-proxy"
+SUBNET_PROXY="${PREFIX}-${REGION}-clienta-proxy"
 GLB_IP="${PREFIX}-public-glb-ip"
 SSL_CERT="${PREFIX}-public-cert"
 TARGET_HTTPS_PROXY="${PREFIX}-public-proxy"
@@ -833,7 +833,7 @@ ok "backend service created (protocol=HTTPS, port-name=https)"
 # -----------------------------------------------------------------------------
 step "14. PSC NEG ($PSC_NEG)"
 
-# Producer SA name = "ajbx-tenant-vpc-internal-sa" (doc section5.1 item19)
+# Producer SA name = "clientb-tenant-vpc-internal-sa" (doc section5.1 item19)
 # Default: same project, same region
 PRODUCER_SA="projects/$PROJECT/regions/$REGION/serviceAttachments/ajbx-tenant-vpc-internal-sa"
 info "PSC target = $PRODUCER_SA"

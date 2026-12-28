@@ -36,7 +36,7 @@ trustStores:
 ```
 
 
-- 1 [Using script to get cert fingerprint](./get_cert_fingerprint.md)
+- 1 [Using script to get cert fingerprint](../get_cert_fingerprint.md)
 ```bash
 #!/bin/bash
 

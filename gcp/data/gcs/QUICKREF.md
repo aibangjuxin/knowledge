@@ -20,10 +20,10 @@ kms-project == <kms-project> region == <region> project == <project> buckets = <
 
 ```bash
 # 创建多个 bucket (同一区域)
-kms-project == abjx-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
+kms-project == clienta-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
 
 # 创建 bucket (不同区域)
-kms-project == abjx-id-kms-dev region == us-central1 project == aibang-projectid-wwww-dev buckets = gs://cap-dev-us-backup
+kms-project == clienta-id-kms-dev region == us-central1 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-us-backup
 ```
 
 ## 关键特性
@@ -47,10 +47,10 @@ kms-project == abjx-id-kms-dev region == us-central1 project == aibang-projectid
 
 ## 相关文件
 
-- [`create-buckets.sh`](file:///Users/lex/git/knowledge/gcp/data/gcs/create-buckets.sh) - 主脚本
-- [`buckets-config.txt`](file:///Users/lex/git/knowledge/gcp/data/gcs/buckets-config.txt) - 配置文件示例
-- [`README.md`](file:///Users/lex/git/knowledge/gcp/data/gcs/README.md) - 完整文档
-- [`buckets-des.md`](file:///Users/lex/git/knowledge/gcp/data/gcs/buckets-des.md) - 原始模板
+- [`create-buckets.sh`](create-buckets.sh) - 主脚本
+- [`buckets-config.txt`](file://buckets-config.txt) - 配置文件示例
+- [`README.md`](README.md) - 完整文档
+- [`buckets-des.md`](buckets-des.md) - 原始模板
 
 ## 注意事项
 

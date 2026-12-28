@@ -1,5 +1,5 @@
 - reference
-/Users/lex/git/knowledge/gcp/mesh/asm/no-mtls/gateways-type.md
+../../../mesh/asm/no-mtls/gateways-type.md
 
 
 # 命令1：查看GatewayClass资源

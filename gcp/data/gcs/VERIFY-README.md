@@ -162,9 +162,9 @@ bindings:
 
 ## 相关文件
 
-- [`verify-buckets.sh`](file:///Users/lex/git/knowledge/gcp/data/gcs/verify-buckets.sh) - 验证脚本
-- [`create-buckets.sh`](file:///Users/lex/git/knowledge/gcp/data/gcs/create-buckets.sh) - 创建脚本
-- [`buckets-des.md`](file:///Users/lex/git/knowledge/gcp/data/gcs/buckets-des.md) - Bucket 配置模板
+- [`verify-buckets.sh`](verify-buckets.sh) - 验证脚本
+- [`create-buckets.sh`](create-buckets.sh) - 创建脚本
+- [`buckets-des.md`](buckets-des.md) - Bucket 配置模板
 
 ## 注意事项
 

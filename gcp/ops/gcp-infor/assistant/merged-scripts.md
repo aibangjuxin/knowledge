@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-02-23 12:45:22
-Directory: /Users/lex/git/knowledge/gcp/ops/gcp-infor/assistant
+Directory: .
 
 ## `run-verify.sh`
 

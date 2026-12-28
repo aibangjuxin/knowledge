@@ -21,9 +21,9 @@
 - [gcp-infor/assistant/README.md](gcp-infor/assistant/README.md) — Linux 环境笔记与校验辅助脚本
 - [gcp-infor/linux-scripts/gcp-knowledge.md](gcp-infor/linux-scripts/gcp-knowledge.md) — GCP 平台知识在 Linux 环境下的落地
 - [housekeep/instance-delete.md](housekeep/instance-delete.md) — GCP 资源清理指南
-- [misc/Resilience.md](misc/Resilience.md) — GCP API 平台弹性增强规划
-- [misc/High-availability.md](misc/High-availability.md) — 高可用配置现状与改造思路
-- [misc/Capacity-Planning-and-Backup-Strategy.md](misc/Capacity-Planning-and-Backup-Strategy.md) — 容量规划与备份策略
+- [misc/resilience/resilience.md](misc/resilience/resilience.md) — GCP API 平台弹性增强规划
+- [misc/resilience/high-availability.md](misc/resilience/high-availability.md) — 高可用配置现状与改造思路
+- [misc/capacity/capacity-planning-and-backup.md](misc/capacity/capacity-planning-and-backup.md) — 容量规划与备份策略
 - [tools/filter-jq.md](tools/filter-jq.md) — jq 过滤 JSON 的实用写法
 
 ## 相关

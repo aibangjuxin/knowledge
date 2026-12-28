@@ -35,7 +35,7 @@
 
 | 文件 | 主题 | 阶段 | 类型 |
 |---|---|---|---|
-| `00-readme.md` | 本文件(目录索引) | - | 索引 |
+| `README.md` | 本文件(目录索引) | - | 索引 |
 | `01-ambient-vs-sidecar.md` | Ambient 与 sidecar 的本质差异、本场景适配分析 | 第一阶段 | 概览 |
 | `02-install-ambient-helm.md` | Helm 安装 ambient 组件(istio-base / istiod / istio-cni / ztunnel) | 第一阶段 | 实操 |
 | `03-waypoint-design.md` | Waypoint 部署方式、per-ns vs per-service、HA 设计 | 第一阶段 | 实操 |
@@ -64,6 +64,7 @@
 | `PERSONAL-FOCUS-LIST.md` | **Lex 个人关注清单**(本目录所有"个人关切"的集中追踪) | 全局 | **关注追踪** |
 | `values/` | 02 文涉及的 4 个 Helm values 文件 | 配套 | 配置 |
 | `case-lex/` | 南北向 ingress + waypoint 的实际落地配置(ns `ba000000-lex-int`) | 配套 | 配置 |
+| `notes/` | 过程记录与待办草稿：`todo.md`（当前 todo）、`todo-earlier.md`（早期 todo 存档） | 全局 | **草稿** |
 | `case-lex-intra-call/` | **Intra-Namespace Call 可运行 PoC**(独立 ns `ba000000-lex-intra-call`,不碰老场景):稳定 Service + 版本专属 Service + HTTPRoute header 版本路由 + 调用方 ConfigMap 注入 + mesh mTLS;含 09-verify.sh / 90-teardown.sh 与 `optional/` 应用层 HTTPS 备选路径 | 配套 | **实操** |
 
 ## 1.1 探索类型说明

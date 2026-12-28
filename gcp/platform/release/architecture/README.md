@@ -85,7 +85,7 @@ status: current
 | 来源目录 | 贡献了什么 |
 |---|---|
 | [`gcp/platform/gitops/`](../../gitops/) | Argo CD 控制面、五层模型、三个开关、GitHub-first × 无 Actions 方案、Ruleset 咬合 |
-| [`go/cr-check/`](../../../go/cr-check/) | 自研 GitHub App 的 Go 实现、CR 门禁规则引擎、Actions→Webhook 迁移论证 |
+| [`go/cr-check/`](../../gitops/argocd-topics/git-apps/cr-check/bin/cr-check) | 自研 GitHub App 的 Go 实现、CR 门禁规则引擎、Actions→Webhook 迁移论证 |
 | [`go/citest-simulation/`](../../../go/citest-simulation/) | Cloud Build 承载 CI 校验的施工图、6 个 Gate / W1–W9、webhook 投递原理 |
 
 详细映射见 [`05-source-index.md`](./05-source-index.md)。

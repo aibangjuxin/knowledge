@@ -1632,7 +1632,7 @@ Phase 4(评估是否下线 GKE Squid 第一级)
 | `../21-solo-ambient-egress.md` | Ambient egress 架构探索(Internal NHF + Public L7 Waypoint) |
 | `../08-ambient-networkpolicy.md` | 15008 必须显式放行;kubelet 探针走 link-local |
 | `/Users/lex/git/gcp/linux/networking/nhf-flow-enhance.html` | NHF 出网机制全景(L3 侧) |
-| `/Users/lex/git/knowledge/gcp/mesh/asm/serviceEntry-capabilities-and-use-cases.md` | ServiceEntry 能力矩阵(字段全表) |
+| `../../serviceEntry-capabilities-and-use-cases.md` | ServiceEntry 能力矩阵(字段全表) |
 | **本地实证**:`128.0.0.0/2` 实算 | Python `ipaddress`:= `128.0.0.0`–`191.255.255.255`;扣 except 后剩 19 段,合计 **24.9741%** of IPv4。**该结果证明公网段(34.x/52.x/1.1.1.1)被 DENY** —— 即 deny 基线已生效 |
 
 ---

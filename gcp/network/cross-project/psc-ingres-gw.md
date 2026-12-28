@@ -11,7 +11,7 @@
    - 默认上传 / buffering / timeout 策略
    - 路由规则继续保留在 ingress gateway
 3. 对少量特殊 API，例如 file upload，需要一套 **API-level override / on-boarding** 机制
-4. 你也探索过 [cloud-service-mesh-control.md](/Users/lex/git/knowledge/gcp/mesh/asm/cloud-service-mesh-control.md)，希望判断 Mesh / Envoy 是否能更适合作为控制层
+4. 你也探索过 [cloud-service-mesh-control.md](../../mesh/asm/cloud-service-mesh-control.md)，希望判断 Mesh / Envoy 是否能更适合作为控制层
 
 这本质上是在选：
 
@@ -348,7 +348,7 @@ Nginx 对这类能力原生就比较成熟，例如：
 
 ## 9.1 Mesh 的强项
 
-结合 [cloud-service-mesh-control.md](/Users/lex/git/knowledge/gcp/mesh/asm/cloud-service-mesh-control.md)，Mesh 更适合：
+结合 [cloud-service-mesh-control.md](../../mesh/asm/cloud-service-mesh-control.md)，Mesh 更适合：
 
 - timeout / retry
 - JWT / AuthZ

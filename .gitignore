@@ -76,6 +76,16 @@ safe/certs/
 
 # Archify working folders (candidates and receipts)
 .archify/
+# Archify 收据 / 校验产物（工具生成，不入库）
+*.browser-check.json
+*.delivery.json
+*.finalize.json
+*.finalize-summary.json
+*.visual-check.json
+candidate.json
+
+# Java / Maven 构建产物
+target/
 
 # tgrep 索引目录（本地生成，不入库）
 .tgrep/

@@ -56,7 +56,7 @@ Key design decisions:
 ## Prerequisites
 
 - GKE cluster running on GCP (europe-west2 region)
-- Project ID: `aibang-12345678-ajbx-dev`
+- Project ID: `aibang-12345678-clientb-dev`
 - Cluster name: `dev-lon-cluster-xxxxxx`
 - A bastion host with IAP tunneling access: `dev-lon-bastion-public` in zone `europe-west2-a`
 - kubectl configured to access the cluster via the bastion
@@ -92,7 +92,7 @@ gcloud services enable \
     gkehub.googleapis.com \
     anthos.googleapis.com \
     multiclustermesh.googleapis.com \
-    --project=aibang-12345678-ajbx-dev
+    --project=aibang-12345678-clientb-dev
 ```
 
 Expected output:
@@ -112,7 +112,7 @@ gcloud container fleet list
 
 If cloudresourcemanager API is not enabled:
 ```bash
-API [cloudresourcemanager.googleapis.com] not enabled on project [aibang-12345678-ajbx-dev]. Would you
+API [cloudresourcemanager.googleapis.com] not enabled on project [aibang-12345678-clientb-dev]. Would you
 like to enable and retry (this will take a few minutes)? (y/N)?
 # Answer: y
 ```
@@ -127,7 +127,7 @@ gcloud container fleet memberships register aibang-master \
 
 Expected output:
 ```bash
-Membership [projects/aibang-12345678-ajbx-dev/locations/europe-west2/memberships/aibang-master] already registered with the cluster
+Membership [projects/aibang-12345678-clientb-dev/locations/europe-west2/memberships/aibang-master] already registered with the cluster
 Finished registering to the Fleet.
 ```
 
@@ -150,7 +150,7 @@ aibang-master  b70501ce-2ebb-406d-995f-d3fda89ca7d6  europe-west2
 ### 3.1 Enable Fleet Mesh
 
 ```bash
-gcloud container fleet mesh enable --project=aibang-12345678-ajbx-dev
+gcloud container fleet mesh enable --project=aibang-12345678-clientb-dev
 ```
 
 Expected output:
@@ -164,12 +164,12 @@ Waiting for Feature Service Mesh to be created...done.
 gcloud container fleet mesh update \
     --management automatic \
     --memberships aibang-master \
-    --project=aibang-12345678-ajbx-dev
+    --project=aibang-12345678-clientb-dev
 ```
 
 Expected output:
 ```bash
-Waiting for MembershipFeature projects/aibang-12345678-ajbx-dev/locations/europe-west2/memberships/aibang-master/features/servicemesh to be updated...done.
+Waiting for MembershipFeature projects/aibang-12345678-clientb-dev/locations/europe-west2/memberships/aibang-master/features/servicemesh to be updated...done.
 ```
 
 ---
@@ -436,7 +436,7 @@ All resources are organized in the `dp/` directory. Apply them in order:
 
 ```bash
 gcloud compute scp --recurse --zone=europe-west2-a --tunnel-through-iap \
-    /Users/lex/git/gcp/asm/dp \
+    dp \
     dev-lon-bastion-public:/tmp/asm-dp
 ```
 
@@ -714,7 +714,7 @@ kubectl get vs team-a-vs -n teama-nosidecare-rt-ns-int -o yaml
 **Fix**:
 1. Check IAM permissions for the ASM service agent:
 ```bash
-gcloud projects add-iam-policy-binding aibang-12345678-ajbx-dev \
+gcloud projects add-iam-policy-binding aibang-12345678-clientb-dev \
     --member="serviceAccount:service-487126826743@gcp-sa-servicemesh.iam.gserviceaccount.com" \
     --role="roles/anthosservicemesh.serviceAgent"
 ```
@@ -724,7 +724,7 @@ gcloud projects add-iam-policy-binding aibang-12345678-ajbx-dev \
 gcloud container fleet mesh update \
     --management automatic \
     --memberships aibang-master \
-    --project=aibang-12345678-ajbx-dev
+    --project=aibang-12345678-clientb-dev
 ```
 
 3. Wait 5-10 minutes and re-check.
@@ -804,7 +804,7 @@ spec:
 
 ## YAML Resource Files Reference
 
-All files are located at `/Users/lex/git/gcp/asm/dp/`.
+All files are located at `dp`.
 
 ### File 00-namespaces.yaml
 Creates two namespaces:
@@ -925,7 +925,7 @@ curl -kv --resolve 'test.team-a.appdev.aibang:443:88.88.243.168' \
       "container_name": "nginx",
       "namespace_name": "teama-nosidecare-rt-ns-int",
       "pod_name": "env0-region-runtimepod-78d74975d7-txhsc",
-      "project_id": "aibang-12345678-ajbx-dev"
+      "project_id": "aibang-12345678-clientb-dev"
     }
   },
   "timestamp": "2026-05-16T09:19:06.315692671Z",
@@ -939,7 +939,7 @@ curl -kv --resolve 'test.team-a.appdev.aibang:443:88.88.243.168' \
     "logging.gke.io/top_level_controller_name": "env0-region-runtimepod",
     "k8s-pod/pod-template-hash": "78d74975d7"
   },
-  "logName": "projects/aibang-12345678-ajbx-dev/logs/stdout",
+  "logName": "projects/aibang-12345678-clientb-dev/logs/stdout",
   "receiveTimestamp": "2026-05-16T09:19:10.766368223Z"
 }
 ```
@@ -977,7 +977,7 @@ kubectl logs -l app=env0-region-runtimepod -n teama-nosidecare-rt-ns-int --tail=
 If encountering control plane provisioning issues, verify the ASM service agent has the correct role:
 
 ```bash
-gcloud projects get-iam-policy aibang-12345678-ajbx-dev \
+gcloud projects get-iam-policy aibang-12345678-clientb-dev \
   --flatten="bindings[].members" \
   --filter="bindings.role:anthosservicemesh.serviceAgent"
 ```
@@ -989,7 +989,7 @@ serviceAccount:service-487126826743@gcp-sa-servicemesh.iam.gserviceaccount.com
 
 If missing, add it:
 ```bash
-gcloud projects add-iam-policy-binding aibang-12345678-ajbx-dev \
+gcloud projects add-iam-policy-binding aibang-12345678-clientb-dev \
     --member="serviceAccount:service-487126826743@gcp-sa-servicemesh.iam.gserviceaccount.com" \
     --role="roles/anthosservicemesh.serviceAgent"
 ```

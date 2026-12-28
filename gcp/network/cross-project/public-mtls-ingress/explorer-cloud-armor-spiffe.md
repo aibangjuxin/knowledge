@@ -81,7 +81,7 @@ request.headers['client_cert_chain_verified'] == 'true'
 
 ### 2.1 实证:MIG Python HTTPS server `/debug-headers` 端点 dump
 
-我在 `ajbx-tenant-vpc-mtls-backend-crwr` 上添加了 `/debug-headers` endpoint,Python BaseHTTPServer 直接 dump `self.headers`。实测(用 `client-spiffe.pem`,curl):
+我在 `clientb-tenant-vpc-mtls-backend-crwr` 上添加了 `/debug-headers` endpoint,Python BaseHTTPServer 直接 dump `self.headers`。实测(用 `client-spiffe.pem`,curl):
 
 ```json
 {
@@ -372,7 +372,7 @@ gcloud compute security-policies rules create 500 \
 # 看 Cloud Logging: priority 仍然是 1000 (rate-limit), rule 500 不触发
 gcloud logging read \
     'resource.type="http_load_balancer" AND httpRequest.requestUrl:"tenantmtls"' \
-    --project=aibang-12345678-ajbx-dev --limit=2 --format=json
+    --project=aibang-12345678-clientb-dev --limit=2 --format=json
 ```
 
 结果:`enforcedSecurityPolicy.priority=1000`(rate-limit 命中),rule 500 完全没出现在 log entry 里。**结论:Cloud Armor CEL 真的看不到 `client_cert_*` header**。
@@ -432,8 +432,8 @@ gcloud logging read \
   - `tenant-mtls-setup-global.md` §6.2 (Cloud Armor 限制)
   - `e2e-test.sh` (e2e 测试)
 
-- **本地知识库**(`/Users/lex/git/knowledge/gcp/network/cloud-armor/mtls-armor-cel-research/`):
+- **本地知识库**(`../../cloud-armor/mtls-armor-cel-research`):
   - `REPORT.md` (subagent 第一轮调研,本调研在此基础上 fetch GCP 原文验证)
 
 - **Backend 实测输出**:
-  - MIG instance `ajbx-tenant-vpc-mtls-backend-crwr` 上 `/debug-headers` 端点已加,可继续验证
+  - MIG instance `clientb-tenant-vpc-mtls-backend-crwr` 上 `/debug-headers` 端点已加,可继续验证

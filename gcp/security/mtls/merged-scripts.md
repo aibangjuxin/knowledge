@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-01-23 18:34:13
-Directory: /Users/lex/git/knowledge/gcp/security/mtls
+Directory: .
 
 ## `verify-trust-configs.sh`
 

@@ -108,7 +108,7 @@ API deployment 使用了这个账户 ${SPACE}-${REGION}-${API_NAME}-ksa
 
 # calude 
 我来帮你编写一个脚本，根据 deployment 名称来验证整个权限链路。以下是详细的分析和实现：
-bash:/Users/lex/git/knowledge/gcp/security/secret-manager/verify-permission.sh
+bash:verify-permission.sh
 ```bash
 #!/bin/bash
 # 设置颜色输出

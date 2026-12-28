@@ -54,7 +54,7 @@
 | 项 | 值 | 检查命令 |
 |---|---|---|
 | 仓库 | `aibangjuxin/knowledge` | — |
-| 本地路径 | `/Users/lex/git/knowledge` | — |
+| 本地路径 | `../../../../../..` | — |
 | Ruleset | `dev-branch-guard`（id `26786098`），`target: branch`，`enforcement: active` | `gh api repos/aibangjuxin/knowledge/rulesets/26786098` |
 | 受管分支 | `feature/**` `git-apps/**` `fix/**` `codex/**` | 同上 `conditions.ref_name.include` |
 | 校验器 | `.github/workflows/cr-prefix.yml`，check 名 = `cr-prefix` | `git ls-tree main .github/workflows/` |
@@ -74,7 +74,7 @@ export PAGER=cat
 ### 基线快照（实验前先存一份，便于事后对比）
 
 ```bash
-cd /Users/lex/git/knowledge
+cd ../../../../../..
 REPO=aibangjuxin/knowledge
 
 # 规则集现状
@@ -109,7 +109,7 @@ codex/add-cr-prefix-ci         deletion,non_fast_forward,pull_request,required_s
 **你要做的第一件事已经有了**：
 
 ```bash
-cd /Users/lex/git/knowledge
+cd ../../../../../..
 git checkout -b feature/cr-prefix-verify      # ← 你已经建好了
 ```
 
@@ -158,7 +158,7 @@ git ls-tree feature/cr-prefix-verify .github/workflows/
 ### 步骤
 
 ```bash
-cd /Users/lex/git/knowledge
+cd ../../../../../..
 git checkout feature/cr-prefix-verify
 git checkout -b lab/a-nocr
 
@@ -542,7 +542,7 @@ main 上生效规则 = (none)
 ### 步骤
 
 ```bash
-cd /Users/lex/git/knowledge
+cd ../../../../../..
 git checkout feature/cr-prefix-verify
 git checkout -b lab/i-hook
 
@@ -605,7 +605,7 @@ git commit -m "CH013456 lab: 想让 CR 号开头"      # ← 会被本地 hook �
 ## 清理
 
 ```bash
-cd /Users/lex/git/knowledge
+cd ../../../../../..
 
 # ① 关掉所有实验 PR
 for pr in $(gh api repos/aibangjuxin/knowledge/pulls --jq '.[]|select(.head.ref|startswith("lab/"))|.number'); do
@@ -718,7 +718,7 @@ jq '.enforcement="active"' /tmp/rs.json | gh api --method PUT repos/$REPO/rulese
 上面 A/B 两个实验（不合规被拦 / 合规放行）可以用一条命令跑完：
 
 ```bash
-cd /Users/lex/git/gcp/ucp/argocd-topics
+cd ../..
 ./verify-cr-prefix.sh --poc
 ```
 
@@ -742,7 +742,7 @@ cd /Users/lex/git/gcp/ucp/argocd-topics
 | [`06-repo-feature-conventions.json`](./06-repo-feature-conventions.json) | 门禁的"锁"：分支保护 + 绑定 `cr-prefix` |
 | [`07-commit-message-cr-prefix-protected.json`](./07-commit-message-cr-prefix-protected.json) | 主分支版本（**当前 disabled** → 实验 H 的根因） |
 | [`workflows/cr-prefix-check.yaml`](./workflows/cr-prefix-check.yaml) | 校验器仓库模板（严格版 `^CR[0-9]{6}`） |
-| `/Users/lex/git/knowledge/.github/workflows/cr-prefix.yml` | ★ 你实际在用的校验器（宽松版 `CH[0-9]+`） |
+| `../../../../../../.github/workflows/cr-prefix.yml` | ★ 你实际在用的校验器（宽松版 `CH[0-9]+`） |
 | [`06-dev-branch-guard-x-cr-prefix-action.md`](./06-dev-branch-guard-x-cr-prefix-action.md) | 理论篇：逐段拆解 + 线上实测 + 5 个缺口 |
 | [`verify-cr-prefix.sh`](../../verify-cr-prefix.sh) | 自查 + `--poc` 自动化对抗 |
 | [`git-apps/15-commit-message-cr-prefix.md`](../../git-apps/15-commit-message-cr-prefix.md) | 完整方案（两条路线、squash 坑、计划限制） |

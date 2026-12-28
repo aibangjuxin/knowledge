@@ -27,7 +27,7 @@ IP 不变,不需要改 DNS A 记录
 
 ## 0. 原始问题(Lex 原话 verbatim,未经 paraphrase)
 
-> 参考这个文档 `/Users/lex/git/gcp/ingress/public-tls-basingpath-cross/class-application-loadbalancer-cross-project.md` 我们现在需要做一个 Migration 的迁移计划
+> 参考这个文档 `class-application-loadbalancer-cross-project.md` 我们现在需要做一个 Migration 的迁移计划
 > 具体的计划类型是这样的,先创建一个新的 GLB [`GLOBAL_EXTERNAL_MANAGED_HTTP_HTTPS`],或者说申请一个新的 IP,到时候直接做流量的切换
 > 在这个新的 GLB 上面,我们要确保原来的 API 能够正常运行,也就是说原来要保证原来的 API 的逻辑不变,它所有的 BS 和 Cloud Armor 还是在这个自己的独立工程上面
 > 比如说对一个新的 API 我们要做一个独立的处理,比如说这个 API 的名字我们命名为 APIname3 如果是这个对应的 API 请求过来的时候,我需要让它走 PSC Cross Project 的方式访问到我的另外一个工程,我定义为 Master Project
@@ -36,7 +36,7 @@ IP 不变,不需要改 DNS A 记录
 > 帮我制定一个迁移计划,包括具体执行步骤和需要做的调整,确保整个过程平滑
 > 我提供一个大概思路:申请新的 GLB 后,比如它有一个 IP 地址,我需要把所有 旧的 apiname1 apiname2 都迁移到这个新 IP 上正常运行,然后把新 APIname3 也做了对应的 PSC 并做对应测试。等所有服务稳定确认可运行时,只需做一次 DNS 切换即可
 > 我现在需要你帮我提供一个详细的设计方案,确保都是可行的,然后给出对应的实施步骤,可能需要设计的一些创建的命令等等
-> 然后你帮我生成一个对应的文档,放在这个 `/Users/lex/git/gcp/ingress/public-tls-basingpath-cross` 目录下面,命名为 `migration-classic-lb-to-glb-external-managed-lb`
+> 然后你帮我生成一个对应的文档,放在这个 `.` 目录下面,命名为 `migration-classic-lb-to-glb-external-managed-lb`
 
 ### 0.1 隐性约束(从原话反推)
 
@@ -947,9 +947,9 @@ gcloud compute addresses delete <OLD_IP_NAME> --global --project=$PROJECT --quie
 
 ### 9.1 同目录姊妹文档
 
-- **`/Users/lex/git/gcp/ingress/public-tls-basingpath-cross/baseing-path-cross-project.md`** — Global/Regional external ALB 场景的完整 7 步 install + nginx.conf + K8s HTTPRoute(本方案 B 侧全引用此 doc)
-- **`/Users/lex/git/gcp/ingress/public-tls-basingpath-cross/class-application-loadbalancer-cross-project.md`** — Classic ALB side door 模式(本方案不依赖,因为新 GLB 已是 EXTERNAL_MANAGED)
-- **`/Users/lex/git/gcp/ingress/public-tls-basingpath-cross/verify-glb-type.sh`** — 验证现网 LB type(对应阶段 0)
+- **`baseing-path-cross-project.md`** — Global/Regional external ALB 场景的完整 7 步 install + nginx.conf + K8s HTTPRoute(本方案 B 侧全引用此 doc)
+- **`class-application-loadbalancer-cross-project.md`** — Classic ALB side door 模式(本方案不依赖,因为新 GLB 已是 EXTERNAL_MANAGED)
+- **`verify-glb-type.sh`** — 验证现网 LB type(对应阶段 0)
 
 ### 9.2 A 工程现网参考
 
@@ -960,7 +960,7 @@ gcloud compute addresses delete <OLD_IP_NAME> --global --project=$PROJECT --quie
 
 ### 9.3 B 侧 Master 工程
 
-- **`/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 工程 5 方案 + nginx.conf + MIG template(1146 行,本方案 B 侧全引用此 doc)
+- **`../../../../cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 工程 5 方案 + nginx.conf + MIG template(1146 行,本方案 B 侧全引用此 doc)
 
 ### 9.4 权威证据 / 来源日期
 

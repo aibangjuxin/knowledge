@@ -68,7 +68,7 @@ sequenceDiagram
 
 1. 首先创建专用的 ServiceAccount：
 
-```yaml:/Users/lex/git/knowledge/k8s/collection-sa.yaml
+```yaml:../../../../../k8s/collection-sa.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -78,7 +78,7 @@ metadata:
 
 2. 创建最小权限的 ClusterRole：
 
-```yaml:/Users/lex/git/knowledge/k8s/collection-role.yaml
+```yaml:../../../../../k8s/collection-role.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -94,7 +94,7 @@ rules:
 
 3. 创建 ClusterRoleBinding：
 
-```yaml:/Users/lex/git/knowledge/k8s/collection-rolebinding.yaml
+```yaml:../../../../../k8s/collection-rolebinding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -111,7 +111,7 @@ roleRef:
 
 4. 创建 Deployment 配置：
 
-```yaml:/Users/lex/git/knowledge/k8s/collection-deployment.yaml
+```yaml:../../../../../k8s/collection-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -191,7 +191,7 @@ kubectl apply -f collection-deployment.yaml
 
 
 让我来解释 ClusterRole 和 ClusterRoleBinding 之间的关系：
-- [role-binding.md](../k8s/role.md)
+- [role-binding.md](../../../../../cloud/k8s/docs/role.md)
 ## ClusterRole 与 ClusterRoleBinding 的关系
 
 ### 1. 基本概念

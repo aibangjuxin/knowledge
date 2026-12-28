@@ -63,9 +63,9 @@ bash list-all-secrets-optimized.sh my-project
 ## 📖 文档
 
 ### 使用指南
-- [README-audit-scripts.md](../README-audit-scripts.md) - 完整使用文档
+- [README-audit-scripts.md](README-audit-scripts.md) - 完整使用文档
 - [README-PARALLEL.md](./README-PARALLEL.md) - 并行版本指南
-- [QUICK-REFERENCE.md](../QUICK-REFERENCE.md) - 快速参考
+- [QUICK-REFERENCE.md](QUICK-REFERENCE.md) - 快速参考
 
 ### 性能优化
 - [PERFORMANCE-OPTIMIZATION.md](./PERFORMANCE-OPTIMIZATION.md) - 性能优化指南
@@ -284,8 +284,8 @@ jq '[.[] | .summary.groups] | add' secrets-permissions.json
 ## 📞 支持
 
 ### 相关文档
-- [完整使用文档](../README-audit-scripts.md)
-- [快速参考](../QUICK-REFERENCE.md)
+- [完整使用文档](README-audit-scripts.md)
+- [快速参考](QUICK-REFERENCE.md)
 - [性能优化](./PERFORMANCE-OPTIMIZATION.md)
 - [版本对比](./VERSION-COMPARISON.md)
 

@@ -2,7 +2,7 @@
 
 本文档是 `gcp/` 目录的**全局导航**：告诉你每个分类放了什么、什么时候该去那里翻。
 
-`gcp/` 现在按 **10 个技术域** 组织，共 **约 1900 个文件 / 1000+ 篇 Markdown**，
+`gcp/` 现在按 **10 个技术域** 组织，共 **约 1850 个文件 / 1000+ 篇 Markdown**，
 另附大量可直接使用的 shell 脚本与架构图（HTML / SVG / PNG）。
 分类按"**这套东西解决什么问题**"划分，而不是按 GCP 产品清单罗列——
 同一个问题（比如"服务怎么从公网安全进来"）的资料会被收在一个分类里，便于横向对照。
@@ -52,7 +52,11 @@ mindmap
       migrate-dns DNS 迁移
       migrate-secret-manage 密钥迁移
       migration-info 迁移信息与统计
+      ns-stats 命名空间统计
       pop-migrate POP 搬迁
+      pop-plan 迁移计划
+      redis-migration Redis 迁移
+      samples 迁移样例
     network 网络
       cloud-armor WAF 与边缘防护
       cross-project 跨项目
@@ -94,7 +98,7 @@ mindmap
 适合当作**架构决策写作模板**来抄。
 → [adr/README.md](adr/README.md) · [ADR-008 Static Pod 合规](adr/008-static-pod-no-secret-configmap-k8s-137.md)
 
-### 2. compute —— 计算（约 223 文件 / 171 md）
+### 2. compute —— 计算（约 225 文件 / 173 md）
 
 覆盖"代码怎么变成跑着的进程"这条链路上的全部环节：容器构建（Cloud Build）、
 镜像仓库治理（Artifact Registry）、运行形态（Cloud Run / GCE / GKE）以及 AI 平台（Vertex AI）。
@@ -102,7 +106,7 @@ mindmap
 → [Cloud Build 心智模型](compute/cloud-build/mindmap.md) · [GKE 心智模型](compute/gke/gke-mindmap.md) ·
 [Cloud Run 部署](compute/cloud-run/cloud-run-deploy.md) · [实例组（MIG）](compute/gce/instance-groups.md)
 
-### 3. data —— 数据（约 154 文件 / 113 md）
+### 3. data —— 数据（约 154 文件 / 114 md）
 
 数据仓库（BigQuery）、消息队列（Pub/Sub）、文档数据库（Firestore）、关系库（Cloud SQL）
 以及两类存储（GCS 对象存储 / NAS·NFS·PV 等块存储）。
@@ -114,7 +118,7 @@ mindmap
 [GKE 多租户 PV 设计](data/storage/gke-pv-multi-tenant-design.md) ·
 [Cloud SQL PostgreSQL](data/sql/gcp-postgresql.md)
 
-### 4. mesh —— 服务网格（约 247 文件 / 114 md）
+### 4. mesh —— 服务网格（约 236 文件 / 116 md）
 
 资料集中在 `asm/` 一个子目录里，是全库唯一"以某个产品为主线"的分类：
 托管 ASM 与自管 Istio 的取舍、Ambient 与 Sidecar 两种拓扑的差异、
@@ -124,16 +128,17 @@ AuthorizationPolicy / PeerAuthentication 授权模型、跨项目网格与出口
 → [ASM 心智模型](mesh/asm/asm-mindmap.md) · [Ambient vs Sidecar](mesh/asm/k8s-gateway-ambient/01-ambient-vs-sidecar.md) ·
 [跨项目网格](mesh/asm/cross-project-mesh.md)
 
-### 5. migration —— 迁移（约 70 文件 / 34 md）
+### 5. migration —— 迁移（约 71 文件 / 35 md）
 
 讲"怎么把东西搬到 GCP 上"以及"怎么在多套 GCP 之间搬迁"：DNS 分阶段切换、
 Secret Manager 批量迁移、POP 到联邦化 GCP 的工程化流程（带脚本、配置、备份），
-外加迁移过程中的信息统计记录。
-→ [DNS 切换步骤](migration/migrate-dns/How-to-switch-dns.md) ·
+外加迁移过程中的信息统计记录（`ns-stats/`）、迁移计划与方案评估（`pop-plan/`）、
+Redis 迁移（`redis-migration/`）与可复用样例（`samples/`）。
+→ [迁移总览](migration/README.md) · [DNS 切换步骤](migration/migrate-dns/How-to-switch-dns.md) ·
 [Secret Manager 迁移](migration/migrate-secret-manage/migrate-gcp-secret-manager.md) ·
-[POP 迁移说明](migration/pop-migrate/README.md)
+[POP 迁移说明](migration/pop-migrate/README.md) · [迁移计划](migration/pop-plan/README.md)
 
-### 6. network —— 网络（约 327 文件 / 203 md）
+### 6. network —— 网络（约 322 文件 / 204 md）
 
 **体量最大的分类**，也是这套知识库的重心。围绕三个问题展开：
 *流量怎么进来*（glb / lb / ingress）、*私有网络怎么连*（vpc / psc）、
@@ -146,22 +151,24 @@ Secret Manager 批量迁移、POP 到联邦化 GCP 的工程化流程（带脚�
 [跨项目架构](network/cross-project/cross-project-mindmap.md) ·
 [NCC 网络连接中心](network/vpc/ncc.md)
 
-### 7. observability —— 可观测（约 118 文件 / 91 md）
+### 7. observability —— 可观测（约 118 文件 / 92 md）
 
 三块：**成本分析**（日志与 GKE 资源是成本大头，含跨项目计费归属拆解）、
 **报表看板**（成品 HTML 报表与脚本）、**日志检索**（跨项目日志共享、过滤、配额限制、Splunk 对接）。
 → [成本分析](observability/cost/README.md) · [跨项目日志共享](observability/logs/cross-project-sharing-logs.md) ·
 [日志配额限制](observability/logs/log-limit.md)
 
-### 8. ops —— 运维（约 30 文件 / 18 md）
+### 8. ops —— 运维（约 32 文件 / 21 md）
 
 日常动手的部分：环境信息采集与预检脚本（`gcp-infor/`）、资源清理规范（`housekeep/`）、
-容量规划与高可用设计杂项（`misc/`）、jq / git 等通用小工具（`tools/`）。
+容量规划（`misc/capacity/`）、高可用与弹性设计（`misc/resilience/`）、
+gcloud 巡检样例（`misc/cli-samples/`）、jq / git 等通用小工具（`tools/`）。
 体量小但使用频率最高。
 → [巡检采集](ops/gcp-infor/README.md) · [资源清理](ops/housekeep/instance-delete.md) ·
-[高可用设计](ops/misc/High-availability.md) · [git 技巧](ops/tools/git.md)
+[杂项总览](ops/misc/README.md) · [高可用设计](ops/misc/resilience/high-availability.md) ·
+[容量规划](ops/misc/capacity/capacity-planning-and-backup.md) · [git 技巧](ops/tools/git.md)
 
-### 9. platform —— 平台工程（约 428 文件 / 113 md）
+### 9. platform —— 平台工程（约 425 文件 / 118 md）
 
 文件数第二多的分类，但 Markdown 占比最低——大量内容是 YAML、脚本与 HTML 架构图。
 包含 Argo CD / Flux 的完整交付体系（`gitops/`）、发布流水线的架构图（`release/`）、
@@ -170,7 +177,7 @@ Secret Manager 批量迁移、POP 到联邦化 GCP 的工程化流程（带脚�
 [发布流水线架构](platform/release/release-workflow-architecture.html) ·
 [Terraform 参考](platform/terraform/README.md)
 
-### 10. security —— 安全（约 288 文件 / 154 md）
+### 10. security —— 安全（约 266 文件 / 155 md）
 
 覆盖身份与凭据两条主线：**权限**（IAM 收敛设计、服务账号治理、KSA/GSA 链路）、
 **凭据**（Secret Manager 版本化与轮换、mTLS 证书信任链、reCAPTCHA 接入）。

@@ -2,7 +2,7 @@
 
 ## 1. Goal and Constraints
 
-这份总结文档的目标不是重复 [psc-firewall.md](/Users/lex/git/knowledge/gcp/network/cross-project/psc-firewall.md) 和 [psc-firewall-qwen.md](/Users/lex/git/knowledge/gcp/network/cross-project/psc-firewall-qwen.md) 的内容，而是从架构实施角度回答一个更关键的问题：
+这份总结文档的目标不是重复 [psc-firewall.md](psc-firewall.md) 和 [psc-firewall-qwen.md](psc-firewall-qwen.md) 的内容，而是从架构实施角度回答一个更关键的问题：
 
 > 如果我想把这两份文档里的判断真正落地成一个“正确、可验证、可长期维护”的 Cross Project PSC 防火墙逻辑，我应该怎么做？
 
@@ -62,8 +62,8 @@
 
 ### 我对两份文档的判断
 
-- [psc-firewall-qwen.md](/Users/lex/git/knowledge/gcp/network/cross-project/psc-firewall-qwen.md) 更接近“整理过的最终版”
-- [psc-firewall.md](/Users/lex/git/knowledge/gcp/network/cross-project/psc-firewall.md) 更像“探索版 + 你的现场备注”
+- [psc-firewall-qwen.md](psc-firewall-qwen.md) 更接近“整理过的最终版”
+- [psc-firewall.md](psc-firewall.md) 更像“探索版 + 你的现场备注”
 
 所以最佳做法不是二选一，而是：
 

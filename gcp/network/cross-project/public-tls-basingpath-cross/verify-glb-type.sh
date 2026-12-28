@@ -237,9 +237,9 @@ elif [[ ${#AB_FRS[@]} -eq 1 ]]; then
   echo ""
   echo -e "  ${BOLD}Next steps${NC}:"
   echo "  1. Note this FR name for downstream install scripts (online-consume.sh family)"
-  echo "  2. Read /Users/lex/git/gcp/ingress/public-tls-basingpath-cross/baseing-path-cross-project.md"
+  echo "  2. Read baseing-path-cross-project.md"
   echo "     §3 for the A-side install plan"
-  echo "  3. Verify B-side ILB + SA + MIG nginx per /Users/lex/git/knowledge/cloud/k8s/k8s-gateway/"
+  echo "  3. Verify B-side ILB + SA + MIG nginx per ../../../../cloud/k8s/k8s-gateway"
   echo "     public-fqdn-explorer.md §3"
   echo ""
   exit 0

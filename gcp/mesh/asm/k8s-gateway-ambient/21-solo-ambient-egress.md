@@ -31,7 +31,7 @@
 > - 同目录 `09-ztunnel-redirection-app-compat.md` §0.4 — DNS capture + 解析行为
 > - 同目录 `04-runtime-migration.md` — Runtime 迁 ambient 的硬约束
 > - 旧参考 `/Users/lex/git/gcp/linux/networking/nhf.md` — Internal egress 现状
-> - 旧参考 `/Users/lex/git/knowledge/safe/docs/saasp-pod-nginx-squid.md` — Public egress 现状
+> - 旧参考 `../../../../safe/docs/saasp-pod-nginx-squid.md` — Public egress 现状
 
 ---
 
@@ -197,7 +197,7 @@
 
 ### 4.1 旧链路:Pod → Nginx → Squid → 目标
 
-> 来源:`/Users/lex/git/knowledge/safe/docs/saasp-pod-nginx-squid.md`
+> 来源:`../../../../safe/docs/saasp-pod-nginx-squid.md`
 >
 > 链路:
 > ```text
@@ -1225,7 +1225,7 @@ Phase 3(1 周): 收口
 ### 15.3 旧参考(项目内现有 egress 实现)
 
 - `/Users/lex/git/gcp/linux/networking/nhf.md` — Internal Egress (NHF + GCP 路由表)
-- `/Users/lex/git/knowledge/safe/docs/saasp-pod-nginx-squid.md` — Public Egress (Pod → Nginx → Squid)
+- `../../../../safe/docs/saasp-pod-nginx-squid.md` — Public Egress (Pod → Nginx → Squid)
 
 ### 15.4 反向引用
 
@@ -1235,11 +1235,11 @@ Phase 3(1 周): 收口
 
 ```txt
 
-已根据 [21-solo-ambient-egress.md](file:///Users/lex/git/gcp/gateway-2.0/k8s-gateway-ambient/21-solo-ambient-egress.md) 的架构设计与实操规范，使用 [Archify](file:///Users/lex/git/gcp/skills/archify/SKILL.md) 技能生成了同名架构图 HTML 交互页面：
+已根据 [21-solo-ambient-egress.md](21-solo-ambient-egress.md) 的架构设计与实操规范，使用 [Archify](../../../../skills/archify/SKILL.md) 技能生成了同名架构图 HTML 交互页面：
 
-* **交互式架构图 HTML**：[21-solo-ambient-egress-architecture.html](file:///Users/lex/git/gcp/gateway-2.0/k8s-gateway-ambient/21-solo-ambient-egress-architecture.html)
-* **架构规范定义 JSON**：[21-solo-ambient-egress-architecture.json](file:///Users/lex/git/gcp/gateway-2.0/k8s-gateway-ambient/21-solo-ambient-egress-architecture.json)
-* **目录索引同步**：已在 [README.md](file:///Users/lex/git/gcp/gateway-2.0/k8s-gateway-ambient/README.md#L59) 中更新关联引用。
+* **交互式架构图 HTML**：[21-solo-ambient-egress-architecture.html](file://21-solo-ambient-egress-architecture.html)
+* **架构规范定义 JSON**：[21-solo-ambient-egress-architecture.json](21-solo-ambient-egress-architecture.json)
+* **目录索引同步**：已在 [README.md](README.md) 的文档清单中更新关联引用。
 
 ---
 
@@ -1284,5 +1284,5 @@ Row 3: [内部出网 Internal Egress — NHF 双网卡 SNAT 兼容链路]
 * **架构规范验证**：9 项静态架构检查全部通过（单一 SVG 容器、正交布线、标签零遮挡、5 大边界容器零重叠）。
 * **自动化视觉验收（`visual-check`）**：
   * 在 `1440×900`、`1600×1000`、`1920×1080` 及 `2048×1320` 四档标准分辨率与明暗双主题下，**无任何横向/纵向滚动溢出**（`overflowX: false`, `overflowY: false`），首屏完全平衡自洽；
-  * 支持动态轨迹追踪（Trace Motion）、明暗主题切换及 4 大聚焦点（Overview / Public / Internal / Control Plane）导览。可以直接在浏览器中打开 [21-solo-ambient-egress-architecture.html](file:///Users/lex/git/gcp/gateway-2.0/k8s-gateway-ambient/21-solo-ambient-egress-architecture.html) 进行体验。
+  * 支持动态轨迹追踪（Trace Motion）、明暗主题切换及 4 大聚焦点（Overview / Public / Internal / Control Plane）导览。可以直接在浏览器中打开 [21-solo-ambient-egress-architecture.html](file://21-solo-ambient-egress-architecture.html) 进行体验。
 ```

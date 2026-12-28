@@ -197,9 +197,9 @@ gcloud compute backend-services create my-lb-backend-svc \
 
 根据 GCP 的负载均衡器设计，如果您将后端服务关联到 `targetTcpProxy`，那么后端服务的协议只能是 `TCP` 或 `SSL`。`HTTPS` 协议是为 `targetHttpsProxy` 或 `targetSslProxy` 设计的。
 
-在您提供的 <mcfile name="namedports.md" path="/Users/lex/git/knowledge/gcp/compute/gce/namedports.md"></mcfile> 文件中，关于“后端服务支持的协议”部分有详细说明：
+在您提供的 <mcfile name="namedports.md" path="namedports.md"></mcfile> 文件中，关于“后端服务支持的协议”部分有详细说明：
 
-```markdown:/Users/lex/git/knowledge/gcp/compute/gce/namedports.md
+```markdown:namedports.md
 // ... existing code ...
 ## 后端服务支持的协议
 

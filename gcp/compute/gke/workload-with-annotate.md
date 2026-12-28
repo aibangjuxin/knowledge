@@ -2,8 +2,8 @@
 
 本文档基于以下材料整理：
 
-- [workload-identify.md](/Users/lex/git/knowledge/gcp/compute/gke/workload-identify.md)
-- [workload-identify.md](/Users/lex/git/knowledge/safe/gcp-safe/workload-identify.md)
+- [workload-identify.md](workload-identify.md)
+- [workload-identify.md](../../../safe/gcp-safe/workload-identify.md)
 - [About Workload Identity Federation for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity)
 - [Authenticate to Google Cloud APIs from GKE workloads](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity)
 - [About service accounts in GKE](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/service-accounts)
@@ -29,7 +29,7 @@ kubectl annotate serviceaccount \
 
 ## 1. 两个文档的简单汇总
 
-### 文档一：[gcp/compute/gke/workload-identify.md](/Users/lex/git/knowledge/gcp/compute/gke/workload-identify.md)
+### 文档一：[gcp/compute/gke/workload-identify.md](workload-identify.md)
 
 这份文档偏“脚本和操作解释”，核心讲了三件事：
 
@@ -43,7 +43,7 @@ kubectl annotate serviceaccount \
 - 什么时候必须配
 - 什么时候可以不配
 
-### 文档二：[safe/gcp-safe/workload-identify.md](/Users/lex/git/knowledge/safe/gcp-safe/workload-identify.md)
+### 文档二：[safe/gcp-safe/workload-identify.md](../../../safe/gcp-safe/workload-identify.md)
 
 这份文档偏“概念和安全价值解释”，核心在讲：
 

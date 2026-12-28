@@ -81,7 +81,7 @@ Now I need to identify potential bottlenecks and production concerns:
 
 ## 1. 目标与背景
 
-本文档基于 [`gcp/psa/3.md`](gcp/psa/3.md) 中实现的跨 Project PSC NEG 架构，评估生产环境部署的潜在瓶颈、监控要点和可靠性隐患。
+本文档基于 [`gcp/network/psc/psa.md`](../psc/psa.md) 中实现的跨 Project PSC NEG 架构，评估生产环境部署的潜在瓶颈、监控要点和可靠性隐患。
 
 **原始架构：**
 

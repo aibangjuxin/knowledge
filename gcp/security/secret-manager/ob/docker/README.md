@@ -228,7 +228,7 @@ ob/
 ## 4. 快速开始
 
 ```bash
-cd /Users/lex/git/knowledge/gcp/security/secret-manager/ob
+cd ..
 
 # ① 构建（layered，推荐）
 ./docker/build.sh --version 0.1.0

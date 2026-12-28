@@ -19,15 +19,15 @@
 > www.example.uk 这个对应的解析已经到我们A谷歌工程我们可以称之为 talent project的GLB上面
 > 那么首先一个问题就是说我能否基于这个 apiname 然后给它创建不同的 bs? 也就是对应的 backendservice
 > 这样我应该可以基于这个对应的 Pattern 做一些 Cloud armor 规则的绑定
-> 然后应该通过一种 NEG 的方式,创建一个对应的 NEG,然后通过 PSC 的方式连接到另一个对应的B工程,我们称之为 Master Project。在我的文档里面已经有这一部分的实现`/Users/lex/git/gcp/ingress/public-tls-ingress`
+> 然后应该通过一种 NEG 的方式,创建一个对应的 NEG,然后通过 PSC 的方式连接到另一个对应的B工程,我们称之为 Master Project。在我的文档里面已经有这一部分的实现`../public-tls-ingress`
 > 然后我需要在 master project 里边,比如说搞一个对应的 instance 或者我们就是MIG 这个主机里面是对应的 Nginx 配置 核心实现是基于用户的Path 也就是对应的 API name,分别转到转到同一个 Gateway 上,[因为对于我们的场景来说,所有 public tls 的请求必须经过空 gateway,所以这个 gateway 应该是一个Kong gateway。再在 Gateway 的 HTTP route 里做对应的规则判断。[假设对于空来说,实现对应的路径判断比较复杂或者是比较麻烦,我们可以在空之前加一个对应的原来的 k8s gateway 的]
 > 这样整个流程就通了
 >
 > 那么现在隐患的问题就是,我这个 GLB 已经存在了,但是类型上它又不支持创建和绑定 PSC,那么又怎么通过 PSC 的方式能连通到我的另外一个工程?
-> `/Users/lex/git/knowledge/gcp/network/cloud-armor/dedicated-armor/url-map.md` 是不是可以通过这种方式,让不同的 Path Rule 转到不同的 backend server?但 backend server 没法通过 cross project 的方式打到另一个工程。
+> `../../cloud-armor/dedicated-armor/url-map.md` 是不是可以通过这种方式,让不同的 Path Rule 转到不同的 backend server?但 backend server 没法通过 cross project 的方式打到另一个工程。
 >
 > 所以说,我们现在核心的目的是探讨一下这个方式能否实现。我只是要对应的解决方案,我们先确保可行性
-> 基于此,你帮我创建一个新的文档,命名为`baseing-path-cross-project.md`放到这个目录里面 `/Users/lex/git/gcp/ingress/public-tls-basingpath-cross`
+> 基于此,你帮我创建一个新的文档,命名为`baseing-path-cross-project.md`放到这个目录里面 `.`
 
 ### 0.1 Lex 已经在心里但没说出来的隐性约束(从原话反推)
 
@@ -147,7 +147,7 @@ gcloud compute forwarding-rules describe <GLB-FR-name> \
                  │ PSC Tunnel (A → B, Google 内部骨干)
                  ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ PROJECT B (Master) — 详见 /Users/lex/git/knowledge/cloud/k8s/k8s-     │
+│ PROJECT B (Master) — 详见 ../../../../cloud/k8s/k8s-     │
 │ gateway/public-fqdn-explorer.md §1 / §3                                │
 │ ┌──────────────────────────────────────────────────────────────────┐  │
 │ │ Service Attachment (Producer 端)                                  │  │
@@ -535,7 +535,7 @@ gcloud compute service-attachments describe example-master-sa-1 \
 
 ## 4. Master B 工程详细配置 — 简化摘要(详见 public-fqdn-explorer.md)
 
-> **B 侧的完整 5 方案 + nginx.conf + MIG template + K8s Gateway 在 `/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/public-fqdn-explorer.md` 1144 行已详尽覆盖。本节只列 Lex 本方案需要的最小落地集。**
+> **B 侧的完整 5 方案 + nginx.conf + MIG template + K8s Gateway 在 `../../../../cloud/k8s/k8s-gateway/public-fqdn-explorer.md` 1144 行已详尽覆盖。本节只列 Lex 本方案需要的最小落地集。**
 
 ### 4.1 B 工程需要的资源(沿用 public-fqdn-explorer.md §3 的方案 1)
 
@@ -775,16 +775,16 @@ gcloud logging read 'resource.type="gce_instance" jsonPayload.message=~"GET /api
 
 ## 10. 引用与延伸阅读
 
-- **`/Users/lex/git/gcp/ingress/public-tls-ingress/`** — A 工程(Tenant)的全部实现参考
+- **`../public-tls-ingress`** — A 工程(Tenant)的全部实现参考
   - `tenant-tls-setup-idmz-https.md` — A 工程 consumer LB 链(IDMZ VPC,跟本方案平行)
   - `tenant-tls-setup-https.md` — A 工程 consumer LB 链(internal VPC,被 Org Policy 拒)
   - `PSC-support.md` — GCP LB × PSC 兼容矩阵(直接反驳 Lex 的担心)
   - `Summarize-current-implementation.md` — Lex 现网 GLB 是 `GLOBAL_EXTERNAL_MANAGED_HTTP_HTTPS` 的确认来源
   - **`scripts/online-consume.sh`** — 现网跑通的 Global GLB install 脚本(本方案沿用其 scope 设计)
   - **`./verify-glb-type.sh`** — 本目录配套的零参数 GLB type 验证脚本(对应 §2.7 自动化版)
-- **`/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 工程 5 方案 + nginx.conf + MIG template 的完整覆盖(本方案 B 侧全引用此 doc)
-- **`/Users/lex/git/knowledge/gcp/network/cloud-armor/dedicated-armor/url-map.md`** — URL Map 概念级文档(本方案 §5 简化/严格说法表借用其 §6.3 思路)
-- **`/Users/lex/git/knowledge/gcp/network/cloud-armor/dedicated-armor/URLmapMatch.md`** — URL Map longest-prefix match + `routeRules` + `urlRewrite` 的深度讲解
-- **`/Users/lex/git/knowledge/gcp/network/cloud-armor/dedicated-armor/glb-api-cloudarmor-qwen-eng.md`** — URL Map + 多 BS + 多 Cloud Armor policy 的可行性分析(本方案 §1 + §3.2 直接借用其 §1.3 维度表)
+- **`../../../../cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 工程 5 方案 + nginx.conf + MIG template 的完整覆盖(本方案 B 侧全引用此 doc)
+- **`../../cloud-armor/dedicated-armor/url-map.md`** — URL Map 概念级文档(本方案 §5 简化/严格说法表借用其 §6.3 思路)
+- **`../../cloud-armor/dedicated-armor/URLmapMatch.md`** — URL Map longest-prefix match + `routeRules` + `urlRewrite` 的深度讲解
+- **`../../cloud-armor/dedicated-armor/glb-api-cloudarmor-qwen-eng.md`** — URL Map + 多 BS + 多 Cloud Armor policy 的可行性分析(本方案 §1 + §3.2 直接借用其 §1.3 维度表)
 - **`/Users/lex/.hermes/profiles/architecture/skills/architectrue/references/cross-project-psc-architecture.md`** — 跨项目 PSC NEG 架构 skill,12 个 Gotcha 直接覆盖本方案
 - **Google 官方原话直接引用**(本方案 §2 已逐条列出 URL + 验证日期)

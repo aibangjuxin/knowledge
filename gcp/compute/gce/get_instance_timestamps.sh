@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # 设置输出文件路径（您可以根据需要修改路径，确保在允许的目录内）
-OUTPUT_FILE="/Users/lex/git/knowledge/gcp/compute/gce/instance_timestamps.txt"
+OUTPUT_FILE="instance_timestamps.txt"
 
 # 检查是否提供了实例名称和区域，否则使用默认值或提示用户输入
 if [ $# -lt 2 ]; then

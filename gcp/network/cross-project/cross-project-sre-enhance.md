@@ -2,12 +2,12 @@
 
 ## 1. 文档目的
 
-本文档面向 SRE，基于最终落地方案 [`/Users/lex/git/knowledge/gcp/network/cross-project/3.md`](/Users/lex/git/knowledge/gcp/network/cross-project/3.md) 提炼上线后必须具备的监控、告警、日志、验证和运行保障要求。
+本文档面向 SRE，基于最终落地方案 [`3.md`](3.md) 提炼上线后必须具备的监控、告警、日志、验证和运行保障要求。
 
 同时参考了现有基线文档：
 
-- [`/Users/lex/git/knowledge/gcp/network/cross-project/cross-project-sre.md`](/Users/lex/git/knowledge/gcp/network/cross-project/cross-project-sre.md)
-- [`/Users/lex/git/knowledge/gcp/network/cross-project/3-enhance.md`](/Users/lex/git/knowledge/gcp/network/cross-project/3-enhance.md)
+- [`cross-project-sre.md`](cross-project-sre.md)
+- [`3-enhance.md`](3-enhance.md)
 
 目标不是重复架构说明，而是明确：
 

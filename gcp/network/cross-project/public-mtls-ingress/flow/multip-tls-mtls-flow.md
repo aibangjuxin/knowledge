@@ -1,6 +1,6 @@
 # 双入口 GLB (mTLS + TLS) 架构设计与流量拓扑文档
 
-本文档详细记录了 **双入口 GLB (mTLS + TLS) 共享单 IDMZ PSC NEG 架构** 的完整流量路径、设计原理与组件配置规范。配合 [multip-tls-mtls-flow.html](file:///Users/lex/git/gcp/ingress/public-mtls-global-ingress/flow/multip-tls-mtls-flow.html) 架构图使用，可通过本说明逆推并绘制出全套架构与数据流图。
+本文档详细记录了 **双入口 GLB (mTLS + TLS) 共享单 IDMZ PSC NEG 架构** 的完整流量路径、设计原理与组件配置规范。配合 [multip-tls-mtls-flow.html](file://multip-tls-mtls-flow.html) 架构图使用，可通过本说明逆推并绘制出全套架构与数据流图。
 
 ---
 
@@ -227,4 +227,4 @@ spec:
 ---
 
 ## 关联文件
-* **可交互矢量架构图**：[multip-tls-mtls-flow.html](file:///Users/lex/git/gcp/ingress/public-mtls-global-ingress/flow/multip-tls-mtls-flow.html)
+* **可交互矢量架构图**：[multip-tls-mtls-flow.html](file://multip-tls-mtls-flow.html)

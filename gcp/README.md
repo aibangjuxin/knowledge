@@ -8,15 +8,15 @@
 
 | 分类 | 主题说明 | 主要子目录 | 大致文件数 |
 |:---|:---|:---|:---|
-| [compute/](compute/) | 计算资源：容器与实例的构建、部署与运维 | [artifact-registry/](compute/artifact-registry/) · [cloud-build/](compute/cloud-build/) · [cloud-run/](compute/cloud-run/) · [gce/](compute/gce/) · [gke/](compute/gke/) · [vertex-ai/](compute/vertex-ai/) | ~223（171 md） |
-| [data/](data/) | 数据与存储：数据仓库、消息队列与持久化 | [bigquery/](data/bigquery/) · [firestore/](data/firestore/) · [gcs/](data/gcs/) · [pub-sub/](data/pub-sub/) · [sql/](data/sql/) · [storage/](data/storage/) | ~154（113 md） |
-| [network/](network/) | 网络：VPC 连通性、负载均衡、入口与安全防护 | [cloud-armor/](network/cloud-armor/) · [cross-project/](network/cross-project/) · [glb/](network/glb/) · [ingress/](network/ingress/) · [lb/](network/lb/) · [psc/](network/psc/) · [vpc/](network/vpc/) | ~327（203 md） |
-| [mesh/](mesh/) | 服务网格：Istio / ASM / Gloo 的架构与落地 | [asm/](mesh/asm/)（内含 [diagram/](mesh/asm/diagram/) · [gloo/](mesh/asm/gloo/) · [istio-egress/](mesh/asm/istio-egress/) · [k8s-gateway-ambient/](mesh/asm/k8s-gateway-ambient/) · [no-mtls/](mesh/asm/no-mtls/) · [no-mtls-sidecar-yamls/](mesh/asm/no-mtls-sidecar-yamls/) · [solo/](mesh/asm/solo/)） | ~247（115 md） |
-| [platform/](platform/) | 平台工程：GitOps 交付、发布流水线与基础设施即代码 | [gitops/](platform/gitops/) · [release/](platform/release/) · [terraform/](platform/terraform/) | ~428（113 md） |
-| [security/](security/) | 安全：身份权限、证书信任与密钥管理 | [iam/](security/iam/) · [mtls/](security/mtls/) · [recaptcha/](security/recaptcha/) · [secret-manager/](security/secret-manager/) · [service-account/](security/service-account/) | ~288（154 md） |
-| [observability/](observability/) | 可观测性：日志检索、报表看板与成本分析 | [cost/](observability/cost/) · [dashboard/](observability/dashboard/) · [logs/](observability/logs/) | ~118（91 md） |
-| [ops/](ops/) | 运维：日常巡检脚本、资源清理与通用工具 | [gcp-infor/](ops/gcp-infor/) · [housekeep/](ops/housekeep/) · [misc/](ops/misc/) · [tools/](ops/tools/) | ~30（18 md） |
-| [migration/](migration/) | 迁移：跨项目、跨产品的搬迁与切换方案 | [migrate-dns/](migration/migrate-dns/) · [migrate-secret-manage/](migration/migrate-secret-manage/) · [migration-info/](migration/migration-info/) · [pop-migrate/](migration/pop-migrate/) | ~70（34 md） |
+| [compute/](compute/) | 计算资源：容器与实例的构建、部署与运维 | [artifact-registry/](compute/artifact-registry/) · [cloud-build/](compute/cloud-build/) · [cloud-run/](compute/cloud-run/) · [gce/](compute/gce/) · [gke/](compute/gke/) · [vertex-ai/](compute/vertex-ai/) | ~225（173 md） |
+| [data/](data/) | 数据与存储：数据仓库、消息队列与持久化 | [bigquery/](data/bigquery/) · [firestore/](data/firestore/) · [gcs/](data/gcs/) · [pub-sub/](data/pub-sub/) · [sql/](data/sql/) · [storage/](data/storage/) | ~154（114 md） |
+| [network/](network/) | 网络：VPC 连通性、负载均衡、入口与安全防护 | [cloud-armor/](network/cloud-armor/) · [cross-project/](network/cross-project/) · [glb/](network/glb/) · [ingress/](network/ingress/) · [lb/](network/lb/) · [psc/](network/psc/) · [vpc/](network/vpc/) | ~322（204 md） |
+| [mesh/](mesh/) | 服务网格：Istio / ASM / Gloo 的架构与落地 | [asm/](mesh/asm/)（内含 [diagram/](mesh/asm/diagram/) · [gloo/](mesh/asm/gloo/) · [istio-egress/](mesh/asm/istio-egress/) · [k8s-gateway-ambient/](mesh/asm/k8s-gateway-ambient/) · [no-mtls/](mesh/asm/no-mtls/) · [no-mtls-sidecar-yamls/](mesh/asm/no-mtls-sidecar-yamls/) · [solo/](mesh/asm/solo/)） | ~236（116 md） |
+| [platform/](platform/) | 平台工程：GitOps 交付、发布流水线与基础设施即代码 | [gitops/](platform/gitops/) · [release/](platform/release/) · [terraform/](platform/terraform/) | ~425（118 md） |
+| [security/](security/) | 安全：身份权限、证书信任与密钥管理 | [iam/](security/iam/) · [mtls/](security/mtls/) · [recaptcha/](security/recaptcha/) · [secret-manager/](security/secret-manager/) · [service-account/](security/service-account/) | ~266（155 md） |
+| [observability/](observability/) | 可观测性：日志检索、报表看板与成本分析 | [cost/](observability/cost/) · [dashboard/](observability/dashboard/) · [logs/](observability/logs/) | ~118（92 md） |
+| [ops/](ops/) | 运维：日常巡检脚本、资源清理与通用工具 | [gcp-infor/](ops/gcp-infor/) · [housekeep/](ops/housekeep/) · [misc/](ops/misc/) · [tools/](ops/tools/) | ~32（21 md） |
+| [migration/](migration/) | 迁移：跨项目、跨产品的搬迁与切换方案 | [migrate-dns/](migration/migrate-dns/) · [migrate-secret-manage/](migration/migrate-secret-manage/) · [migration-info/](migration/migration-info/) · [ns-stats/](migration/ns-stats/) · [pop-migrate/](migration/pop-migrate/) · [pop-plan/](migration/pop-plan/) · [redis-migration/](migration/redis-migration/) · [samples/](migration/samples/) | ~71（35 md） |
 | [adr/](adr/) | 架构决策记录：记录已定方案、理由与后果 | [adr/README.md](adr/README.md)（模板与说明） | ~3（2 md） |
 
 ## 各分类要点
@@ -85,7 +85,7 @@
 
 - [gcp-infor/](ops/gcp-infor/)：信息收集与巡检脚本（[gcpfetch/](ops/gcp-infor/gcpfetch/)、[assistant/](ops/gcp-infor/assistant/)、[linux-scripts/](ops/gcp-infor/linux-scripts/)）。
 - [housekeep/](ops/housekeep/)：实例等资源清理规范。
-- [misc/](ops/misc/)：容量规划、高可用与弹性设计等杂项笔记。
+- [misc/](ops/misc/)：杂项笔记，含 [capacity/](ops/misc/capacity/)（容量规划与节点资源分析）、[resilience/](ops/misc/resilience/)（高可用与弹性设计）、[cli-samples/](ops/misc/cli-samples/)（gcloud 查询样例）；总览见 [ops/misc/README.md](ops/misc/README.md)。
 - [tools/](ops/tools/)：jq 过滤与 git 等通用小工具。
 
 ### [migration/](migration/)
@@ -93,7 +93,12 @@
 - [migrate-dns/](migration/migrate-dns/)：DNS 迁移的分阶段脚本（发现 → 预置目标 → 执行 → 回滚 → 清理）。
 - [migrate-secret-manage/](migration/migrate-secret-manage/)：Secret Manager 迁移脚本（准备 → 发现 → 导出 → 导入 → 校验 → 应用更新）。
 - [migration-info/](migration/migration-info/)：迁移过程中的信息与统计记录。
+- [ns-stats/](migration/ns-stats/)：命名空间用量统计与信息采集，含优化版脚本。
 - [pop-migrate/](migration/pop-migrate/)：POP 迁移工程化流程，含 [migrate.sh](migration/pop-migrate/migrate.sh)、配置、模板、备份与导出目录。
+- [pop-plan/](migration/pop-plan/)：迁移计划与方案评估（Kiro / Gemini 生成的迁移计划稿）。
+- [redis-migration/](migration/redis-migration/)：Redis 迁移方案与执行步骤。
+- [samples/](migration/samples/)：迁移相关的可复用配置样例。
+- 分类总览见 [migration/README.md](migration/README.md)。
 
 ### [adr/](adr/)
 

@@ -519,7 +519,7 @@ echo "Gateway Load Balancer IP: ${GATEWAY_IP}"
 
 ```bash
 # Create Workspace YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/01-workspace.yaml
+cat <<EOF > yamls/ambient/01-workspace.yaml
 apiVersion: admin.gloo.solo.io/v2
 kind: Workspace
 metadata:
@@ -534,14 +534,14 @@ spec:
 EOF
 
 # Apply Workspace
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/01-workspace.yaml
+kubectl apply -f yamls/ambient/01-workspace.yaml
 ```
 
 ### 7.2 Configure Workspace Settings
 
 ```bash
 # Create WorkspaceSettings YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/02-workspace-settings.yaml
+cat <<EOF > yamls/ambient/02-workspace-settings.yaml
 apiVersion: admin.gloo.solo.io/v2
 kind: WorkspaceSettings
 metadata:
@@ -565,7 +565,7 @@ spec:
 EOF
 
 # Apply WorkspaceSettings
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/02-workspace-settings.yaml
+kubectl apply -f yamls/ambient/02-workspace-settings.yaml
 ```
 
 ### 7.3 Verify Workspace Configuration
@@ -598,7 +598,7 @@ Instead, simply deploy your application without any Istio injection labels.
 
 ```bash
 # Create backend deployment YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/03-backend-deployment.yaml
+cat <<EOF > yamls/ambient/03-backend-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -689,14 +689,14 @@ data:
 EOF
 
 # Apply deployment
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/03-backend-deployment.yaml
+kubectl apply -f yamls/ambient/03-backend-deployment.yaml
 ```
 
 ### 8.3 Create Kubernetes Service
 
 ```bash
 # Create service YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/04-backend-service.yaml
+cat <<EOF > yamls/ambient/04-backend-service.yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -716,7 +716,7 @@ spec:
 EOF
 
 # Apply service
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/04-backend-service.yaml
+kubectl apply -f yamls/ambient/04-backend-service.yaml
 ```
 
 ### 8.4 Verify Backend Deployment (NO SIDECAR)
@@ -762,7 +762,7 @@ kubectl run curl-test --image=curlimages/curl --rm -it --restart=Never -n ${GATE
 
 ```bash
 # Create VirtualGateway YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/05-virtual-gateway.yaml
+cat <<EOF > yamls/ambient/05-virtual-gateway.yaml
 apiVersion: networking.gloo.solo.io/v2
 kind: VirtualGateway
 metadata:
@@ -783,14 +783,14 @@ spec:
 EOF
 
 # Apply VirtualGateway
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/05-virtual-gateway.yaml
+kubectl apply -f yamls/ambient/05-virtual-gateway.yaml
 ```
 
 ### 9.2 Create RouteTable
 
 ```bash
 # Create RouteTable YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/06-route-table.yaml
+cat <<EOF > yamls/ambient/06-route-table.yaml
 apiVersion: networking.gloo.solo.io/v2
 kind: RouteTable
 metadata:
@@ -830,7 +830,7 @@ spec:
 EOF
 
 # Apply RouteTable
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/06-route-table.yaml
+kubectl apply -f yamls/ambient/06-route-table.yaml
 ```
 
 ### 9.3 Verify Gateway and Route Configuration
@@ -857,7 +857,7 @@ In Ambient mode, mTLS configuration is different from sidecar mode. We use `Auth
 
 ```bash
 # Create AuthorizationPolicy for STRICT mTLS
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/07-authorization-policy.yaml
+cat <<EOF > yamls/ambient/07-authorization-policy.yaml
 apiVersion: security.istio.io/v1beta1
 kind: AuthorizationPolicy
 metadata:
@@ -868,14 +868,14 @@ spec:
 EOF
 
 # Apply AuthorizationPolicy
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/07-authorization-policy.yaml
+kubectl apply -f yamls/ambient/07-authorization-policy.yaml
 ```
 
 ### 10.2 Create TrafficPolicy for Backend
 
 ```bash
 # Create TrafficPolicy YAML
-cat <<EOF > /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/08-traffic-policy.yaml
+cat <<EOF > yamls/ambient/08-traffic-policy.yaml
 apiVersion: trafficcontrol.policy.gloo.solo.io/v2
 kind: TrafficPolicy
 metadata:
@@ -904,7 +904,7 @@ spec:
 EOF
 
 # Apply TrafficPolicy
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/08-traffic-policy.yaml
+kubectl apply -f yamls/ambient/08-traffic-policy.yaml
 ```
 
 ### 10.3 Verify Traffic Policy Configuration
@@ -1021,8 +1021,8 @@ echo "=== All Tests Completed ==="
 Save and run:
 
 ```bash
-chmod +x /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/e2e-validation.sh
-bash /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/e2e-validation.sh
+chmod +x yamls/ambient/e2e-validation.sh
+bash yamls/ambient/e2e-validation.sh
 ```
 
 ### 12.2 Expected Test Results
@@ -1293,16 +1293,16 @@ kubectl get pods -n istio-system -l app=ztunnel
 
 # Step 9: Deploy sample application (NO sidecar injection)
 echo "Step 9: Deploying sample application..."
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/03-backend-deployment.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/04-backend-service.yaml
+kubectl apply -f yamls/ambient/03-backend-deployment.yaml
+kubectl apply -f yamls/ambient/04-backend-service.yaml
 
 # Step 10: Configure Gloo resources
 echo "Step 10: Configuring Gloo resources..."
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/01-workspace.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/02-workspace-settings.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/05-virtual-gateway.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/06-route-table.yaml
-kubectl apply -f /Users/lex/git/knowledge/gcp/mesh/asm/gloo/yamls/ambient/08-traffic-policy.yaml
+kubectl apply -f yamls/ambient/01-workspace.yaml
+kubectl apply -f yamls/ambient/02-workspace-settings.yaml
+kubectl apply -f yamls/ambient/05-virtual-gateway.yaml
+kubectl apply -f yamls/ambient/06-route-table.yaml
+kubectl apply -f yamls/ambient/08-traffic-policy.yaml
 
 # Step 11: Validate installation
 echo "Step 11: Validating installation..."

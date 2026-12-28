@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-08-21 09:11:57
-Directory: /Users/lex/git/knowledge/gcp/compute/gke/script
+Directory: .
 
 ## `update-node-pools-firewall.sh`
 

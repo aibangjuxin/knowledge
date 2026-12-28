@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2025-11-14 20:34:26
-Directory: /Users/lex/git/knowledge/gcp/security/secret-manager/list-secret
+Directory: .
 
 ## `auto-select-version.sh`
 

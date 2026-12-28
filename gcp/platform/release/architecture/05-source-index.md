@@ -21,7 +21,7 @@ status: current
 | 目录 | 位置 | 性质 | 贡献 |
 |---|---|---|---|
 | **ucp** | [`gcp/platform/gitops/`](../../gitops/) | 概念库（84 篇 md） | Argo CD 控制面、五层模型、三个开关、GitHub-first × 无 Actions 方案、Ruleset 咬合 |
-| **cr-check** | [`go/cr-check/`](../../../go/cr-check/) | **可运行的 Go 实现** | 自研 GitHub App、CR 门禁规则引擎、Actions→Webhook 迁移论证 |
+| **cr-check** | [`go/cr-check/`](../../gitops/argocd-topics/git-apps/cr-check/bin/cr-check) | **可运行的 Go 实现** | 自研 GitHub App、CR 门禁规则引擎、Actions→Webhook 迁移论证 |
 | **citest-simulation** | [`go/citest-simulation/`](../../../go/citest-simulation/) | **可运行的 CI 演示** | Cloud Build 承载 CI 校验的施工图、6 Gate / W1–W9、webhook 投递原理 |
 
 ### 各自的"入口文档"
@@ -29,7 +29,7 @@ status: current
 | 目录 | 入口 | 说明 |
 |---|---|---|
 | ucp | [`ucp/README.md`](../../gitops/README.md) → [`ucp/argocd-topics/README.md`](../../gitops/argocd-topics/README.md) | ★ 先读 `00-architecture-no-crossplane.md`（D1–D11 决策表） |
-| cr-check | [`cr-check/README.md`](../../../go/cr-check/README.md) · [`cr-check-mindmap.md`](../../../go/cr-check/cr-check-mindmap.md) | 30 秒能跑起来（`make run`） |
+| cr-check | [`cr-check/README.md`](../../gitops/argocd-topics/git-apps/cr-check/README.md) · [`cr-check-mindmap.md`](../../../go/cr-check/cr-check-mindmap.md) | 30 秒能跑起来（`make run`） |
 | citest-simulation | [`citest-simulation/README.md`](../../../go/citest-simulation/README.md) · [`ci-simulation-mindmap.md`](../../../go/citest-simulation/ci-simulation-mindmap.md) | `make demo` 看 report 长什么样 |
 
 > ★ **重要事实（读旧文档前先知道）**：
@@ -98,7 +98,7 @@ status: current
 | F4 四个容器坑 | [`ci-simulation-mindmap.md`](../../../go/citest-simulation/ci-simulation-mindmap.md) §2 |
 | F5 增量语义 | [`ci-simulation-enterprise-cloud-build.md`](../../../go/citest-simulation/ci-simulation-enterprise-cloud-build.md) §3 W5 |
 | F6 Makefile 解耦 | [`gh-enterprise/26`](../../gitops/argocd-topics/gh-enterprise/26-makefile-in-gitops.md) |
-| G1 CR 与 R1–R7 | [`cr-check-mindmap.md`](../../../go/cr-check/cr-check-mindmap.md) §1 · [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §6.1 · 代码：[`engine.go`](../../../go/cr-check/internal/rules/engine.go) |
+| G1 CR 与 R1–R7 | [`cr-check-mindmap.md`](../../../go/cr-check/cr-check-mindmap.md) §1 · [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §6.1 · 代码：[`engine.go`](../../gitops/argocd-topics/git-apps/cr-check/internal/rules/engine.go) |
 | G2 fail-closed | [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §0 第 8 条 |
 | G3 策略与逻辑分层 | 同上 §6.3 |
 | G4 熔断开关 | [`git-apps/14`](../../gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) §4.4 §8 |
@@ -109,11 +109,11 @@ status: current
 
 | 环节 | 原始资料 |
 |---|---|
-| ① 提交变更 | [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §1.1（环境口径）· [`config/policy.yaml`](../../../go/cr-check/config/policy.yaml)（`managedBranches` / `branchEnvMap`） |
-| ② 事件投递 | 代码：[`handler.go`](../../../go/cr-check/internal/webhook/handler.go)（★ 处理顺序 ①–⑥ 逐步对应）· [`signature.go`](../../../go/cr-check/internal/webhook/signature.go) · 概念：[`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §7.1 |
+| ① 提交变更 | [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §1.1（环境口径）· [`config/policy.yaml`](../../gitops/argocd-topics/git-apps/cr-check/config/policy.yaml)（`managedBranches` / `branchEnvMap`） |
+| ② 事件投递 | 代码：[`handler.go`](../../gitops/argocd-topics/git-apps/cr-check/internal/webhook/handler.go)（★ 处理顺序 ①–⑥ 逐步对应）· [`signature.go`](../../gitops/argocd-topics/git-apps/cr-check/internal/webhook/signature.go) · 概念：[`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §7.1 |
 | ③-A CI Test | [`ci-simulation-enterprise-cloud-build.md`](../../../go/citest-simulation/ci-simulation-enterprise-cloud-build.md) §0.3 §3 W1/W5 · [`trigger/README.md`](../../../go/citest-simulation/trigger/README.md) §2（★ "先出报告，再判红绿"） |
-| ③-B CR Check | [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §2.2 §4 §6 · 代码：[`engine.go`](../../../go/cr-check/internal/rules/engine.go) |
-| ④ 回写 Check | [`check/writer.go`](../../../go/cr-check/internal/check/writer.go) · [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §4.4 |
+| ③-B CR Check | [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §2.2 §4 §6 · 代码：[`engine.go`](../../gitops/argocd-topics/git-apps/cr-check/internal/rules/engine.go) |
+| ④ 回写 Check | [`check/writer.go`](../../gitops/argocd-topics/git-apps/cr-check/internal/check/writer.go) · [`git-apps/13`](../../gitops/argocd-topics/git-apps/13-cr-check-go-design.md) §4.4 |
 | ⑤ 门禁生效 | [`git-apps/14`](../../gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) §2.4 §8 · [`16-ruleset-install-runbook.md`](../../gitops/argocd-topics/git-apps/16-ruleset-install-runbook.md) |
 | ⑥ 批准 | [`gh-enterprise/25`](../../gitops/argocd-topics/gh-enterprise/25-github-environments-and-deployment-protection.md) §2 §7 |
 | ⑦ 合并 | [`git-apps/15`](../../gitops/argocd-topics/git-apps/15-commit-message-cr-prefix.md) §5.2（★ squash merge 校验谁） |
@@ -204,8 +204,8 @@ status: current
 
 | 路径 | 内容 | 怎么跑 |
 |---|---|---|
-| [`go/cr-check/`](../../../go/cr-check/) | ★ CR Check 服务完整实现（`cmd/server` + 9 个 `internal` 包） | `cd cr-check && make run` → 另开终端 `./scripts/send-test-event.sh` |
-| [`go/cr-check/config/policy.yaml`](../../../go/cr-check/config/policy.yaml) | ★ 策略配置（阈值/名单/窗口/CR 号载体） | 直接读 |
+| [`go/cr-check/`](../../gitops/argocd-topics/git-apps/cr-check/bin/cr-check) | ★ CR Check 服务完整实现（`cmd/server` + 9 个 `internal` 包） | `cd cr-check && make run` → 另开终端 `./scripts/send-test-event.sh` |
+| [`go/cr-check/config/policy.yaml`](../../gitops/argocd-topics/git-apps/cr-check/config/policy.yaml) | ★ 策略配置（阈值/名单/窗口/CR 号载体） | 直接读 |
 | [`go/cr-check/deploy/`](../../../go/cr-check/deploy/) | K8s 清单（Deployment/Service/Ingress/ConfigMap/PDB） | |
 | [`go/citest-simulation/trigger/`](../../../go/citest-simulation/trigger/) | ★ CI 校验 + report 回填闭环模板 | `cd trigger && make demo` |
 | [`ucp/argocd-topics/examples/rulesets/`](../../gitops/argocd-topics/examples/rulesets/) | ★ 8 份 ruleset JSON + `apply-rulesets.sh` + **`validate-rulesets.py`（P0-1 契约校验）** + commit 前缀模拟器 | |

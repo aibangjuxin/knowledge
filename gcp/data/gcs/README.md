@@ -25,11 +25,11 @@
 
 | 配置项 | 值 |
 |--------|-----|
-| **KMS Project** | `abjx-id-kms-dev` |
+| **KMS Project** | `clienta-id-kms-dev` |
 | **Region** | `europe-west2` |
 | **Bucket Name** | `gs://cap-lex-eg-gkeconfigs` |
 | **Storage Class** | `STANDARD` |
-| **KMS Key** | `projects/abjx-id-kms-dev/locations/europe-west2/keyRings/cloudStorage/cryptoKeys/cloudStorage` |
+| **KMS Key** | `projects/clienta-id-kms-dev/locations/europe-west2/keyRings/cloudStorage/cryptoKeys/cloudStorage` |
 | **Autoclass** | 启用 (终端类别: `ARCHIVE`) |
 | **Soft Delete** | `604800s` (7天) |
 | **Uniform Bucket Level Access** | 启用 |
@@ -44,13 +44,13 @@
 kms-project == <kms-project> region == <region> project == <project> buckets = <bucket1> <bucket2> ...
 ```
 
-**示例配置文件** ([buckets-config.txt](file:///Users/lex/git/knowledge/gcp/data/gcs/buckets-config.txt)):
+**示例配置文件** ([buckets-config.txt](file://buckets-config.txt)):
 ```bash
 # 在 europe-west2 创建多个 bucket
-kms-project == abjx-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
+kms-project == clienta-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
 
 # 在不同区域创建 bucket
-kms-project == abjx-id-kms-dev region == us-central1 project == aibang-projectid-wwww-dev buckets = gs://cap-dev-us-backup
+kms-project == clienta-id-kms-dev region == us-central1 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-us-backup
 ```
 
 **配置说明**:
@@ -133,9 +133,9 @@ $ ./create-buckets.sh -p aibang-projectid-wwww-dev -c buckets-config.txt
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   读取配置文件
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-[INFO] 解析配置行 1: kms-project == abjx-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
+[INFO] 解析配置行 1: kms-project == clienta-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
 [SUCCESS] 找到匹配配置:
-  KMS Project: abjx-id-kms-dev
+  KMS Project: clienta-id-kms-dev
   Region: europe-west2
   Project: aibang-projectid-wwww-dev
   Buckets: gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
@@ -146,7 +146,7 @@ $ ./create-buckets.sh -p aibang-projectid-wwww-dev -c buckets-config.txt
 [INFO] 创建 bucket: gs://cap-lex-eg-gkeconfigs
 [INFO]   项目: aibang-projectid-wwww-dev
 [INFO]   区域: europe-west2
-[INFO]   KMS 密钥: projects/abjx-id-kms-dev/locations/europe-west2/keyRings/cloudStorage/cryptoKeys/cloudStorage
+[INFO]   KMS 密钥: projects/clienta-id-kms-dev/locations/europe-west2/keyRings/cloudStorage/cryptoKeys/cloudStorage
 [INFO]   存储类别: STANDARD
 [INFO]   Autoclass: 启用 (终端: ARCHIVE)
 [INFO]   Soft Delete: 604800s
@@ -245,7 +245,7 @@ $ ./create-buckets.sh -p aibang-projectid-wwww-dev
 
 ```bash
 # 在脚本顶部的 "内置配置定义" 部分
-KMS_PROJECT="abjx-id-kms-dev"
+KMS_PROJECT="clienta-id-kms-dev"
 REGION="europe-west2"
 BUCKET_NAME="cap-lex-eg-gkeconfigs"
 DEFAULT_STORAGE_CLASS="STANDARD"
@@ -266,8 +266,8 @@ DEFAULT_STORAGE_CLASS="STANDARD"
 
 ## 相关文件
 
-- [`buckets-des.md`](file:///Users/lex/git/knowledge/gcp/data/gcs/buckets-des.md) - 原始 bucket 配置模板
-- [`create-buckets.sh`](file:///Users/lex/git/knowledge/gcp/data/gcs/create-buckets.sh) - Bucket 创建脚本
+- [`buckets-des.md`](buckets-des.md) - 原始 bucket 配置模板
+- [`create-buckets.sh`](create-buckets.sh) - Bucket 创建脚本
 
 ## 注意事项
 

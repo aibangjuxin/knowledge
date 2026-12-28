@@ -275,4 +275,4 @@ Pod A --明文--> ztunnel --mTLS/HBONE--> ztunnel --明文--> waypoint --> Pod B
 
 **老场景**
 - [`../case-lex/`](../case-lex/) — 南北向 ingress + waypoint 的实际落地配置
-- [`../../gke/docs/intra-namespace-call.md`](../../gke/docs/intra-namespace-call.md) — 纯 K8s(无 mesh)环境的等价方案
+- [`../../gke/docs/intra-namespace-call.md`](../../../../compute/gke/docs/intra-namespace-call.md) — 纯 K8s(无 mesh)环境的等价方案

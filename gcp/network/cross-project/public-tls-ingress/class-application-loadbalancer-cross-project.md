@@ -16,7 +16,7 @@
 > 我想让对应的 bs 在这个工程上面 因为这样,Cloud armor 才能绑定在这个工程
 > 有什么办法能够 cross project 把请求打到另外一个 master 工程上面去呢?
 > 且需要注意的是,我这个 Classic Application Load Balancer 是一个 GLB 的,也就是有公网域名的
-> 那么我们基于这个去帮我探索一下,并生成一个对应的文档,放在 `/Users/lex/git/gcp/ingress/public-tls-basingpath-cross` 目录下面,命名为 `class-application-loadbalancer-cross-project.md`
+> 那么我们基于这个去帮我探索一下,并生成一个对应的文档,放在 `../public-tls-basingpath-cross` 目录下面,命名为 `class-application-loadbalancer-cross-project.md`
 > 当然,我们这里不用做深度的配置文件检索,也就是说不要细节,只要实现方案,看能不能实现
 
 ### 0.1 隐性约束(从原话反推)
@@ -92,7 +92,7 @@
 ┌────────────────────────────────────────────────────────────────────────┐
 │ PROJECT B (Master)                                                     │
 │   Service Attachment → L7 Internal ALB → MIG nginx → K8s Gateway       │
-│   (详见 /Users/lex/git/knowledge/cloud/k8s/k8s-gateway/                 │
+│   (详见 ../../../../cloud/k8s/k8s-gateway                 │
 │    public-fqdn-explorer.md §1 / §3,本方案 B 侧全引用此 doc)            │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -187,8 +187,8 @@
 
 B 侧架构、SA/ILB/MIG nginx/K8s Gateway 完整覆盖在以下两份文档:
 
-- **`/Users/lex/git/gcp/ingress/public-tls-basingpath-cross/baseing-path-cross-project.md` §4** — 1 SA vs 2 SA 决策 + nginx.conf + K8s HTTPRoute
-- **`/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 5 方案 + nginx.conf + MIG instance template + startup script(1144 行)
+- **`../public-tls-basingpath-cross/baseing-path-cross-project.md` §4** — 1 SA vs 2 SA 决策 + nginx.conf + K8s HTTPRoute
+- **`../../../../cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 5 方案 + nginx.conf + MIG instance template + startup script(1144 行)
 
 → **本方案 B 侧完全沿用,不再重复**。
 
@@ -318,9 +318,9 @@ gcloud logging read 'jsonPayload.urlMapName="<UM>"' --project=<A> --limit=5 \
 
 ## 10. 引用与延伸阅读
 
-- **`/Users/lex/git/gcp/ingress/public-tls-basingpath-cross/baseing-path-cross-project.md`** — 同目录的姊妹文档,完整覆盖 A 工程 Global/Regional external ALB 场景的 7 步 install + nginx.conf + K8s HTTPRoute。本方案 B 侧全沿用此 doc
+- **`../public-tls-basingpath-cross/baseing-path-cross-project.md`** — 同目录的姊妹文档,完整覆盖 A 工程 Global/Regional external ALB 场景的 7 步 install + nginx.conf + K8s HTTPRoute。本方案 B 侧全沿用此 doc
 - **`/Users/lex/git/gcp/ingress/public-tls-ingress/PSC-support.md`** §2 第 28/30 行 — GCP LB × PSC 兼容矩阵,直接证据 Classic ALB "不支持 PSC NEG" 但 EXTERNAL_MANAGED BS 支持
-- **`/Users/lex/git/knowledge/cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 工程 5 方案 + nginx.conf + MIG template(1146 行,本方案 B 侧全引用此 doc)
+- **`../../../../cloud/k8s/k8s-gateway/public-fqdn-explorer.md`** — Master B 工程 5 方案 + nginx.conf + MIG template(1146 行,本方案 B 侧全引用此 doc)
 - **`/Users/lex/.hermes/profiles/architecture/skills/architectrue/references/cross-project-psc-architecture.md`** Gotcha #10 — EXTERNAL_MANAGED BS + PSC NEG 的 add-backend YAML 修法
 
 ### 10.1 权威证据 / 来源日期

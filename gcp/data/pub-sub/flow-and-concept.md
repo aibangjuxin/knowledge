@@ -350,7 +350,7 @@ Note over Pod1,Pod2:
     - reference
         - [3 components](./pub-sub-command.md)
         - Schedule Job
-            - [scheduler-jobs-describe](./scheduler-jobs-describe.md)
+            - [scheduler-jobs-describe](pub-sub-cmek/scheduler-jobs-describe.md)
             - maxBackoffDuration
                 - 当消息处理失败时，Pub/Sub 会根据指数退避算法（指数退避算法）重新路由消息，直到达到最大重试次数（maxDeliveryAttempts）
             - [maxBackoffDuration](./pub-sub-max-delivery-attempts.md#2-maxbackoffdurationcloud-scheduler)

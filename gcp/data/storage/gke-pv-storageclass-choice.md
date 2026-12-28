@@ -6,8 +6,8 @@
 > - 从平台治理 / 安全 / 成本 / 多租户四个维度,哪种模式更合理?
 
 参考了以下两份资料(向下展开):
-- [`/Users/lex/git/gcp/gke/opa-gatekeeper/constraint-explorers/storageclass.md`](file:///Users/lex/git/gcp/gke/opa-gatekeeper/constraint-explorers/storageclass.md) — Gatekeeper `K8sStorageClass` Constraint 模板与 Rego 逻辑
-- [`/Users/lex/git/gcp/skills/gke-basics/references/gke-storage.md`](../../../skills/gke-basics/references/gke-storage.md) — GKE 黄金路径下的默认 StorageClass 与最佳实践
+- [`../../../OPA-Gatekeeper/constraint-explorers/storageclass.md`](../../../OPA-Gatekeeper/constraint-explorers/storageclass.md) — Gatekeeper `K8sStorageClass` Constraint 模板与 Rego 逻辑
+- [`../../../skills/gke-basics/references/gke-storage.md`](../../../skills/gke-basics/references/gke-storage.md) — GKE 黄金路径下的默认 StorageClass 与最佳实践
 
 ---
 

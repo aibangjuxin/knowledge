@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-02-07 12:44:31
-Directory: /Users/lex/git/knowledge/gcp/security/service-account
+Directory: .
 
 ## `verify-gce-sa.sh`
 
@@ -33,7 +33,7 @@ NC='\033[0m'
 # --- Function: Usage ---
 show_usage() {
     echo -e "${BLUE}Usage:${NC} $0 <sa-email>"
-    echo -e "${BLUE}Example:${NC} $0 dev-us-west1-app-sa@prod-project-123.iam.gserviceaccount.com"
+    echo -e "${BLUE}Example:${NC} $0 lex-us-west1-app-sa@prod-project-123.iam.gserviceaccount.com"
     exit 1
 }
 

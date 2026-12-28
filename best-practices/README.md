@@ -51,11 +51,11 @@
 | 7 | [`gcp/compute/gce/gce-nic-route-image.md`](../gcp/compute/gce/gce-nic-route-image.md) | GCE 多网卡：与网卡名解耦的最佳实践 |
 | 8 | [`gcp/observability/logs/cross-project-sharing-logs.md`](../gcp/observability/logs/cross-project-sharing-logs.md) | GCP Cross-Project Log Sharing 最佳实践（Log Scopes vs Sinks） |
 | 9 | [`gcp/observability/logs/log-limition.md`](../gcp/observability/logs/log-limition.md) | GCP 日志监控和限制最佳实践 |
-| 10 | [`gcp/ops/misc/big-memroy-cpu-analysis.md`](../gcp/ops/misc/big-memroy-cpu-analysis.md) | 大规格 API 在既有 n1-standard-8 节点池上的可行性与最佳实践 |
+| 10 | [`gcp/ops/misc/capacity/node-capacity-analysis.md`](../gcp/ops/misc/capacity/node-capacity-analysis.md) | 大规格 API 在既有 n1-standard-8 节点池上的可行性与最佳实践 |
 | 11 | [`gcp/security/service-account/gcp-sa-housekeep.md`](../gcp/security/service-account/gcp-sa-housekeep.md) | Service Account Key Housekeeping：最佳实践与自动化 |
 | 12 | [`gcp/platform/terraform/README.md`](../gcp/platform/terraform/README.md) | Terraform GCP 仓库结构 — 最佳实践（目录索引即规范） |
 | 13 | [`gcp/platform/terraform/references/2025-best-practices-validation.md`](../gcp/platform/terraform/references/2025-best-practices-validation.md) | GCP Terraform Monorepo Best Practices — 2025/2026 权威校验 |
-| 14 | [`gcp/migration/crossplane-gcp-family-best-practices.md`](../gcp/migration/crossplane-gcp-family-best-practices.md) | Crossplane + GCP Family 最佳实践（仓库 v2 方向文件） |
+| 14 | [`gcp/platform/release/crossplane-gcp-family-best-practices.md`](../gcp/platform/release/crossplane-gcp-family-best-practices.md) | Crossplane + GCP Family 最佳实践（仓库 v2 方向文件） |
 | 15 | [`gcp/network/psc/psc-sql-flow-demo/k8s/sql-3307-template.md`](../gcp/network/psc/psc-sql-flow-demo/k8s/sql-3307-template.md) | Cloud SQL Auth Proxy 平台级 Deploy 模板最佳实践 |
 | 16 | [`gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md`](../gcp/platform/gitops/argocd-topics/git-apps/14-rulesets-and-gitapp-gate.md) | GitHub Rulesets × GitHub App：合并门禁落地（零基础 → 最佳实践） |
 | 17 | [`gcp/compute/gke/docs/multi-tenant-cluster.md`](../gcp/compute/gke/docs/multi-tenant-cluster.md) | 大规模 GKE 管理最佳实践（Meeting Preparation） |

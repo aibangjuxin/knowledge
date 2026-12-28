@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2025-12-30 15:39:40
-Directory: /Users/lex/git/knowledge/gcp/data/gcs
+Directory: .
 
 ## `add-bucket-binding.sh`
 
@@ -69,7 +69,7 @@ usage() {
     -h    显示此帮助信息
 
 示例:
-    $0 -p aibang-projectid-wwww-dev -b gs://abjx-env-region-gkecofigs -s mysa@other-project.iam.gserviceaccount.com
+    $0 -p aibang-projectid-wwww-dev -b gs://clienta-env-region-gkecofigs -s mysa@other-project.iam.gserviceaccount.com
 EOF
     exit 1
 }
@@ -187,7 +187,7 @@ set -euo pipefail
 # ============================================================================
 # 默认配置定义
 # ============================================================================
-DEFAULT_KMS_PROJECT="abjx-id-kms-dev"
+DEFAULT_KMS_PROJECT="clienta-id-kms-dev"
 DEFAULT_REGION="europe-west2"
 DEFAULT_BUCKET_NAME="cap-lex-eg-gkeconfigs"
 DEFAULT_STORAGE_CLASS="STANDARD"
@@ -263,8 +263,8 @@ usage() {
     kms-project == <kms-project> region == <region> project == <project> buckets = <bucket1> <bucket2> ...
 
     示例配置行：
-    kms-project == abjx-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
-    kms-project == abjx-id-kms-dev region == us-central1 project == aibang-projectid-wwww-dev buckets = gs://cap-dev-us-backup
+    kms-project == clienta-id-kms-dev region == europe-west2 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-eg-gkeconfigs gs://cap-lex-eg-gkeconfigs2
+    kms-project == clienta-id-kms-dev region == us-central1 project == aibang-projectid-wwww-dev buckets = gs://cap-lex-us-backup
 
     注意：
     - 只会处理 project 字段与 -p 参数匹配的配置行

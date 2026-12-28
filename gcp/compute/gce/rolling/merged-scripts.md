@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-02-14 18:57:42
-Directory: /Users/lex/git/knowledge/gcp/compute/gce/rolling
+Directory: .
 
 ## `rooling-mig-and-verify-status.sh`
 

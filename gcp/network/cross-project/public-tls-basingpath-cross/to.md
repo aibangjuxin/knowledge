@@ -127,7 +127,7 @@
 ┌────────────────────────────────────────────────────────────────────────┐
 │ PROJECT B (Master)                                                     │
 │   Service Attachment → L7 Internal ALB → MIG nginx → K8s Gateway       │
-│   (详见 /Users/lex/git/knowledge/cloud/k8s/k8s-gateway/                 │
+│   (详见 ../../../../cloud/k8s/k8s-gateway                 │
 │    public-fqdn-explorer.md §1 / §3,本方案 B 侧全引用此 doc)            │
 └────────────────────────────────────────────────────────────────────────┘
 

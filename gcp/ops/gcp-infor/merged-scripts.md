@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-02-23 11:50:32
-Directory: /Users/lex/git/knowledge/gcp/ops/gcp-infor
+Directory: .
 
 ## `gcpfetch.sh`
 

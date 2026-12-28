@@ -475,7 +475,7 @@ Secret 数量 > 300 → 使用并行版本（30 任务）
 **相关文档：**
 - [性能优化指南](./PERFORMANCE-OPTIMIZATION.md)
 - [基准测试脚本](./benchmark-comparison.sh)
-- [原版使用指南](../README-audit-scripts.md)
+- [原版使用指南](README-audit-scripts.md)
 
 **更新日期:** 2024-11-14  
 **版本:** 1.0

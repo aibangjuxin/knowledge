@@ -84,7 +84,7 @@ toolName: view_files
 status: failed
           
             
-filePath: /Users/lex/git/knowledge/gcp/mesh/asm/gloo/gloo/gloo-flow.md
+filePath: gloo/gloo-flow.md
           
 
         
@@ -94,10 +94,10 @@ toolName: view_files
 status: success
           
             
-filePath: /Users/lex/git/knowledge/gcp/mesh/asm/gloo/gloo-flow.md
+filePath: gloo-flow.md
           
 **结论**
-- 整体流程是正确的：外部 TLS 到 GCLB；GCLB 到 Istio Ingress Gateway 支持 HTTPS(L7)终结或 TCP(L4)透传；网格内由 Envoy Sidecar 进行 mTLS；istiod 下发证书与 xDS；IGW 通过 Service 负载到 Pod。[gloo-flow.md:L46-73](file:///Users/lex/git/knowledge/gcp/mesh/asm/gloo/gloo-flow.md#L46-L73)
+- 整体流程是正确的：外部 TLS 到 GCLB；GCLB 到 Istio Ingress Gateway 支持 HTTPS(L7)终结或 TCP(L4)透传；网格内由 Envoy Sidecar 进行 mTLS；istiod 下发证书与 xDS；IGW 通过 Service 负载到 Pod。[gloo-flow.md:L46-73](gloo-flow.md#L46-L73)
 - 两处表述需要更精准：
   - IGW 的“TLS/mTLS 终结”不严谨。TLS 终结只在 GCLB 透传时发生；mTLS 是 IGW 与后端 sidecar 之间的双向加密，不叫“终结”。
   - “mTLS (PeerAuth)”通常还需要 DestinationRule（或启用 Auto mTLS）。单写 PeerAuth 会让读者误以为它单独就能启用所有场景。

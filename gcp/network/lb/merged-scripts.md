@@ -1,7 +1,7 @@
 # Shell Scripts Collection
 
 Generated on: 2026-03-25 09:19:25
-Directory: /Users/lex/git/knowledge/gcp/network/lb
+Directory: .
 
 ## `lb-poc-gen.sh`
 

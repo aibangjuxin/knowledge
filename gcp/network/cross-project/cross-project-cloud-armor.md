@@ -157,7 +157,7 @@ Cloud Armor 的计费维度:
 
 ### 5.1 PSC 场景(最常见 + Lex 的实际环境)
 
-Lex 的 `aibang-12345678-ajbx-dev` 环境(`skills/architectrue/references/cross-project-psc-environment-aibang.md` Step 7)实际就是这么做的:
+Lex 的 `aibang-12345678-clientb-dev` 环境(`skills/architectrue/references/cross-project-psc-environment-aibang.md` Step 7)实际就是这么做的:
 
 ```bash
 # Tenant Project 内部(跟 Backend Service 同 project)
@@ -383,10 +383,10 @@ exit 0
 
 ```bash
 # Global backend services
-bash verify-armor-scope.sh -p aibang-12345678-ajbx-dev -g
+bash verify-armor-scope.sh -p aibang-12345678-clientb-dev -g
 
 # Regional
-bash verify-armor-scope.sh -p aibang-12345678-ajbx-dev -r europe-west2
+bash verify-armor-scope.sh -p aibang-12345678-clientb-dev -r europe-west2
 ```
 
 ### 7.2 动态验证:policy rule 真的生效?
@@ -445,8 +445,8 @@ gcloud logging read \
 |---|------|---------|---------|-----|
 | 1 | Google Cloud Armor 官方 overview | §1.1(security policy attach 模型) | 2026-07-27 | <https://cloud.google.com/armor/docs/security-policy-overview> |
 | 2 | Google Cloud Armor configure-security-policies | §3(官方明确禁止跨 project 迁移) | 2026-07-27 | <https://cloud.google.com/armor/docs/configure-security-policies> |
-| 3 | Lex 亲手实验 1(跨 project MIG) | §2.1(gcloud 报错原文) | 2026-06(原始记录) | <file:///Users/lex/git/knowledge/gcp/network/cross-project/cross-mig.md> |
-| 4 | Lex 亲手实验 2(跨 project Cloud Armor) | §2.2(gcloud 报错原文) | 2026-06(原始记录) | <file:///Users/lex/git/knowledge/gcp/network/cross-project/cross-mig.md> |
+| 3 | Lex 亲手实验 1(跨 project MIG) | §2.1(gcloud 报错原文) | 2026-06(原始记录) | <cross-mig.md> |
+| 4 | Lex 亲手实验 2(跨 project Cloud Armor) | §2.2(gcloud 报错原文) | 2026-06(原始记录) | <cross-mig.md> |
 | 5 | Lex 实际环境应用(PSC + Cloud Armor) | §5.1(aibang Step 7) | 2026-06(已验证) | <file:///Users/lex/.hermes/profiles/architecture/skills/architectrue/references/cross-project-psc-environment-aibang.md> |
 
 **核心证据链**(任一条独立即可定论,3 条互为印证):

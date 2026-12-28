@@ -8,14 +8,14 @@
 > 通过 4 层机制(DNS anycast / 容量感知 / 健康检查 / URL map)实现跨 region 流量分配 + 自动 failover。
 > **Cloud DNS Routing Policy**(DNS-based steering)是辅助层,把 client 路由到最近的 VIP。
 >
-> **目录位置**: `/Users/lex/git/knowledge/gcp/network/glb/glb-gtm.md`
-> **配套阅读**: 同目录 `glb.md` / `glb+psc.md` / `glb-retry-timeout.md` / `target-https-proxies.md`
+> **目录位置**: `glb-gtm.md`
+> **配套阅读**: 同目录 `glb.md` / `glb-psc.md` / `glb-retry-timeout.md` / `target-https-proxies.md`
 
 ---
 
 ## 0. 原始问题(Lex 原话 verbatim)
 
-> Google cloud platform glb 支持按照流量来分么 For example, if I think of it as a GTM, and it needs to route incoming traffic to different regions, how does it handle that? Please help me explore and generate the corresponding documentation, and place it in this directory.`/Users/lex/git/knowledge/gcp/network/glb/glb-gtm.md`
+> Google cloud platform glb 支持按照流量来分么 For example, if I think of it as a GTM, and it needs to route incoming traffic to different regions, how does it handle that? Please help me explore and generate the corresponding documentation, and place it in this directory.`glb-gtm.md`
 > Actually, what I'm concerned about here is how global traffic is distributed across different regions and how it's handled. What is the processing logic of
 
 ### 0.1 5 条隐性约束(从原话反推)
@@ -24,7 +24,7 @@
 |---|------|----------|
 | 1 | **Lex 用"GTM"做类比**(传统 DNS-based 全球流量管理产品) | "if I think of it as a GTM" |
 | 2 | **Lex 真正关心的不是技术细节,是"如何处理"决策逻辑** | "What is the processing logic of" |
-| 3 | **Lex 想覆盖公网 + 内部两种场景**(没明说但文档要 broad) | 文档目录 `/Users/lex/git/knowledge/gcp/network/glb/` 同时有 `glb.md` (external) 和 `glb+psc.md` (跨 project PSC) |
+| 3 | **Lex 想覆盖公网 + 内部两种场景**(没明说但文档要 broad) | 文档目录 `.` 同时有 `glb.md` (external) 和 `glb-psc.md` (跨 project PSC) |
 | 4 | **Lex 期望"决策矩阵"+"决策树"风格**(参考同目录 `glb-retry-timeout.md` 480 行的对仗) | "process" / "how it handles" 暗示 step-by-step 流程 |
 | 5 | **Lex 不希望 agent 过度延伸超出 GLB 范畴**(没说就问 Cloud DNS 是否要单独跑一个) | 只问 GLB |
 
@@ -520,7 +520,7 @@ routeRules:
 
 ## 12. 与 Lex 现有架构的契合度
 
-Lex 当前架构(`glb+psc.md`):
+Lex 当前架构(`glb-psc.md`):
 - Tenant A 公网入口 = EXTERNAL_MANAGED GLB
 - Tenant → Master PSC 跨 project
 - Master 内部 = K8s Gateway + ListenerSet 多租户

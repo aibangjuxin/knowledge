@@ -194,7 +194,7 @@ toolName: view_files
 status: success
           
             
-filePath: /Users/lex/git/knowledge/gcp/security/mtls/glb-verify-curl.md
+filePath: glb-verify-curl.md
           
 我需要查找用户提到的特定行（129-168）中的curl命令，以了解他们使用的是什么命令以及mTLS配置。
         
@@ -331,8 +331,8 @@ toolName: view_files
 status: success
           
             
-filePath: /Users/lex/git/knowledge/other/proxy.md
-/Users/lex/git/knowledge/linux/curl-option.md
+filePath: ../../../other/proxy.md
+../../../linux/curl-option.md
           
 我需要查看更多关于curl命令中--resolve参数的详细信息，以及它如何与代理(-x)参数交互。
         
@@ -342,8 +342,8 @@ toolName: view_files
 status: success
           
             
-filePath: /Users/lex/git/knowledge/dns/kube-dns.md
-/Users/lex/git/knowledge/gcp/security/mtls/glb-verify.md
+filePath: ../../../dns/kube-dns.md
+glb-verify.md
           
 我需要查看更多关于curl命令中代理(-x)参数的详细信息，特别是它如何处理DNS解析。
         
@@ -353,8 +353,8 @@ toolName: view_files
 status: success
           
             
-filePath: /Users/lex/git/knowledge/network/curl-request-squid.md
-/Users/lex/git/knowledge/linux/curl-option.md
+filePath: ../../../network/curl-request-squid.md
+../../../linux/curl-option.md
           
 ## 为什么代理会覆盖`--resolve`参数的DNS解析设置
 

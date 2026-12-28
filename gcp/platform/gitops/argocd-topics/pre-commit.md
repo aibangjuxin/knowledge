@@ -601,4 +601,4 @@ repos:
 **关联文档(本仓库内):**
 - [prow/Prow.md](../prow/Prow.md) — CI 侧的第二道门(Prow 架构探索)
 - [docs/cr-workflow.md](../docs/cr-workflow.md) — 第三道门(CR / Change Request 流程)
-- [crossplane-gcp-family-best-practices.md](../crossplane-gcp-family-best-practices.md) — v2 主交付(Crossplane + GCP Family)
+- [crossplane-gcp-family-best-practices.md](../../release/crossplane-gcp-family-best-practices.md) — v2 主交付(Crossplane + GCP Family)

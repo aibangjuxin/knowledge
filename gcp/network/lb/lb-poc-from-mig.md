@@ -76,10 +76,10 @@ bash lb-poc-gen.sh my-api-mig --project my-proj --execute
 
 1. **发现阶段**：从 MIG 出发，反查出一条完整的 LB 链路
 2. **提取阶段**：把链路上每个组件的关键参数提取出来
-3. **生成阶段**：按照正确的创建顺序，输出一套可直接执行的 [gcloud](cci:1://file:///Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh:158:0-160:1) 命令
+3. **生成阶段**：按照正确的创建顺序，输出一套可直接执行的 [gcloud](cci:1://lb-poc-from-mig.sh:158:0-160:1) 命令
 
 Edited refer-lb-create.sh
-Ran command: `chmod +x /Users/lex/git/knowledge/gcp/network/lb/refer-lb-create.sh`
+Ran command: `chmod +x refer-lb-create.sh`
 
 # 基本用法：从 MIG 出发，交互选择，终端输出命令
 bash refer-lb-create.sh my-mig --project my-proj --prefix lex-poc
@@ -95,7 +95,7 @@ bash refer-lb-create.sh api --project my-proj --dry-run
 bash refer-lb-create.sh api --project my-proj --lb-scheme EXTERNAL_MANAGED
 .
 
-脚本已创建在 [/Users/lex/git/knowledge/gcp/network/lb/refer-lb-create.sh](cci:7://file:///Users/lex/git/knowledge/gcp/network/lb/refer-lb-create.sh:0:0-0:0)。下面是这个脚本的完整工作流说明：
+脚本已创建在 [refer-lb-create.sh](cci:7://refer-lb-create.sh:0:0-0:0)。下面是这个脚本的完整工作流说明：
 
 ## 工作流程
 
@@ -184,7 +184,7 @@ bash refer-lb-create.sh api --project my-proj --lb-scheme EXTERNAL_MANAGED
 
 ## Script Path
 
-- [lb-poc-from-mig.sh](/Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh)
+- [lb-poc-from-mig.sh](lb-poc-from-mig.sh)
 
 ---
 
@@ -208,20 +208,20 @@ bash refer-lb-create.sh api --project my-proj --lb-scheme EXTERNAL_MANAGED
 ### 基本用法
 
 ```bash
-bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh my-mig
+bash lb-poc-from-mig.sh my-mig
 ```
 
 ### 指定 project
 
 ```bash
-bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh my-mig \
+bash lb-poc-from-mig.sh my-mig \
   --project my-project
 ```
 
 ### 按 region 收敛
 
 ```bash
-bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
+bash lb-poc-from-mig.sh api \
   --project my-project \
   --region us-central1
 ```
@@ -229,7 +229,7 @@ bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
 ### 只保留某类 backend service
 
 ```bash
-bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
+bash lb-poc-from-mig.sh api \
   --project my-project \
   --backend-pattern web
 ```
@@ -237,7 +237,7 @@ bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
 ### 只看某种 LB scheme
 
 ```bash
-bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
+bash lb-poc-from-mig.sh api \
   --project my-project \
   --lb-scheme EXTERNAL_MANAGED
 ```
@@ -245,7 +245,7 @@ bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
 ### 顺手输出一套 POC 资源建议名
 
 ```bash
-bash /Users/lex/git/knowledge/gcp/network/lb/lb-poc-from-mig.sh api \
+bash lb-poc-from-mig.sh api \
   --project my-project \
   --suggest-names
 ```

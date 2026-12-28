@@ -8,7 +8,7 @@
 > 分支（Branch）**不是安装维度**，它是 Ruleset 的过滤条件或后端的判断条件。
 
 
- Document created: /Users/lex/git/gcp/ucp/argocd-topics/install-git-apps.md
+ Document created: install-git-apps.md
 
  直接回答你的三个问题
 
