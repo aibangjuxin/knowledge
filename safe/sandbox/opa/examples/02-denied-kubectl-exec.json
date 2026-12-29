@@ -1,0 +1,12 @@
+{
+  "action": {
+    "tool": "kubectl",
+    "argv": ["/usr/bin/kubectl", "exec", "deploy/example-app", "--", "/bin/sh"]
+  },
+  "principal": {
+    "id": "user@example.com",
+    "mfa": true,
+    "namespaces": ["example-namespace"]
+  },
+  "context": {}
+}

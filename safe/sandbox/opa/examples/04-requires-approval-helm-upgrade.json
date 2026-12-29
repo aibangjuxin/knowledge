@@ -1,0 +1,15 @@
+{
+  "action": {
+    "tool": "helm",
+    "argv": ["/usr/bin/helm", "upgrade", "example-app", "./chart", "-n", "example-namespace"]
+  },
+  "principal": {
+    "id": "user@example.com",
+    "mfa": true,
+    "namespaces": ["example-namespace"]
+  },
+  "context": {
+    "approval_ticket": "TICKET-1234",
+    "approved_by_group": "appteam"
+  }
+}

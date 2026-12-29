@@ -1,0 +1,12 @@
+{
+  "action": {
+    "tool": "curl",
+    "argv": ["/usr/bin/curl", "-X", "POST", "https://example-api.example.com/v1/deploy"]
+  },
+  "principal": {
+    "id": "user@example.com",
+    "mfa": true,
+    "namespaces": ["example-namespace"]
+  },
+  "context": {}
+}

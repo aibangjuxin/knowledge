@@ -27,6 +27,8 @@
 | [docs/05-reference-architectures.md](docs/05-reference-architectures.md) | 内部 DevOps 沙箱服务、K8s 多租户、CI Runner、策略执行点（OPA）、不可信代码执行五类架构 |
 | [docs/06-best-practices-checklist.md](docs/06-best-practices-checklist.md) | 分层检查清单、反模式清单、验证方法、内核/发行版要求 |
 | [docs/07-restricted-ops-sandbox.md](docs/07-restricted-ops-sandbox.md) | **受限运维操作沙箱（架构设计）**：目标与非目标、威胁模型与八类攻击面、能力模型 L0–L3、命令白名单工程实现、参考架构、方案选型、能做到什么程度、落地路线与验收标准 |
+| [docs/08-roles-and-decisions.md](docs/08-roles-and-decisions.md) | **角色清单与决策归属**：10 个角色定义与职责边界、Q1–Q10 决策矩阵（A/R/C/I + 时限）、角色→能力档位映射、身份映射规则、审批流、逃逸事件角色链、例行节奏、落地检查清单 |
+| [opa/README.md](opa/README.md) | **OPA 策略 Bundle（可运行）**：命令白名单的准入判定实现——Rego 策略、单元测试、示例输入、构建脚本 |
 | [references.md](references.md) | 一手资料与链接（内核文档、bubblewrap/nsjail README、K8s 文档） |
 
 ## 目录结构
@@ -42,13 +44,22 @@ safe/sandbox/
 │   ├── 04-threat-model-and-escape.md
 │   ├── 05-reference-architectures.md
 │   ├── 06-best-practices-checklist.md
-│   └── 07-restricted-ops-sandbox.md
+│   ├── 07-restricted-ops-sandbox.md
+│   └── 08-roles-and-decisions.md
 └── scripts/
     ├── bwrap-sandbox.sh            # bubblewrap 实现（无 root，user namespace）
     ├── nsjail-sandbox.sh           # nsjail 实现（chroot/pivot_root + seccomp + cgroup）
     ├── nsjail-sandbox.cfg          # nsjail protobuf 配置示例
     ├── sandbox-rootfs-layout.md    # 极简 rootfs 构建说明
     └── k8s-sandbox-pod.yaml        # K8s 侧等价方案（PSS restricted + NetworkPolicy）
+└── opa/                            # OPA 准入策略（可运行）
+    ├── README.md
+    ├── scripts/build.sh          # 构建 + 检查 + 测试 + 评估
+    ├── bundle/
+    │   ├── data/sandbox/config.json   # 策略即数据（白名单/命名空间/出网/审批）
+    │   ├── policy/sandbox/            # action.rego + common/ + tools/
+    │   └── tests/action_test.rego     # 21 条单元测试
+    └── examples/                   # 示例输入（5 个）
 ```
 
 ## 阅读路径建议
@@ -57,6 +68,8 @@ safe/sandbox/
   再对照 [docs/06-best-practices-checklist.md](docs/06-best-practices-checklist.md) 自查。
 - **要做方案选型/评审** → [docs/02-isolation-technologies.md](docs/02-isolation-technologies.md) + [docs/05-reference-architectures.md](docs/05-reference-architectures.md)。
 - **担心"用户跑出沙箱"** → [docs/04-threat-model-and-escape.md](docs/04-threat-model-and-escape.md)。
+- **要定"谁来拍板、谁审批、谁值班"** → [docs/08-roles-and-decisions.md](docs/08-roles-and-decisions.md)（角色清单 + 决策矩阵 + 审批流）。
+- **想看可运行的准入策略代码** → [opa/README.md](opa/README.md)（OPA bundle，含测试与示例）。
 - **要做"受限运维操作沙箱"的架构设计与立项** → [docs/07-restricted-ops-sandbox.md](docs/07-restricted-ops-sandbox.md)（含目标/非目标、攻击面枚举、选型、路线图、验收标准与待拍板点）。
 
 ## 边界声明

@@ -1,0 +1,12 @@
+{
+  "action": {
+    "tool": "git",
+    "argv": ["/usr/bin/git", "clone", "--depth", "1", "https://example-git-host/example/repo.git"]
+  },
+  "principal": {
+    "id": "user@example.com",
+    "mfa": true,
+    "namespaces": ["example-namespace"]
+  },
+  "context": {}
+}

@@ -112,7 +112,7 @@
 
 ### Landlock
 
-见 `2。相比 seccomp，它理解"路径 + 动作"，适合做"只允许访问这些目录"。
+见 §2。相比 seccomp，它理解"路径 + 动作"，适合做"只允许访问这些目录"。
 
 ### LSM（AppArmor / SELinux）
 
@@ -143,7 +143,7 @@
 
 * network namespace：独立网卡/路由，只有 lo（bubblewrap 的 `--unshare-net`）。
   注意：**隔离网卡 ≠ 限制出网**。若需要访问 API，必须显式把网络接回去，
-  并用 egress 策略限制目标（见 [03](03-command-whitelist-sandbox.md) `6）。
+  并用 egress 策略限制目标（见 [03](03-command-whitelist-sandbox.md) §6）。
 * K8s 侧用 NetworkPolicy 做 L3/L4 出口控制；云侧再叠一层（NAT 网关 / 代理 / 防火墙）。
 * 云环境的 `169.254.169.254`（metadata）**必须在出口策略里显式封禁**，
   这是"沙箱内程序偷走云凭证"最常见的路径。

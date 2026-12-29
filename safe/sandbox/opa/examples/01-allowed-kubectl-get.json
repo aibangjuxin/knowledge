@@ -1,0 +1,12 @@
+{
+  "action": {
+    "tool": "kubectl",
+    "argv": ["/usr/bin/kubectl", "get", "pods", "-n", "example-namespace"]
+  },
+  "principal": {
+    "id": "user@example.com",
+    "mfa": true,
+    "namespaces": ["example-namespace", "example-app"]
+  },
+  "context": {}
+}
