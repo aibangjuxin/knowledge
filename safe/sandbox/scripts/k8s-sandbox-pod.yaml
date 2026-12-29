@@ -1,0 +1,68 @@
+# Kubernetes 沙箱 Pod 模板（对应 docs/05-reference-architectures.md 的架构 B）
+# 配套: Pod Security Admission=restricted, NetworkPolicy 默认 deny + egress 白名单,
+#       RBAC + resourceNames 精确授权, automountServiceAccountToken=false
+apiVersion: v1
+kind: Pod
+metadata:
+  name: task-sandbox
+  labels:
+    app.kubernetes.io/name: sandbox
+spec:
+  # 强化隔离（可选）：gVisor / kata 用户态运行时
+  # runtimeClassName: gvisor
+  automountServiceAccountToken: false
+  hostNetwork: false
+  hostPID: false
+  hostIPC: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+    - name: work
+      emptyDir:
+        sizeLimit: 1Gi
+    - name: tmp
+      emptyDir:
+        medium: Memory
+        sizeLimit: 256Mi
+  containers:
+    - name: tool
+      image: example-sandbox/kubectl-tools:1.0   # 生产请用 digest 固定
+      command: ["/usr/local/bin/entrypoint"]
+      args: ["kubectl"]
+      resources:
+        limits:
+          cpu: "1"
+          memory: 1Gi
+          ephemeral-storage: 2Gi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      volumeMounts:
+        - name: work
+          mountPath: /work
+        - name: tmp
+          mountPath: /tmp
+---
+# egress 白名单：默认拒绝，显式放行；显式封禁云 metadata
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: task-sandbox-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: sandbox
+  policyTypes: ["Ingress", "Egress"]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.0.0.0/8        # 示例：仅集群内部地址段，按需收紧
+      except:
+        - ipBlock:
+            cidr: 169.254.0.0/16    # 禁止访问云 metadata
