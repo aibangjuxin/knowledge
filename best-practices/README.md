@@ -10,12 +10,13 @@
 ## 目录
 
 - [筛选口径](#筛选口径)
-- [一、Best Practice 专文（52 篇）](#一best-practice-专文52-篇)
+- [一、Best Practice 专文（53 篇）](#一best-practice-专文53-篇)
   - [1. GCP / GKE（19）](#1-gcp--gke19)
   - [2. Kubernetes / 策略治理（7）](#2-kubernetes--策略治理7)
   - [3. Gateway / Nginx / Squid（16）](#3-gateway--nginx--squid16)
   - [4. Docker / 安全 / 交付（3）](#4-docker--安全--交付3)
   - [5. SRE / Linux / DNS（7）](#5-sre--linux--dns7)
+  - [6. 开发工具 / API 客户端（1）](#6-开发工具--api-客户端1)
 - [二、含「最佳实践」章节的重点实践文档（27 篇）](#二含最佳实践章节的重点实践文档27-篇)
 - [三、Skills 内置最佳实践参考](#三skills-内置最佳实践参考)
 - [四、统计与自检命令](#四统计与自检命令)
@@ -29,14 +30,14 @@
 | 级别 | 判据 | 数量 |
 |---|---|---|
 | **T1 — 专文** | 文件名含 `best-practice` / `best-practice` | 12 |
-| **T1 — 专文** | H1 标题本身就是「最佳实践」主题 | 40 |
+| **T1 — 专文** | H1 标题本身就是「最佳实践」主题 | 41 |
 | **T2 — 实践文档** | 正文含独立的「最佳实践 / 注意事项与最佳实践」章节 | 27 |
 
 **已排除**：`skills/.{vibe,agents,codebuddy,hermes,kiro,minimax,qoder,qwen,trae}/` 这 9 个 vendor 目录里的同名副本（md5 一致，纯分发副本，见 [§三](#三skills-内置最佳实践参考)）；`.git/`、`docs/` 下的静态 HTML。
 
 ---
 
-## 一、Best Practice 专文（52 篇）
+## 一、Best Practice 专文（53 篇）
 
 ### 1. GCP / GKE（19）
 
@@ -114,6 +115,12 @@
 | 5 | [`linux/dns/dns-cache-ttl-with-fqdn.md`](../linux/dns/dns-cache-ttl-with-fqdn.md) | GKE Java Pod 外部域名 DNS 解析 — Cache + FQDN 最佳实践 |
 | 6 | [`linux/dns/dns-peering/ip-choose.md`](../linux/dns/dns-peering/ip-choose.md) | FQDN 出口模式选择最佳实践（Public vs Private） |
 | 7 | [`linux/dns/docs/dns-peerning.md`](../linux/dns/docs/dns-peerning.md) | DNS Peering 最佳实践 |
+
+### 6. 开发工具 / API 客户端（1）
+
+| # | 路径 | 主题 |
+|---|---|---|
+| 1 | [`develop/dev-tools/api-cli-session/session-auth-api-cli-best-practices.md`](../develop/dev-tools/api-cli-session/session-auth-api-cli-best-practices.md) | 会话型 API 的命令行客户端最佳实践（Cookie Jar + CSRF + 客户端选型） |
 
 ---
 
@@ -226,9 +233,9 @@ done | sort
 | `safe/` | 2 | 3 | SSL / 合规 / DAST |
 | `sre/` | 1 | 2 | Shell 测试与监控 |
 | `OPA-Gatekeeper/` | 1 | 0 | 策略治理 |
-| `develop/` | 0 | 1 | 依赖与 API 约定 |
+| `develop/` | 1 | 1 | 依赖与 API 约定 |
 | `concept/` | 0 | 1 | API 服务设计 |
-| **合计** | **52** | **27** | — |
+| **合计** | **53** | **27** | — |
 
 ---
 
