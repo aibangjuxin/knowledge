@@ -26,6 +26,7 @@
 | [docs/04-threat-model-and-escape.md](docs/04-threat-model-and-escape.md) | 经典 chroot 逃逸、路径与解释器注入、凭证/网络/资源侧逃逸、缓解措施对照表、逃逸测试用例 |
 | [docs/05-reference-architectures.md](docs/05-reference-architectures.md) | 内部 DevOps 沙箱服务、K8s 多租户、CI Runner、策略执行点（OPA）、不可信代码执行五类架构 |
 | [docs/06-best-practices-checklist.md](docs/06-best-practices-checklist.md) | 分层检查清单、反模式清单、验证方法、内核/发行版要求 |
+| [docs/07-restricted-ops-sandbox.md](docs/07-restricted-ops-sandbox.md) | **受限运维操作沙箱（架构设计）**：目标与非目标、威胁模型与八类攻击面、能力模型 L0–L3、命令白名单工程实现、参考架构、方案选型、能做到什么程度、落地路线与验收标准 |
 | [references.md](references.md) | 一手资料与链接（内核文档、bubblewrap/nsjail README、K8s 文档） |
 
 ## 目录结构
@@ -40,7 +41,8 @@ safe/sandbox/
 │   ├── 03-command-whitelist-sandbox.md
 │   ├── 04-threat-model-and-escape.md
 │   ├── 05-reference-architectures.md
-│   └── 06-best-practices-checklist.md
+│   ├── 06-best-practices-checklist.md
+│   └── 07-restricted-ops-sandbox.md
 └── scripts/
     ├── bwrap-sandbox.sh            # bubblewrap 实现（无 root，user namespace）
     ├── nsjail-sandbox.sh           # nsjail 实现（chroot/pivot_root + seccomp + cgroup）
@@ -55,6 +57,7 @@ safe/sandbox/
   再对照 [docs/06-best-practices-checklist.md](docs/06-best-practices-checklist.md) 自查。
 - **要做方案选型/评审** → [docs/02-isolation-technologies.md](docs/02-isolation-technologies.md) + [docs/05-reference-architectures.md](docs/05-reference-architectures.md)。
 - **担心"用户跑出沙箱"** → [docs/04-threat-model-and-escape.md](docs/04-threat-model-and-escape.md)。
+- **要做"受限运维操作沙箱"的架构设计与立项** → [docs/07-restricted-ops-sandbox.md](docs/07-restricted-ops-sandbox.md)（含目标/非目标、攻击面枚举、选型、路线图、验收标准与待拍板点）。
 
 ## 边界声明
 

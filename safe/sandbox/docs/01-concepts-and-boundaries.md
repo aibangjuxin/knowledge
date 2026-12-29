@@ -58,7 +58,7 @@
 | 场景 | 典型诉求 | 常用技术组合 | 对应文档 |
 |:---|:---|:---|:---|
 | **A. 不可信代码执行** | 跑用户/外部提交的代码，崩了不影响宿主 | nsjail / gVisor / 微型 VM + seccomp + rlimit + cgroup | [05](05-reference-architectures.md) 第 5 节 |
-| **B. 受限的运维操作** | 让用户能 kubectl/helm/gcloud，但不许乱来 | 只读 rootfs + 命令白名单 + RBAC/IAM + 出网控制 | [03](03-command-whitelist-sandbox.md) |
+| **B. 受限的运维操作** | 让用户能 kubectl/helm/gcloud，但不许乱来 | 只读 rootfs + 命令白名单 + RBAC/IAM + 出网控制 | [07](07-restricted-ops-sandbox.md)（架构设计，另有 [03](03-command-whitelist-sandbox.md) 讲实现） |
 | **C. 构建与测试隔离** | 构建不污染宿主、依赖干净 | 容器 / rootless podman + overlayfs + cgroup | [05](05-reference-architectures.md) 第 3 节 |
 | **D. 策略执行与审计** | 把安全策略变成可执行、可审计的规则 | OPA Gatekeeper / Kyverno + seccomp/capability 校验 | [05](05-reference-architectures.md) 第 4 节 |
 
