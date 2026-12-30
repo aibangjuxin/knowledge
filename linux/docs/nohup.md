@@ -36,6 +36,9 @@ tmux attach-session -t your_session_name
 
 这些方法可以确保你的脚本在后台持续运行，即使在重新连接服务器时仍然可以查看脚本的执行情况。
 
+> 补充：`disown` 是 bash/zsh 内建命令，用于把后台任务从 shell 的任务表中移除（这样 shell 退出时不再给它转发 SIGHUP），
+> 它与 `nohup` 的区别、以及 `nohup cmd & disown` 的正确写法，详见 [disown.md](../shell-script/docs/disown.md)。
+
 Citations:
 [1] https://blog.csdn.net/napolunyishi/article/details/25147251
 [2] https://blog.csdn.net/qq_52852138/article/details/124309066

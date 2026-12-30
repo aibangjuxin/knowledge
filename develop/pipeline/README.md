@@ -14,6 +14,7 @@ pipeline/
 
 ## 子目录说明 (按功能分类)
 ### docs/ - 文档
+- `artifact-path.md`: 制品路径（artifact path）概念澄清：CI→CD 交付契约、Nexus URL 与 GitHub URL 两种取值域
 - `copy-pipeline.md`: 流水线复制相关
 - `housekeep-sms.md`: 微服务整理相关
 - `insert-json.md`: JSON插入相关
@@ -35,5 +36,6 @@ pipeline/
 - Sonar集成: 查看 `docs/` 目录中的 `sonar.md`
 - 主分支: 查看 `docs/` 目录中的 `master-branch.md`
 - 流水线复制: 查看 `docs/` 目录中的 `copy-pipeline.md`
+- 制品路径/交付契约: 查看 `docs/` 目录中的 `artifact-path.md`
 - CD流水线: 查看 `cd-pipeline/` 目录
 - 发布仪表板: 查看 `release-dashboard/` 目录

@@ -11,6 +11,7 @@
 > - [how-to-fix-dex-base-image.md](./how-to-fix-dex-base-image.md) —— Dex 的单 case Runbook
 > - [how-to-use-dependabot.md](./how-to-use-dependabot.md) —— 依赖层自动化
 > - [why-argocd-repo-server-needs-ubuntu-base-image.md](./why-argocd-repo-server-needs-ubuntu-base-image.md) —— 为什么 repo-server 走不了 distroless（外部可执行文件依赖论证 + 双变体方案）
+> - [why-supplier-ubuntu-base-image-over-distroless.md](./why-supplier-ubuntu-base-image-over-distroless.md) —— 为什么选供应商维护的 Ubuntu 派生 base 而不是 distroless（社区 issue #9029 的四年讨论 → 攻击面 vs 漏洞可见性）
 > - [cve-cwe.md](./cve-cwe.md) —— 台账主键与根因模型
 > - [../../devops/buildpacks/imgutil.md](../../devops/buildpacks/imgutil.md) —— `imgutil` 库：CNB 生态的镜像操作层（本文「Buildpack 式」一节的技术底座）
 >

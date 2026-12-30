@@ -241,7 +241,7 @@ Git 工作流（rebase / CODEOWNERS / BFG）、Terraform 状态与轮询、QNAP 
 - **TLS 纵深**：`ssl/`（握手流程、truststore、SAN/SNI、Cipher Suites、GLB 证书管理）、
   `cert/`（DigiCert EKU 影响评估与迁移）。
 - **CVE 闭环**：`cwe/`（CWE-16/287/319/326/798 等逐条 + Nginx 安全头）、
-  `fix-cve/`（Dependabot、base image 受限、Argo CD 镜像重建、上游镜像持续维护）。
+  `fix-cve/`（Dependabot、base image 受限、Argo CD 镜像重建、上游镜像持续维护、Java 依赖 CVE 如 Guava 反序列化 DoS）。
 - **云上安全**：`gcp-safe/`（KMS 跨项目加解密 + 权限校验脚本）、`cyberflows/`（FOSS / SBOM / Sonar / Trivy / DAST / Checkmarx）、
   `how-to-fix-violation/`（检测 → 修复 → CI 集成）。
 - **合规**：`Control-and-Compliance/`（GKE 安全基线、韧性评估）。

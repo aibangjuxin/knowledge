@@ -16,6 +16,7 @@ shell-script/
 - `cheatsheets-bash.md`: Bash命令速查表
 - `count-time.md`: 时间计算相关
 - `default-value.md`: 默认值处理
+- `disown.md`: 后台任务与 disown（脱离终端、SIGHUP）
 - `docker.md`: Docker相关脚本知识
 - `fun.md`: 函数相关知识
 - `source.md`: Source相关文档
@@ -33,6 +34,7 @@ shell-script/
 - 批量处理: 查看 `scripts/` 目录中的 `batch_replace*.sh`
 - 脚本函数: 查看 `docs/` 目录中的 `fun.md`
 - 默认值处理: 查看 `docs/` 目录中的 `default-value.md`
+- 后台任务脱离终端: 查看 `docs/` 目录中的 `disown.md`
 - 重试机制: 查看 `docs/` 目录中的 `retry.md`
 - Git脚本: 查看 `scripts/` 目录中的 `git-detail-status.sh`
 - 脚本加载: 查看 `docs/` 目录中的 `source.md` 和 `scripts/` 目录中的 `source.sh`

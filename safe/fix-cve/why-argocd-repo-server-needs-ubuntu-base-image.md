@@ -1,7 +1,7 @@
 # 为什么 Argo CD repo-server 必须用 Ubuntu 基础镜像
 
 > 编写日期：2026-12-30
-> 关联文档：[how-to-rebuild-argocd-images.md](./how-to-rebuild-argocd-images.md)（Argo CD 镜像重建与 CVE 修复的总体路线）、[how-to-fix-cve-with-base-image-constraints.md](./how-to-fix-cve-with-base-image-constraints.md)（base 受限时的准入与精简路径）、[../../devops/distroless/07-scratch-vs-distroless.md](../../devops/distroless/07-scratch-vs-distroless.md)（distroless 选型规则）
+> 关联文档：[how-to-rebuild-argocd-images.md](./how-to-rebuild-argocd-images.md)（Argo CD 镜像重建与 CVE 修复的总体路线）、[how-to-fix-cve-with-base-image-constraints.md](./how-to-fix-cve-with-base-image-constraints.md)（base 受限时的准入与精简路径）、[why-supplier-ubuntu-base-image-over-distroless.md](./why-supplier-ubuntu-base-image-over-distroless.md)（为什么选供应商 Ubuntu 派生 base 而不是 distroless —— 社区 issue #9029 的答案）、[../../devops/distroless/07-scratch-vs-distroless.md](../../devops/distroless/07-scratch-vs-distroless.md)（distroless 选型规则）
 >
 > **本文定位**：一篇**技术论证**——回答「为什么 repo-server 不能像其它 Argo CD 组件那样直接用 distroless-static」。
 > 结论先行：**Ubuntu 不是 Argo CD 的强制要求，而是 repo-server 依赖约束下的务实选择。**

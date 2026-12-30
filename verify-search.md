@@ -1272,7 +1272,7 @@
 | `gcp/mesh/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/mesh/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/mesh/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
+| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
 | `gcp/mesh/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/mesh/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/mesh/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -3178,6 +3178,8 @@
 | `safe/fix-cve/how-to-maintain-upstream-images.md` | 上游镜像持续维护方案 —— 从 Git 分支控制面到 GAR 制品面的闭环 |
 | `safe/fix-cve/how-to-rebuild-argocd-images.md` | Argo CD 镜像重建与 CVE 修复 —— 「Buildpack 式」路线的可行性与落地设计 |
 | `safe/fix-cve/how-to-use-dependabot.md` | Dependabot 使用手册 —— 从安装配置到接入 GCP/GAR 闭环 |
+| `safe/fix-cve/why-argocd-repo-server-needs-ubuntu-base-image.md` | 为什么 repo-server 必须用 Ubuntu 基础镜像 —— 外部可执行文件依赖论证与「双变体」方案 |
+| `safe/fix-cve/why-supplier-ubuntu-base-image-over-distroless.md` | 为什么选「供应商维护的 Ubuntu 派生基础镜像」而不是 distroless —— Argo CD 社区 issue #9029 给出的答案 |
 | `safe/gcp-safe/BUG-FIX-EXPLANATION.md` | Bug 修复说明：`((COUNTER++))` 在 `set -e` 模式下的问题 |
 | `safe/gcp-safe/CHANGELOG.md` | 更新日志 |
 | `safe/gcp-safe/DEPLOY.md` | 部署指南 |

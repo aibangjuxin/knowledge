@@ -148,8 +148,14 @@ mindmap
 - `how-to-fix-dex-base-image.md`：dex base image 修复 Runbook（alpine 3.21 EOL）；
 - `how-to-rebuild-argocd-images.md`：**Argo CD 镜像重建**——「Buildpack 式」路线的可行性；
 - `why-argocd-repo-server-needs-ubuntu-base-image.md`：**为什么 repo-server 必须用 Ubuntu 基础镜像**——外部可执行文件依赖论证与「双变体」方案；
+- `why-supplier-ubuntu-base-image-over-distroless.md`：**为什么选供应商 Ubuntu 派生 base 而不是 distroless**——
+  借 Argo CD 社区 issue #9029 的四年讨论讲透「攻击面 vs 漏洞可见性」两条轴与「按组件分底座」的选型规则；
 - `how-to-maintain-upstream-images.md`：**上游镜像持续维护**——从 Git 分支控制面到 GAR 制品面的闭环；
 - `how-to-use-dependabot.md`：Dependabot 接入 GCP/GAR 闭环。
+- `how-to-fix-cve-2026-102554-guava-deserialization-dos.md`：**Java 依赖 CVE 的处置范式**——
+  Guava `CompactHashMap/Set` 反序列化 DoS（72 字节流 → 数 GB 分配）；
+  上游已在 33.7.2 修复（`min(elementCount, 256)`），**升级即可闭环**；
+  附 `poc/` 可复现 PoC（受影响版本 OOM vs 修复版本 IOException）。
 
 ### 4. 安全流水线（`cyberflows/`）
 `cyberflows-flow.md` 画出完整流程，其下每篇对应一个环节：
