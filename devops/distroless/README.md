@@ -80,6 +80,7 @@ crane export gcr.io/distroless/static-debian13:nonroot - | tar -t | head -40
 | GitHub → Cloud Build 的完整打通（Trigger / GitHub App / IAM） | [../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md](../../gcp/compute/cloud-build/how-to-github-trigger-cloud-build.md) |
 | 上游镜像的持续维护（控制面/制品面分层、状态机、一次构建一次扫描） | [../../safe/fix-cve/how-to-maintain-upstream-images.md](../../safe/fix-cve/how-to-maintain-upstream-images.md) |
 | base 镜像受限时的准入与精简 | [../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md](../../safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md) |
+| 「为什么这个组件用不了 distroless」的论证范例（Argo CD repo-server） | [../../safe/fix-cve/why-argocd-repo-server-needs-ubuntu-base-image.md](../../safe/fix-cve/why-argocd-repo-server-needs-ubuntu-base-image.md) |
 
 > **一句话**：distroless 解决的是「**镜像里放什么**」，buildpacks 解决的是「**镜像怎么被造出来**」，
 > Cloud Build 解决的是「**什么时候造、谁来造、造完怎么验**」。

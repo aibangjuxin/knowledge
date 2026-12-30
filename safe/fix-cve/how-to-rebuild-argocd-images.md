@@ -2,7 +2,7 @@
 
 > 编写日期：2026-11-17
 > 场景：把 Argo CD 及其运行时依赖镜像（`argocd` / `dex` / `redis`）从公共仓库 relocate 到内部 GAR
-> （`us-east4-docker.pkg.dev/projectID-capus-prod/containers/`），并解决扫描出来的 CVE / CWE violation。
+> （`us-east4-docker.pkg.dev/projectID-ourus-prod/containers/`），并解决扫描出来的 CVE / CWE violation。
 >
 > 关联文档（本文是它们的**补充**，不重复）：
 > - [how-to-maintain-upstream-images.md](./how-to-maintain-upstream-images.md) —— 分支控制面 + GAR 制品面的总体架构、L1/L2 修复分级
@@ -10,11 +10,12 @@
 > - [how-to-fix-cve-with-base-image-constraints.md](./how-to-fix-cve-with-base-image-constraints.md) —— base 受限时的准入流程
 > - [how-to-fix-dex-base-image.md](./how-to-fix-dex-base-image.md) —— Dex 的单 case Runbook
 > - [how-to-use-dependabot.md](./how-to-use-dependabot.md) —— 依赖层自动化
+> - [why-argocd-repo-server-needs-ubuntu-base-image.md](./why-argocd-repo-server-needs-ubuntu-base-image.md) —— 为什么 repo-server 走不了 distroless（外部可执行文件依赖论证 + 双变体方案）
 > - [cve-cwe.md](./cve-cwe.md) —— 台账主键与根因模型
 > - [../../devops/buildpacks/imgutil.md](../../devops/buildpacks/imgutil.md) —— `imgutil` 库：CNB 生态的镜像操作层（本文「Buildpack 式」一节的技术底座）
 >
 > ⚠️ **占位符约定（本文所有仓库路径均为占位符，不是真实值）**：
-> `projectID` = GCP 项目号占位符、`capus-prod` = 内部制品仓库路径占位符、`us-east4` = 区域示例、
+> `projectID` = GCP 项目号占位符、`ourus-prod` = 内部制品仓库路径占位符、`us-east4` = 区域示例、
 > `<digest>` / `<sha>` / `<owner>` 等尖括号内容 = 待填占位符。
 > **本仓库对外可见，禁止写入真实项目号、机构名、工号等内部标识**；
 > 提交前统一替换为占位符（与 `gcp/mesh/asm/diagram/` 下的既有写法保持一致）。
@@ -186,7 +187,7 @@ spec:
     license: Apache-2.0
   artifact:
     # 生产引用一律用 digest,不用可变 tag
-    repository: us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd
+    repository: us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd
     digest: "sha256:<构建后回填>"
     platforms: [linux/amd64, linux/arm64]
   build:
@@ -421,18 +422,18 @@ USER $ARGOCD_USER_ID
 ```bash
 # 1) 在 Artifact Analysis 里查这个 digest 的扫描结果
 gcloud artifacts docker images list-vulnerabilities \
-  us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd@sha256:<digest> \
+  us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd@sha256:<digest> \
   --location=us-east4 --format=json > /tmp/findings.json
 
 # 2) 或本地用 Trivy 快速看（迭代用）
 trivy image --severity HIGH,CRITICAL \
-  us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd@sha256:<digest>
+  us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd@sha256:<digest>
 
 # 3) 拉下来看层、base、当前嵌入的 Go 依赖版本
 docker pull --platform linux/amd64 \
-  us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd@sha256:<digest>
+  us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd@sha256:<digest>
 docker inspect --format '{{json .RootFS.Layers}}' \
-  us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd@sha256:<digest>
+  us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd@sha256:<digest>
 ```
 
 **第一件事永远是「归因」，不是「修复」**。同一个 CVE ID，在不同层，修法完全不同。
@@ -492,12 +493,12 @@ docker run --rm --entrypoint=go <image> version -m /usr/local/bin/argocd 2>/dev/
 # 1) 构建(多架构,节点架构对齐)
 docker buildx build --platform linux/amd64,linux/arm64 \
   -f recipes/argocd/Dockerfile \
-  -t us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd:3.6.1-internal-1 \
+  -t us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd:3.6.1-internal-1 \
   --push .
 
 # 2) 拿到新 digest(后面所有步骤都绑这个 digest)
 DIGEST=$(gcloud artifacts docker images describe \
-  us-east4-docker.pkg.dev/projectID-capus-prod/containers/argocd:3.6.1-internal-1 \
+  us-east4-docker.pkg.dev/projectID-ourus-prod/containers/argocd:3.6.1-internal-1 \
   --location=us-east4 --format='value(image_summary.digest)')
 
 # 3) baseline 与 candidate 用同一批 DB 扫

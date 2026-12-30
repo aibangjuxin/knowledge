@@ -147,6 +147,7 @@ mindmap
   「准入引进」路径 vs「Dockerfile 精简」路径；
 - `how-to-fix-dex-base-image.md`：dex base image 修复 Runbook（alpine 3.21 EOL）；
 - `how-to-rebuild-argocd-images.md`：**Argo CD 镜像重建**——「Buildpack 式」路线的可行性；
+- `why-argocd-repo-server-needs-ubuntu-base-image.md`：**为什么 repo-server 必须用 Ubuntu 基础镜像**——外部可执行文件依赖论证与「双变体」方案；
 - `how-to-maintain-upstream-images.md`：**上游镜像持续维护**——从 Git 分支控制面到 GAR 制品面的闭环；
 - `how-to-use-dependabot.md`：Dependabot 接入 GCP/GAR 闭环。
 
