@@ -14,6 +14,7 @@ howgit/
 ├── How-to-understand-tree-id-and-commit-id.md  # 理解 tree id / commit id 是什么(概念原理)
 ├── How-to-understand-git-pull-rebase.md   # 理解 git pull --rebase:跟 merge 的区别、内部机制、何时用何时不能用
 ├── How-to-understand-git-diff-a-b-prefix.md # 读懂 git diff 输出:diff --git a/xxx b/xxx 里的 a/b 到底指什么(不是分支)
+├── How-to-understand-git-log-graph.md       # 读懂 git log --graph --oneline --decorate --all —— 图怎么读、ref 标记含义、本仓库实战
 ├── why-to-using-githubapps.md                  # 为什么用 GitHub Apps —— App 是什么、跟 OAuth/PAT/Webhook 区别、GitHub→GitLab 触发场景
 ├── github-repo-role-permissions.md        # GitHub 仓库角色权限详解
 ├── codeowners-guide.md                  # CODEOWNERS 完全指南 —— 文件放哪、语法、ruleset 门禁、单人仓库死锁
@@ -28,6 +29,7 @@ howgit/
 - `gh-user-guide.md`: **GitHub CLI (`gh`) 实用指南** —— 认证配置、PR 全生命周期(创建/查看/diff/checks/review/合并)、Issue、Actions CI 监控、`gh api`/`gh search` 兜底、脚本化与别名、常见坑速查。核心原则:**`gh` 默认在终端输出,不开浏览器;想看网页信息用 `--json` + `--jq`**
 - `How-to-get-commitid.md`: PR rebase 后如何拿到最新的 commit ID(gh CLI / REST API / GitLab / Gitee / 本地 git)
 - `How-to-understand-tree-id-and-commit-id.md`: tree id 和 commit id 的本质 —— 它们的字节级结构、决定字段、互相关系,以及 SHA-1 为何被一改就全改(配套上文的"概念扫盲"篇)
+- `How-to-understand-git-log-graph.md`: **读懂 `git log --graph --oneline --decorate --all`** —— ASCII 图逐字符拆解(`*` / `|` / `|\` / `|/` / `/` / `\`)、分叉与合并怎么判断、`--decorate` 里 `HEAD -> main` / `origin/main` / `origin/HEAD` / `tag:` 各代表什么、**如何一眼看出「本地还有没 push 的提交」和「远端有新提交」**;`--all` 的真实范围(含 `refs/stash`、不含 reflog、远端只是上次 fetch 的快照)、本仓库实战组合(`--first-parent` / `--follow` / `-S` / `--grep` / `--stat`)、五个常见坑、以及 `git config --global alias.lg` 等别名怎么配
 - `How-to-understand-git-diff-a-b-prefix.md`: **读懂 git diff 输出** —— `diff --git a/X b/Y` 逐行解剖(`index <hash>..<hash> 100644` 里的 blob 缩写与文件模式、`@@` hunk 头);**核心澄清:`a/`、`b/` 是 diff 两侧的位置占位符(a=左边=旧版,b=右边=新版),既不是分支,也不是 after/before 的首字母**;哪条命令比的是哪两个版本(`diff`=index↔worktree、`--cached`=HEAD↔index、`diff HEAD`=HEAD↔worktree、`show`=parent↔commit);`--no-prefix` / `--src-prefix` / `--mnemonic-prefix`(i/w/c/o 助记前缀)亲手验证
 - `How-to-understand-git-pull-rebase.md`: `git pull --rebase` 是什么 —— 跟默认 merge 模式的对比、内部 transplant 步骤、何时该用 / 绝对不能用、出错怎么 recover、跟 `--autostash` / `pull.rebase=true` 等常见组合
 - `why-to-using-githubapps.md`: **为什么用 GitHub Apps** —— GitHub App 是什么(first-class actor + 1h token + fine-grained permission)、跟 OAuth App / PAT / Webhook 的根本区别,以及"GitHub 变更 → GitLab pipeline" 的 3 条真实路径(自建 App / GitLab external repo / pull mirror)。**关键澄清:GitHub App 装不到 GitLab 上**,装在 GitHub 自己的 repo/org 上

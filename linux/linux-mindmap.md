@@ -186,6 +186,7 @@ QUIC、MTU、`nc`、限流与内存回收。
 ### 4. Git 工作流（`linux/howgit/`）
 - `How-to-understand-tree-id-and-commit-id.md`：**三种视角**看同一件事——
   Git 是**内容寻址的键值数据库**；
+- `How-to-understand-git-log-graph.md`：**读懂 `git log --graph`**——ASCII 图逐字符拆解、ref 标记含义、一眼看出「未 push / 远端有新提交」;
 - `How-to-understand-git-pull-rebase.md`：引用 Pro Git 原文讲机制；
 - `How-to-understand-git-tag-branch-and-cicd-trigger.md`：**ref 与 tag 的真相**——
   tag 只是 ref、「最新」没有内建排序、CI 是事件驱动而非挑「最新那个」；

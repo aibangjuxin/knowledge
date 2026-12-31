@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-28
+**Last Updated:** 2026-12-31
 
 ## Shell Scripts (`.sh`)
 
@@ -154,6 +154,7 @@
 | :--- | :--- |
 | `develop/React/scripts/build.sh` | Build script for React Docker application |
 | `develop/React/scripts/deploy.sh` | Deploy script for Kubernetes |
+| `develop/dev-tools/api-cli-session/api-cli-session.sh` | api-cli-session.sh — 面向「Swagger / OpenAPI + 浏览器会话 Cookie 登录」的 |
 | `develop/develop-process/test/dr-instance/dr-instance.sh` | Replace the following variables with your own values |
 | `develop/develop-process/test/dr-instance/gce-dr-validation.sh` | GCE DR Validation Script |
 | `develop/develop-process/test/dr-instance/run-dr-test.sh` | Simple wrapper script to run DR validation with configuration |
@@ -258,12 +259,6 @@
 
 | File Path | Description |
 | :--- | :--- |
-| `gcp/migration/get-ns-info-fast.sh` | Fast GKE Namespace Information Extraction Script using JSON parsing |
-| `gcp/migration/get-ns-information.sh` | GKE Namespace Information Extraction Script |
-| `gcp/migration/get-ns-stats-gemini.sh` | Gemini Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
-| `gcp/migration/get-ns-stats-kiro-enhance.sh` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
-| `gcp/migration/get-ns-stats-optimized.sh` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
-| `gcp/migration/get-ns-stats.sh` | GKE Namespace Statistics Script - Focus on counts and unique values |
 | `gcp/migration/migrate-dns/01-discovery.sh` | DNS 迁移 - 第一步：服务发现和映射关系建立 |
 | `gcp/migration/migrate-dns/02-prepare-target.sh` | DNS 迁移 - 第二步：准备目标项目DNS记录 |
 | `gcp/migration/migrate-dns/03-execute-migration.sh` | DNS 迁移 - 第三步：执行DNS切换 |
@@ -280,6 +275,12 @@
 | `gcp/migration/migrate-secret-manage/06-update-apps.sh` | Secret Manager 迁移 - 应用配置更新脚本 |
 | `gcp/migration/migrate-secret-manage/config.sh` | GCP Secret Manager 迁移配置文件 |
 | `gcp/migration/migrate-secret-manage/migrate-secrets.sh` | Secret Manager 迁移主控制脚本 |
+| `gcp/migration/ns-stats/get-ns-info-fast.sh` | Fast GKE Namespace Information Extraction Script using JSON parsing |
+| `gcp/migration/ns-stats/get-ns-info.sh` | GKE Namespace Information Extraction Script |
+| `gcp/migration/ns-stats/get-ns-stats-gemini.sh` | Gemini Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
+| `gcp/migration/ns-stats/get-ns-stats-kiro-enhance.sh` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
+| `gcp/migration/ns-stats/get-ns-stats-optimized.sh` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
+| `gcp/migration/ns-stats/get-ns-stats.sh` | GKE Namespace Statistics Script - Focus on counts and unique values |
 | `gcp/migration/pop-migrate/migrate.sh` | GKE 跨项目 Namespace 迁移工具 |
 | `gcp/migration/pop-migrate/scripts/cleanup.sh` | 清理脚本 - 清理导出文件、备份和临时文件 |
 | `gcp/migration/pop-migrate/scripts/export.sh` | 导出脚本 - 从源集群导出指定 namespace 的资源 |
@@ -575,12 +576,16 @@
 | `safe/cwe/verify-enhance-html.sh` | Verify Enhance Html |
 | `safe/cwe/verify-enhance.sh` | Verify Enhance |
 | `safe/cwe/verify.sh` | 默认 CVE 编号 |
+| `safe/fix-cve/poc/run-poc.sh` | CVE-2026-102554 (Guava 反序列化 DoS) PoC 运行脚本 |
 | `safe/gcp-safe/debug-test.sh` | KMS 验证脚本调试工具 |
 | `safe/gcp-safe/quick-test.sh` | 快速测试脚本 - 验证修复是否生效 |
 | `safe/gcp-safe/test-arithmetic.sh` | Test Arithmetic |
 | `safe/gcp-safe/test-permissions.sh` | KMS 权限测试脚本 |
 | `safe/gcp-safe/verify-kms-enhanced.sh` | GCP KMS 跨项目权限校验脚本 (增强版) |
 | `safe/get-token/curl-token.sh` | 脚本说明：获取 API Token 并执行健康检查 |
+| `safe/sandbox/opa/scripts/build.sh` | 构建可直接下发的 OPA 策略 bundle，并跑通编译检查、单元测试与示例评估。 |
+| `safe/sandbox/scripts/bwrap-sandbox.sh` | 用 bubblewrap 启动一个"只读 rootfs + 无解释器 + 无网"的工具沙箱。 |
+| `safe/sandbox/scripts/nsjail-sandbox.sh` | 用 nsjail 启动工具沙箱。策略细节见 nsjail-sandbox.cfg。 |
 | `safe/scripts/basic-domain-explorer.sh` | Basic Domain Explorer Script |
 | `safe/scripts/basic_recon.sh` | A simple shell script for basic domain reconnaissance based on the kali.md document. |
 | `safe/scripts/domain_intel.sh` | A comprehensive domain reconnaissance script based on the workflow from kali.md |
@@ -629,7 +634,6 @@
 
 | File Path | Description |
 | :--- | :--- |
-| `English/scripts/read_doc.sh` | 文件名: read_doc.sh |
 | `ai/concept/demo.sh` | 知识库检索系统演示脚本 |
 | `ai/concept/kb_search.sh` | 快速知识库搜索脚本 (不使用 AI) |
 | `ai/concept/setup.sh` | 安装依赖和设置别名 |
@@ -767,6 +771,7 @@
 | `devops/docker/docs/01-offline-image-packaging.md` | Docker 镜像离线打包与压缩（dexidp/dex 实测） |
 | `devops/docker/docs/02-crane-cli.md` | crane：无 Docker daemon 的镜像操作 CLI |
 | `devops/docker/docs/03-from-scratch-multi-stage-build.md` | `FROM scratch` 与多阶段构建：原理、Swift 编译链实战、与 CVE 修复的关系 |
+| `devops/docker/docs/04-nexus-dev-to-prd-promotion.md` | Nexus Dev → Nexus PRD 镜像晋级链路（合规方案） |
 
 ### K8s Documentation
 
@@ -1050,6 +1055,7 @@
 | `develop/pipeline/cd-pipeline/pipeline-cd-claude.md` | Pipeline 改造方案分析 |
 | `develop/pipeline/cd-pipeline/pipeline-cd-gemini.md` | ========================================== |
 | `develop/pipeline/cd-pipeline/walkthrough.md` | CD Pipeline Demo Walkthrough (Refactored) |
+| `develop/pipeline/docs/artifact-path.md` | Artifact Path（制品路径）概念澄清 |
 | `develop/pipeline/docs/copy-pipeline.md` | q |
 | `develop/pipeline/docs/housekeep-sms.md` | Script for scan secret |
 | `develop/pipeline/docs/insert-json.md` | Q |
@@ -1227,6 +1233,7 @@
 | `gcp/platform/gitops/argocd-topics/session-token-usage.md` | 会话 Token 用量报告 |
 | `gcp/platform/gitops/argocd-topics/sigs.md` | sigs · Kubernetes SIGs 生态地图，以及我们能借鉴什么 |
 | `gcp/platform/gitops/argocd-topics/webhook-and-backend-service.md` | Webhook 与后端服务 · CR Check 这个 GitHub App 到底怎么工作 |
+| `gcp/platform/gitops/argocd.md` | 目标部署位置 |
 | `gcp/platform/gitops/examples/argocd-application/README.md` | Application 示例集 |
 | `gcp/platform/gitops/flux.md` | Argo CD vs Flux：选型对比（面向 UCP 场景） |
 | `gcp/platform/gitops/how-to-manual-build-argocd-windows.md` | 在 Windows 上安装 Argo CD CLI（`go install` 不可用时的完整方案） |
@@ -1334,8 +1341,9 @@
 | `gcp/mesh/asm/k8s-gateway-ambient/case-lex/jev-egress-explorer.md` | jev-egress-explorer.md — 用 Jev (TypeSafe System One) 做 Public Egress 策略判定 |
 | `gcp/mesh/asm/k8s-gateway-ambient/case-lex/summary-size-waypoint.md` | summary-size-waypoint.md — Waypoint Sizing 知识点总结 |
 | `gcp/mesh/asm/k8s-gateway-ambient/case-lex/yaml-assessment.md` | YAML 评估报告 v5 — case-lex 4 文件最终态 (纯审计) |
-| `gcp/mesh/asm/k8s-gateway-ambient/lextodo.md` | version |
 | `gcp/mesh/asm/k8s-gateway-ambient/mesh-solo-port-parse.md` | mesh-solo-port-parse.md — Istio Ambient / Solo Mesh 全端口对照表 |
+| `gcp/mesh/asm/k8s-gateway-ambient/notes/todo-earlier.md` | version |
+| `gcp/mesh/asm/k8s-gateway-ambient/notes/todo.md` | Done |
 | `gcp/mesh/asm/k8s-gateway-ambient/solo-ambient.md` | q |
 | `gcp/mesh/asm/k8s-gateway-ambient/upgrade/solo-istio-ambient-upgrade-strategy-exploration.md` | Solo Istio Ambient 长期维护与零停机升级 —— 策略探索 |
 | `gcp/mesh/asm/k8s-gateway-ambient/upgrade/solo-istio-ambient-zero-downtime-upgrade.md` | Solo Istio Ambient（1.30.3-distroless）长期维护与零停机升级方案 |
@@ -1483,9 +1491,9 @@
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/network/glb/glb+psc.md` | 对 Master Project 的 ILB Forwarding Rule 开启 Global Access |
 | `gcp/network/glb/glb-emergency-cutoff.md` | GCP 公网入口「临时下线」方案手册（GLB / Cloud Armor / MIG backend） |
 | `gcp/network/glb/glb-gtm.md` | glb-gtm — GCP Cloud Load Balancing 的跨 Region 流量分配机制 |
+| `gcp/network/glb/glb-psc.md` | 对 Master Project 的 ILB Forwarding Rule 开启 Global Access |
 | `gcp/network/glb/glb-retry-timeout.md` | GCP GLB 多层架构超时与重试机制设计指南 |
 | `gcp/network/glb/glb.md` | current status |
 | `gcp/network/glb/target-https-proxies.md` | GCP Target HTTPS Proxies 证书追加操作指南 |
@@ -1633,18 +1641,7 @@
 
 | File Path | Title |
 | :--- | :--- |
-| `gcp/migration/Kiro-pop-plan.md` | **POP Platform Migration to Federated GCP - Comprehensive Plan** |
 | `gcp/migration/README.md` | 迁移（Migration） |
-| `gcp/migration/argo-cd-release.md` | argo-cd-release.md — 基于 Argo CD 的 GCP Release 推送探索 |
-| `gcp/migration/argocd.md` | 目标部署位置 |
-| `gcp/migration/crossplane-gcp-family-best-practices.md` | crossplane-gcp-family-best-practices.md — Crossplane + GCP Family 最佳实践 |
-| `gcp/migration/gar-container.md` | 每个 Pod 都需要 pause 容器 |
-| `gcp/migration/gemini-pop-plan.md` | Design |
-| `gcp/migration/get-ns-info-fast.md` | Fast GKE Namespace Information Extraction Script using JSON parsing |
-| `gcp/migration/get-ns-information.md` | This is a loop program, so the efficiency is a little low. |
-| `gcp/migration/get-ns-stats-qwen.md` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
-| `gcp/migration/get-ns-stats.md` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
-| `gcp/migration/migrate-concepts.md` | POP平台迁移核心概念脑图 |
 | `gcp/migration/migrate-dns/How-to-switch-dns.md` | DNS 迁移自动化方案（GKE 多项目 / 多集群） |
 | `gcp/migration/migrate-dns/Kiro-dns.md` | GCP 跨项目 DNS 迁移解决方案 |
 | `gcp/migration/migrate-dns/Qwen-anayliz-dns.md` | GCP DNS 跨项目迁移分析与方案设计 (Qwen-anayliz-dns.md) |
@@ -1654,7 +1651,6 @@
 | `gcp/migration/migrate-dns/gemini-analyiz-dns.md` | GCP DNS 迁移策略与自动化脚本分析 |
 | `gcp/migration/migrate-dns/merged-script-dns.md` | Shell Scripts Collection |
 | `gcp/migration/migrate-dns/pop-dns.md` | Q |
-| `gcp/migration/migrate-gcp-redis.md` | GCP Redis 实例跨项目迁移方案 |
 | `gcp/migration/migrate-secret-manage/README.md` | GCP Secret Manager 跨项目迁移工具 |
 | `gcp/migration/migrate-secret-manage/merged-scripts.md` | Shell Scripts Collection |
 | `gcp/migration/migrate-secret-manage/migrate-gcp-secret-manager.md` | Migrate Gcp Secret Manager |
@@ -1662,12 +1658,24 @@
 | `gcp/migration/migration-info/namespace-lex-enhanced-stats-20250830_192844.md` | Enhanced Kubernetes Namespace Statistics Report |
 | `gcp/migration/migration-info/namespace-lex-enhanced-stats-20250830_200322.md` | Enhanced Kubernetes Namespace Statistics Report |
 | `gcp/migration/migration-info/namespace-lex-gemini-stats-20250830_192818.md` | Gemini Kubernetes Namespace Report |
-| `gcp/migration/plan.md` | POP迁移方案 |
+| `gcp/migration/ns-stats/README.md` | Namespace 采集与统计（ns-stats） |
+| `gcp/migration/ns-stats/get-ns-info-fast.md` | Fast GKE Namespace Information Extraction Script using JSON parsing |
+| `gcp/migration/ns-stats/get-ns-info.md` | This is a loop program, so the efficiency is a little low. |
+| `gcp/migration/ns-stats/get-ns-stats-optimized.md` | Optimized GKE Namespace Statistics Script - Fast execution with migration focus |
+| `gcp/migration/ns-stats/get-ns-stats.md` | Enhanced GKE Namespace Statistics Script - Comprehensive migration analysis |
 | `gcp/migration/pop-migrate/COMPATIBILITY.md` | 工具兼容性说明 |
 | `gcp/migration/pop-migrate/README.md` | GKE 跨项目 Namespace 迁移工具 |
 | `gcp/migration/pop-migrate/docs/EXAMPLES.md` | 使用示例 |
 | `gcp/migration/pop-migrate/docs/TROUBLESHOOTING.md` | 故障排除指南 |
 | `gcp/migration/pop-migrate/docs/USAGE.md` | 使用指南 |
+| `gcp/migration/pop-plan/README.md` | POP 迁移方案（pop-plan） |
+| `gcp/migration/pop-plan/gemini-pop-plan.md` | Design |
+| `gcp/migration/pop-plan/kiro-pop-plan.md` | **POP Platform Migration to Federated GCP - Comprehensive Plan** |
+| `gcp/migration/pop-plan/migrate-concepts.md` | POP平台迁移核心概念脑图 |
+| `gcp/migration/pop-plan/plan.md` | POP迁移方案 |
+| `gcp/migration/redis-migration/README.md` | Redis 跨项目迁移（redis-migration） |
+| `gcp/migration/redis-migration/migrate-gcp-redis.md` | GCP Redis 实例跨项目迁移方案 |
+| `gcp/migration/samples/README.md` | 迁移演练样例（samples） |
 
 ### GCP Secret Manager Documentation
 
@@ -2239,6 +2247,7 @@
 | `gcp/compute/artifact-registry/README.md` | Artifact Registry |
 | `gcp/compute/artifact-registry/cleanup-policy-assessment.md` | Artifact Registry Cleanup Policy 评估报告 |
 | `gcp/compute/artifact-registry/cleanup-policy-design.md` | GAR 清理策略设计：以「在用镜像保护集」为核心的白名单式清理 |
+| `gcp/compute/artifact-registry/gar-container.md` | 每个 Pod 都需要 pause 容器 |
 | `gcp/compute/cloud-build/README.md` | Cloud Build |
 | `gcp/compute/cloud-build/cloudbuild-guide.md` | Cloud Build 实操指南（GCP） |
 | `gcp/compute/cloud-build/gcp-cloud-build-concepts.md` | GCP Cloud Build: Comprehensive Concepts Guide |
@@ -2265,17 +2274,20 @@
 | `gcp/ops/gcp-infor/linux-scripts/gcp-knowledge.md` | GCP Platform Knowledge - Linux Environment |
 | `gcp/ops/gcp-infor/merged-scripts.md` | Shell Scripts Collection |
 | `gcp/ops/housekeep/instance-delete.md` | GCP 资源清理指南 |
-| `gcp/ops/misc/Capacity-Planning-and-Backup-Strategy.md` | **问题总结** |
-| `gcp/ops/misc/High-availability.md` | current configure |
-| `gcp/ops/misc/Resilience.md` | GCP API 平台弹性增强规划 |
+| `gcp/ops/misc/README.md` | 杂项笔记（misc） |
 | `gcp/ops/misc/appd-ppt.md` | 以下是关于自定义 APPD（Application Performance Data）汇总功能的 PPT 展示内容大纲，旨在向用户介绍这个功能及其在 GCP 上的实现流程。 |
-| `gcp/ops/misc/big-memory-cpu.md` | Analysis |
-| `gcp/ops/misc/big-memroy-cpu-analysis.md` | Grok |
-| `gcp/ops/misc/multi.md` | pic |
-| `gcp/ops/misc/resiliences-gpt.md` | Google Cloud Platform API 平台配置增强与优化 |
+| `gcp/ops/misc/capacity/capacity-planning-and-backup.md` | **问题总结** |
+| `gcp/ops/misc/capacity/node-capacity-analysis.md` | Grok |
+| `gcp/ops/misc/capacity/node-resource-analysis.md` | Analysis |
+| `gcp/ops/misc/cli-samples/gcloud-networks-describe.md` | 当你运行类似命令 `gcloud compute networks describe network-name --project=<project-id> --region=asia-east2` 时，它会返回网络的详细信息，具体输出内容取决于你的网络配置。以下是一个可能... |
+| `gcp/ops/misc/multi-cluster-traffic.drawio.md` | pic |
+| `gcp/ops/misc/resilience/high-availability.md` | current configure |
+| `gcp/ops/misc/resilience/resilience-framework.md` | Google Cloud Platform API 平台配置增强与优化 |
+| `gcp/ops/misc/resilience/resilience.md` | GCP API 平台弹性增强规划 |
 | `gcp/ops/tools/filter-jq.md` | 提取的信息 |
 | `gcp/ops/tools/git.md` | 尝试获取操作系统类型 |
 | `gcp/platform/README.md` | 平台工程（Platform） |
+| `gcp/platform/release/README.md` | 发布流水线（Release） |
 | `gcp/platform/release/architecture/00-architecture-overview.md` | 00 · 架构总纲：GitHub-first GitOps 控制面 |
 | `gcp/platform/release/architecture/01-core-concepts.md` | 01 · 核心概念词典 |
 | `gcp/platform/release/architecture/02-flow-detail.md` | 02 · 端到端链路细节 |
@@ -2283,6 +2295,8 @@
 | `gcp/platform/release/architecture/04-explaining-to-novices.md` | 04 · 面向新人的讲解材料 |
 | `gcp/platform/release/architecture/05-source-index.md` | 05 · 已有资料索引 |
 | `gcp/platform/release/architecture/README.md` | Release · 架构文档集 · GitHub-first GitOps 控制面 |
+| `gcp/platform/release/argo-cd-release.md` | argo-cd-release.md — 基于 Argo CD 的 GCP Release 推送探索 |
+| `gcp/platform/release/crossplane-gcp-family-best-practices.md` | crossplane-gcp-family-best-practices.md — Crossplane + GCP Family 最佳实践 |
 | `gcp/platform/terraform/README.md` | Terraform GCP 仓库结构 — 最佳实践 |
 | `gcp/platform/terraform/examples/envs/dev-project-a/README.md` | `examples/envs/dev-project-a/` — 完整 dev env 例子 |
 | `gcp/platform/terraform/references/2025-best-practices-validation.md` | GCP Terraform Monorepo Best Practices — 2025/2026 Validation |
@@ -2553,6 +2567,8 @@
 | `develop/React/docs/README.md` | React Docker Application |
 | `develop/React/docs/README_knowledge.md` | React 知识库 |
 | `develop/React/scripts/merged-scripts.md` | Shell Scripts Collection |
+| `develop/dev-tools/api-cli-session/README.md` | api-cli-session — 会话型 API 的命令行客户端 |
+| `develop/dev-tools/api-cli-session/session-auth-api-cli-best-practices.md` | 会话型 API 的命令行客户端最佳实践 |
 | `develop/dev-tools/jira-update.md` | 1. 获取 Jira API Token |
 | `develop/dev-tools/orca.md` | Orca — Worktree-Native IDE for Parallel AI Coding Agents |
 | `develop/develop-process/ob/README.md` | OB 知识库 |
@@ -2944,6 +2960,7 @@
 | `linux/how-to-write-makefile.md` | How to Write a Makefile —— 从零到能维护 |
 | `linux/howgit/How-to-get-commitid.md` | 如何获取 Rebase 后 PR 的最新 Commit ID |
 | `linux/howgit/How-to-understand-git-diff-a-b-prefix.md` | 读懂 git diff 输出：diff --git a/xxx b/xxx 到底在说什么 |
+| `linux/howgit/How-to-understand-git-log-graph.md` | 读懂 `git log --graph --oneline --decorate --all` |
 | `linux/howgit/How-to-understand-git-pull-rebase.md` | How-to understand git pull --rebase |
 | `linux/howgit/How-to-understand-git-tag-branch-and-cicd-trigger.md` | Git 引用体系扫盲：commit / branch / tag / ref，以及「CI/CD 会自动拉起最新 Tag 吗」 |
 | `linux/howgit/How-to-understand-tree-id-and-commit-id.md` | 如何理解 Git 的 Tree ID 与 Commit ID |
@@ -3049,6 +3066,7 @@
 | `linux/shell-script/docs/cheatsheets-bash.md` | SHORTCUTS and HISTORY |
 | `linux/shell-script/docs/count-time.md` | time count |
 | `linux/shell-script/docs/default-value.md` | 参数替换 - 给没有设置的变量一个默认值 |
+| `linux/shell-script/docs/disown.md` | disown 命令详解（bash / zsh 内建命令） |
 | `linux/shell-script/docs/docker.md` | DOCKER |
 | `linux/shell-script/docs/fun.md` | 函数体 |
 | `linux/shell-script/docs/retry.md` | 设置最大重试次数 |
@@ -3170,6 +3188,7 @@
 | `safe/fix-cve/how-to-agent-cve-remediation-exploration.md` | 基于本地 AI Agent（PI / OpenCode）的 CVE 自动研判与修复可行性探索 |
 | `safe/fix-cve/how-to-autofix-cve.md` | GCP 上自动修复 CVE / Violation —— 可行性探索与方案设计 |
 | `safe/fix-cve/how-to-design-vulnerability-remediation-platform.md` | 把 CVE 修复建成「持续运行的自动化平台」：分层治理方案 |
+| `safe/fix-cve/how-to-fix-cve-2026-102554-guava-deserialization-dos.md` | Guava 反序列化 DoS：CVE-2026-102554 修复方案 |
 | `safe/fix-cve/how-to-fix-cve-2026-121876-ubuntu-24.04-systemd.md` | Ubuntu 24.04 Docker Image：CVE-2026-121876 修复方案 |
 | `safe/fix-cve/how-to-fix-cve-with-base-image-constraints.md` | Base Image 受限时如何修 CVE —— 「准入引进」路径 与 「Dockerfile 精简」路径 |
 | `safe/fix-cve/how-to-fix-dex-base-image.md` | dex Base Image 修复 Runbook —— alpine 3.21 EOL |
@@ -3178,8 +3197,8 @@
 | `safe/fix-cve/how-to-maintain-upstream-images.md` | 上游镜像持续维护方案 —— 从 Git 分支控制面到 GAR 制品面的闭环 |
 | `safe/fix-cve/how-to-rebuild-argocd-images.md` | Argo CD 镜像重建与 CVE 修复 —— 「Buildpack 式」路线的可行性与落地设计 |
 | `safe/fix-cve/how-to-use-dependabot.md` | Dependabot 使用手册 —— 从安装配置到接入 GCP/GAR 闭环 |
-| `safe/fix-cve/why-argocd-repo-server-needs-ubuntu-base-image.md` | 为什么 repo-server 必须用 Ubuntu 基础镜像 —— 外部可执行文件依赖论证与「双变体」方案 |
-| `safe/fix-cve/why-supplier-ubuntu-base-image-over-distroless.md` | 为什么选「供应商维护的 Ubuntu 派生基础镜像」而不是 distroless —— Argo CD 社区 issue #9029 给出的答案 |
+| `safe/fix-cve/why-argocd-repo-server-needs-ubuntu-base-image.md` | 为什么 Argo CD repo-server 必须用 Ubuntu 基础镜像 |
+| `safe/fix-cve/why-supplier-ubuntu-base-image-over-distroless.md` | 从「把 Ubuntu 换成 distroless」到「供应商维护的 Ubuntu base」—— Argo CD 底座选型复盘 |
 | `safe/gcp-safe/BUG-FIX-EXPLANATION.md` | Bug 修复说明：`((COUNTER++))` 在 `set -e` 模式下的问题 |
 | `safe/gcp-safe/CHANGELOG.md` | 更新日志 |
 | `safe/gcp-safe/DEPLOY.md` | 部署指南 |
@@ -3220,6 +3239,18 @@
 | `safe/responsibilities/package-depend.md` | Sonar scan cover |
 | `safe/responsibilities/snoar-code-coverage.md` | 关于代码覆盖率的这一部分，在我的实际工作经验中，是用户提供自己的 Dockerfile 之后，我们有一个 base image。 |
 | `safe/safe-mindmap.md` | Safe 安全知识点分析 |
+| `safe/sandbox/README.md` | Sandbox（沙箱 / chroot）最佳实践探索 |
+| `safe/sandbox/docs/01-concepts-and-boundaries.md` | 01 · Sandbox 的概念与边界 |
+| `safe/sandbox/docs/02-isolation-technologies.md` | 02 · 隔离技术全景与对比 |
+| `safe/sandbox/docs/03-command-whitelist-sandbox.md` | 03 · 白名单命令沙箱（核心落地文档） |
+| `safe/sandbox/docs/04-threat-model-and-escape.md` | 04 · 威胁模型与逃逸路径 |
+| `safe/sandbox/docs/05-reference-architectures.md` | 05 · 参考架构 |
+| `safe/sandbox/docs/06-best-practices-checklist.md` | 06 · 最佳实践清单 |
+| `safe/sandbox/docs/07-restricted-ops-sandbox.md` | 07 · 受限运维操作沙箱（架构设计） |
+| `safe/sandbox/docs/08-roles-and-decisions.md` | 08 · 角色清单与决策归属 |
+| `safe/sandbox/opa/README.md` | OPA 策略 Bundle（受限运维操作沙箱） |
+| `safe/sandbox/references.md` | 参考资料 |
+| `safe/sandbox/scripts/sandbox-rootfs-layout.md` | 沙箱 rootfs 布局参考 |
 | `safe/secret-manage/README.md` | Secret Manager 方案探索 |
 | `safe/secret-manage/rust-secret-ecosystem.md` | Rust 生态里的 Secret 相关清单 |
 | `safe/secret-manage/rust-toolchain-and-secret-manager.md` | rustc / rustup / cargo 与 Secret Manager 的关系 |
@@ -3647,31 +3678,7 @@
 | File Path | Title |
 | :--- | :--- |
 | `best-practices/README.md` | Best Practices 索引 — 全仓导航 |
-
-### English Learning Documentation
-
-| File Path | Title |
-| :--- | :--- |
-| `English/README.md` | English |
-| `English/docs/Release.md` | - update DP |
-| `English/docs/apply-testing.md` | Dear Team, |
-| `English/docs/charge-mode-eg.md` | 我们是一个云平台,上面运行一些API,我们现在需要对API的计费做一个公式和已经生成了一个Dashboard.我现在需要开一个英文会议,介绍目前的情况.那么 在这个会议上可能涉及到的一些英语场景,能帮我输出一些例子么?我英语不是很好.需要提前准备资料 |
-| `English/docs/container2.md` | We have now received a notification regarding the impact of the Container upgrade. I have the following question that needs clarification... |
-| `English/docs/egress-ip.md` | I have a doubt about the network problem here and I want to consult you. I wonder if it's convenient for you to help me? |
-| `English/docs/gke-stable.md` | Our platform provides performance testing in the PPD environment with support for up to 500 TPS. After deploying your API to PPD, we can... |
-| `English/docs/goals.md` | 个人英语水平提升目标： |
-| `English/docs/holiday.md` | 外企常见假期回复模板 |
-| `English/docs/mTLS.md` | In the past, due to the lack of client certificate validation support in Google’s HTTPS Load Balancer, there was a potential security ris... |
-| `English/docs/mail-quota-dm.md` | 以下是润色后的邮件版本，提供了三种语气稍有不同的模版： |
-| `English/docs/mail.md` | I checked the xls for detailed requirements. Most of them we have already implemented. |
-| `English/docs/performance.md` | work performance |
-| `English/docs/policy.md` | Updated our gke ingress case |
-| `English/docs/retrospective.md` | Ladies and Gentlemen: |
-| `English/docs/spot.md` | Summary: |
-| `English/docs/strengh.md` | 💪 太棒了！今天我们来玩单词 “strength” 的语言游戏。 |
-| `English/docs/talk-architecture.md` | Architecture Talk Guide - English & Chinese对照 |
-| `English/docs/thanks.md` | Subject: Thank you for your help and support |
-| `English/english-mindmap.md` | English 知识点分析 |
+| `best-practices/dir-reference.md` | DevOps Roadmap 2027 (From Zero to Production Ready) |
 
 ### Shortcut/CLI Workflow Documentation
 
