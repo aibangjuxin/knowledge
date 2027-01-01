@@ -6,7 +6,7 @@
 - Scope: tracked plus untracked-but-not-ignored files, excluding `skills/` (agent skill bundles), hidden directories and the index itself.
 
 # Verify Scripts Search Results
-**Last Updated:** 2026-12-31
+**Last Updated:** 2027-01-01
 
 ## Shell Scripts (`.sh`)
 
@@ -1279,7 +1279,7 @@
 | `gcp/mesh/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/mesh/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/mesh/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
+| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
 | `gcp/mesh/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/mesh/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/mesh/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -2569,6 +2569,7 @@
 | `develop/React/scripts/merged-scripts.md` | Shell Scripts Collection |
 | `develop/dev-tools/api-cli-session/README.md` | api-cli-session — 会话型 API 的命令行客户端 |
 | `develop/dev-tools/api-cli-session/session-auth-api-cli-best-practices.md` | 会话型 API 的命令行客户端最佳实践 |
+| `develop/dev-tools/diffbandit.md` | diffbandit — IntelliJ 风格的终端 Diff / Git 工作台 |
 | `develop/dev-tools/jira-update.md` | 1. 获取 Jira API Token |
 | `develop/dev-tools/orca.md` | Orca — Worktree-Native IDE for Parallel AI Coding Agents |
 | `develop/develop-process/ob/README.md` | OB 知识库 |
@@ -3484,6 +3485,7 @@
 | `ai/concept/QUICKSTART.md` | 快速开始指南 |
 | `ai/concept/README.md` | 本地知识库智能检索系统 |
 | `ai/concept/USAGE.md` | 知识库检索工具使用指南 |
+| `ai/docs/FEATURE_SPEC.md` | Foresight 功能说明文档 |
 | `ai/docs/Python-ocr.md` | - /Users/lex/git/knowledge/ai/ocr-ollama-3.py 目前这个最稳定 |
 | `ai/docs/README.md` | AI (Artificial Intelligence) 知识库 |
 | `ai/docs/agent-tree.md` | This guy literally created an agent to replace all his employees |
