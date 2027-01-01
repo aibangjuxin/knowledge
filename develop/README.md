@@ -12,5 +12,5 @@
 - `pipeline/`: 子目录: cd-pipeline, docs, release-dashboard
 - `python/`: 子目录: docs, examples, lex, nba, scripts
 - `vscode/`: 文件: README.md, plug.md, strings-antigravity.md
-- `dev-tools/`: 子目录: api-cli-session — 会话型 API 的命令行客户端最佳实践（Cookie Jar + CSRF + 客户端选型）；文件: orca.md — Worktree-Native IDE for parallel AI coding agents；文件: diffbandit.md — IntelliJ 风格的终端 Diff / Git 工作台（Rust TUI + Neovim 插件）
+- `dev-tools/`: 子目录: api-cli-session — 会话型 API 的命令行客户端最佳实践（Cookie Jar + CSRF + 客户端选型）；文件: orca.md — Worktree-Native IDE for parallel AI coding agents；文件: diffbandit.md — IntelliJ 风格的终端 Diff / Git 工作台（Rust TUI + Neovim 插件）；子目录: diffbandit/ — diffbandit 命令速查手册（TUI 子命令 / 键位 / Lazygit·mergetool·jj 集成 / 故障排查）
 - `xml/`: 子目录: docs, examples — XML 语法、校验（XSD / Schematron / RELAX NG）、最佳实践与安全解析

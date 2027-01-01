@@ -2570,6 +2570,7 @@
 | `develop/dev-tools/api-cli-session/README.md` | api-cli-session — 会话型 API 的命令行客户端 |
 | `develop/dev-tools/api-cli-session/session-auth-api-cli-best-practices.md` | 会话型 API 的命令行客户端最佳实践 |
 | `develop/dev-tools/diffbandit.md` | diffbandit — IntelliJ 风格的终端 Diff / Git 工作台 |
+| `develop/dev-tools/diffbandit/README.md` | diffbandit 使用手册 |
 | `develop/dev-tools/jira-update.md` | 1. 获取 Jira API Token |
 | `develop/dev-tools/orca.md` | Orca — Worktree-Native IDE for Parallel AI Coding Agents |
 | `develop/develop-process/ob/README.md` | OB 知识库 |

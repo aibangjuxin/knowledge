@@ -176,6 +176,7 @@ mindmap
 - `dev-tools/orca.md`：**Orca — Worktree-Native IDE for Parallel AI Coding Agents**；
 - `dev-tools/diffbandit.md`：**diffbandit — IntelliJ 风格的终端 Diff / Git 工作台**（Rust TUI + Neovim 插件 FFI 复用同一核心，
   Kitty Graphics 贝塞尔连线渲染，Git/jj/hg 交互式对比·合并·评审）；
+- `dev-tools/diffbandit/README.md`：**diffbandit 命令速查手册**（TUI 子命令速查、键位表、Lazygit v0.64+ / git mergetool / jj 集成片段、环境变量与 config.toml、常见故障排查）；
 - `waza/install-plan.md`：Waza Skills 的 Hermes 移植；
 - `software-engineering-concept-map.md`：**软件工程概念地图**——性质之上的骨架：
   单一事实源 / 权威技术系统 / 数据所有权 / 规范表示 / 派生数据 / 数据漂移 / 固定版本 / 寻址 / 边界规则，
