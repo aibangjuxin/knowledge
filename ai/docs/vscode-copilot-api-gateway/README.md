@@ -2,7 +2,9 @@
 
 > **调研目标**：评估「能否自己写一个简单的 API，通过 VS Code 暴露本地服务，让 OpenCode / pi 这类外部 Agent 工具调用」，
 > 以及「如果没有现成插件，能否基于 VS Code 写一个类似的工具」。
-> **状态**：只做可行性评估，未做任何实施、未安装验证（除已装插件在本机可跑通 3030 端口这一点为既有事实）。
+> **状态**：01–03 为可行性评估；2027-01-02 已在 `self-hosted/` 落地自研精简插件实现
+> （opencode 已在公司内部经第三方插件跑通，现做可控替代）。自研版已过假模型单测，
+> 真实企业 Copilot 模型调用待在已登录的 VS Code 里按 `self-hosted/README.md` 的并行迁移步骤验证。
 
 ## 参考链接（可直接复制到钉钉文档）
 
@@ -31,10 +33,11 @@ VS Code 网关真正不可替代的价值在于：复用 VS Code 会话里已登
 
 | 文件 | 内容 |
 |---|---|
-| [01-插件剖析.md](01-插件剖析.md) | 逐层拆解 `github-copilot-api-vscode`：它到底做了什么（VS Code Language Model API → 本地 HTTP 网关）、接口清单、安全模型、代码规模、哪些部分可以照着抄 |
-| [02-自建可行性.md](02-自建可行性.md) | 自研 VS Code 网关插件的可行性：需要哪些 VS Code API、MVP 边界、坑（扩展宿主生命周期、headless 不可能、工具调用闭环、SSE）、工作量估算 |
-| [03-方案对比与接入.md](03-方案对比与接入.md) | 10 条候选路径对比表 + 消费端能力矩阵 + 推荐路线与两周 spike 排期 + pi / OpenCode 接入配置片段 + 风险与合规清单 |
+| [01-plugin-anatomy.md](01-plugin-anatomy.md) | 逐层拆解 `github-copilot-api-vscode`：它到底做了什么（VS Code Language Model API → 本地 HTTP 网关）、接口清单、安全模型、代码规模、哪些部分可以照着抄 |
+| [02-self-build-feasibility.md](02-self-build-feasibility.md) | 自研 VS Code 网关插件的可行性：需要哪些 VS Code API、MVP 边界、坑（扩展宿主生命周期、headless 不可能、工具调用闭环、SSE）、工作量估算 |
+| [03-option-comparison-and-integration.md](03-option-comparison-and-integration.md) | 10 条候选路径对比表 + 消费端能力矩阵 + 推荐路线与两周 spike 排期 + pi / OpenCode 接入配置片段 + 风险与合规清单 |
 | `templates/` | 可直接粘贴的配置片段：`pi-models.json`（OpenAI 形状）、`pi-models-anthropic.json`、`opencode.jsonc`、`opencode-discovery.jsonc`、`vscode-settings.json`（网关侧设置） |
+| [`self-hosted/`](self-hosted/README.md) | **已落地的自研替代**：精简 VS Code 插件（`extension/`，OpenAI 兼容端点 + 流式 + tool calling + SecretStorage 鉴权）+ Go/Rust 为何做不到的分析 + 与旧插件并行验证再切换的迁移步骤 |
 
 ## 关键事实速查
 

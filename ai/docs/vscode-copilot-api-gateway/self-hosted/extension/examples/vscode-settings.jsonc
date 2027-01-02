@@ -1,0 +1,13 @@
+{
+  // Side-by-side test next to the old plugin (which keeps 3030):
+  "localCopilotGateway.port": 3031,
+  "localCopilotGateway.host": "127.0.0.1",
+  "localCopilotGateway.vendor": "copilot",
+  "localCopilotGateway.authMode": "secret",
+  "localCopilotGateway.autoStart": false
+  // After the test passes: stop/disable the old plugin, set port back
+  // to 3030 here, and point opencode's baseURL at 3030. The API key
+  // itself is NOT stored here; run
+  // "Local Copilot Gateway: Copy API Key" and export it in your shell:
+  //   export LOCAL_COPILOT_GATEWAY_KEY='<paste>'
+}

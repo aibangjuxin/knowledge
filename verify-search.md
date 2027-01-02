@@ -1279,7 +1279,7 @@
 | `gcp/mesh/asm/cross-project-mesh.md` | 跨项目 PSC 结合 Cloud Service Mesh 架构部署指南 |
 | `gcp/mesh/asm/debug-istio.md` | Istio 疑难问题 Debug 最佳实践指南 (How to Debug Istio Issues) |
 | `gcp/mesh/asm/deploy-claude-mermaid.md` | ASM on GKE — 资源分层部署图 (Mermaid) |
-| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `abjx-int` Namespace 部署实施说明 (V1) |
+| `gcp/mesh/asm/deploy-claude.md` | ASM on GKE — `clienta-int` Namespace 部署实施说明 (V1) |
 | `gcp/mesh/asm/deploy.md` | ASM on GKE 部署与流量路径细化 |
 | `gcp/mesh/asm/diagram/README.md` | Istio No-Sidecar Architecture |
 | `gcp/mesh/asm/expose-mesh.md` | if we want to expose istio-ingress outside gke add this annotation to service, haven't applied that since i have no idea if we need that... |
@@ -3522,9 +3522,9 @@
 | `ai/docs/vscode-agent-migration/templates/agents/gcp-operator.agent.md` | Hard rules |
 | `ai/docs/vscode-agent-migration/templates/instructions/copilot-instructions.md` | 用户级通用规范（示例：把 pi 的 APPEND_SYSTEM.md 迁移到这里） |
 | `ai/docs/vscode-agent-migration/templates/instructions/gcp.instructions.md` | GCP / Kubernetes 资源文件规范 |
-| `ai/docs/vscode-copilot-api-gateway/01-插件剖析.md` | 01 · 插件剖析：github-copilot-api-vscode 到底做了什么 |
-| `ai/docs/vscode-copilot-api-gateway/02-自建可行性.md` | 02 · 自建可行性：基于 VS Code 写一个自己的网关插件 |
-| `ai/docs/vscode-copilot-api-gateway/03-方案对比与接入.md` | 03 · 方案对比、消费端接入与风险清单 |
+| `ai/docs/vscode-copilot-api-gateway/01-plugin-anatomy.md` | 01 · 插件剖析：github-copilot-api-vscode 到底做了什么 |
+| `ai/docs/vscode-copilot-api-gateway/02-self-build-feasibility.md` | 02 · 自建可行性：基于 VS Code 写一个自己的网关插件 |
+| `ai/docs/vscode-copilot-api-gateway/03-option-comparison-and-integration.md` | 03 · 方案对比、消费端接入与风险清单 |
 | `ai/docs/vscode-copilot-api-gateway/README.md` | VS Code ↔ Copilot 本地网关：可行性评估 |
 | `ai/nightly-plan.md` | 夜间知识整理 —— 执行方案 |
 | `ai/prompt/English-prompt.md` | Claude |

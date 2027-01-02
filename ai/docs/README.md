@@ -88,7 +88,7 @@ ai/
 并对比「现成第三方插件 / 自研内部插件 / Copilot CLI 与 ACP / 消费端原生 provider / 统一网关 / MCP / VS Code Agent Host(AHP) / 反向 Custom Endpoint」十条路径。
 
 - `vscode-copilot-api-gateway/README.md`: 总览、参考链接、关键事实速查
-- `vscode-copilot-api-gateway/01-插件剖析.md`: `github-copilot-api-vscode` 源码级拆解(架构、路由清单、配置项、安全模型、可复用部分)
-- `vscode-copilot-api-gateway/02-自建可行性.md`: 自研 VS Code 网关插件的 API 依赖、最小骨架、MVP 边界、10 个坑、工作量估算
-- `vscode-copilot-api-gateway/03-方案对比与接入.md`: 十方案对比、OpenCode/pi/Continue/aider 消费端能力矩阵、推荐路线与两周 spike 排期、pi/OpenCode 接入配置、风险合规清单
+- `vscode-copilot-api-gateway/01-plugin-anatomy.md`: `github-copilot-api-vscode` 源码级拆解(架构、路由清单、配置项、安全模型、可复用部分)
+- `vscode-copilot-api-gateway/02-self-build-feasibility.md`: 自研 VS Code 网关插件的 API 依赖、最小骨架、MVP 边界、10 个坑、工作量估算
+- `vscode-copilot-api-gateway/03-option-comparison-and-integration.md`: 十方案对比、OpenCode/pi/Continue/aider 消费端能力矩阵、推荐路线与两周 spike 排期、pi/OpenCode 接入配置、风险合规清单
 - `vscode-copilot-api-gateway/templates/`: pi `models.json`、OpenCode `opencode.jsonc`、VS Code 设置片段

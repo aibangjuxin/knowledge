@@ -1,0 +1,25 @@
+{
+  // opencode v1 style (provider + npm + options).
+  // Replace MODEL_ID_FROM_V1_MODELS with an id from:
+  //   curl -s http://127.0.0.1:3031/v1/models -H "Authorization: Bearer $LOCAL_COPILOT_GATEWAY_KEY"
+  // Set limit.context to that model's max_input_tokens from the same response.
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "local-copilot": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Copilot via local VS Code gateway",
+      "options": {
+        "baseURL": "http://127.0.0.1:3031/v1",
+        "apiKey": "{env:LOCAL_COPILOT_GATEWAY_KEY}"
+      },
+      "models": {
+        "MODEL_ID_FROM_V1_MODELS": {
+          "name": "Copilot (local gateway)",
+          "tool_call": true,
+          "limit": { "context": 128000, "output": 16384 },
+          "modalities": { "input": ["text"], "output": ["text"] }
+        }
+      }
+    }
+  }
+}

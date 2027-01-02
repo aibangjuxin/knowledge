@@ -1,0 +1,151 @@
+{
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "description": "Starts a local HTTP gateway; only run in trusted workspaces.",
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "localCopilotGateway.start",
+        "title": "Local Copilot Gateway: Start"
+      },
+      {
+        "command": "localCopilotGateway.stop",
+        "title": "Local Copilot Gateway: Stop"
+      },
+      {
+        "command": "localCopilotGateway.status",
+        "title": "Local Copilot Gateway: Status"
+      },
+      {
+        "command": "localCopilotGateway.listModels",
+        "title": "Local Copilot Gateway: List Models"
+      },
+      {
+        "command": "localCopilotGateway.copyApiKey",
+        "title": "Local Copilot Gateway: Copy API Key"
+      },
+      {
+        "command": "localCopilotGateway.rotateApiKey",
+        "title": "Local Copilot Gateway: Rotate API Key"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "localCopilotGateway.allowNonLoopback": {
+          "default": false,
+          "description": "Allow binding beyond loopback. This exposes your Copilot seat to the network; leave off.",
+          "type": "boolean"
+        },
+        "localCopilotGateway.allowedHosts": {
+          "default": [],
+          "description": "Extra exact Host header values to accept (reverse-proxy setups). Loopback hosts for the configured port are always allowed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "localCopilotGateway.allowedOrigins": {
+          "default": [],
+          "description": "Exact browser Origins allowed to call the gateway. Empty rejects all browser-origin requests.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "localCopilotGateway.apiKey": {
+          "default": "",
+          "description": "Only used when authMode=settings. Prefer authMode=secret so the key is not in settings.json.",
+          "type": "string"
+        },
+        "localCopilotGateway.authMode": {
+          "default": "secret",
+          "description": "secret: generated key in VS Code SecretStorage (recommended). settings: use apiKey below. none: no auth (not recommended).",
+          "enum": [
+            "secret",
+            "settings",
+            "none"
+          ],
+          "type": "string"
+        },
+        "localCopilotGateway.autoStart": {
+          "default": false,
+          "description": "Start on VS Code launch. Run Start manually once first so Copilot consent is granted.",
+          "type": "boolean"
+        },
+        "localCopilotGateway.defaultModel": {
+          "default": "",
+          "description": "Model id used when a request omits the model field.",
+          "type": "string"
+        },
+        "localCopilotGateway.host": {
+          "default": "127.0.0.1",
+          "description": "Bind address. Keep 127.0.0.1; non-loopback requires allowNonLoopback.",
+          "type": "string"
+        },
+        "localCopilotGateway.maxConcurrentRequests": {
+          "default": 4,
+          "description": "Maximum simultaneous model requests; excess requests get HTTP 429.",
+          "type": "number"
+        },
+        "localCopilotGateway.maxPayloadMb": {
+          "default": 32,
+          "description": "Maximum request body size in MiB. Coding-agent contexts are large; 1 MiB is too small.",
+          "type": "number"
+        },
+        "localCopilotGateway.modelAliases": {
+          "default": {},
+          "description": "Map of client-facing model name -> real VS Code model id, e.g. {\"gpt-4o\": \"gpt-4o-copilot\"}.",
+          "type": "object"
+        },
+        "localCopilotGateway.port": {
+          "default": 3030,
+          "description": "Local port. Use 3031 for a side-by-side test next to the old plugin, then switch to 3030.",
+          "type": "number"
+        },
+        "localCopilotGateway.rateLimitPerMinute": {
+          "default": 300,
+          "description": "Requests per minute across all clients. 0 disables.",
+          "type": "number"
+        },
+        "localCopilotGateway.requestTimeoutSeconds": {
+          "default": 600,
+          "description": "Per-request timeout in seconds.",
+          "type": "number"
+        },
+        "localCopilotGateway.vendor": {
+          "default": "copilot",
+          "description": "VS Code language-model vendor to expose. Empty string exposes every vendor registered in VS Code.",
+          "type": "string"
+        }
+      },
+      "title": "Local Copilot Gateway"
+    }
+  },
+  "description": "Expose the Copilot models already available in this VS Code as a local OpenAI-compatible endpoint for opencode and similar tools. No token handling, no telemetry.",
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  },
+  "displayName": "Local Copilot Gateway (self-hosted)",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "license": "MIT",
+  "main": "./extension.js",
+  "name": "vscode-local-copilot-gateway",
+  "publisher": "lex-local",
+  "scripts": {
+    "package": "vsce package --no-dependencies",
+    "test": "node --test test/*.test.js"
+  },
+  "version": "0.1.0"
+}

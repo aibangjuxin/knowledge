@@ -1,0 +1,24 @@
+{
+  // opencode v2 style (providers + package + settings), per
+  // https://opencode.ai/docs/providers
+  // Replace MODEL_ID_FROM_V1_MODELS with an id from GET /v1/models and
+  // set limit.context to that model's max_input_tokens.
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "local-copilot": {
+      "name": "Copilot via local VS Code gateway",
+      "env": ["LOCAL_COPILOT_GATEWAY_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:3031/v1"
+      },
+      "models": {
+        "MODEL_ID_FROM_V1_MODELS": {
+          "name": "Copilot (local gateway)",
+          "capabilities": { "tools": true },
+          "limit": { "context": 128000, "output": 16384 }
+        }
+      }
+    }
+  }
+}
