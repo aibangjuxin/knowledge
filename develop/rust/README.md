@@ -59,6 +59,11 @@ rustup target add x86_64-unknown-linux-gnu
 cargo build --release --target x86_64-unknown-linux-gnu
 ```
 
+## 适合做什么开发
+
+场景适配与选型说明（终端工具 / K8s sidecar / 多云 secret 客户端 / 数值内核 / 遗留迁移，以及**不适合**的场景）：
+- [rust-what-to-build.md](rust-what-to-build.md)
+
 ## 目录约定
 
 ```
