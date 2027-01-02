@@ -159,3 +159,66 @@ test('browser origin is rejected (DNS-rebinding / CSRF guard)', async () => {
     assert.equal(res.status, 403);
   });
 });
+
+const { convertAnthropicMessages, convertAnthropicTools } = require('../src/anthropic');
+
+test('anthropic conversion: system, tool_use, tool_result', () => {
+  const messages = convertAnthropicMessages({
+    system: 'You are an agent.',
+    messages: [
+      { role: 'user', content: 'read it' },
+      {
+        role: 'assistant',
+        content: [{ type: 'tool_use', id: 'toolu_1', name: 'read', input: { path: 'a' } }],
+      },
+      {
+        role: 'user',
+        content: [{ type: 'tool_result', tool_use_id: 'toolu_1', content: 'contents' }],
+      },
+    ],
+  });
+  assert.match(messages[0].parts[0].value, /System instructions/);
+  assert.equal(messages[2].parts[0].type, 'tool_call');
+  assert.deepEqual(messages[3].parts[0], {
+    type: 'tool_result',
+    callId: 'toolu_1',
+    content: 'contents',
+  });
+  const { tools, toolMode } = convertAnthropicTools({
+    tools: [{ name: 'read', input_schema: { type: 'object' } }],
+    tool_choice: { type: 'any' },
+  });
+  assert.equal(toolMode, 'required');
+  assert.equal(tools[0].name, 'read');
+});
+
+test('anthropic endpoint streaming + usage stats', async () => {
+  await withGateway(async (base) => {
+    const res = await fetch(`${base}/v1/messages`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer test-key', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'fake-1',
+        max_tokens: 1024,
+        stream: true,
+        messages: [{ role: 'user', content: 'hi' }],
+        tools: [{ name: 'read', input_schema: { type: 'object' } }],
+      }),
+    });
+    assert.equal(res.status, 200);
+    const text = await res.text();
+    assert.match(text, /event: message_start/);
+    assert.match(text, /"type":"tool_use"/);
+    assert.match(text, /"stop_reason":"tool_use"/);
+    assert.match(text, /event: message_stop/);
+
+    const usage = await fetch(`${base}/v1/usage`, {
+      headers: { Authorization: 'Bearer test-key' },
+    });
+    const stats = await usage.json();
+    assert.equal(stats.requests, 1);
+    assert.equal(stats.toolCalls, 1);
+    assert.equal(stats.byEndpoint['/v1/messages'], 1);
+    assert.equal(stats.lastModel, 'fake-1');
+  });
+});

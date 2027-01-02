@@ -1,6 +1,7 @@
 {
   "activationEvents": [
-    "onStartupFinished"
+    "onStartupFinished",
+    "onView:localCopilotGateway.panel"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -37,6 +38,18 @@
       {
         "command": "localCopilotGateway.rotateApiKey",
         "title": "Local Copilot Gateway: Rotate API Key"
+      },
+      {
+        "command": "localCopilotGateway.toggleAutoStart",
+        "title": "Local Copilot Gateway: Toggle Auto Start"
+      },
+      {
+        "command": "localCopilotGateway.copyOpencodeConfig",
+        "title": "Local Copilot Gateway: Copy opencode Config"
+      },
+      {
+        "command": "localCopilotGateway.testConnection",
+        "title": "Local Copilot Gateway: Test Model Connection"
       }
     ],
     "configuration": {
@@ -126,9 +139,33 @@
           "default": "copilot",
           "description": "VS Code language-model vendor to expose. Empty string exposes every vendor registered in VS Code.",
           "type": "string"
+        },
+        "localCopilotGateway.auditLog": {
+          "type": "boolean",
+          "default": false,
+          "description": "Append metadata-only audit lines (model/status/duration, never prompt content) to a log file in the extension's global storage."
         }
       },
       "title": "Local Copilot Gateway"
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "localCopilotGateway",
+          "title": "Local Copilot Gateway",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "localCopilotGateway": [
+        {
+          "id": "localCopilotGateway.panel",
+          "name": "Gateway",
+          "type": "webview",
+          "icon": "media/icon.svg"
+        }
+      ]
     }
   },
   "description": "Expose the Copilot models already available in this VS Code as a local OpenAI-compatible endpoint for opencode and similar tools. No token handling, no telemetry.",
@@ -147,5 +184,6 @@
     "package": "vsce package --no-dependencies",
     "test": "node --test test/*.test.js"
   },
-  "version": "0.1.0"
+  "version": "0.2.0",
+  "icon": "media/icon.png"
 }

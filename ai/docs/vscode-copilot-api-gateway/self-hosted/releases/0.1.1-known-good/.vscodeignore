@@ -1,0 +1,6 @@
+test/**
+examples/**
+.vscode/**
+.gitignore
+*.vsix
+*.vsix.sha256

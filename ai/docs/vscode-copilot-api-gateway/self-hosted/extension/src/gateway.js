@@ -11,6 +11,11 @@ const {
   estimateTokens,
   messagesToPlainText,
 } = require('./protocol');
+const {
+  convertAnthropicMessages,
+  convertAnthropicTools,
+  anthropicMessageId,
+} = require('./anthropic');
 
 const DEFAULTS = {
   host: '127.0.0.1',
@@ -86,6 +91,51 @@ function createGateway({ selectModels, getApiKey, config = {}, log = () => {} })
   const cfg = { ...DEFAULTS, ...config };
   let modelCache = { at: 0, models: null };
   let active = 0;
+  const startedAt = Date.now();
+  const stats = {
+    requests: 0,
+    errors: 0,
+    toolCalls: 0,
+    promptTokens: 0,
+    completionTokens: 0,
+    totalLatencyMs: 0,
+    byModel: {},
+    byEndpoint: {},
+    lastRequestAt: null,
+    lastModel: null,
+  };
+
+  function recordStats({ endpoint, modelId, toolCallCount, usage, latencyMs, error }) {
+    stats.requests += 1;
+    if (error) stats.errors += 1;
+    stats.toolCalls += toolCallCount || 0;
+    if (usage) {
+      stats.promptTokens += usage.prompt_tokens || usage.input_tokens || 0;
+      stats.completionTokens += usage.completion_tokens || usage.output_tokens || 0;
+    }
+    stats.totalLatencyMs += latencyMs || 0;
+    stats.lastRequestAt = new Date().toISOString();
+    if (modelId) {
+      stats.lastModel = modelId;
+      const entry = stats.byModel[modelId] || { requests: 0, errors: 0, toolCalls: 0 };
+      entry.requests += 1;
+      if (error) entry.errors += 1;
+      entry.toolCalls += toolCallCount || 0;
+      stats.byModel[modelId] = entry;
+    }
+    stats.byEndpoint[endpoint] = (stats.byEndpoint[endpoint] || 0) + 1;
+  }
+
+  function getStats() {
+    return {
+      ...stats,
+      byModel: { ...stats.byModel },
+      byEndpoint: { ...stats.byEndpoint },
+      activeRequests: active,
+      uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
+      avgLatencyMs: stats.requests ? Math.round(stats.totalLatencyMs / stats.requests) : 0,
+    };
+  }
   const requestTimes = [];
 
   async function models(force = false) {
@@ -156,6 +206,21 @@ function createGateway({ selectModels, getApiKey, config = {}, log = () => {} })
       completion_tokens: completionTokens,
       total_tokens: promptTokens + completionTokens,
     };
+  }
+
+  function mapUpstreamError(err) {
+    const message = String((err && err.message) || err);
+    const code = String((err && err.code) || '');
+    if (/quota|rate.?limit|too many/i.test(message) || code === 'QuotaExceeded') {
+      return { status: 429, code: 'quota_exceeded', message };
+    }
+    if (/consent|permission|not authorized|unauthorized/i.test(message) || code === 'NoPermissions') {
+      return { status: 403, code: 'consent_required', message };
+    }
+    if (/not found|no model|unavailable/i.test(message)) {
+      return { status: 404, code: 'model_unavailable', message };
+    }
+    return { status: 502, code: 'upstream_error', message };
   }
 
   async function handleChat(req, res) {
@@ -296,9 +361,22 @@ function createGateway({ selectModels, getApiKey, config = {}, log = () => {} })
           usage: await usageFor(model, lmMessages, text),
         });
       }
+      recordStats({
+        endpoint: '/v1/chat/completions',
+        modelId: model.id,
+        toolCallCount,
+        latencyMs: Date.now() - started,
+      });
       log(`chat model=${model.id} stream=${stream} tools=${tools.length} tool_calls=${toolCallCount} ms=${Date.now() - started}`);
     } catch (err) {
       const aborted = controller.signal.aborted;
+      recordStats({
+        endpoint: '/v1/chat/completions',
+        modelId: model.id,
+        toolCallCount,
+        latencyMs: Date.now() - started,
+        error: true,
+      });
       log(`chat error model=${model.id} aborted=${aborted} message=${err && err.message}`);
       if (stream && res.headersSent) {
         if (!res.writableEnded) {
@@ -307,7 +385,156 @@ function createGateway({ selectModels, getApiKey, config = {}, log = () => {} })
           res.end();
         }
       } else if (!res.headersSent) {
-        sendError(res, aborted ? 499 : 502, String((err && err.message) || err), 'upstream_error');
+        const mapped = mapUpstreamError(err);
+        sendError(res, aborted ? 499 : mapped.status, mapped.message, mapped.code);
+      }
+    } finally {
+      clearTimeout(timer);
+      active -= 1;
+    }
+  }
+
+  async function handleAnthropic(req, res) {
+    const contentType = String(req.headers['content-type'] || '');
+    if (!contentType.includes('application/json')) {
+      return sendError(res, 415, 'Content-Type must be application/json');
+    }
+    let body;
+    try {
+      body = JSON.parse(await readBody(req, cfg.maxPayloadBytes));
+    } catch (err) {
+      return sendError(res, err.status || 400, err.message || 'invalid JSON body');
+    }
+    let lmMessages;
+    try {
+      lmMessages = convertAnthropicMessages(body);
+    } catch (err) {
+      return sendError(res, err.status || 400, err.message);
+    }
+    const { tools, toolMode } = convertAnthropicTools(body);
+    const available = await models();
+    if (!available.length) {
+      return sendError(res, 503, 'no language models available: is VS Code signed in to Copilot and consent granted?', 'no_models');
+    }
+    const model = pickModel(available, body.model, cfg.modelAliases, cfg.defaultModel);
+    if (!model) {
+      return sendError(res, 404, `model not found: ${body.model}. Available: ${available.map((m) => m.id).join(', ')}`, 'model_not_found');
+    }
+    if (active >= cfg.maxConcurrentRequests) {
+      res.setHeader('Retry-After', '2');
+      return sendError(res, 429, 'too many concurrent requests', 'concurrency_limit');
+    }
+    active += 1;
+    const started = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(new Error('request timeout')), cfg.requestTimeoutMs);
+    req.on('close', () => {
+      if (!res.writableEnded) controller.abort(new Error('client disconnected'));
+    });
+    const id = anthropicMessageId();
+    const stream = body.stream === true;
+    let text = '';
+    let toolCallCount = 0;
+    try {
+      const events = model.send({ messages: lmMessages, tools, toolMode, signal: controller.signal });
+      if (stream) {
+        res.writeHead(200, {
+          'Content-Type': 'text/event-stream',
+          'Cache-Control': 'no-cache',
+          Connection: 'keep-alive',
+        });
+        const write = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+        write('message_start', {
+          type: 'message_start',
+          message: {
+            id, type: 'message', role: 'assistant', model: model.id,
+            content: [], stop_reason: null, stop_sequence: null,
+            usage: { input_tokens: 0, output_tokens: 0 },
+          },
+        });
+        let blockIndex = -1;
+        let textBlockOpen = false;
+        for await (const event of events) {
+          if (event.type === 'text' && event.value) {
+            if (!textBlockOpen) {
+              blockIndex += 1;
+              textBlockOpen = true;
+              write('content_block_start', {
+                type: 'content_block_start', index: blockIndex,
+                content_block: { type: 'text', text: '' },
+              });
+            }
+            text += event.value;
+            write('content_block_delta', {
+              type: 'content_block_delta', index: blockIndex,
+              delta: { type: 'text_delta', text: event.value },
+            });
+          } else if (event.type === 'tool_call') {
+            if (textBlockOpen) {
+              write('content_block_stop', { type: 'content_block_stop', index: blockIndex });
+              textBlockOpen = false;
+            }
+            blockIndex += 1;
+            toolCallCount += 1;
+            const args = JSON.stringify(event.input || {});
+            text += args;
+            write('content_block_start', {
+              type: 'content_block_start', index: blockIndex,
+              content_block: { type: 'tool_use', id: event.callId, name: event.name, input: {} },
+            });
+            write('content_block_delta', {
+              type: 'content_block_delta', index: blockIndex,
+              delta: { type: 'input_json_delta', partial_json: args },
+            });
+            write('content_block_stop', { type: 'content_block_stop', index: blockIndex });
+          }
+        }
+        if (textBlockOpen) write('content_block_stop', { type: 'content_block_stop', index: blockIndex });
+        const usage = await usageFor(model, lmMessages, text);
+        write('message_delta', {
+          type: 'message_delta',
+          delta: { stop_reason: toolCallCount ? 'tool_use' : 'end_turn', stop_sequence: null },
+          usage: { output_tokens: usage.completion_tokens },
+        });
+        write('message_stop', { type: 'message_stop' });
+        res.end();
+      } else {
+        const content = [];
+        for await (const event of events) {
+          if (event.type === 'text' && event.value) {
+            text += event.value;
+            const last = content[content.length - 1];
+            if (last && last.type === 'text') last.text += event.value;
+            else content.push({ type: 'text', text: event.value });
+          } else if (event.type === 'tool_call') {
+            toolCallCount += 1;
+            text += JSON.stringify(event.input || {});
+            content.push({ type: 'tool_use', id: event.callId, name: event.name, input: event.input || {} });
+          }
+        }
+        const usage = await usageFor(model, lmMessages, text);
+        sendJson(res, 200, {
+          id, type: 'message', role: 'assistant', model: model.id,
+          content,
+          stop_reason: toolCallCount ? 'tool_use' : 'end_turn',
+          stop_sequence: null,
+          usage: { input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens },
+        });
+      }
+      recordStats({ endpoint: '/v1/messages', modelId: model.id, toolCallCount, latencyMs: Date.now() - started });
+      log(`anthropic model=${model.id} stream=${stream} tools=${tools.length} tool_calls=${toolCallCount} ms=${Date.now() - started}`);
+    } catch (err) {
+      const aborted = controller.signal.aborted;
+      recordStats({ endpoint: '/v1/messages', modelId: model.id, toolCallCount, latencyMs: Date.now() - started, error: true });
+      log(`anthropic error model=${model.id} aborted=${aborted} message=${err && err.message}`);
+      if (stream && res.headersSent) {
+        if (!res.writableEnded) {
+          res.write(`event: error\ndata: ${JSON.stringify({ type: 'error', error: { type: 'api_error', message: String(err.message || err) } })}\n\n`);
+          res.end();
+        }
+      } else if (!res.headersSent) {
+        const mapped = mapUpstreamError(err);
+        sendError(res, aborted ? 499 : mapped.status, mapped.message, mapped.code);
       }
     } finally {
       clearTimeout(timer);
@@ -368,6 +595,44 @@ function createGateway({ selectModels, getApiKey, config = {}, log = () => {} })
         return await handleChat(req, res);
       }
 
+      if (req.method === 'POST' && path === '/v1/messages') {
+        return await handleAnthropic(req, res);
+      }
+
+      if (req.method === 'GET' && path === '/v1/usage') {
+        return sendJson(res, 200, getStats());
+      }
+
+      if (req.method === 'GET' && path === '/v1/status') {
+        const available = await models().catch(() => []);
+        return sendJson(res, 200, {
+          status: 'ok',
+          service: 'local-copilot-gateway',
+          version: cfg.version || '0.2.0',
+          host: cfg.host,
+          port: cfg.port,
+          vendor: cfg.vendor || 'all',
+          models: available.map((m) => m.id),
+          stats: getStats(),
+        });
+      }
+
+      if (req.method === 'GET' && path === '/openapi.json') {
+        return sendJson(res, 200, {
+          openapi: '3.0.3',
+          info: { title: 'Local Copilot Gateway', version: cfg.version || '0.2.0' },
+          servers: [{ url: `http://${cfg.host}:${cfg.port}` }],
+          paths: {
+            '/health': { get: { summary: 'Health check' } },
+            '/v1/models': { get: { summary: 'List models visible in VS Code' } },
+            '/v1/chat/completions': { post: { summary: 'OpenAI-compatible chat completions (streaming + tool calls)' } },
+            '/v1/messages': { post: { summary: 'Anthropic-compatible messages (streaming + tool use)' } },
+            '/v1/usage': { get: { summary: 'In-memory request statistics (no prompt content)' } },
+            '/v1/status': { get: { summary: 'Gateway status, models and statistics' } },
+          },
+        });
+      }
+
       return sendError(res, 404, `No route for ${req.method} ${path}`);
     } catch (err) {
       log(`request error ${err && err.message}`);
@@ -380,6 +645,7 @@ function createGateway({ selectModels, getApiKey, config = {}, log = () => {} })
     server,
     config: cfg,
     refreshModels: () => models(true),
+    getStats,
     listen() {
       return new Promise((resolve, reject) => {
         server.once('error', reject);

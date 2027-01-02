@@ -32,8 +32,11 @@ risk this project avoids.
 - Plain JavaScript, zero runtime dependencies. The same `.vsix`
   installs on macOS, Windows, and Linux.
 - Endpoints: `GET /health`, `GET /v1/models`, `GET /v1/models/{id}`,
-  `POST /v1/chat/completions` (streaming + non-streaming, full tool
-  calling loop for coding agents).
+  `POST /v1/chat/completions` (OpenAI shape) and `POST /v1/messages`
+  (Anthropic shape), both streaming + full tool calling loop;
+  `GET /v1/usage`, `GET /v1/status`, `GET /openapi.json`.
+- Sidebar dashboard: status, session usage stats, model list,
+  copy endpoint / API key / opencode config, auto-start toggle.
 - Auth: generated Bearer key in VS Code SecretStorage by default
   (`Local Copilot Gateway: Copy API Key`); each machine gets its own.
 - Loopback-only bind by default; Host/Origin checks, rate limit,
@@ -45,7 +48,7 @@ risk this project avoids.
 npm test            # tests against a fake model
 npm install         # installs @vscode/vsce (devDependency only)
 npm run package     # produces vscode-local-copilot-gateway-<version>.vsix
-code --install-extension vscode-local-copilot-gateway-0.1.0.vsix
+code --install-extension vscode-local-copilot-gateway-0.2.0.vsix
 ```
 
 On another computer, copy the `.vsix` file over and run the same

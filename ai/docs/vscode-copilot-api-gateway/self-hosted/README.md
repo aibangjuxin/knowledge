@@ -5,10 +5,17 @@ already available in your VS Code — signed in with your (enterprise)
 account, under your organisation's policy — as a local
 OpenAI-compatible endpoint for opencode and similar tools.
 
-Prebuilt package: [`extension/vscode-local-copilot-gateway-0.1.0.vsix`](extension/vscode-local-copilot-gateway-0.1.0.vsix)
-(SHA-256 in `extension/vscode-local-copilot-gateway-0.1.0.vsix.sha256`).
+Prebuilt package: [`extension/vscode-local-copilot-gateway-0.2.0.vsix`](extension/vscode-local-copilot-gateway-0.2.0.vsix)
+(SHA-256 in `extension/vscode-local-copilot-gateway-0.2.0.vsix.sha256`).
 Copy that one file to another computer and install it there; see
 [Install on another computer](#install-on-another-computer).
+
+> **Known-good version**: 0.1.1 was verified end to end against real
+> enterprise models (chat + tool calling via curl/opencode) on
+> 2027-01-02. Its source and `.vsix` are preserved untouched in
+> `releases/0.1.1-known-good/`. If 0.2.0 misbehaves, roll back with
+> `code --install-extension releases/0.1.1-known-good/vscode-local-copilot-gateway-0.1.1.vsix`
+> and reload the window — settings and the API key are unaffected.
 
 ## Why we are doing this
 
@@ -97,9 +104,11 @@ extension/
   src/gateway.js      HTTP server, routing, security gates, SSE, rate/concurrency limits
   src/protocol.js     OpenAI <-> normalized message/tool conversion (pure, unit-tested)
   src/vscodeLm.js     the only file that touches vscode.lm; never sees a token
+  src/anthropic.js    Anthropic Messages <-> normalized conversion (pure, unit-tested)
+  src/panel.js        sidebar Webview dashboard (CSP-locked, theme-aware)
   test/               node --test suite with a fake model
   examples/           opencode v1 / v2 config, VS Code settings snippet
-  vscode-local-copilot-gateway-0.1.0.vsix   prebuilt installable package
+  vscode-local-copilot-gateway-0.2.0.vsix   prebuilt installable package
 ```
 
 ## What it implements (scoped to what opencode actually needs)
@@ -124,8 +133,20 @@ not work, so the tool loop is implemented in full:
 - Usage counts via `model.countTokens` (the LM API returns no usage
   object), falling back to a character estimate. opencode's context
   compaction depends on these numbers, so they are never zero-filled.
+- `POST /v1/messages` (Anthropic Messages shape, streaming + tool
+  use) for Anthropic-style clients, plus `GET /v1/usage`,
+  `GET /v1/status`, and `GET /openapi.json`.
+- In-memory usage statistics (requests / tool calls / errors /
+  latency / per-model counts; no prompt content), shown in the
+  sidebar dashboard and at `/v1/usage`. Optional metadata-only
+  audit log file (`localCopilotGateway.auditLog`, default off).
+- Upstream error mapping: quota → 429, consent/permission → 403,
+  model unavailable → 404, instead of a blanket 502.
 - Commands: Start / Stop / Status / List Models / Copy API Key /
-  Rotate API Key, plus a status-bar item.
+  Rotate API Key / Copy opencode Config / Test Model Connection,
+  plus an activity-bar icon with a Webview dashboard panel (status
+  card, usage stats, model list with copy-id, access actions,
+  auto-start toggle) and a status-bar item.
 
 Security gates, in request order: loopback-only bind by default
 (non-loopback requires an explicit `allowNonLoopback` setting),
@@ -137,7 +158,7 @@ old plugin's 1 MiB default), request timeout, and upstream
 cancellation when the client disconnects.
 
 Not implemented (opencode does not need them; add only on demand):
-Anthropic `/v1/messages`, OpenAI Responses, Gemini, embeddings,
+OpenAI Responses, Gemini, embeddings,
 exposing VS Code's built-in tools, Webview panel, Realtime WebSocket.
 Image input is forwarded only for `data:` URLs (remote URLs are never
 fetched) and depends on the VS Code version's image-part API; the
@@ -164,14 +185,14 @@ npm run package     # runs: vsce package --no-dependencies
 Output:
 
 ```
-vscode-local-copilot-gateway-0.1.0.vsix   (~16 KB, 9 files)
+vscode-local-copilot-gateway-0.2.0.vsix   (~16 KB, 9 files)
 ```
 
 Verify what went into the package before distributing it:
 
 ```bash
-unzip -l vscode-local-copilot-gateway-0.1.0.vsix
-shasum -a 256 vscode-local-copilot-gateway-0.1.0.vsix
+unzip -l vscode-local-copilot-gateway-0.2.0.vsix
+shasum -a 256 vscode-local-copilot-gateway-0.2.0.vsix
 ```
 
 The package should contain only `extension.js`, `package.json`,
@@ -194,11 +215,11 @@ GitHub Copilot (enterprise account) with the models visible in
 VS Code chat. That sign-in is the whole credential story — the
 extension itself carries no token and no account configuration.
 
-Copy `vscode-local-copilot-gateway-0.1.0.vsix` to the machine
+Copy `vscode-local-copilot-gateway-0.2.0.vsix` to the machine
 (internal file share, USB, `scp`, …), then either:
 
 ```bash
-code --install-extension vscode-local-copilot-gateway-0.1.0.vsix
+code --install-extension vscode-local-copilot-gateway-0.2.0.vsix
 ```
 
 or in the VS Code UI: Extensions view → `…` menu →
@@ -233,7 +254,14 @@ Notes for a fresh machine:
    }
    ```
 
-2. Command Palette → `Local Copilot Gateway: Start`, approve consent.
+2. Click the plug icon in the activity bar (left sidebar) →
+   **Start gateway**, or Command Palette →
+   `Local Copilot Gateway: Start`; approve the consent dialog.
+   The panel then shows `Running on http://127.0.0.1:<port>/v1`.
+   Note the gateway does not run just because the extension is
+   installed: until you start it (or enable auto-start after consent
+   is granted), the panel shows `Gateway stopped` and nothing
+   listens on the port.
 3. Command Palette → `Local Copilot Gateway: Copy API Key`, then in
    your shell (never in a committed config file):
 
@@ -289,11 +317,25 @@ Notes for a fresh machine:
 - Quota is charged to your Copilot seat; concurrent tools compete
   for it. Defaults: max 4 concurrent requests, 300 requests/minute —
   tune to company policy.
-- Real-model verification status: the test suite runs against a
-  fake model (streaming tool calls, auth, Origin rejection, unknown
-  model). Calling the real enterprise models can only be verified
-  inside a VS Code signed in to the enterprise account, following
-  the parallel-run steps above.
+- Real-model verification status: **done** (2027-01-02). The fake-model
+  test suite still covers streaming tool calls, auth, Origin rejection and
+  unknown model, but the real enterprise models were also exercised against
+  this extension (v0.2.0) on 127.0.0.1:3030: auth (both `x-api-key` and
+  `Bearer`), chat completions, tool calling **including the full tool-result
+  round trip**, SSE streaming (text and tool calls), the Anthropic
+  `/v1/messages` shape, `/v1/models`, `/v1/usage`, and Origin rejection.
+  See [`test.md`](test.md) for the transcripts.
+- The extension currently serves only `/health`, `/v1/models`,
+  `/v1/models/{id}`, `/v1/chat/completions`, `/v1/messages`, `/v1/usage`,
+  `/v1/status` and `/openapi.json`. The third-party plugin additionally
+  exposed `/v1/responses`, `/v1/tokenize`, `/v1/tools` and the Gemini
+  `/v1beta/*` shape; add them here only if a consumer needs them.
+- `gpt-4o-mini` is served with `max_input_tokens: 12078` (the seat's real
+  allowance, not OpenAI's 128k). Set opencode's `limit.context` from
+  `/v1/models`, not from the model's public spec.
+- `/v1/usage` counts requests but always reports `promptTokens: 0` /
+  `completionTokens: 0` — the Language Model API does not return token
+  usage. Per-response `usage` is the only token source.
 
 ## References
 

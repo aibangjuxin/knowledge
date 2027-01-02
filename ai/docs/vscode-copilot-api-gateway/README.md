@@ -4,7 +4,10 @@
 > 以及「如果没有现成插件，能否基于 VS Code 写一个类似的工具」。
 > **状态**：01–03 为可行性评估；2027-01-02 已在 `self-hosted/` 落地自研精简插件实现
 > （opencode 已在公司内部经第三方插件跑通，现做可控替代）。自研版已过假模型单测，
-> 真实企业 Copilot 模型调用待在已登录的 VS Code 里按 `self-hosted/README.md` 的并行迁移步骤验证。
+> 并于 2027-01-02 在已登录企业 Copilot 的 VS Code 里用**真实企业模型**完成联调验证：
+> 鉴权、chat completions、tool calling（含工具结果回填的完整闭环）、SSE 流式、
+> Anthropic `/v1/messages` 形状均通过，详见 [`self-hosted/test.md`](self-hosted/test.md)。
+> 尚未完成：opencode / pi 端到端接入、以及 `/v1/responses`、Gemini 形状端点（第三方插件有、自研版暂无）。
 
 ## 参考链接（可直接复制到钉钉文档）
 
